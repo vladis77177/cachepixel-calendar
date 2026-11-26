@@ -23,6 +23,20 @@
     }
   }
 
+  // Язык из тех же настроек, что читает app.js: без него первый кадр был бы русским,
+  // а затем интерфейс переключился бы на английский.
+  function storedLanguage() {
+    try {
+      const raw = readSettingsRaw();
+      if (!raw) return undefined;
+      const parsed = JSON.parse(raw);
+      const language = parsed && parsed.settings && parsed.settings.language;
+      return typeof language === "string" ? language : undefined;
+    } catch (error) {
+      return undefined;
+    }
+  }
+
   function apply(doc, now) {
     const core = root.PixelCore;
     if (!doc || !core || typeof core.skyPhaseFor !== "function") return null;
@@ -32,7 +46,20 @@
     return phase;
   }
 
-  root.PixelBoot = { apply, storedSky };
-  if (typeof document !== "undefined") apply(document, new Date());
+  // Применение языка к документу до первой отрисовки; без i18n.js молча ничего не делаем.
+  function applyLanguage(doc) {
+    const i18n = root.PixelI18n;
+    if (!i18n || typeof i18n.apply !== "function") return null;
+    const requested = storedLanguage();
+    const active = requested === undefined ? i18n.apply() : i18n.apply(requested);
+    if (doc && doc.documentElement) doc.documentElement.lang = active;
+    return active;
+  }
+
+  root.PixelBoot = { apply, storedSky, storedLanguage, applyLanguage };
+  if (typeof document !== "undefined") {
+    apply(document, new Date());
+    applyLanguage(document);
+  }
   if (typeof module !== "undefined" && module.exports) module.exports = root.PixelBoot;
 })(typeof window !== "undefined" ? window : globalThis);

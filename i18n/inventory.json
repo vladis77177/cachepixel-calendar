@@ -1,0 +1,4402 @@
+{
+  "note": "Инвентарь текста CachePixel. Ключ <файл>.<номер> возвращает строку к месту в коде; подстановки нормализованы в {0}, {1}, поэтому одинаковые сообщения с разными именами переменных сливаются. `markup` у html-text — вставленные элементы (например <code>www</code>), которые не переводятся.",
+  "counts": {
+    "total": 623,
+    "bySource": {
+      "index.html": 203,
+      "widget.html": 14,
+      "app.js": 294,
+      "core.js": 23,
+      "sync.js": 15,
+      "notifications.js": 9,
+      "widget.js": 49,
+      "sign.js": 1,
+      "manifest.webmanifest": 9,
+      "native/android/res/layout/calendar_widget.xml": 3,
+      "native/android/res/layout/calendar_widget_night.xml": 3
+    }
+  },
+  "usage": {
+    "index.html": "разметка приложения",
+    "widget.html": "страница виджета «Сегодня»",
+    "app.js": "основной интерфейс",
+    "core.js": "даты, повторы, разбор ввода, праздники",
+    "sync.js": "синхронизация",
+    "notifications.js": "системные уведомления",
+    "widget.js": "виджет: дата, дела",
+    "series-stats.js": "статистика серий",
+    "update.js": "проверка обновлений",
+    "sign.js": "подписи для доступности (aria-label знака)",
+    "manifest.webmanifest": "PWA: имя, описание, ярлыки",
+    "native/android/res/values/strings.xml": "нативные строки Android",
+    "native/android/res/layout/calendar_widget.xml": "системный виджет Android",
+    "native/android/res/layout/calendar_widget_night.xml": "системный виджет, ночная тема",
+    "native/android/res/layout/widget_task_row.xml": "строка дела в системном виджете"
+  },
+  "entries": [
+    {
+      "key": "index_html.001",
+      "source": "index.html",
+      "kind": "html-attribute",
+      "ru": "Милый пиксельный календарь с задачами по дням, повторами, поиском и экспортом в Google Календарь.",
+      "attr": "content"
+    },
+    {
+      "key": "index_html.002",
+      "source": "index.html",
+      "kind": "html-attribute",
+      "ru": "CachePixel — уютный пиксельный календарь: дела по дням, повторы, напоминания, виджет и APK. Работает офлайн.",
+      "attr": "content"
+    },
+    {
+      "key": "index_html.003",
+      "source": "index.html",
+      "kind": "html-attribute",
+      "ru": "CachePixel — уютный пиксельный календарь: дела по дням, повторы, напоминания и виджет. Работает офлайн.",
+      "attr": "content"
+    },
+    {
+      "key": "index_html.004",
+      "source": "index.html",
+      "kind": "html-attribute",
+      "ru": "CachePixel — на главную",
+      "attr": "aria-label"
+    },
+    {
+      "key": "index_html.005",
+      "source": "index.html",
+      "kind": "html-attribute",
+      "ru": "Вид календаря",
+      "attr": "aria-label"
+    },
+    {
+      "key": "index_html.006",
+      "source": "index.html",
+      "kind": "html-attribute",
+      "ru": "Навигация по календарю",
+      "attr": "aria-label"
+    },
+    {
+      "key": "index_html.007",
+      "source": "index.html",
+      "kind": "html-attribute",
+      "ru": "Предыдущий период",
+      "attr": "aria-label"
+    },
+    {
+      "key": "index_html.008",
+      "source": "index.html",
+      "kind": "html-attribute",
+      "ru": "Следующий период",
+      "attr": "aria-label"
+    },
+    {
+      "key": "index_html.009",
+      "source": "index.html",
+      "kind": "html-attribute",
+      "ru": "Перейти к текущему году",
+      "attr": "aria-label"
+    },
+    {
+      "key": "index_html.010",
+      "source": "index.html",
+      "kind": "html-attribute",
+      "ru": "Инструменты календаря",
+      "attr": "aria-label"
+    },
+    {
+      "key": "index_html.011",
+      "source": "index.html",
+      "kind": "html-attribute",
+      "ru": "Открыть поиск и фильтры",
+      "attr": "aria-label"
+    },
+    {
+      "key": "index_html.012",
+      "source": "index.html",
+      "kind": "html-attribute",
+      "ru": "Поиск и фильтры",
+      "attr": "title"
+    },
+    {
+      "key": "index_html.013",
+      "source": "index.html",
+      "kind": "html-attribute",
+      "ru": "Открыть мини-виджет на сегодня",
+      "attr": "aria-label"
+    },
+    {
+      "key": "index_html.014",
+      "source": "index.html",
+      "kind": "html-attribute",
+      "ru": "Мини-виджет на сегодня",
+      "attr": "title"
+    },
+    {
+      "key": "index_html.015",
+      "source": "index.html",
+      "kind": "html-attribute",
+      "ru": "Открыть настройки, резервные копии и Google Календарь",
+      "attr": "aria-label"
+    },
+    {
+      "key": "index_html.016",
+      "source": "index.html",
+      "kind": "html-attribute",
+      "ru": "Настройки и данные",
+      "attr": "title"
+    },
+    {
+      "key": "index_html.017",
+      "source": "index.html",
+      "kind": "html-attribute",
+      "ru": "Что нужно сделать?",
+      "attr": "placeholder"
+    },
+    {
+      "key": "index_html.018",
+      "source": "index.html",
+      "kind": "html-attribute",
+      "ru": "Добавить быстрое дело на выбранный день",
+      "attr": "aria-label"
+    },
+    {
+      "key": "index_html.019",
+      "source": "index.html",
+      "kind": "html-attribute",
+      "ru": "Закрыть окно дня",
+      "attr": "aria-label"
+    },
+    {
+      "key": "index_html.020",
+      "source": "index.html",
+      "kind": "html-attribute",
+      "ru": "Задачи на день",
+      "attr": "aria-label"
+    },
+    {
+      "key": "index_html.021",
+      "source": "index.html",
+      "kind": "html-attribute",
+      "ru": "Быстрые дела",
+      "attr": "aria-label"
+    },
+    {
+      "key": "index_html.022",
+      "source": "index.html",
+      "kind": "html-attribute",
+      "ru": "Новое дело для этого дня...",
+      "attr": "placeholder"
+    },
+    {
+      "key": "index_html.023",
+      "source": "index.html",
+      "kind": "html-attribute",
+      "ru": "Добавить задачу",
+      "attr": "aria-label"
+    },
+    {
+      "key": "index_html.024",
+      "source": "index.html",
+      "kind": "html-attribute",
+      "ru": "Дни недели",
+      "attr": "aria-label"
+    },
+    {
+      "key": "index_html.025",
+      "source": "index.html",
+      "kind": "html-attribute",
+      "ru": "Быстрое время",
+      "attr": "aria-label"
+    },
+    {
+      "key": "index_html.026",
+      "source": "index.html",
+      "kind": "html-attribute",
+      "ru": "Закрыть поиск",
+      "attr": "aria-label"
+    },
+    {
+      "key": "index_html.027",
+      "source": "index.html",
+      "kind": "html-attribute",
+      "ru": "Например: подарок, зарядка, встреча...",
+      "attr": "placeholder"
+    },
+    {
+      "key": "index_html.028",
+      "source": "index.html",
+      "kind": "html-attribute",
+      "ru": "Фильтр по статусу",
+      "attr": "aria-label"
+    },
+    {
+      "key": "index_html.029",
+      "source": "index.html",
+      "kind": "html-attribute",
+      "ru": "Результаты поиска",
+      "attr": "aria-label"
+    },
+    {
+      "key": "index_html.030",
+      "source": "index.html",
+      "kind": "html-attribute",
+      "ru": "Закрыть настройки",
+      "attr": "aria-label"
+    },
+    {
+      "key": "index_html.031",
+      "source": "index.html",
+      "kind": "html-attribute",
+      "ru": "Полить цветы&#10;Позвонить маме&#10;Размяться",
+      "attr": "placeholder"
+    },
+    {
+      "key": "index_html.032",
+      "source": "index.html",
+      "kind": "html-attribute",
+      "ru": "например, 4f2a9c1e",
+      "attr": "placeholder"
+    },
+    {
+      "key": "index_html.033",
+      "source": "index.html",
+      "kind": "html-attribute",
+      "ru": "Скрыть плашку, копии останутся",
+      "attr": "aria-label"
+    },
+    {
+      "key": "index_html.034",
+      "source": "index.html",
+      "kind": "html-attribute",
+      "ru": "Скрыть сообщение об обновлении",
+      "attr": "aria-label"
+    },
+    {
+      "key": "index_html.035",
+      "source": "index.html",
+      "kind": "html-text",
+      "ru": "Перейти к календарю"
+    },
+    {
+      "key": "index_html.036",
+      "source": "index.html",
+      "kind": "html-text",
+      "ru": "{0} Актуальная дата Сегодня",
+      "markup": [
+        "<svg class=\"icon\"><use href=\"#i-sun\"></use></svg>"
+      ],
+      "placeholders": 1
+    },
+    {
+      "key": "index_html.037",
+      "source": "index.html",
+      "kind": "html-text",
+      "ru": "Неделя"
+    },
+    {
+      "key": "index_html.038",
+      "source": "index.html",
+      "kind": "html-text",
+      "ru": "Месяц"
+    },
+    {
+      "key": "index_html.039",
+      "source": "index.html",
+      "kind": "html-text",
+      "ru": "Квартал"
+    },
+    {
+      "key": "index_html.040",
+      "source": "index.html",
+      "kind": "html-text",
+      "ru": "Год"
+    },
+    {
+      "key": "index_html.041",
+      "source": "index.html",
+      "kind": "html-text",
+      "ru": "Сегодня"
+    },
+    {
+      "key": "index_html.042",
+      "source": "index.html",
+      "kind": "html-text",
+      "ru": "{0} Поиск",
+      "markup": [
+        "<svg class=\"icon\"><use href=\"#i-search\"></use></svg>"
+      ],
+      "placeholders": 1
+    },
+    {
+      "key": "index_html.043",
+      "source": "index.html",
+      "kind": "html-text",
+      "ru": "{0} Виджет",
+      "markup": [
+        "<svg class=\"icon\"><use href=\"#i-widget\"></use></svg>"
+      ],
+      "placeholders": 1
+    },
+    {
+      "key": "index_html.044",
+      "source": "index.html",
+      "kind": "html-text",
+      "ru": "{0} Настройки",
+      "markup": [
+        "<svg class=\"icon\"><use href=\"#i-settings\"></use></svg>"
+      ],
+      "placeholders": 1
+    },
+    {
+      "key": "index_html.045",
+      "source": "index.html",
+      "kind": "html-text",
+      "ru": "Быстро на сегодня"
+    },
+    {
+      "key": "index_html.046",
+      "source": "index.html",
+      "kind": "html-text",
+      "ru": "Быстро добавить задачу на выбранный день"
+    },
+    {
+      "key": "index_html.047",
+      "source": "index.html",
+      "kind": "html-text",
+      "ru": "{0} Добавить",
+      "markup": [
+        "<svg class=\"icon\"><use href=\"#i-plus\"></use></svg>"
+      ],
+      "placeholders": 1
+    },
+    {
+      "key": "index_html.048",
+      "source": "index.html",
+      "kind": "html-text",
+      "ru": "Месячный вид"
+    },
+    {
+      "key": "index_html.049",
+      "source": "index.html",
+      "kind": "html-text",
+      "ru": "Ноябрь 2026"
+    },
+    {
+      "key": "index_html.050",
+      "source": "index.html",
+      "kind": "html-text",
+      "ru": "Выполнено 0 / 0"
+    },
+    {
+      "key": "index_html.051",
+      "source": "index.html",
+      "kind": "html-text",
+      "ru": "Пока нет задач"
+    },
+    {
+      "key": "index_html.052",
+      "source": "index.html",
+      "kind": "html-text",
+      "ru": "Нажми на день, чтобы открыть сундук с задачами. Дела можно перетаскивать между днями."
+    },
+    {
+      "key": "index_html.053",
+      "source": "index.html",
+      "kind": "html-text",
+      "ru": "Всё сохраняется автоматически в этом браузере"
+    },
+    {
+      "key": "index_html.054",
+      "source": "index.html",
+      "kind": "html-text",
+      "ru": "Данные, праздники и Google Календарь — в настройках"
+    },
+    {
+      "key": "index_html.055",
+      "source": "index.html",
+      "kind": "html-text",
+      "ru": "Один добрый поступок вдохновляет на новые"
+    },
+    {
+      "key": "index_html.056",
+      "source": "index.html",
+      "kind": "html-text",
+      "ru": "Понедельник"
+    },
+    {
+      "key": "index_html.057",
+      "source": "index.html",
+      "kind": "html-text",
+      "ru": "9 ноября 2026"
+    },
+    {
+      "key": "index_html.058",
+      "source": "index.html",
+      "kind": "html-text",
+      "ru": "План на день Пока пусто"
+    },
+    {
+      "key": "index_html.059",
+      "source": "index.html",
+      "kind": "html-text",
+      "ru": "Перенести на завтра"
+    },
+    {
+      "key": "index_html.060",
+      "source": "index.html",
+      "kind": "html-text",
+      "ru": "Новая задача"
+    },
+    {
+      "key": "index_html.061",
+      "source": "index.html",
+      "kind": "html-text",
+      "ru": "{0} Добавить",
+      "markup": [
+        "<svg class=\"icon\"><use href=\"#i-plus\"></use></svg>"
+      ],
+      "placeholders": 1
+    },
+    {
+      "key": "index_html.062",
+      "source": "index.html",
+      "kind": "html-text",
+      "ru": "Повтор"
+    },
+    {
+      "key": "index_html.063",
+      "source": "index.html",
+      "kind": "html-text",
+      "ru": "Не повторять"
+    },
+    {
+      "key": "index_html.064",
+      "source": "index.html",
+      "kind": "html-text",
+      "ru": "Каждый день"
+    },
+    {
+      "key": "index_html.065",
+      "source": "index.html",
+      "kind": "html-text",
+      "ru": "По будням"
+    },
+    {
+      "key": "index_html.066",
+      "source": "index.html",
+      "kind": "html-text",
+      "ru": "Каждую неделю"
+    },
+    {
+      "key": "index_html.067",
+      "source": "index.html",
+      "kind": "html-text",
+      "ru": "Каждый месяц"
+    },
+    {
+      "key": "index_html.068",
+      "source": "index.html",
+      "kind": "html-text",
+      "ru": "Каждый год"
+    },
+    {
+      "key": "index_html.069",
+      "source": "index.html",
+      "kind": "html-text",
+      "ru": "Каждые N дней"
+    },
+    {
+      "key": "index_html.070",
+      "source": "index.html",
+      "kind": "html-text",
+      "ru": "Выбранные дни недели"
+    },
+    {
+      "key": "index_html.071",
+      "source": "index.html",
+      "kind": "html-text",
+      "ru": "Каждые дней"
+    },
+    {
+      "key": "index_html.072",
+      "source": "index.html",
+      "kind": "html-text",
+      "ru": "Пн"
+    },
+    {
+      "key": "index_html.073",
+      "source": "index.html",
+      "kind": "html-text",
+      "ru": "Вт"
+    },
+    {
+      "key": "index_html.074",
+      "source": "index.html",
+      "kind": "html-text",
+      "ru": "Ср"
+    },
+    {
+      "key": "index_html.075",
+      "source": "index.html",
+      "kind": "html-text",
+      "ru": "Чт"
+    },
+    {
+      "key": "index_html.076",
+      "source": "index.html",
+      "kind": "html-text",
+      "ru": "Пт"
+    },
+    {
+      "key": "index_html.077",
+      "source": "index.html",
+      "kind": "html-text",
+      "ru": "Сб"
+    },
+    {
+      "key": "index_html.078",
+      "source": "index.html",
+      "kind": "html-text",
+      "ru": "Вс"
+    },
+    {
+      "key": "index_html.079",
+      "source": "index.html",
+      "kind": "html-text",
+      "ru": "До"
+    },
+    {
+      "key": "index_html.080",
+      "source": "index.html",
+      "kind": "html-text",
+      "ru": "Время"
+    },
+    {
+      "key": "index_html.081",
+      "source": "index.html",
+      "kind": "html-text",
+      "ru": "Заранее"
+    },
+    {
+      "key": "index_html.082",
+      "source": "index.html",
+      "kind": "html-text",
+      "ru": "В срок"
+    },
+    {
+      "key": "index_html.083",
+      "source": "index.html",
+      "kind": "html-text",
+      "ru": "За 10 минут"
+    },
+    {
+      "key": "index_html.084",
+      "source": "index.html",
+      "kind": "html-text",
+      "ru": "За час"
+    },
+    {
+      "key": "index_html.085",
+      "source": "index.html",
+      "kind": "html-text",
+      "ru": "За день"
+    },
+    {
+      "key": "index_html.086",
+      "source": "index.html",
+      "kind": "html-text",
+      "ru": "Повторяющиеся дела видны во всех подходящих днях."
+    },
+    {
+      "key": "index_html.087",
+      "source": "index.html",
+      "kind": "html-text",
+      "ru": "Поиск по всем дням"
+    },
+    {
+      "key": "index_html.088",
+      "source": "index.html",
+      "kind": "html-text",
+      "ru": "Найти дело"
+    },
+    {
+      "key": "index_html.089",
+      "source": "index.html",
+      "kind": "html-text",
+      "ru": "Поиск задач по названию"
+    },
+    {
+      "key": "index_html.090",
+      "source": "index.html",
+      "kind": "html-text",
+      "ru": "Все"
+    },
+    {
+      "key": "index_html.091",
+      "source": "index.html",
+      "kind": "html-text",
+      "ru": "В планах"
+    },
+    {
+      "key": "index_html.092",
+      "source": "index.html",
+      "kind": "html-text",
+      "ru": "Готово"
+    },
+    {
+      "key": "index_html.093",
+      "source": "index.html",
+      "kind": "html-text",
+      "ru": "Тип"
+    },
+    {
+      "key": "index_html.094",
+      "source": "index.html",
+      "kind": "html-text",
+      "ru": "Все дела"
+    },
+    {
+      "key": "index_html.095",
+      "source": "index.html",
+      "kind": "html-text",
+      "ru": "Обычные"
+    },
+    {
+      "key": "index_html.096",
+      "source": "index.html",
+      "kind": "html-text",
+      "ru": "Повторяющиеся"
+    },
+    {
+      "key": "index_html.097",
+      "source": "index.html",
+      "kind": "html-text",
+      "ru": "Введи запрос"
+    },
+    {
+      "key": "index_html.098",
+      "source": "index.html",
+      "kind": "html-text",
+      "ru": "Настройки"
+    },
+    {
+      "key": "index_html.099",
+      "source": "index.html",
+      "kind": "html-text",
+      "ru": "Данные и приложение"
+    },
+    {
+      "key": "index_html.100",
+      "source": "index.html",
+      "kind": "html-text",
+      "ru": "Календарь"
+    },
+    {
+      "key": "index_html.101",
+      "source": "index.html",
+      "kind": "html-text",
+      "ru": "Показывать государственные праздники"
+    },
+    {
+      "key": "index_html.102",
+      "source": "index.html",
+      "kind": "html-text",
+      "ru": "Праздники отмечаются звёздочкой в календаре и подписью в окне дня."
+    },
+    {
+      "key": "index_html.103",
+      "source": "index.html",
+      "kind": "html-text",
+      "ru": "Вид и производительность"
+    },
+    {
+      "key": "index_html.104",
+      "source": "index.html",
+      "kind": "html-text",
+      "ru": "Профиль интерфейса"
+    },
+    {
+      "key": "index_html.105",
+      "source": "index.html",
+      "kind": "html-text",
+      "ru": "Авто"
+    },
+    {
+      "key": "index_html.106",
+      "source": "index.html",
+      "kind": "html-text",
+      "ru": "Мобильный"
+    },
+    {
+      "key": "index_html.107",
+      "source": "index.html",
+      "kind": "html-text",
+      "ru": "Полный"
+    },
+    {
+      "key": "index_html.108",
+      "source": "index.html",
+      "kind": "html-text",
+      "ru": "Плотность календаря"
+    },
+    {
+      "key": "index_html.109",
+      "source": "index.html",
+      "kind": "html-text",
+      "ru": "Обычная"
+    },
+    {
+      "key": "index_html.110",
+      "source": "index.html",
+      "kind": "html-text",
+      "ru": "Компактная"
+    },
+    {
+      "key": "index_html.111",
+      "source": "index.html",
+      "kind": "html-text",
+      "ru": "Анимации"
+    },
+    {
+      "key": "index_html.112",
+      "source": "index.html",
+      "kind": "html-text",
+      "ru": "Как в системе"
+    },
+    {
+      "key": "index_html.113",
+      "source": "index.html",
+      "kind": "html-text",
+      "ru": "Всегда включены"
+    },
+    {
+      "key": "index_html.114",
+      "source": "index.html",
+      "kind": "html-text",
+      "ru": "Выключены"
+    },
+    {
+      "key": "index_html.115",
+      "source": "index.html",
+      "kind": "html-text",
+      "ru": "Анимация окон"
+    },
+    {
+      "key": "index_html.116",
+      "source": "index.html",
+      "kind": "html-text",
+      "ru": "Авто (на Android выкл.)"
+    },
+    {
+      "key": "index_html.117",
+      "source": "index.html",
+      "kind": "html-text",
+      "ru": "Включена"
+    },
+    {
+      "key": "index_html.118",
+      "source": "index.html",
+      "kind": "html-text",
+      "ru": "Выключена"
+    },
+    {
+      "key": "index_html.119",
+      "source": "index.html",
+      "kind": "html-text",
+      "ru": "Первый день недели"
+    },
+    {
+      "key": "index_html.120",
+      "source": "index.html",
+      "kind": "html-text",
+      "ru": "Понедельник"
+    },
+    {
+      "key": "index_html.121",
+      "source": "index.html",
+      "kind": "html-text",
+      "ru": "Воскресенье"
+    },
+    {
+      "key": "index_html.122",
+      "source": "index.html",
+      "kind": "html-text",
+      "ru": "Небо"
+    },
+    {
+      "key": "index_html.123",
+      "source": "index.html",
+      "kind": "html-text",
+      "ru": "По времени суток"
+    },
+    {
+      "key": "index_html.124",
+      "source": "index.html",
+      "kind": "html-text",
+      "ru": "Всегда день"
+    },
+    {
+      "key": "index_html.125",
+      "source": "index.html",
+      "kind": "html-text",
+      "ru": "Всегда рассвет"
+    },
+    {
+      "key": "index_html.126",
+      "source": "index.html",
+      "kind": "html-text",
+      "ru": "Всегда закат"
+    },
+    {
+      "key": "index_html.127",
+      "source": "index.html",
+      "kind": "html-text",
+      "ru": "Всегда ночь"
+    },
+    {
+      "key": "index_html.128",
+      "source": "index.html",
+      "kind": "html-text",
+      "ru": "Язык интерфейса"
+    },
+    {
+      "key": "index_html.129",
+      "source": "index.html",
+      "kind": "html-text",
+      "ru": "Как в системе"
+    },
+    {
+      "key": "index_html.130",
+      "source": "index.html",
+      "kind": "html-text",
+      "ru": "Русский"
+    },
+    {
+      "key": "index_html.131",
+      "source": "index.html",
+      "kind": "html-text",
+      "ru": "Декор: солнце, облака, острова"
+    },
+    {
+      "key": "index_html.132",
+      "source": "index.html",
+      "kind": "html-text",
+      "ru": "Новогодняя тема"
+    },
+    {
+      "key": "index_html.133",
+      "source": "index.html",
+      "kind": "html-text",
+      "ru": "Авто (декабрь–январь)"
+    },
+    {
+      "key": "index_html.134",
+      "source": "index.html",
+      "kind": "html-text",
+      "ru": "Всегда включена"
+    },
+    {
+      "key": "index_html.135",
+      "source": "index.html",
+      "kind": "html-text",
+      "ru": "Выключена"
+    },
+    {
+      "key": "index_html.136",
+      "source": "index.html",
+      "kind": "html-text",
+      "ru": "Утренняя сводка"
+    },
+    {
+      "key": "index_html.137",
+      "source": "index.html",
+      "kind": "html-text",
+      "ru": "Время сводки"
+    },
+    {
+      "key": "index_html.138",
+      "source": "index.html",
+      "kind": "html-text",
+      "ru": "Одно уведомление со списком дел на день в выбранное время. Работает в APK; по умолчанию выключено."
+    },
+    {
+      "key": "index_html.139",
+      "source": "index.html",
+      "kind": "html-text",
+      "ru": "Мобильный профиль отключает размытие подложки и тяжёлые тени, поэтому меню открываются плавнее. «Авто» выбирает его сам на Android."
+    },
+    {
+      "key": "index_html.140",
+      "source": "index.html",
+      "kind": "html-text",
+      "ru": "Резервная копия"
+    },
+    {
+      "key": "index_html.141",
+      "source": "index.html",
+      "kind": "html-text",
+      "ru": "Сохрани дела в JSON, чтобы перенести их на другое устройство или восстановить после очистки браузера."
+    },
+    {
+      "key": "index_html.142",
+      "source": "index.html",
+      "kind": "html-text",
+      "ru": "{0} Экспорт JSON",
+      "markup": [
+        "<svg class=\"icon\"><use href=\"#i-download\"></use></svg>"
+      ],
+      "placeholders": 1
+    },
+    {
+      "key": "index_html.143",
+      "source": "index.html",
+      "kind": "html-text",
+      "ru": "{0} Импорт JSON",
+      "markup": [
+        "<svg class=\"icon\"><use href=\"#i-upload\"></use></svg>"
+      ],
+      "placeholders": 1
+    },
+    {
+      "key": "index_html.144",
+      "source": "index.html",
+      "kind": "html-text",
+      "ru": "Google Календарь"
+    },
+    {
+      "key": "index_html.145",
+      "source": "index.html",
+      "kind": "html-text",
+      "ru": "Скачай файл .ics и импортируй его в Google Календарь: «Настройки → Импорт и экспорт». Повторяющиеся дела станут сериями событий. Отдельное дело можно отправить в Google кнопкой календаря в списке задач."
+    },
+    {
+      "key": "index_html.146",
+      "source": "index.html",
+      "kind": "html-text",
+      "ru": "{0} Скачать .ics",
+      "markup": [
+        "<svg class=\"icon\"><use href=\"#i-download\"></use></svg>"
+      ],
+      "placeholders": 1
+    },
+    {
+      "key": "index_html.147",
+      "source": "index.html",
+      "kind": "html-text",
+      "ru": "{0} Открыть Google",
+      "markup": [
+        "<svg class=\"icon\"><use href=\"#i-external\"></use></svg>"
+      ],
+      "placeholders": 1
+    },
+    {
+      "key": "index_html.148",
+      "source": "index.html",
+      "kind": "html-text",
+      "ru": "Прямая двусторонняя синхронизация требует OAuth и сервера, поэтому офлайн-версия работает через импорт и экспорт."
+    },
+    {
+      "key": "index_html.149",
+      "source": "index.html",
+      "kind": "html-text",
+      "ru": "Приложение и виджет"
+    },
+    {
+      "key": "index_html.150",
+      "source": "index.html",
+      "kind": "html-text",
+      "ru": "Установи календарь как приложение (PWA) или открой компактный мини-виджет «Сегодня». Настоящий виджет на главном экране Android появится в APK-версии."
+    },
+    {
+      "key": "index_html.151",
+      "source": "index.html",
+      "kind": "html-text",
+      "ru": "{0} Открыть виджет",
+      "markup": [
+        "<svg class=\"icon\"><use href=\"#i-widget\"></use></svg>"
+      ],
+      "placeholders": 1
+    },
+    {
+      "key": "index_html.152",
+      "source": "index.html",
+      "kind": "html-text",
+      "ru": "{0} Установить приложение",
+      "markup": [
+        "<svg class=\"icon\"><use href=\"#i-download\"></use></svg>"
+      ],
+      "placeholders": 1
+    },
+    {
+      "key": "index_html.153",
+      "source": "index.html",
+      "kind": "html-text",
+      "ru": "Если браузер поддерживает установку, кнопка появится автоматически."
+    },
+    {
+      "key": "index_html.154",
+      "source": "index.html",
+      "kind": "html-text",
+      "ru": "Проверять обновления"
+    },
+    {
+      "key": "index_html.155",
+      "source": "index.html",
+      "kind": "html-text",
+      "ru": "Раз в полчаса приложение спрашивает у GitHub номер последней версии — уходит только запрос, без задач и настроек. Выключите, и сеть не используется вовсе."
+    },
+    {
+      "key": "index_html.156",
+      "source": "index.html",
+      "kind": "html-text",
+      "ru": "Напоминания"
+    },
+    {
+      "key": "index_html.157",
+      "source": "index.html",
+      "kind": "html-text",
+      "ru": "Укажите время у задачи — в APK придёт системное уведомление в этот день. В браузере системных напоминаний нет: они работают только в установленном приложении. У повторяющихся дел время задаётся так же: напоминание придёт в каждый подходящий день."
+    },
+    {
+      "key": "index_html.158",
+      "source": "index.html",
+      "kind": "html-text",
+      "ru": "Серии: подряд и история"
+    },
+    {
+      "key": "index_html.159",
+      "source": "index.html",
+      "kind": "html-text",
+      "ru": "Сколько раз подряд вы отмечали повторяющиеся дела. Клетка — день серии: залитая — сделано, светлая — пропущено, пустая — по расписанию дня не было."
+    },
+    {
+      "key": "index_html.160",
+      "source": "index.html",
+      "kind": "html-text",
+      "ru": "Быстрые дела"
+    },
+    {
+      "key": "index_html.161",
+      "source": "index.html",
+      "kind": "html-text",
+      "ru": "По одному делу в строке. В окне дня такие дела добавляются одним нажатием — с текущими повтором и временем."
+    },
+    {
+      "key": "index_html.162",
+      "source": "index.html",
+      "kind": "html-text",
+      "ru": "Список дел"
+    },
+    {
+      "key": "index_html.163",
+      "source": "index.html",
+      "kind": "html-text",
+      "ru": "Синхронизация"
+    },
+    {
+      "key": "index_html.164",
+      "source": "index.html",
+      "kind": "html-text",
+      "ru": "Обмен с компьютером по домашней сети. На ПК запустите {0} — сервер покажет адрес и код подключения.",
+      "markup": [
+        "<code>npm run sync</code>"
+      ],
+      "placeholders": 1
+    },
+    {
+      "key": "index_html.165",
+      "source": "index.html",
+      "kind": "html-text",
+      "ru": "Адрес сервера"
+    },
+    {
+      "key": "index_html.166",
+      "source": "index.html",
+      "kind": "html-text",
+      "ru": "Код подключения"
+    },
+    {
+      "key": "index_html.167",
+      "source": "index.html",
+      "kind": "html-text",
+      "ru": "{0} Подключить",
+      "markup": [
+        "<svg class=\"icon\"><use href=\"#i-check\"></use></svg>"
+      ],
+      "placeholders": 1
+    },
+    {
+      "key": "index_html.168",
+      "source": "index.html",
+      "kind": "html-text",
+      "ru": "{0} Синхронизировать сейчас",
+      "markup": [
+        "<svg class=\"icon\"><use href=\"#i-repeat\"></use></svg>"
+      ],
+      "placeholders": 1
+    },
+    {
+      "key": "index_html.169",
+      "source": "index.html",
+      "kind": "html-text",
+      "ru": "Не подключено"
+    },
+    {
+      "key": "index_html.170",
+      "source": "index.html",
+      "kind": "html-text",
+      "ru": "Занято в синхронизации: ≈ 0 КБ"
+    },
+    {
+      "key": "index_html.171",
+      "source": "index.html",
+      "kind": "html-text",
+      "ru": "Как подключить"
+    },
+    {
+      "key": "index_html.172",
+      "source": "index.html",
+      "kind": "html-text",
+      "ru": "На компьютере откройте терминал в папке проекта (там, где {0}) и выполните {1}. Он сам соберёт {2} и поднимет сервер на порту 8787; окно терминала держите открытым. Другие серверы вроде {3} не подходят — у них нет {4}.",
+      "markup": [
+        "<code>package.json</code>",
+        "<code>npm run sync</code>",
+        "<code>www/</code>",
+        "<code>npx serve</code>",
+        "<code>/api/state</code>"
+      ],
+      "placeholders": 5
+    },
+    {
+      "key": "index_html.173",
+      "source": "index.html",
+      "kind": "html-text",
+      "ru": "Разрешите Node.js доступ к частной сети, если спросит брандмауэр Windows."
+    },
+    {
+      "key": "index_html.174",
+      "source": "index.html",
+      "kind": "html-text",
+      "ru": "В консоли появятся адреса и {0} (32 знака; он же в файле {1}).",
+      "markup": [
+        "<code>Код подключения</code>",
+        "<code>data/token.txt</code>"
+      ],
+      "placeholders": 2
+    },
+    {
+      "key": "index_html.175",
+      "source": "index.html",
+      "kind": "html-text",
+      "ru": "На компьютере приложение открывайте по {0}: только по этому адресу работает установка приложения и service worker. Адрес из строки «В сети» — для телефона.",
+      "markup": [
+        "<code>http://localhost:8787</code>"
+      ],
+      "placeholders": 1
+    },
+    {
+      "key": "index_html.176",
+      "source": "index.html",
+      "kind": "html-text",
+      "ru": "На телефоне введите адрес из строки «В сети» ({0}) и код, нажмите «Подключить».",
+      "markup": [
+        "<code>http://192.168.x.x:8787</code>"
+      ],
+      "placeholders": 1
+    },
+    {
+      "key": "index_html.177",
+      "source": "index.html",
+      "kind": "html-text",
+      "ru": "Телефон и компьютер должны быть в одной Wi-Fi-сети, VPN выключен. Если порт 8787 занят, запустите с другим: {0} и укажите новый порт в адресах. HTTP и смешанный контент разрешены в APK обеих сборок; браузерная версия по HTTPS (демо на GitHub Pages) запрос к {1} заблокирует.",
+      "markup": [
+        "<code>$env:PORT=8788; npm run sync</code>",
+        "<code>http://192.168.x.x</code>"
+      ],
+      "placeholders": 2
+    },
+    {
+      "key": "index_html.178",
+      "source": "index.html",
+      "kind": "html-text",
+      "ru": "Диагностика"
+    },
+    {
+      "key": "index_html.179",
+      "source": "index.html",
+      "kind": "html-text",
+      "ru": "Если интерфейс подлагивает, измерьте открытие окон. Приложение само снимет длительности кадров и покажет отчёт."
+    },
+    {
+      "key": "index_html.180",
+      "source": "index.html",
+      "kind": "html-text",
+      "ru": "{0} Измерить окна",
+      "markup": [
+        "<svg class=\"icon\"><use href=\"#i-check\"></use></svg>"
+      ],
+      "placeholders": 1
+    },
+    {
+      "key": "index_html.181",
+      "source": "index.html",
+      "kind": "html-text",
+      "ru": "{0} Скопировать отчёт",
+      "markup": [
+        "<svg class=\"icon\"><use href=\"#i-upload\"></use></svg>"
+      ],
+      "placeholders": 1
+    },
+    {
+      "key": "index_html.182",
+      "source": "index.html",
+      "kind": "html-text",
+      "ru": "Сборка: локальная"
+    },
+    {
+      "key": "index_html.183",
+      "source": "index.html",
+      "kind": "html-text",
+      "ru": "Помощь и поддержка"
+    },
+    {
+      "key": "index_html.184",
+      "source": "index.html",
+      "kind": "html-text",
+      "ru": "Календарь бесплатный: без рекламы, подписок и платных функций. Если что-то сломалось или появилась идея — напишите, приложение развивается по таким письмам."
+    },
+    {
+      "key": "index_html.185",
+      "source": "index.html",
+      "kind": "html-text",
+      "ru": "{0} Сообщить о проблеме {1} Предложить идею {2} Написать на почту",
+      "markup": [
+        "<svg class=\"icon\"><use href=\"#i-flag\"></use></svg>",
+        "<svg class=\"icon\"><use href=\"#i-sparkle\"></use></svg>",
+        "<svg class=\"icon\"><use href=\"#i-external\"></use></svg>"
+      ],
+      "placeholders": 3
+    },
+    {
+      "key": "index_html.186",
+      "source": "index.html",
+      "kind": "html-text",
+      "ru": "Почта для тех, у кого нет аккаунта GitHub: vlad-02_2014@mail.ru. В письме будет версия приложения — так проще найти причину."
+    },
+    {
+      "key": "index_html.187",
+      "source": "index.html",
+      "kind": "html-text",
+      "ru": "{0} Поддержать проект",
+      "markup": [
+        "<svg class=\"icon\"><use href=\"#i-heart\"></use></svg>"
+      ],
+      "placeholders": 1
+    },
+    {
+      "key": "index_html.188",
+      "source": "index.html",
+      "kind": "html-text",
+      "ru": "Очистить данные"
+    },
+    {
+      "key": "index_html.189",
+      "source": "index.html",
+      "kind": "html-text",
+      "ru": "Удаляет все дела и повторяющиеся серии из этого браузера. Отменить это действие нельзя."
+    },
+    {
+      "key": "index_html.190",
+      "source": "index.html",
+      "kind": "html-text",
+      "ru": "{0} Удалить все задачи",
+      "markup": [
+        "<svg class=\"icon\"><use href=\"#i-trash\"></use></svg>"
+      ],
+      "placeholders": 1
+    },
+    {
+      "key": "index_html.191",
+      "source": "index.html",
+      "kind": "html-text",
+      "ru": "{0} Стереть безвозвратно",
+      "markup": [
+        "<svg class=\"icon\"><use href=\"#i-trash\"></use></svg>"
+      ],
+      "placeholders": 1
+    },
+    {
+      "key": "index_html.192",
+      "source": "index.html",
+      "kind": "html-text",
+      "ru": "Безвозвратное стирание убирает и следы удаления, и копии в этом браузере, а при настроенной синхронизации — и серверную копию. Спрашивает подтверждение дважды."
+    },
+    {
+      "key": "index_html.193",
+      "source": "index.html",
+      "kind": "html-text",
+      "ru": "0 задач · 0 серий"
+    },
+    {
+      "key": "index_html.194",
+      "source": "index.html",
+      "kind": "html-text",
+      "ru": "Данные не прочитались Есть копия предыдущего сохранения."
+    },
+    {
+      "key": "index_html.195",
+      "source": "index.html",
+      "kind": "html-text",
+      "ru": "Восстановить"
+    },
+    {
+      "key": "index_html.196",
+      "source": "index.html",
+      "kind": "html-text",
+      "ru": "Скачать копию"
+    },
+    {
+      "key": "index_html.197",
+      "source": "index.html",
+      "kind": "html-text",
+      "ru": "Убрать копии"
+    },
+    {
+      "key": "index_html.198",
+      "source": "index.html",
+      "kind": "html-text",
+      "ru": "Доступна новая версия Обновите приложение, чтобы получить свежие правки."
+    },
+    {
+      "key": "index_html.199",
+      "source": "index.html",
+      "kind": "html-text",
+      "ru": "Обновить"
+    },
+    {
+      "key": "index_html.200",
+      "source": "index.html",
+      "kind": "html-text",
+      "ru": "Сохранено"
+    },
+    {
+      "key": "index_html.201",
+      "source": "index.html",
+      "kind": "html-text",
+      "ru": "Отменить"
+    },
+    {
+      "key": "index_html.202",
+      "source": "index.html",
+      "kind": "html-text",
+      "ru": "Сундук пока пуст"
+    },
+    {
+      "key": "index_html.203",
+      "source": "index.html",
+      "kind": "html-text",
+      "ru": "Добавь первое дело — и день сразу станет чуточку интереснее."
+    },
+    {
+      "key": "widget_html.204",
+      "source": "widget.html",
+      "kind": "html-attribute",
+      "ru": "Мини-виджет пиксельного календаря: план на сегодня и быстрые дела.",
+      "attr": "content"
+    },
+    {
+      "key": "widget_html.205",
+      "source": "widget.html",
+      "kind": "html-attribute",
+      "ru": "Открыть полный календарь",
+      "attr": "aria-label"
+    },
+    {
+      "key": "widget_html.206",
+      "source": "widget.html",
+      "kind": "html-attribute",
+      "ru": "Прогресс на сегодня",
+      "attr": "aria-label"
+    },
+    {
+      "key": "widget_html.207",
+      "source": "widget.html",
+      "kind": "html-attribute",
+      "ru": "Задачи на сегодня",
+      "attr": "aria-label"
+    },
+    {
+      "key": "widget_html.208",
+      "source": "widget.html",
+      "kind": "html-attribute",
+      "ru": "Добавить дело на сегодня...",
+      "attr": "placeholder"
+    },
+    {
+      "key": "widget_html.209",
+      "source": "widget.html",
+      "kind": "html-attribute",
+      "ru": "Добавить задачу на сегодня",
+      "attr": "aria-label"
+    },
+    {
+      "key": "widget_html.210",
+      "source": "widget.html",
+      "kind": "html-text",
+      "ru": "Сегодня · CachePixel"
+    },
+    {
+      "key": "widget_html.211",
+      "source": "widget.html",
+      "kind": "html-text",
+      "ru": "{0} CachePixel Сегодня",
+      "markup": [
+        "<svg viewbox=\"0 0 16 16\" shape-rendering=\"crispEdges\">\n            <rect width=\"16\" height=\"16\" fill=\"#3a2718\"></rect>\n            <rect x=\"1\" y=\"1\" width=\"14\" height=\"14\" fill=\"#80522e\"></rect>\n            <rect x=\"1\" y=\"1\" width=\"14\" height=\"5\" fill=\"#5fb947\"></rect>\n            <rect x=\"1\" y=\"1\" width=\"14\" height=\"2\" fill=\"#8ee06e\"></rect>\n            <rect x=\"3\" y=\"9\" width=\"2\" height=\"2\" fill=\"#694021\"></rect>\n            <rect x=\"8\" y=\"10\" width=\"3\" height=\"2\" fill=\"#956237\"></rect>\n            <rect x=\"12\" y=\"12\" width=\"2\" height=\"2\" fill=\"#694021\"></rect>\n          </svg>"
+      ],
+      "placeholders": 1
+    },
+    {
+      "key": "widget_html.212",
+      "source": "widget.html",
+      "kind": "html-text",
+      "ru": "Понедельник"
+    },
+    {
+      "key": "widget_html.213",
+      "source": "widget.html",
+      "kind": "html-text",
+      "ru": "9 ноября 2026"
+    },
+    {
+      "key": "widget_html.214",
+      "source": "widget.html",
+      "kind": "html-text",
+      "ru": "9 ноября 2026"
+    },
+    {
+      "key": "widget_html.215",
+      "source": "widget.html",
+      "kind": "html-text",
+      "ru": "План на сегодня 0 / 0"
+    },
+    {
+      "key": "widget_html.216",
+      "source": "widget.html",
+      "kind": "html-text",
+      "ru": "Новая задача на сегодня"
+    },
+    {
+      "key": "widget_html.217",
+      "source": "widget.html",
+      "kind": "html-text",
+      "ru": "Сохраняется автоматически Весь календарь →"
+    },
+    {
+      "key": "app_js.218",
+      "source": "app.js",
+      "kind": "js-string",
+      "ru": "сделано",
+      "line": 76
+    },
+    {
+      "key": "app_js.219",
+      "source": "app.js",
+      "kind": "js-string",
+      "ru": "пропущено",
+      "line": 77
+    },
+    {
+      "key": "app_js.220",
+      "source": "app.js",
+      "kind": "js-string",
+      "ru": "ещё не отмечено",
+      "line": 78
+    },
+    {
+      "key": "app_js.221",
+      "source": "app.js",
+      "kind": "js-string",
+      "ru": "день перенесён",
+      "line": 79
+    },
+    {
+      "key": "app_js.222",
+      "source": "app.js",
+      "kind": "js-string",
+      "ru": "по расписанию дня нет",
+      "line": 80
+    },
+    {
+      "key": "app_js.223",
+      "source": "app.js",
+      "kind": "js-string",
+      "ru": "Январь",
+      "line": 86
+    },
+    {
+      "key": "app_js.224",
+      "source": "app.js",
+      "kind": "js-string",
+      "ru": "Февраль",
+      "line": 86
+    },
+    {
+      "key": "app_js.225",
+      "source": "app.js",
+      "kind": "js-string",
+      "ru": "Март",
+      "line": 86
+    },
+    {
+      "key": "app_js.226",
+      "source": "app.js",
+      "kind": "js-string",
+      "ru": "Апрель",
+      "line": 86
+    },
+    {
+      "key": "app_js.227",
+      "source": "app.js",
+      "kind": "js-string",
+      "ru": "Май",
+      "line": 86
+    },
+    {
+      "key": "app_js.228",
+      "source": "app.js",
+      "kind": "js-string",
+      "ru": "Июнь",
+      "line": 86
+    },
+    {
+      "key": "app_js.229",
+      "source": "app.js",
+      "kind": "js-string",
+      "ru": "Июль",
+      "line": 87
+    },
+    {
+      "key": "app_js.230",
+      "source": "app.js",
+      "kind": "js-string",
+      "ru": "Август",
+      "line": 87
+    },
+    {
+      "key": "app_js.231",
+      "source": "app.js",
+      "kind": "js-string",
+      "ru": "Сентябрь",
+      "line": 87
+    },
+    {
+      "key": "app_js.232",
+      "source": "app.js",
+      "kind": "js-string",
+      "ru": "Октябрь",
+      "line": 87
+    },
+    {
+      "key": "app_js.233",
+      "source": "app.js",
+      "kind": "js-string",
+      "ru": "Ноябрь",
+      "line": 87
+    },
+    {
+      "key": "app_js.234",
+      "source": "app.js",
+      "kind": "js-string",
+      "ru": "Декабрь",
+      "line": 87
+    },
+    {
+      "key": "app_js.235",
+      "source": "app.js",
+      "kind": "js-string",
+      "ru": "января",
+      "line": 90
+    },
+    {
+      "key": "app_js.236",
+      "source": "app.js",
+      "kind": "js-string",
+      "ru": "февраля",
+      "line": 90
+    },
+    {
+      "key": "app_js.237",
+      "source": "app.js",
+      "kind": "js-string",
+      "ru": "марта",
+      "line": 90
+    },
+    {
+      "key": "app_js.238",
+      "source": "app.js",
+      "kind": "js-string",
+      "ru": "апреля",
+      "line": 90
+    },
+    {
+      "key": "app_js.239",
+      "source": "app.js",
+      "kind": "js-string",
+      "ru": "мая",
+      "line": 90
+    },
+    {
+      "key": "app_js.240",
+      "source": "app.js",
+      "kind": "js-string",
+      "ru": "июня",
+      "line": 90
+    },
+    {
+      "key": "app_js.241",
+      "source": "app.js",
+      "kind": "js-string",
+      "ru": "июля",
+      "line": 91
+    },
+    {
+      "key": "app_js.242",
+      "source": "app.js",
+      "kind": "js-string",
+      "ru": "августа",
+      "line": 91
+    },
+    {
+      "key": "app_js.243",
+      "source": "app.js",
+      "kind": "js-string",
+      "ru": "сентября",
+      "line": 91
+    },
+    {
+      "key": "app_js.244",
+      "source": "app.js",
+      "kind": "js-string",
+      "ru": "октября",
+      "line": 91
+    },
+    {
+      "key": "app_js.245",
+      "source": "app.js",
+      "kind": "js-string",
+      "ru": "ноября",
+      "line": 91
+    },
+    {
+      "key": "app_js.246",
+      "source": "app.js",
+      "kind": "js-string",
+      "ru": "декабря",
+      "line": 91
+    },
+    {
+      "key": "app_js.247",
+      "source": "app.js",
+      "kind": "js-string",
+      "ru": "янв.",
+      "line": 94
+    },
+    {
+      "key": "app_js.248",
+      "source": "app.js",
+      "kind": "js-string",
+      "ru": "февр.",
+      "line": 94
+    },
+    {
+      "key": "app_js.249",
+      "source": "app.js",
+      "kind": "js-string",
+      "ru": "мар.",
+      "line": 94
+    },
+    {
+      "key": "app_js.250",
+      "source": "app.js",
+      "kind": "js-string",
+      "ru": "апр.",
+      "line": 94
+    },
+    {
+      "key": "app_js.251",
+      "source": "app.js",
+      "kind": "js-string",
+      "ru": "мая",
+      "line": 94
+    },
+    {
+      "key": "app_js.252",
+      "source": "app.js",
+      "kind": "js-string",
+      "ru": "июн.",
+      "line": 94
+    },
+    {
+      "key": "app_js.253",
+      "source": "app.js",
+      "kind": "js-string",
+      "ru": "июл.",
+      "line": 95
+    },
+    {
+      "key": "app_js.254",
+      "source": "app.js",
+      "kind": "js-string",
+      "ru": "авг.",
+      "line": 95
+    },
+    {
+      "key": "app_js.255",
+      "source": "app.js",
+      "kind": "js-string",
+      "ru": "сент.",
+      "line": 95
+    },
+    {
+      "key": "app_js.256",
+      "source": "app.js",
+      "kind": "js-string",
+      "ru": "окт.",
+      "line": 95
+    },
+    {
+      "key": "app_js.257",
+      "source": "app.js",
+      "kind": "js-string",
+      "ru": "нояб.",
+      "line": 95
+    },
+    {
+      "key": "app_js.258",
+      "source": "app.js",
+      "kind": "js-string",
+      "ru": "дек.",
+      "line": 95
+    },
+    {
+      "key": "app_js.259",
+      "source": "app.js",
+      "kind": "js-string",
+      "ru": "янв",
+      "line": 98
+    },
+    {
+      "key": "app_js.260",
+      "source": "app.js",
+      "kind": "js-string",
+      "ru": "фев",
+      "line": 98
+    },
+    {
+      "key": "app_js.261",
+      "source": "app.js",
+      "kind": "js-string",
+      "ru": "мар",
+      "line": 98
+    },
+    {
+      "key": "app_js.262",
+      "source": "app.js",
+      "kind": "js-string",
+      "ru": "апр",
+      "line": 98
+    },
+    {
+      "key": "app_js.263",
+      "source": "app.js",
+      "kind": "js-string",
+      "ru": "май",
+      "line": 98
+    },
+    {
+      "key": "app_js.264",
+      "source": "app.js",
+      "kind": "js-string",
+      "ru": "июн",
+      "line": 98
+    },
+    {
+      "key": "app_js.265",
+      "source": "app.js",
+      "kind": "js-string",
+      "ru": "июл",
+      "line": 99
+    },
+    {
+      "key": "app_js.266",
+      "source": "app.js",
+      "kind": "js-string",
+      "ru": "авг",
+      "line": 99
+    },
+    {
+      "key": "app_js.267",
+      "source": "app.js",
+      "kind": "js-string",
+      "ru": "сен",
+      "line": 99
+    },
+    {
+      "key": "app_js.268",
+      "source": "app.js",
+      "kind": "js-string",
+      "ru": "окт",
+      "line": 99
+    },
+    {
+      "key": "app_js.269",
+      "source": "app.js",
+      "kind": "js-string",
+      "ru": "ноя",
+      "line": 99
+    },
+    {
+      "key": "app_js.270",
+      "source": "app.js",
+      "kind": "js-string",
+      "ru": "дек",
+      "line": 99
+    },
+    {
+      "key": "app_js.271",
+      "source": "app.js",
+      "kind": "js-string",
+      "ru": "воскресенье",
+      "line": 102
+    },
+    {
+      "key": "app_js.272",
+      "source": "app.js",
+      "kind": "js-string",
+      "ru": "понедельник",
+      "line": 102
+    },
+    {
+      "key": "app_js.273",
+      "source": "app.js",
+      "kind": "js-string",
+      "ru": "вторник",
+      "line": 102
+    },
+    {
+      "key": "app_js.274",
+      "source": "app.js",
+      "kind": "js-string",
+      "ru": "среда",
+      "line": 102
+    },
+    {
+      "key": "app_js.275",
+      "source": "app.js",
+      "kind": "js-string",
+      "ru": "четверг",
+      "line": 103
+    },
+    {
+      "key": "app_js.276",
+      "source": "app.js",
+      "kind": "js-string",
+      "ru": "пятница",
+      "line": 103
+    },
+    {
+      "key": "app_js.277",
+      "source": "app.js",
+      "kind": "js-string",
+      "ru": "суббота",
+      "line": 103
+    },
+    {
+      "key": "app_js.278",
+      "source": "app.js",
+      "kind": "js-string",
+      "ru": "пн",
+      "line": 105
+    },
+    {
+      "key": "app_js.279",
+      "source": "app.js",
+      "kind": "js-string",
+      "ru": "вт",
+      "line": 105
+    },
+    {
+      "key": "app_js.280",
+      "source": "app.js",
+      "kind": "js-string",
+      "ru": "ср",
+      "line": 105
+    },
+    {
+      "key": "app_js.281",
+      "source": "app.js",
+      "kind": "js-string",
+      "ru": "чт",
+      "line": 105
+    },
+    {
+      "key": "app_js.282",
+      "source": "app.js",
+      "kind": "js-string",
+      "ru": "пт",
+      "line": 105
+    },
+    {
+      "key": "app_js.283",
+      "source": "app.js",
+      "kind": "js-string",
+      "ru": "сб",
+      "line": 105
+    },
+    {
+      "key": "app_js.284",
+      "source": "app.js",
+      "kind": "js-string",
+      "ru": "вс",
+      "line": 105
+    },
+    {
+      "key": "app_js.285",
+      "source": "app.js",
+      "kind": "js-string",
+      "ru": "Понедельник",
+      "line": 107
+    },
+    {
+      "key": "app_js.286",
+      "source": "app.js",
+      "kind": "js-string",
+      "ru": "Вторник",
+      "line": 107
+    },
+    {
+      "key": "app_js.287",
+      "source": "app.js",
+      "kind": "js-string",
+      "ru": "Среда",
+      "line": 107
+    },
+    {
+      "key": "app_js.288",
+      "source": "app.js",
+      "kind": "js-string",
+      "ru": "Четверг",
+      "line": 107
+    },
+    {
+      "key": "app_js.289",
+      "source": "app.js",
+      "kind": "js-string",
+      "ru": "Пятница",
+      "line": 107
+    },
+    {
+      "key": "app_js.290",
+      "source": "app.js",
+      "kind": "js-string",
+      "ru": "Суббота",
+      "line": 107
+    },
+    {
+      "key": "app_js.291",
+      "source": "app.js",
+      "kind": "js-string",
+      "ru": "Воскресенье",
+      "line": 107
+    },
+    {
+      "key": "app_js.292",
+      "source": "app.js",
+      "kind": "js-string",
+      "ru": "Новый год",
+      "line": 111
+    },
+    {
+      "key": "app_js.293",
+      "source": "app.js",
+      "kind": "js-string",
+      "ru": "Новогодние каникулы",
+      "line": 112
+    },
+    {
+      "key": "app_js.294",
+      "source": "app.js",
+      "kind": "js-string",
+      "ru": "Новогодние каникулы",
+      "line": 113
+    },
+    {
+      "key": "app_js.295",
+      "source": "app.js",
+      "kind": "js-string",
+      "ru": "Новогодние каникулы",
+      "line": 114
+    },
+    {
+      "key": "app_js.296",
+      "source": "app.js",
+      "kind": "js-string",
+      "ru": "Новогодние каникулы",
+      "line": 115
+    },
+    {
+      "key": "app_js.297",
+      "source": "app.js",
+      "kind": "js-string",
+      "ru": "Новогодние каникулы",
+      "line": 116
+    },
+    {
+      "key": "app_js.298",
+      "source": "app.js",
+      "kind": "js-string",
+      "ru": "Рождество Христово",
+      "line": 117
+    },
+    {
+      "key": "app_js.299",
+      "source": "app.js",
+      "kind": "js-string",
+      "ru": "Новогодние каникулы",
+      "line": 118
+    },
+    {
+      "key": "app_js.300",
+      "source": "app.js",
+      "kind": "js-string",
+      "ru": "День защитника Отечества",
+      "line": 119
+    },
+    {
+      "key": "app_js.301",
+      "source": "app.js",
+      "kind": "js-string",
+      "ru": "Международный женский день",
+      "line": 120
+    },
+    {
+      "key": "app_js.302",
+      "source": "app.js",
+      "kind": "js-string",
+      "ru": "Праздник Весны и Труда",
+      "line": 121
+    },
+    {
+      "key": "app_js.303",
+      "source": "app.js",
+      "kind": "js-string",
+      "ru": "День Победы",
+      "line": 122
+    },
+    {
+      "key": "app_js.304",
+      "source": "app.js",
+      "kind": "js-string",
+      "ru": "День России",
+      "line": 123
+    },
+    {
+      "key": "app_js.305",
+      "source": "app.js",
+      "kind": "js-string",
+      "ru": "День народного единства",
+      "line": 124
+    },
+    {
+      "key": "app_js.306",
+      "source": "app.js",
+      "kind": "js-string",
+      "ru": "задача",
+      "line": 408
+    },
+    {
+      "key": "app_js.307",
+      "source": "app.js",
+      "kind": "js-string",
+      "ru": "задачи",
+      "line": 408
+    },
+    {
+      "key": "app_js.308",
+      "source": "app.js",
+      "kind": "js-string",
+      "ru": "задач",
+      "line": 408
+    },
+    {
+      "key": "app_js.309",
+      "source": "app.js",
+      "kind": "js-string",
+      "ru": "серия",
+      "line": 412
+    },
+    {
+      "key": "app_js.310",
+      "source": "app.js",
+      "kind": "js-string",
+      "ru": "серии",
+      "line": 412
+    },
+    {
+      "key": "app_js.311",
+      "source": "app.js",
+      "kind": "js-string",
+      "ru": "серий",
+      "line": 412
+    },
+    {
+      "key": "app_js.312",
+      "source": "app.js",
+      "kind": "js-template",
+      "ru": "Праздник: {0}.",
+      "line": 448,
+      "placeholders": 1
+    },
+    {
+      "key": "app_js.313",
+      "source": "app.js",
+      "kind": "js-template",
+      "ru": "{0}.{1} Задач нет. Открыть список дел.",
+      "line": 449,
+      "placeholders": 2
+    },
+    {
+      "key": "app_js.314",
+      "source": "app.js",
+      "kind": "js-template",
+      "ru": "{0}.{1} {2} {3}. Открыть список дел.",
+      "line": 450,
+      "placeholders": 4
+    },
+    {
+      "key": "app_js.315",
+      "source": "app.js",
+      "kind": "js-string",
+      "ru": "Браузер не разрешил сохранить данные",
+      "line": 678
+    },
+    {
+      "key": "app_js.316",
+      "source": "app.js",
+      "kind": "js-string",
+      "ru": "каждый день",
+      "line": 861
+    },
+    {
+      "key": "app_js.317",
+      "source": "app.js",
+      "kind": "js-string",
+      "ru": "по будням",
+      "line": 863
+    },
+    {
+      "key": "app_js.318",
+      "source": "app.js",
+      "kind": "js-template",
+      "ru": "каждый {0}",
+      "line": 866,
+      "placeholders": 1
+    },
+    {
+      "key": "app_js.319",
+      "source": "app.js",
+      "kind": "js-template",
+      "ru": "{0}-го числа каждого месяца",
+      "line": 868,
+      "placeholders": 1
+    },
+    {
+      "key": "app_js.320",
+      "source": "app.js",
+      "kind": "js-string",
+      "ru": "каждый день",
+      "line": 871
+    },
+    {
+      "key": "app_js.321",
+      "source": "app.js",
+      "kind": "js-template",
+      "ru": "каждые {0} {1}",
+      "line": 871,
+      "placeholders": 2
+    },
+    {
+      "key": "app_js.322",
+      "source": "app.js",
+      "kind": "js-template",
+      "ru": "по {0}",
+      "line": 875,
+      "placeholders": 1
+    },
+    {
+      "key": "app_js.323",
+      "source": "app.js",
+      "kind": "js-string",
+      "ru": "по выбранным дням",
+      "line": 875
+    },
+    {
+      "key": "app_js.324",
+      "source": "app.js",
+      "kind": "js-template",
+      "ru": "{0} {1} — каждый год",
+      "line": 877,
+      "placeholders": 2
+    },
+    {
+      "key": "app_js.325",
+      "source": "app.js",
+      "kind": "js-template",
+      "ru": "· до {0}",
+      "line": 879,
+      "placeholders": 1
+    },
+    {
+      "key": "app_js.326",
+      "source": "app.js",
+      "kind": "js-template",
+      "ru": "Недельный вид · {0}-я неделя",
+      "line": 941,
+      "placeholders": 1
+    },
+    {
+      "key": "app_js.327",
+      "source": "app.js",
+      "kind": "js-template",
+      "ru": "Месячный вид · {0}-я неделя года",
+      "line": 947,
+      "placeholders": 1
+    },
+    {
+      "key": "app_js.328",
+      "source": "app.js",
+      "kind": "js-template",
+      "ru": "Квартальный вид · {0} — {1}",
+      "line": 954,
+      "placeholders": 2
+    },
+    {
+      "key": "app_js.329",
+      "source": "app.js",
+      "kind": "js-template",
+      "ru": "{0} квартал {1}",
+      "line": 955,
+      "placeholders": 2
+    },
+    {
+      "key": "app_js.330",
+      "source": "app.js",
+      "kind": "js-string",
+      "ru": "Годовой вид · 12 месяцев",
+      "line": 959
+    },
+    {
+      "key": "app_js.331",
+      "source": "app.js",
+      "kind": "js-template",
+      "ru": "{0} год",
+      "line": 960,
+      "placeholders": 1
+    },
+    {
+      "key": "app_js.332",
+      "source": "app.js",
+      "kind": "js-template",
+      "ru": "Перейти к {0} году",
+      "line": 1022,
+      "placeholders": 1
+    },
+    {
+      "key": "app_js.333",
+      "source": "app.js",
+      "kind": "js-template",
+      "ru": "сегодня, {0}",
+      "line": 1031,
+      "placeholders": 1
+    },
+    {
+      "key": "app_js.334",
+      "source": "app.js",
+      "kind": "js-template",
+      "ru": "Быстрое добавление на {0}",
+      "line": 1032,
+      "placeholders": 1
+    },
+    {
+      "key": "app_js.335",
+      "source": "app.js",
+      "kind": "js-template",
+      "ru": "Выполнено {0} из {1} задач",
+      "line": 1042,
+      "placeholders": 2
+    },
+    {
+      "key": "app_js.336",
+      "source": "app.js",
+      "kind": "js-string",
+      "ru": "Пока нет задач",
+      "line": 1045
+    },
+    {
+      "key": "app_js.337",
+      "source": "app.js",
+      "kind": "js-string",
+      "ru": "Все дела готовы — красота!",
+      "line": 1047
+    },
+    {
+      "key": "app_js.338",
+      "source": "app.js",
+      "kind": "js-template",
+      "ru": "Осталось {0} {1}",
+      "line": 1049,
+      "placeholders": 2
+    },
+    {
+      "key": "app_js.339",
+      "source": "app.js",
+      "kind": "js-string",
+      "ru": "сегодня",
+      "line": 1062
+    },
+    {
+      "key": "app_js.340",
+      "source": "app.js",
+      "kind": "js-string",
+      "ru": "сегодня",
+      "line": 1211
+    },
+    {
+      "key": "app_js.341",
+      "source": "app.js",
+      "kind": "js-template",
+      "ru": "{0} — перетащите на другой день",
+      "line": 1234,
+      "placeholders": 1
+    },
+    {
+      "key": "app_js.342",
+      "source": "app.js",
+      "kind": "js-string",
+      "ru": "Свободный день. Самое время для маленького приключения.",
+      "line": 1250
+    },
+    {
+      "key": "app_js.343",
+      "source": "app.js",
+      "kind": "js-string",
+      "ru": "добавить",
+      "line": 1256
+    },
+    {
+      "key": "app_js.344",
+      "source": "app.js",
+      "kind": "js-string",
+      "ru": "Вернулись к актуальной дате",
+      "line": 1481
+    },
+    {
+      "key": "app_js.345",
+      "source": "app.js",
+      "kind": "js-template",
+      "ru": "Открыт {0} год",
+      "line": 1507,
+      "placeholders": 1
+    },
+    {
+      "key": "app_js.346",
+      "source": "app.js",
+      "kind": "js-string",
+      "ru": "Пока пусто",
+      "line": 1594
+    },
+    {
+      "key": "app_js.347",
+      "source": "app.js",
+      "kind": "js-string",
+      "ru": "Задача выполнена!",
+      "line": 1596
+    },
+    {
+      "key": "app_js.348",
+      "source": "app.js",
+      "kind": "js-string",
+      "ru": "Все задачи выполнены!",
+      "line": 1597
+    },
+    {
+      "key": "app_js.349",
+      "source": "app.js",
+      "kind": "js-template",
+      "ru": "{0} {1} в плане",
+      "line": 1600,
+      "placeholders": 2
+    },
+    {
+      "key": "app_js.350",
+      "source": "app.js",
+      "kind": "js-template",
+      "ru": "{0} из {1} выполнено",
+      "line": 1602,
+      "placeholders": 2
+    },
+    {
+      "key": "app_js.351",
+      "source": "app.js",
+      "kind": "js-template",
+      "ru": "Задачи на {0}",
+      "line": 1619,
+      "placeholders": 1
+    },
+    {
+      "key": "app_js.352",
+      "source": "app.js",
+      "kind": "js-string",
+      "ru": "Новое название задачи",
+      "line": 1675
+    },
+    {
+      "key": "app_js.353",
+      "source": "app.js",
+      "kind": "js-string",
+      "ru": "Дата задачи",
+      "line": 1681
+    },
+    {
+      "key": "app_js.354",
+      "source": "app.js",
+      "kind": "js-string",
+      "ru": "Время напоминания",
+      "line": 1685
+    },
+    {
+      "key": "app_js.355",
+      "source": "app.js",
+      "kind": "js-template",
+      "ru": "Изменится вся серия · подряд {0}",
+      "line": 1690,
+      "placeholders": 1
+    },
+    {
+      "key": "app_js.356",
+      "source": "app.js",
+      "kind": "js-string",
+      "ru": "Изменится вся серия",
+      "line": 1691
+    },
+    {
+      "key": "app_js.357",
+      "source": "app.js",
+      "kind": "js-string",
+      "ru": "Время напоминания для серии",
+      "line": 1697
+    },
+    {
+      "key": "app_js.358",
+      "source": "app.js",
+      "kind": "js-string",
+      "ru": "Сохранить задачу",
+      "line": 1703
+    },
+    {
+      "key": "app_js.359",
+      "source": "app.js",
+      "kind": "js-string",
+      "ru": "Отменить редактирование",
+      "line": 1710
+    },
+    {
+      "key": "app_js.360",
+      "source": "app.js",
+      "kind": "js-template",
+      "ru": "{0} · напоминание",
+      "line": 1720,
+      "placeholders": 1
+    },
+    {
+      "key": "app_js.361",
+      "source": "app.js",
+      "kind": "js-string",
+      "ru": "Обычное дело",
+      "line": 1720
+    },
+    {
+      "key": "app_js.362",
+      "source": "app.js",
+      "kind": "js-string",
+      "ru": "Добавить в Google Календарь",
+      "line": 1728
+    },
+    {
+      "key": "app_js.363",
+      "source": "app.js",
+      "kind": "js-template",
+      "ru": "Добавить в Google Календарь: {0}",
+      "line": 1729,
+      "placeholders": 1
+    },
+    {
+      "key": "app_js.364",
+      "source": "app.js",
+      "kind": "js-string",
+      "ru": "Открываю Google Календарь",
+      "line": 1731
+    },
+    {
+      "key": "app_js.365",
+      "source": "app.js",
+      "kind": "js-template",
+      "ru": "Редактировать: {0}",
+      "line": 1737,
+      "placeholders": 1
+    },
+    {
+      "key": "app_js.366",
+      "source": "app.js",
+      "kind": "js-template",
+      "ru": "Удалить: {0}",
+      "line": 1744,
+      "placeholders": 1
+    },
+    {
+      "key": "app_js.367",
+      "source": "app.js",
+      "kind": "js-string",
+      "ru": "Удалить повторяющееся дело?",
+      "line": 1753
+    },
+    {
+      "key": "app_js.368",
+      "source": "app.js",
+      "kind": "js-string",
+      "ru": "Только этот день",
+      "line": 1754
+    },
+    {
+      "key": "app_js.369",
+      "source": "app.js",
+      "kind": "js-string",
+      "ru": "Всю серию",
+      "line": 1758
+    },
+    {
+      "key": "app_js.370",
+      "source": "app.js",
+      "kind": "js-string",
+      "ru": "Отмена",
+      "line": 1762
+    },
+    {
+      "key": "app_js.371",
+      "source": "app.js",
+      "kind": "js-string",
+      "ru": "Перенести незавершённое на завтра",
+      "line": 1786
+    },
+    {
+      "key": "app_js.372",
+      "source": "app.js",
+      "kind": "js-template",
+      "ru": "Перенести незавершённое на {0}",
+      "line": 1787,
+      "placeholders": 1
+    },
+    {
+      "key": "app_js.373",
+      "source": "app.js",
+      "kind": "js-template",
+      "ru": "Дело перенесено на {0}",
+      "line": 1820,
+      "placeholders": 1
+    },
+    {
+      "key": "app_js.374",
+      "source": "app.js",
+      "kind": "js-template",
+      "ru": "{0} {1} перенесено на {2}",
+      "line": 1821,
+      "placeholders": 3
+    },
+    {
+      "key": "app_js.375",
+      "source": "app.js",
+      "kind": "js-string",
+      "ru": "Повтор делает дело серией: оно видно во всех подходящих днях, а время включит напоминание в каждый такой день. Отметки и удаления хранятся отдельно для каждого дня.",
+      "line": 1867
+    },
+    {
+      "key": "app_js.376",
+      "source": "app.js",
+      "kind": "js-string",
+      "ru": "Время включает напоминание в приложении, повтор — превращает дело в серию.",
+      "line": 1870
+    },
+    {
+      "key": "app_js.377",
+      "source": "app.js",
+      "kind": "js-template",
+      "ru": "Серия повторится через {0} {1}, считая от дня начала.",
+      "line": 1874,
+      "placeholders": 2
+    },
+    {
+      "key": "app_js.378",
+      "source": "app.js",
+      "kind": "js-template",
+      "ru": "Серия появится по {0}.",
+      "line": 1878,
+      "placeholders": 1
+    },
+    {
+      "key": "app_js.379",
+      "source": "app.js",
+      "kind": "js-string",
+      "ru": "Отметь хотя бы один день недели — иначе серии не будет.",
+      "line": 1879
+    },
+    {
+      "key": "app_js.380",
+      "source": "app.js",
+      "kind": "js-string",
+      "ru": "Выберите время — включится напоминание и появится поле «Заранее» (за 10 минут, за час, за день).",
+      "line": 1884
+    },
+    {
+      "key": "app_js.381",
+      "source": "app.js",
+      "kind": "js-string",
+      "ru": "Время включит напоминание и поле «Заранее».",
+      "line": 1886
+    },
+    {
+      "key": "app_js.382",
+      "source": "app.js",
+      "kind": "js-string",
+      "ru": "Выберите время — включится напоминание и появится поле «Заранее» (за 10 минут, за час, за день).",
+      "line": 1891
+    },
+    {
+      "key": "app_js.383",
+      "source": "app.js",
+      "kind": "js-string",
+      "ru": "Напиши, что нужно сделать.",
+      "line": 1899
+    },
+    {
+      "key": "app_js.384",
+      "source": "app.js",
+      "kind": "js-string",
+      "ru": "Напиши, через сколько дней повторять: от 2 до 99.",
+      "line": 1911
+    },
+    {
+      "key": "app_js.385",
+      "source": "app.js",
+      "kind": "js-string",
+      "ru": "Отметь хотя бы один день недели.",
+      "line": 1916
+    },
+    {
+      "key": "app_js.386",
+      "source": "app.js",
+      "kind": "js-string",
+      "ru": "Дата окончания не может быть раньше начала серии.",
+      "line": 1923
+    },
+    {
+      "key": "app_js.387",
+      "source": "app.js",
+      "kind": "js-template",
+      "ru": "Серия создана · напоминание в {0}",
+      "line": 1942,
+      "placeholders": 1
+    },
+    {
+      "key": "app_js.388",
+      "source": "app.js",
+      "kind": "js-string",
+      "ru": "Повторяющаяся серия создана",
+      "line": 1942
+    },
+    {
+      "key": "app_js.389",
+      "source": "app.js",
+      "kind": "js-string",
+      "ru": "Задача добавлена в сундук",
+      "line": 1957
+    },
+    {
+      "key": "app_js.390",
+      "source": "app.js",
+      "kind": "js-string",
+      "ru": "Готово! Ещё одно дело в кармане",
+      "line": 2002
+    },
+    {
+      "key": "app_js.391",
+      "source": "app.js",
+      "kind": "js-string",
+      "ru": "Задача снова в планах",
+      "line": 2002
+    },
+    {
+      "key": "app_js.392",
+      "source": "app.js",
+      "kind": "js-string",
+      "ru": "Название задачи не может быть пустым",
+      "line": 2026
+    },
+    {
+      "key": "app_js.393",
+      "source": "app.js",
+      "kind": "js-template",
+      "ru": "Серия обновлена · напоминание в {0}",
+      "line": 2043,
+      "placeholders": 1
+    },
+    {
+      "key": "app_js.394",
+      "source": "app.js",
+      "kind": "js-string",
+      "ru": "Серия обновлена",
+      "line": 2043
+    },
+    {
+      "key": "app_js.395",
+      "source": "app.js",
+      "kind": "js-string",
+      "ru": "Некорректная дата",
+      "line": 2053
+    },
+    {
+      "key": "app_js.396",
+      "source": "app.js",
+      "kind": "js-template",
+      "ru": "Задача перенесена на {0}",
+      "line": 2081,
+      "placeholders": 1
+    },
+    {
+      "key": "app_js.397",
+      "source": "app.js",
+      "kind": "js-string",
+      "ru": "Название обновлено",
+      "line": 2081
+    },
+    {
+      "key": "app_js.398",
+      "source": "app.js",
+      "kind": "js-string",
+      "ru": "Выполненное дело убрано",
+      "line": 2113
+    },
+    {
+      "key": "app_js.399",
+      "source": "app.js",
+      "kind": "js-string",
+      "ru": "Задача удалена",
+      "line": 2113
+    },
+    {
+      "key": "app_js.400",
+      "source": "app.js",
+      "kind": "js-string",
+      "ru": "Отменить",
+      "line": 2114
+    },
+    {
+      "key": "app_js.401",
+      "source": "app.js",
+      "kind": "js-string",
+      "ru": "Удаление отменено",
+      "line": 2124
+    },
+    {
+      "key": "app_js.402",
+      "source": "app.js",
+      "kind": "js-string",
+      "ru": "Этот день серии удалён",
+      "line": 2145
+    },
+    {
+      "key": "app_js.403",
+      "source": "app.js",
+      "kind": "js-string",
+      "ru": "Отменить",
+      "line": 2146
+    },
+    {
+      "key": "app_js.404",
+      "source": "app.js",
+      "kind": "js-string",
+      "ru": "День серии возвращён",
+      "line": 2156
+    },
+    {
+      "key": "app_js.405",
+      "source": "app.js",
+      "kind": "js-string",
+      "ru": "Повторяющаяся серия удалена",
+      "line": 2173
+    },
+    {
+      "key": "app_js.406",
+      "source": "app.js",
+      "kind": "js-string",
+      "ru": "Отменить",
+      "line": 2174
+    },
+    {
+      "key": "app_js.407",
+      "source": "app.js",
+      "kind": "js-string",
+      "ru": "Серия восстановлена",
+      "line": 2182
+    },
+    {
+      "key": "app_js.408",
+      "source": "app.js",
+      "kind": "js-string",
+      "ru": "Напиши, что нужно сделать",
+      "line": 2192
+    },
+    {
+      "key": "app_js.409",
+      "source": "app.js",
+      "kind": "js-template",
+      "ru": "{0}Добавлено на {1}",
+      "line": 2214,
+      "placeholders": 2
+    },
+    {
+      "key": "app_js.410",
+      "source": "app.js",
+      "kind": "js-template",
+      "ru": "Дело перенесено на {0}",
+      "line": 2232,
+      "placeholders": 1
+    },
+    {
+      "key": "app_js.411",
+      "source": "app.js",
+      "kind": "js-template",
+      "ru": "Найдено: {0}{1}",
+      "line": 2293,
+      "placeholders": 2
+    },
+    {
+      "key": "app_js.412",
+      "source": "app.js",
+      "kind": "js-string",
+      "ru": "Ничего не найдено",
+      "line": 2294
+    },
+    {
+      "key": "app_js.413",
+      "source": "app.js",
+      "kind": "js-string",
+      "ru": "Сундук пуст",
+      "line": 2304
+    },
+    {
+      "key": "app_js.414",
+      "source": "app.js",
+      "kind": "js-string",
+      "ru": "Попробуй другой запрос или сними фильтры.",
+      "line": 2305
+    },
+    {
+      "key": "app_js.415",
+      "source": "app.js",
+      "kind": "js-string",
+      "ru": "Повторяющееся дело",
+      "line": 2333
+    },
+    {
+      "key": "app_js.416",
+      "source": "app.js",
+      "kind": "js-string",
+      "ru": "Обычное дело",
+      "line": 2335
+    },
+    {
+      "key": "app_js.417",
+      "source": "app.js",
+      "kind": "js-string",
+      "ru": "Готово",
+      "line": 2338
+    },
+    {
+      "key": "app_js.418",
+      "source": "app.js",
+      "kind": "js-string",
+      "ru": "В планах",
+      "line": 2338
+    },
+    {
+      "key": "app_js.419",
+      "source": "app.js",
+      "kind": "js-string",
+      "ru": "Повторяющихся дел пока нет.",
+      "line": 2354
+    },
+    {
+      "key": "app_js.420",
+      "source": "app.js",
+      "kind": "js-string",
+      "ru": "Подряд",
+      "line": 2371
+    },
+    {
+      "key": "app_js.421",
+      "source": "app.js",
+      "kind": "js-string",
+      "ru": "· лучший",
+      "line": 2373
+    },
+    {
+      "key": "app_js.422",
+      "source": "app.js",
+      "kind": "js-string",
+      "ru": "· всего",
+      "line": 2375
+    },
+    {
+      "key": "app_js.423",
+      "source": "app.js",
+      "kind": "js-template",
+      "ru": "из {0}",
+      "line": 2377,
+      "placeholders": 1
+    },
+    {
+      "key": "app_js.424",
+      "source": "app.js",
+      "kind": "js-template",
+      "ru": "История серии «{0}»: отмечено {1} из {2}",
+      "line": 2386,
+      "placeholders": 3
+    },
+    {
+      "key": "app_js.425",
+      "source": "app.js",
+      "kind": "js-string",
+      "ru": "Установка PWA доступна при открытии сайта через http:// или https://. Сейчас страница открыта как файл.",
+      "line": 2431
+    },
+    {
+      "key": "app_js.426",
+      "source": "app.js",
+      "kind": "js-string",
+      "ru": "Если браузер поддерживает установку, кнопка появится автоматически.",
+      "line": 2433
+    },
+    {
+      "key": "app_js.427",
+      "source": "app.js",
+      "kind": "js-template",
+      "ru": "Сборка: {0}",
+      "line": 2445,
+      "placeholders": 1
+    },
+    {
+      "key": "app_js.428",
+      "source": "app.js",
+      "kind": "js-string",
+      "ru": "локальная",
+      "line": 2450
+    },
+    {
+      "key": "app_js.429",
+      "source": "app.js",
+      "kind": "js-template",
+      "ru": "Профиль: {0} · плотность: {1}",
+      "line": 2506,
+      "placeholders": 2
+    },
+    {
+      "key": "app_js.430",
+      "source": "app.js",
+      "kind": "js-template",
+      "ru": "Анимации: {0} · окна: {1}",
+      "line": 2507,
+      "placeholders": 2
+    },
+    {
+      "key": "app_js.431",
+      "source": "app.js",
+      "kind": "js-template",
+      "ru": "Экран: {0}×{1} @{2}x",
+      "line": 2508,
+      "placeholders": 3
+    },
+    {
+      "key": "app_js.432",
+      "source": "app.js",
+      "kind": "js-template",
+      "ru": "Сборка: {0}",
+      "line": 2509,
+      "placeholders": 1
+    },
+    {
+      "key": "app_js.433",
+      "source": "app.js",
+      "kind": "js-template",
+      "ru": "открытие (JS + showModal): {0} мс",
+      "line": 2515,
+      "placeholders": 1
+    },
+    {
+      "key": "app_js.434",
+      "source": "app.js",
+      "kind": "js-template",
+      "ru": "кадры: {0} · средний {1} мс · максимум {2} мс",
+      "line": 2516,
+      "placeholders": 3
+    },
+    {
+      "key": "app_js.435",
+      "source": "app.js",
+      "kind": "js-template",
+      "ru": "дольше 33 мс: {0} · дольше 50 мс: {1}",
+      "line": 2517,
+      "placeholders": 2
+    },
+    {
+      "key": "app_js.436",
+      "source": "app.js",
+      "kind": "js-string",
+      "ru": "Измеряю…",
+      "line": 2528
+    },
+    {
+      "key": "app_js.437",
+      "source": "app.js",
+      "kind": "js-string",
+      "ru": "Окно дня",
+      "line": 2534
+    },
+    {
+      "key": "app_js.438",
+      "source": "app.js",
+      "kind": "js-string",
+      "ru": "Поиск",
+      "line": 2535
+    },
+    {
+      "key": "app_js.439",
+      "source": "app.js",
+      "kind": "js-string",
+      "ru": "Настройки",
+      "line": 2536
+    },
+    {
+      "key": "app_js.440",
+      "source": "app.js",
+      "kind": "js-string",
+      "ru": "Ошибка измерения",
+      "line": 2538
+    },
+    {
+      "key": "app_js.441",
+      "source": "app.js",
+      "kind": "js-string",
+      "ru": "Отчёт скопирован",
+      "line": 2553
+    },
+    {
+      "key": "app_js.442",
+      "source": "app.js",
+      "kind": "js-string",
+      "ru": "Не удалось скопировать — сделайте скриншот",
+      "line": 2555
+    },
+    {
+      "key": "app_js.443",
+      "source": "app.js",
+      "kind": "js-string",
+      "ru": "Не удалось сохранить копию. Попробуйте ещё раз.",
+      "line": 2601
+    },
+    {
+      "key": "app_js.444",
+      "source": "app.js",
+      "kind": "js-template",
+      "ru": "Копия сохранена: {0}",
+      "line": 2604,
+      "placeholders": 1
+    },
+    {
+      "key": "app_js.445",
+      "source": "app.js",
+      "kind": "js-string",
+      "ru": "Резервная копия скачана",
+      "line": 2604
+    },
+    {
+      "key": "app_js.446",
+      "source": "app.js",
+      "kind": "js-string",
+      "ru": "Не удалось сохранить файл. Попробуйте ещё раз.",
+      "line": 2721
+    },
+    {
+      "key": "app_js.447",
+      "source": "app.js",
+      "kind": "js-template",
+      "ru": "Календарь сохранён: {0}",
+      "line": 2724,
+      "placeholders": 1
+    },
+    {
+      "key": "app_js.448",
+      "source": "app.js",
+      "kind": "js-string",
+      "ru": "Файл .ics готов для Google Календаря",
+      "line": 2724
+    },
+    {
+      "key": "app_js.449",
+      "source": "app.js",
+      "kind": "js-template",
+      "ru": "Повтор: {0} · Добавлено из CachePixel",
+      "line": 2736,
+      "placeholders": 1
+    },
+    {
+      "key": "app_js.450",
+      "source": "app.js",
+      "kind": "js-string",
+      "ru": "Добавлено из CachePixel",
+      "line": 2737
+    },
+    {
+      "key": "app_js.451",
+      "source": "app.js",
+      "kind": "js-string",
+      "ru": "В файле нет данных календаря",
+      "line": 2750
+    },
+    {
+      "key": "app_js.452",
+      "source": "app.js",
+      "kind": "js-string",
+      "ru": "Импорт заменит текущие задачи и серии. Продолжить?",
+      "line": 2753
+    },
+    {
+      "key": "app_js.453",
+      "source": "app.js",
+      "kind": "js-string",
+      "ru": "Резервная копия загружена",
+      "line": 2766
+    },
+    {
+      "key": "app_js.454",
+      "source": "app.js",
+      "kind": "js-string",
+      "ru": "Не удалось прочитать JSON-файл",
+      "line": 2768
+    },
+    {
+      "key": "app_js.455",
+      "source": "app.js",
+      "kind": "js-string",
+      "ru": "Удалить все задачи и повторяющиеся серии? Это действие нельзя отменить.",
+      "line": 2773
+    },
+    {
+      "key": "app_js.456",
+      "source": "app.js",
+      "kind": "js-string",
+      "ru": "Все задачи удалены",
+      "line": 2795
+    },
+    {
+      "key": "app_js.457",
+      "source": "app.js",
+      "kind": "js-string",
+      "ru": "Стереть все задачи и серии безвозвратно? Копии в этом браузере тоже удалятся.",
+      "line": 2801
+    },
+    {
+      "key": "app_js.458",
+      "source": "app.js",
+      "kind": "js-string",
+      "ru": "Если настроена синхронизация, будет очищена и серверная копия. Отменить это нельзя.",
+      "line": 2802
+    },
+    {
+      "key": "app_js.459",
+      "source": "app.js",
+      "kind": "js-string",
+      "ru": "Чтобы подтвердить стирание, введите слово «стереть».",
+      "line": 2804
+    },
+    {
+      "key": "app_js.460",
+      "source": "app.js",
+      "kind": "js-string",
+      "ru": "стереть",
+      "line": 2806
+    },
+    {
+      "key": "app_js.461",
+      "source": "app.js",
+      "kind": "js-string",
+      "ru": "Слово не совпало — данные не тронуты",
+      "line": 2807
+    },
+    {
+      "key": "app_js.462",
+      "source": "app.js",
+      "kind": "js-string",
+      "ru": "ошибка сети",
+      "line": 2819
+    },
+    {
+      "key": "app_js.463",
+      "source": "app.js",
+      "kind": "js-template",
+      "ru": "Локальные данные стёрты. Серверная копия осталась: {0}.",
+      "line": 2858,
+      "placeholders": 1
+    },
+    {
+      "key": "app_js.464",
+      "source": "app.js",
+      "kind": "js-string",
+      "ru": "При следующей синхронизации записи вернутся с сервера.",
+      "line": 2859
+    },
+    {
+      "key": "app_js.465",
+      "source": "app.js",
+      "kind": "js-string",
+      "ru": "Данные стёрты безвозвратно",
+      "line": 2862
+    },
+    {
+      "key": "app_js.466",
+      "source": "app.js",
+      "kind": "js-string",
+      "ru": "Отменить",
+      "line": 2905
+    },
+    {
+      "key": "app_js.467",
+      "source": "app.js",
+      "kind": "js-template",
+      "ru": "≈ {0} КБ",
+      "line": 2972,
+      "placeholders": 1
+    },
+    {
+      "key": "app_js.468",
+      "source": "app.js",
+      "kind": "js-string",
+      "ru": "Не подключено",
+      "line": 2979
+    },
+    {
+      "key": "app_js.469",
+      "source": "app.js",
+      "kind": "js-string",
+      "ru": "Синхронизация…",
+      "line": 2981
+    },
+    {
+      "key": "app_js.470",
+      "source": "app.js",
+      "kind": "js-template",
+      "ru": "Синхронизировано в {0}",
+      "line": 2983,
+      "placeholders": 1
+    },
+    {
+      "key": "app_js.471",
+      "source": "app.js",
+      "kind": "js-string",
+      "ru": "· время на устройствах расходится",
+      "line": 2985
+    },
+    {
+      "key": "app_js.472",
+      "source": "app.js",
+      "kind": "js-template",
+      "ru": "Сервер недоступен: {0}",
+      "line": 2988,
+      "placeholders": 1
+    },
+    {
+      "key": "app_js.473",
+      "source": "app.js",
+      "kind": "js-string",
+      "ru": "Готово к подключению",
+      "line": 2990
+    },
+    {
+      "key": "app_js.474",
+      "source": "app.js",
+      "kind": "js-string",
+      "ru": "Адрес вида http://192.168.1.5:8787",
+      "line": 3012
+    },
+    {
+      "key": "app_js.475",
+      "source": "app.js",
+      "kind": "js-string",
+      "ru": "Введите код подключения",
+      "line": 3017
+    },
+    {
+      "key": "app_js.476",
+      "source": "app.js",
+      "kind": "js-string",
+      "ru": "Подключено",
+      "line": 3030
+    },
+    {
+      "key": "app_js.477",
+      "source": "app.js",
+      "kind": "js-string",
+      "ru": "Синхронизировано",
+      "line": 3030
+    },
+    {
+      "key": "app_js.478",
+      "source": "app.js",
+      "kind": "js-string",
+      "ru": "Сервер недоступен",
+      "line": 3032
+    },
+    {
+      "key": "app_js.479",
+      "source": "app.js",
+      "kind": "js-string",
+      "ru": "Отмечено выполненным",
+      "line": 3144
+    },
+    {
+      "key": "app_js.480",
+      "source": "app.js",
+      "kind": "js-string",
+      "ru": "Напомню через час",
+      "line": 3147
+    },
+    {
+      "key": "app_js.481",
+      "source": "app.js",
+      "kind": "js-string",
+      "ru": "Что случилось или что хочется добавить:",
+      "line": 3679
+    },
+    {
+      "key": "app_js.482",
+      "source": "app.js",
+      "kind": "js-template",
+      "ru": "Версия: {0}",
+      "line": 3683,
+      "placeholders": 1
+    },
+    {
+      "key": "app_js.483",
+      "source": "app.js",
+      "kind": "js-template",
+      "ru": "Устройство: {0}",
+      "line": 3684,
+      "placeholders": 1
+    },
+    {
+      "key": "app_js.484",
+      "source": "app.js",
+      "kind": "js-string",
+      "ru": "Приложение установлено. Ищи иконку на главном экране.",
+      "line": 3697
+    },
+    {
+      "key": "app_js.485",
+      "source": "app.js",
+      "kind": "js-string",
+      "ru": "Установку можно продолжить позже через меню браузера.",
+      "line": 3698
+    },
+    {
+      "key": "app_js.486",
+      "source": "app.js",
+      "kind": "js-string",
+      "ru": "CachePixel можно установить как приложение — он откроется в отдельном окне.",
+      "line": 3777
+    },
+    {
+      "key": "app_js.487",
+      "source": "app.js",
+      "kind": "js-string",
+      "ru": "Приложение установлено. Ищи иконку на главном экране.",
+      "line": 3782
+    },
+    {
+      "key": "app_js.488",
+      "source": "app.js",
+      "kind": "js-string",
+      "ru": "CachePixel установлен",
+      "line": 3783
+    },
+    {
+      "key": "app_js.489",
+      "source": "app.js",
+      "kind": "js-string",
+      "ru": "Доступна новая версия",
+      "line": 3864
+    },
+    {
+      "key": "app_js.490",
+      "source": "app.js",
+      "kind": "js-string",
+      "ru": "Страница перезагрузится и покажет свежие правки.",
+      "line": 3865
+    },
+    {
+      "key": "app_js.491",
+      "source": "app.js",
+      "kind": "js-string",
+      "ru": "Обновить",
+      "line": 3866
+    },
+    {
+      "key": "app_js.492",
+      "source": "app.js",
+      "kind": "js-string",
+      "ru": "Обновляем…",
+      "line": 3870
+    },
+    {
+      "key": "app_js.493",
+      "source": "app.js",
+      "kind": "js-template",
+      "ru": "Доступна версия {0}",
+      "line": 3884,
+      "placeholders": 1
+    },
+    {
+      "key": "app_js.494",
+      "source": "app.js",
+      "kind": "js-string",
+      "ru": "Скачайте APK и установите поверх — дела и настройки сохранятся.",
+      "line": 3885
+    },
+    {
+      "key": "app_js.495",
+      "source": "app.js",
+      "kind": "js-string",
+      "ru": "Скачать",
+      "line": 3886
+    },
+    {
+      "key": "app_js.496",
+      "source": "app.js",
+      "kind": "js-string",
+      "ru": "неизвестное время",
+      "line": 3958
+    },
+    {
+      "key": "app_js.497",
+      "source": "app.js",
+      "kind": "js-string",
+      "ru": "Копия тоже не читается",
+      "line": 3989
+    },
+    {
+      "key": "app_js.498",
+      "source": "app.js",
+      "kind": "js-string",
+      "ru": "Данные восстановлены",
+      "line": 4001
+    },
+    {
+      "key": "app_js.499",
+      "source": "app.js",
+      "kind": "js-string",
+      "ru": "Сохранять нечего",
+      "line": 4009
+    },
+    {
+      "key": "app_js.500",
+      "source": "app.js",
+      "kind": "js-string",
+      "ru": "Не удалось сохранить копию. Попробуйте ещё раз.",
+      "line": 4015
+    },
+    {
+      "key": "app_js.501",
+      "source": "app.js",
+      "kind": "js-template",
+      "ru": "Сырая строка сохранена: {0}",
+      "line": 4018,
+      "placeholders": 1
+    },
+    {
+      "key": "app_js.502",
+      "source": "app.js",
+      "kind": "js-string",
+      "ru": "Сырая строка сохранена",
+      "line": 4018
+    },
+    {
+      "key": "app_js.503",
+      "source": "app.js",
+      "kind": "js-string",
+      "ru": "Копии удалены",
+      "line": 4031
+    },
+    {
+      "key": "app_js.504",
+      "source": "app.js",
+      "kind": "js-string",
+      "ru": "Данные не прочитались, повреждённая копия сохранена",
+      "line": 4039
+    },
+    {
+      "key": "app_js.505",
+      "source": "app.js",
+      "kind": "js-string",
+      "ru": "без дел, только настройки",
+      "line": 4043
+    },
+    {
+      "key": "app_js.506",
+      "source": "app.js",
+      "kind": "js-template",
+      "ru": "Данные не прочитались. Копия от {0}: {1}.",
+      "line": 4045,
+      "placeholders": 2
+    },
+    {
+      "key": "app_js.507",
+      "source": "app.js",
+      "kind": "js-string",
+      "ru": "Данные не прочитались. Повреждённую строку можно скачать и спасти вручную.",
+      "line": 4046
+    },
+    {
+      "key": "app_js.508",
+      "source": "app.js",
+      "kind": "js-string",
+      "ru": "Копии остались в хранилище",
+      "line": 4056
+    },
+    {
+      "key": "app_js.509",
+      "source": "app.js",
+      "kind": "js-string",
+      "ru": "Всё сохраняется на устройстве",
+      "line": 4277
+    },
+    {
+      "key": "app_js.510",
+      "source": "app.js",
+      "kind": "js-string",
+      "ru": "Всё сохраняется автоматически в этом браузере",
+      "line": 4278
+    },
+    {
+      "key": "app_js.511",
+      "source": "app.js",
+      "kind": "js-string",
+      "ru": "Нажмите «назад» ещё раз, чтобы выйти",
+      "line": 4362
+    },
+    {
+      "key": "core_js.512",
+      "source": "core.js",
+      "kind": "js-string",
+      "ru": "января",
+      "line": 100
+    },
+    {
+      "key": "core_js.513",
+      "source": "core.js",
+      "kind": "js-string",
+      "ru": "февраля",
+      "line": 100
+    },
+    {
+      "key": "core_js.514",
+      "source": "core.js",
+      "kind": "js-string",
+      "ru": "марта",
+      "line": 100
+    },
+    {
+      "key": "core_js.515",
+      "source": "core.js",
+      "kind": "js-string",
+      "ru": "апреля",
+      "line": 100
+    },
+    {
+      "key": "core_js.516",
+      "source": "core.js",
+      "kind": "js-string",
+      "ru": "мая",
+      "line": 100
+    },
+    {
+      "key": "core_js.517",
+      "source": "core.js",
+      "kind": "js-string",
+      "ru": "июня",
+      "line": 100
+    },
+    {
+      "key": "core_js.518",
+      "source": "core.js",
+      "kind": "js-string",
+      "ru": "июля",
+      "line": 101
+    },
+    {
+      "key": "core_js.519",
+      "source": "core.js",
+      "kind": "js-string",
+      "ru": "августа",
+      "line": 101
+    },
+    {
+      "key": "core_js.520",
+      "source": "core.js",
+      "kind": "js-string",
+      "ru": "сентября",
+      "line": 101
+    },
+    {
+      "key": "core_js.521",
+      "source": "core.js",
+      "kind": "js-string",
+      "ru": "октября",
+      "line": 101
+    },
+    {
+      "key": "core_js.522",
+      "source": "core.js",
+      "kind": "js-string",
+      "ru": "ноября",
+      "line": 101
+    },
+    {
+      "key": "core_js.523",
+      "source": "core.js",
+      "kind": "js-string",
+      "ru": "декабря",
+      "line": 101
+    },
+    {
+      "key": "core_js.524",
+      "source": "core.js",
+      "kind": "js-string",
+      "ru": "утра",
+      "line": 108
+    },
+    {
+      "key": "core_js.525",
+      "source": "core.js",
+      "kind": "js-string",
+      "ru": "дня",
+      "line": 108
+    },
+    {
+      "key": "core_js.526",
+      "source": "core.js",
+      "kind": "js-string",
+      "ru": "дня",
+      "line": 108
+    },
+    {
+      "key": "core_js.527",
+      "source": "core.js",
+      "kind": "js-string",
+      "ru": "вечера",
+      "line": 108
+    },
+    {
+      "key": "core_js.528",
+      "source": "core.js",
+      "kind": "js-string",
+      "ru": "ночи",
+      "line": 108
+    },
+    {
+      "key": "core_js.529",
+      "source": "core.js",
+      "kind": "js-string",
+      "ru": "утра",
+      "line": 121
+    },
+    {
+      "key": "core_js.530",
+      "source": "core.js",
+      "kind": "js-string",
+      "ru": "дня",
+      "line": 122
+    },
+    {
+      "key": "core_js.531",
+      "source": "core.js",
+      "kind": "js-string",
+      "ru": "вечера",
+      "line": 122
+    },
+    {
+      "key": "core_js.532",
+      "source": "core.js",
+      "kind": "js-string",
+      "ru": "ночи",
+      "line": 123
+    },
+    {
+      "key": "core_js.533",
+      "source": "core.js",
+      "kind": "js-string",
+      "ru": "Один добрый поступок вдохновляет на новые",
+      "line": 261
+    },
+    {
+      "key": "core_js.534",
+      "source": "core.js",
+      "kind": "js-string",
+      "ru": "Порядок в делах — тишина в голове",
+      "line": 262
+    },
+    {
+      "key": "sync_js.535",
+      "source": "sync.js",
+      "kind": "js-string",
+      "ru": "Идёт стирание данных",
+      "line": 446
+    },
+    {
+      "key": "sync_js.536",
+      "source": "sync.js",
+      "kind": "js-string",
+      "ru": "Не указан адрес или код подключения",
+      "line": 451
+    },
+    {
+      "key": "sync_js.537",
+      "source": "sync.js",
+      "kind": "js-string",
+      "ru": "Синхронизация недоступна",
+      "line": 454
+    },
+    {
+      "key": "sync_js.538",
+      "source": "sync.js",
+      "kind": "js-string",
+      "ru": "Синхронизация недоступна",
+      "line": 455
+    },
+    {
+      "key": "sync_js.539",
+      "source": "sync.js",
+      "kind": "js-string",
+      "ru": "Неверный код подключения",
+      "line": 471
+    },
+    {
+      "key": "sync_js.540",
+      "source": "sync.js",
+      "kind": "js-template",
+      "ru": "Сервер ответил {0}",
+      "line": 472,
+      "placeholders": 1
+    },
+    {
+      "key": "sync_js.541",
+      "source": "sync.js",
+      "kind": "js-string",
+      "ru": "Сервер вернул неожиданный ответ",
+      "line": 477
+    },
+    {
+      "key": "sync_js.542",
+      "source": "sync.js",
+      "kind": "js-string",
+      "ru": "Сервер не ответил за 8 секунд",
+      "line": 498
+    },
+    {
+      "key": "sync_js.543",
+      "source": "sync.js",
+      "kind": "js-string",
+      "ru": "Ошибка сети",
+      "line": 499
+    },
+    {
+      "key": "sync_js.544",
+      "source": "sync.js",
+      "kind": "js-string",
+      "ru": "Синхронизация не настроена",
+      "line": 517
+    },
+    {
+      "key": "sync_js.545",
+      "source": "sync.js",
+      "kind": "js-string",
+      "ru": "Синхронизация недоступна",
+      "line": 520
+    },
+    {
+      "key": "sync_js.546",
+      "source": "sync.js",
+      "kind": "js-string",
+      "ru": "Неверный код подключения",
+      "line": 538
+    },
+    {
+      "key": "sync_js.547",
+      "source": "sync.js",
+      "kind": "js-template",
+      "ru": "Сервер ответил {0}",
+      "line": 539,
+      "placeholders": 1
+    },
+    {
+      "key": "sync_js.548",
+      "source": "sync.js",
+      "kind": "js-string",
+      "ru": "Сервер не ответил за 8 секунд",
+      "line": 555
+    },
+    {
+      "key": "sync_js.549",
+      "source": "sync.js",
+      "kind": "js-string",
+      "ru": "Ошибка сети",
+      "line": 556
+    },
+    {
+      "key": "notifications_js.550",
+      "source": "notifications.js",
+      "kind": "js-string",
+      "ru": "Готово",
+      "line": 47
+    },
+    {
+      "key": "notifications_js.551",
+      "source": "notifications.js",
+      "kind": "js-string",
+      "ru": "Отложить на час",
+      "line": 48
+    },
+    {
+      "key": "notifications_js.552",
+      "source": "notifications.js",
+      "kind": "js-string",
+      "ru": "За день",
+      "line": 147
+    },
+    {
+      "key": "notifications_js.553",
+      "source": "notifications.js",
+      "kind": "js-string",
+      "ru": "За час",
+      "line": 148
+    },
+    {
+      "key": "notifications_js.554",
+      "source": "notifications.js",
+      "kind": "js-template",
+      "ru": "За {0} мин",
+      "line": 149,
+      "placeholders": 1
+    },
+    {
+      "key": "notifications_js.555",
+      "source": "notifications.js",
+      "kind": "js-template",
+      "ru": "Отложено · {0} {1}",
+      "line": 161,
+      "placeholders": 2
+    },
+    {
+      "key": "notifications_js.556",
+      "source": "notifications.js",
+      "kind": "js-template",
+      "ru": "Дел: {0} {1}",
+      "line": 308,
+      "placeholders": 2
+    },
+    {
+      "key": "notifications_js.557",
+      "source": "notifications.js",
+      "kind": "js-template",
+      "ru": "и ещё {0}",
+      "line": 310,
+      "placeholders": 1
+    },
+    {
+      "key": "notifications_js.558",
+      "source": "notifications.js",
+      "kind": "js-string",
+      "ru": "Утренняя сводка",
+      "line": 336
+    },
+    {
+      "key": "widget_js.559",
+      "source": "widget.js",
+      "kind": "js-string",
+      "ru": "воскресенье",
+      "line": 7
+    },
+    {
+      "key": "widget_js.560",
+      "source": "widget.js",
+      "kind": "js-string",
+      "ru": "понедельник",
+      "line": 7
+    },
+    {
+      "key": "widget_js.561",
+      "source": "widget.js",
+      "kind": "js-string",
+      "ru": "вторник",
+      "line": 7
+    },
+    {
+      "key": "widget_js.562",
+      "source": "widget.js",
+      "kind": "js-string",
+      "ru": "среда",
+      "line": 7
+    },
+    {
+      "key": "widget_js.563",
+      "source": "widget.js",
+      "kind": "js-string",
+      "ru": "четверг",
+      "line": 8
+    },
+    {
+      "key": "widget_js.564",
+      "source": "widget.js",
+      "kind": "js-string",
+      "ru": "пятница",
+      "line": 8
+    },
+    {
+      "key": "widget_js.565",
+      "source": "widget.js",
+      "kind": "js-string",
+      "ru": "суббота",
+      "line": 8
+    },
+    {
+      "key": "widget_js.566",
+      "source": "widget.js",
+      "kind": "js-string",
+      "ru": "января",
+      "line": 11
+    },
+    {
+      "key": "widget_js.567",
+      "source": "widget.js",
+      "kind": "js-string",
+      "ru": "февраля",
+      "line": 11
+    },
+    {
+      "key": "widget_js.568",
+      "source": "widget.js",
+      "kind": "js-string",
+      "ru": "марта",
+      "line": 11
+    },
+    {
+      "key": "widget_js.569",
+      "source": "widget.js",
+      "kind": "js-string",
+      "ru": "апреля",
+      "line": 11
+    },
+    {
+      "key": "widget_js.570",
+      "source": "widget.js",
+      "kind": "js-string",
+      "ru": "мая",
+      "line": 11
+    },
+    {
+      "key": "widget_js.571",
+      "source": "widget.js",
+      "kind": "js-string",
+      "ru": "июня",
+      "line": 11
+    },
+    {
+      "key": "widget_js.572",
+      "source": "widget.js",
+      "kind": "js-string",
+      "ru": "июля",
+      "line": 12
+    },
+    {
+      "key": "widget_js.573",
+      "source": "widget.js",
+      "kind": "js-string",
+      "ru": "августа",
+      "line": 12
+    },
+    {
+      "key": "widget_js.574",
+      "source": "widget.js",
+      "kind": "js-string",
+      "ru": "сентября",
+      "line": 12
+    },
+    {
+      "key": "widget_js.575",
+      "source": "widget.js",
+      "kind": "js-string",
+      "ru": "октября",
+      "line": 12
+    },
+    {
+      "key": "widget_js.576",
+      "source": "widget.js",
+      "kind": "js-string",
+      "ru": "ноября",
+      "line": 12
+    },
+    {
+      "key": "widget_js.577",
+      "source": "widget.js",
+      "kind": "js-string",
+      "ru": "декабря",
+      "line": 12
+    },
+    {
+      "key": "widget_js.578",
+      "source": "widget.js",
+      "kind": "js-string",
+      "ru": "Новый год",
+      "line": 15
+    },
+    {
+      "key": "widget_js.579",
+      "source": "widget.js",
+      "kind": "js-string",
+      "ru": "Новогодние каникулы",
+      "line": 16
+    },
+    {
+      "key": "widget_js.580",
+      "source": "widget.js",
+      "kind": "js-string",
+      "ru": "Новогодние каникулы",
+      "line": 17
+    },
+    {
+      "key": "widget_js.581",
+      "source": "widget.js",
+      "kind": "js-string",
+      "ru": "Новогодние каникулы",
+      "line": 18
+    },
+    {
+      "key": "widget_js.582",
+      "source": "widget.js",
+      "kind": "js-string",
+      "ru": "Новогодние каникулы",
+      "line": 19
+    },
+    {
+      "key": "widget_js.583",
+      "source": "widget.js",
+      "kind": "js-string",
+      "ru": "Новогодние каникулы",
+      "line": 20
+    },
+    {
+      "key": "widget_js.584",
+      "source": "widget.js",
+      "kind": "js-string",
+      "ru": "Рождество Христово",
+      "line": 21
+    },
+    {
+      "key": "widget_js.585",
+      "source": "widget.js",
+      "kind": "js-string",
+      "ru": "Новогодние каникулы",
+      "line": 22
+    },
+    {
+      "key": "widget_js.586",
+      "source": "widget.js",
+      "kind": "js-string",
+      "ru": "День защитника Отечества",
+      "line": 23
+    },
+    {
+      "key": "widget_js.587",
+      "source": "widget.js",
+      "kind": "js-string",
+      "ru": "Международный женский день",
+      "line": 24
+    },
+    {
+      "key": "widget_js.588",
+      "source": "widget.js",
+      "kind": "js-string",
+      "ru": "Праздник Весны и Труда",
+      "line": 25
+    },
+    {
+      "key": "widget_js.589",
+      "source": "widget.js",
+      "kind": "js-string",
+      "ru": "День Победы",
+      "line": 26
+    },
+    {
+      "key": "widget_js.590",
+      "source": "widget.js",
+      "kind": "js-string",
+      "ru": "День России",
+      "line": 27
+    },
+    {
+      "key": "widget_js.591",
+      "source": "widget.js",
+      "kind": "js-string",
+      "ru": "День народного единства",
+      "line": 28
+    },
+    {
+      "key": "widget_js.592",
+      "source": "widget.js",
+      "kind": "js-string",
+      "ru": "Не удалось сохранить изменения",
+      "line": 169
+    },
+    {
+      "key": "widget_js.593",
+      "source": "widget.js",
+      "kind": "js-string",
+      "ru": "каждый день",
+      "line": 262
+    },
+    {
+      "key": "widget_js.594",
+      "source": "widget.js",
+      "kind": "js-string",
+      "ru": "по будням",
+      "line": 263
+    },
+    {
+      "key": "widget_js.595",
+      "source": "widget.js",
+      "kind": "js-string",
+      "ru": "каждую неделю",
+      "line": 264
+    },
+    {
+      "key": "widget_js.596",
+      "source": "widget.js",
+      "kind": "js-string",
+      "ru": "каждые N дней",
+      "line": 265
+    },
+    {
+      "key": "widget_js.597",
+      "source": "widget.js",
+      "kind": "js-string",
+      "ru": "по дням недели",
+      "line": 266
+    },
+    {
+      "key": "widget_js.598",
+      "source": "widget.js",
+      "kind": "js-string",
+      "ru": "каждый месяц",
+      "line": 267
+    },
+    {
+      "key": "widget_js.599",
+      "source": "widget.js",
+      "kind": "js-template",
+      "ru": "Сегодня, {0} {1} · CachePixel",
+      "line": 289,
+      "placeholders": 2
+    },
+    {
+      "key": "widget_js.600",
+      "source": "widget.js",
+      "kind": "js-string",
+      "ru": "День свободен",
+      "line": 307
+    },
+    {
+      "key": "widget_js.601",
+      "source": "widget.js",
+      "kind": "js-string",
+      "ru": "Добавь первое дело — и день сразу станет интереснее.",
+      "line": 310
+    },
+    {
+      "key": "widget_js.602",
+      "source": "widget.js",
+      "kind": "js-string",
+      "ru": "повторяется",
+      "line": 347
+    },
+    {
+      "key": "widget_js.603",
+      "source": "widget.js",
+      "kind": "js-template",
+      "ru": "Ещё {0} — открой календарь",
+      "line": 358,
+      "placeholders": 1
+    },
+    {
+      "key": "widget_js.604",
+      "source": "widget.js",
+      "kind": "js-string",
+      "ru": "Готово!",
+      "line": 410
+    },
+    {
+      "key": "widget_js.605",
+      "source": "widget.js",
+      "kind": "js-string",
+      "ru": "Снова в планах",
+      "line": 410
+    },
+    {
+      "key": "widget_js.606",
+      "source": "widget.js",
+      "kind": "js-string",
+      "ru": "Напиши, что нужно сделать",
+      "line": 416
+    },
+    {
+      "key": "widget_js.607",
+      "source": "widget.js",
+      "kind": "js-string",
+      "ru": "Добавлено на сегодня",
+      "line": 431
+    },
+    {
+      "key": "sign_js.608",
+      "source": "sign.js",
+      "kind": "js-string",
+      "ru": "CachePixel, день",
+      "line": 93
+    },
+    {
+      "key": "manifest_webmanifest.609",
+      "source": "manifest.webmanifest",
+      "kind": "manifest",
+      "ru": "CachePixel — милый пиксельный календарь с задачами по дням, повторами, поиском и мини-виджетом.",
+      "field": "description"
+    },
+    {
+      "key": "manifest_webmanifest.610",
+      "source": "manifest.webmanifest",
+      "kind": "manifest-shortcut",
+      "ru": "Сегодня",
+      "field": "name"
+    },
+    {
+      "key": "manifest_webmanifest.611",
+      "source": "manifest.webmanifest",
+      "kind": "manifest-shortcut",
+      "ru": "Сегодня",
+      "field": "short_name"
+    },
+    {
+      "key": "manifest_webmanifest.612",
+      "source": "manifest.webmanifest",
+      "kind": "manifest-shortcut",
+      "ru": "Мини-виджет",
+      "field": "name"
+    },
+    {
+      "key": "manifest_webmanifest.613",
+      "source": "manifest.webmanifest",
+      "kind": "manifest-shortcut",
+      "ru": "Виджет",
+      "field": "short_name"
+    },
+    {
+      "key": "manifest_webmanifest.614",
+      "source": "manifest.webmanifest",
+      "kind": "manifest-shortcut",
+      "ru": "Добавить дело",
+      "field": "name"
+    },
+    {
+      "key": "manifest_webmanifest.615",
+      "source": "manifest.webmanifest",
+      "kind": "manifest-shortcut",
+      "ru": "Добавить",
+      "field": "short_name"
+    },
+    {
+      "key": "manifest_webmanifest.616",
+      "source": "manifest.webmanifest",
+      "kind": "manifest-shortcut",
+      "ru": "Дело на завтра",
+      "field": "name"
+    },
+    {
+      "key": "manifest_webmanifest.617",
+      "source": "manifest.webmanifest",
+      "kind": "manifest-shortcut",
+      "ru": "На завтра",
+      "field": "short_name"
+    },
+    {
+      "key": "calendar_widget_xml.618",
+      "source": "native/android/res/layout/calendar_widget.xml",
+      "kind": "android-attribute",
+      "ru": "ВОСКРЕСЕНЬЕ"
+    },
+    {
+      "key": "calendar_widget_xml.619",
+      "source": "native/android/res/layout/calendar_widget.xml",
+      "kind": "android-attribute",
+      "ru": "10 ноября 2026"
+    },
+    {
+      "key": "calendar_widget_xml.620",
+      "source": "native/android/res/layout/calendar_widget.xml",
+      "kind": "android-attribute",
+      "ru": "День свободен. Добавь первое дело в приложении."
+    },
+    {
+      "key": "calendar_widget_night_xml.621",
+      "source": "native/android/res/layout/calendar_widget_night.xml",
+      "kind": "android-attribute",
+      "ru": "ВОСКРЕСЕНЬЕ"
+    },
+    {
+      "key": "calendar_widget_night_xml.622",
+      "source": "native/android/res/layout/calendar_widget_night.xml",
+      "kind": "android-attribute",
+      "ru": "10 ноября 2026"
+    },
+    {
+      "key": "calendar_widget_night_xml.623",
+      "source": "native/android/res/layout/calendar_widget_night.xml",
+      "kind": "android-attribute",
+      "ru": "День свободен. Добавь первое дело в приложении."
+    }
+  ]
+}

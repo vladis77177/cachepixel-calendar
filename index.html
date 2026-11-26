@@ -27,6 +27,9 @@
   <!-- Фаза неба до первой отрисовки: иначе виден дневной кадр и переход в ночь. -->
   <script src="core.js"></script>
   <script src="sign.js"></script>
+  <script src="i18n.js"></script>
+  <script src="i18n/ru.js"></script>
+  <script src="i18n/en.js"></script>
   <script src="boot.js"></script>
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -537,6 +540,14 @@
               <option value="dawn">Всегда рассвет</option>
               <option value="dusk">Всегда закат</option>
               <option value="night">Всегда ночь</option>
+            </select>
+          </div>
+          <div class="settings-field">
+            <label for="languageSelect">Язык интерфейса</label>
+            <select id="languageSelect">
+              <option value="auto">Как в системе</option>
+              <option value="ru">Русский</option>
+              <option value="en">English</option>
             </select>
           </div>
           <label class="toggle-row">

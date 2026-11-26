@@ -1,0 +1,150 @@
+// Локализация: словари не разъезжаются, формы числа работают, фолбэк не молчит.
+// Тесты держат механику; полноту перевода проверяет tools/i18n/guard.js.
+const test = require("node:test");
+const assert = require("node:assert");
+const fs = require("node:fs");
+const path = require("node:path");
+
+const ROOT = path.join(__dirname, "..");
+const I18n = require(path.join(ROOT, "i18n.js"));
+const RU = require(path.join(ROOT, "i18n", "ru.js"));
+const EN = require(path.join(ROOT, "i18n", "en.js"));
+
+I18n.addLocale("ru", RU, { complete: true });
+I18n.addLocale("en", EN);
+
+const PLACEHOLDER = /\{(\d+)\}/g;
+
+function placeholders(value) {
+  return (String(value).match(PLACEHOLDER) || []).sort().join(",");
+}
+
+test("ключи русского и английского словарей совпадают", () => {
+  const ruKeys = Object.keys(RU).sort();
+  const enKeys = Object.keys(EN).sort();
+  const missing = ruKeys.filter((key) => !Object.prototype.hasOwnProperty.call(EN, key));
+  const extra = enKeys.filter((key) => !Object.prototype.hasOwnProperty.call(RU, key));
+  assert.deepEqual(missing, [], "в en.js нет ключей из ru.js");
+  assert.deepEqual(extra, [], "в en.js ключи, которых нет в ru.js");
+  assert.ok(ruKeys.length > 250, `словарь подозрительно мал: ${ruKeys.length}`);
+});
+
+test("ключ описывает область и номер: <область>.<три цифры>", () => {
+  Object.keys(RU).forEach((key) => {
+    assert.match(key, /^[a-z0-9]+\.[0-9]{3}$/, `ключ не по формату: ${key}`);
+  });
+});
+
+test("подстановки в переводе те же, что в русском", () => {
+  Object.keys(RU).forEach((key) => {
+    const translated = EN[key];
+    if (!translated) return;
+    assert.equal(
+      placeholders(translated),
+      placeholders(RU[key]),
+      `${key}: подстановки не совпадают («${RU[key]}» → «${translated}»)`
+    );
+  });
+});
+
+test("непереведённая строка отдаёт русскую, а не пустоту и не ключ", () => {
+  const emptyKey = Object.keys(EN).find((key) => !EN[key]);
+  assert.ok(emptyKey, "в en.js не осталось непереведённых строк — тест фолбэка потерял смысл");
+  I18n.setLanguage("en");
+  assert.equal(I18n.t(emptyKey), RU[emptyKey], "фолбэк на русский не работает");
+  assert.ok(!I18n.t(emptyKey).startsWith("en."), "вместо строки вернулся ключ");
+});
+
+test("неизвестный ключ возвращается ключом: опечатку видно сразу", () => {
+  assert.equal(I18n.t("ui.999"), "ui.999");
+});
+
+test("подстановка заполняет {0}, {1} и не врёт на нехватке", () => {
+  assert.equal(I18n.substitute("Дел {0} из {1}", [3, 7]), "Дел 3 из 7");
+  assert.equal(I18n.substitute("Дел {0} из {1}", [3]), "Дел 3 из {1}");
+  assert.equal(I18n.substitute("Просто строка", []), "Просто строка");
+  assert.equal(I18n.substitute("", [1]), "");
+});
+
+test("русские формы числа выбираются по правилу языка", () => {
+  const forms = { one: "{0} дело", few: "{0} дела", many: "{0} дел", other: "{0} дела" };
+  I18n.setLanguage("ru");
+  assert.equal(I18n.plural(1, forms), "1 дело");
+  assert.equal(I18n.plural(2, forms), "2 дела");
+  assert.equal(I18n.plural(5, forms), "5 дел");
+  assert.equal(I18n.plural(21, forms), "21 дело");
+});
+
+test("английские формы числа не подтягивают русские падежи", () => {
+  const forms = { one: "{0} task", other: "{0} tasks" };
+  I18n.setLanguage("en");
+  assert.equal(I18n.plural(1, forms), "1 task");
+  assert.equal(I18n.plural(2, forms), "2 tasks");
+  assert.equal(I18n.plural(11, forms), "11 tasks");
+});
+
+test("«авто» берёт язык системы только у полного словаря", () => {
+  assert.equal(I18n.resolve("auto"), "ru", "неполный английский не должен включаться сам");
+  assert.equal(I18n.resolve("ru"), "ru");
+  assert.equal(I18n.resolve("en"), "en");
+  assert.equal(I18n.resolve("de"), "ru", "незнакомый язык падает на русский");
+  I18n.addLocale("en", EN, { complete: true });
+  assert.equal(I18n.resolve("auto"), "ru", "русская система остаётся русской");
+  assert.equal(I18n.has("en"), true);
+});
+
+test("язык применяется к документу и переживает отсутствие document", () => {
+  const applied = I18n.apply("en");
+  assert.equal(applied, "en");
+  assert.equal(I18n.language(), "en");
+  assert.equal(I18n.apply("ru"), "ru");
+});
+
+test("карта ключей покрывает словарь: каждая строка знает своё место", () => {
+  const map = JSON.parse(fs.readFileSync(path.join(ROOT, "i18n", "map.json"), "utf8"));
+  const mapped = Object.keys(map.keys).sort();
+  const dict = Object.keys(RU).sort();
+  assert.deepEqual(dict.filter((key) => !map.keys[key]), [], "в словаре есть ключ без места в коде");
+  assert.deepEqual(mapped.filter((key) => !RU[key]), [], "в карте есть ключ без строки");
+});
+
+test("объём волны зафиксирован: прогресс считается от baseline, а не от нуля", () => {
+  const baseline = JSON.parse(fs.readFileSync(path.join(ROOT, "i18n", "baseline.json"), "utf8"));
+  const inventory = JSON.parse(fs.readFileSync(path.join(ROOT, "i18n", "inventory.json"), "utf8"));
+  const allowed = new Set(["sign.js", "native/android/res/values/strings.xml"]);
+  const unique = new Set(inventory.entries.filter((entry) => !allowed.has(entry.source)).map((entry) => entry.ru));
+  assert.ok(baseline.places > 500, `подозрительно малая база: ${baseline.places}`);
+  assert.ok(
+    inventory.entries.length <= baseline.places,
+    "мест стало больше, чем до волны: строка либо не вынесена, либо появилась новая"
+  );
+  assert.equal(unique.size, baseline.unique,
+    "число уникальных строк разошлось с базой: скан и базу надо пересобрать вместе");
+  // Ключей не меньше, чем строк: одна и та же подпись в разных областях получает
+  // два ключа (ui.* и widget.*), поэтому равенства тут быть не может.
+  assert.ok(Object.keys(RU).length >= unique.size, "ключей меньше, чем строк — часть строк без ключа");
+});
+
+test("страницы подключают словари после i18n.js и до boot.js", () => {
+  ["index.html", "widget.html"].forEach((file) => {
+    const html = fs.readFileSync(path.join(ROOT, file), "utf8");
+    const order = ["i18n.js", "i18n/ru.js", "i18n/en.js", "boot.js"].map((name) => {
+      const at = html.indexOf(`<script src="${name}">`);
+      assert.notEqual(at, -1, `${file}: нет подключения ${name}`);
+      return at;
+    });
+    const sorted = [...order].sort((a, b) => a - b);
+    assert.deepEqual(order, sorted, `${file}: словари должны идти после i18n.js и до boot.js`);
+  });
+});
+
+test("сборка www копирует словари, service worker их кэширует", () => {
+  const build = fs.readFileSync(path.join(ROOT, "tools", "build-web.js"), "utf8");
+  ["i18n.js", "i18n/ru.js", "i18n/en.js"].forEach((file) => {
+    assert.ok(build.includes(`"${file}"`), `build-web.js не копирует ${file}`);
+  });
+  const sw = fs.readFileSync(path.join(ROOT, "sw.js"), "utf8");
+  ["./i18n.js", "./i18n/ru.js", "./i18n/en.js"].forEach((asset) => {
+    assert.ok(sw.includes(`"${asset}"`), `sw.js не кэширует ${asset}`);
+  });
+});

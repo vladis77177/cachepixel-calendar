@@ -1,0 +1,6262 @@
+{
+  "note": "Карта: ключ i18n → область, русский текст, места в коде (ключи inventory.json), признаки сложного перевода. Нужна, чтобы правка текста находила своё место.",
+  "counts": {
+    "ui": 446,
+    "widget": 24,
+    "android": 3,
+    "manifest": 8,
+    "sync": 9,
+    "notify": 9,
+    "domain": 18,
+    "a11y": 1
+  },
+  "emptyEnglish": 517,
+  "keys": {
+    "ui.003": {
+      "area": "ui",
+      "ru": "0 задач · 0 серий",
+      "flags": [
+        "число"
+      ],
+      "places": [
+        "index_html.193"
+      ],
+      "files": [
+        "index.html"
+      ]
+    },
+    "ui.004": {
+      "area": "ui",
+      "ru": "9 ноября 2026",
+      "flags": [
+        "число",
+        "дата словом",
+        "повтор"
+      ],
+      "places": [
+        "index_html.057",
+        "widget_html.213",
+        "widget_html.214"
+      ],
+      "files": [
+        "index.html",
+        "widget.html"
+      ]
+    },
+    "ui.006": {
+      "area": "ui",
+      "ru": "CachePixel можно установить как приложение — он откроется в отдельном окне.",
+      "flags": [],
+      "places": [
+        "app_js.486"
+      ],
+      "files": [
+        "app.js"
+      ]
+    },
+    "ui.007": {
+      "area": "ui",
+      "ru": "CachePixel установлен",
+      "flags": [],
+      "places": [
+        "app_js.488"
+      ],
+      "files": [
+        "app.js"
+      ]
+    },
+    "ui.008": {
+      "area": "ui",
+      "ru": "CachePixel — на главную",
+      "flags": [],
+      "places": [
+        "index_html.004"
+      ],
+      "files": [
+        "index.html"
+      ]
+    },
+    "ui.009": {
+      "area": "ui",
+      "ru": "CachePixel — уютный пиксельный календарь: дела по дням, повторы, напоминания и виджет. Работает офлайн.",
+      "flags": [],
+      "places": [
+        "index_html.003"
+      ],
+      "files": [
+        "index.html"
+      ]
+    },
+    "ui.010": {
+      "area": "ui",
+      "ru": "CachePixel — уютный пиксельный календарь: дела по дням, повторы, напоминания, виджет и APK. Работает офлайн.",
+      "flags": [],
+      "places": [
+        "index_html.002"
+      ],
+      "files": [
+        "index.html"
+      ]
+    },
+    "ui.011": {
+      "area": "ui",
+      "ru": "Google Календарь",
+      "flags": [],
+      "places": [
+        "index_html.144"
+      ],
+      "files": [
+        "index.html"
+      ]
+    },
+    "ui.309": {
+      "area": "ui",
+      "ru": "{0} {1} в плане",
+      "flags": [
+        "число"
+      ],
+      "places": [
+        "app_js.349"
+      ],
+      "files": [
+        "app.js"
+      ]
+    },
+    "ui.310": {
+      "area": "ui",
+      "ru": "{0} {1} перенесено на {2}",
+      "flags": [
+        "число"
+      ],
+      "places": [
+        "app_js.374"
+      ],
+      "files": [
+        "app.js"
+      ]
+    },
+    "ui.311": {
+      "area": "ui",
+      "ru": "{0} {1} — каждый год",
+      "flags": [
+        "число"
+      ],
+      "places": [
+        "app_js.324"
+      ],
+      "files": [
+        "app.js"
+      ]
+    },
+    "ui.312": {
+      "area": "ui",
+      "ru": "{0} · напоминание",
+      "flags": [
+        "число"
+      ],
+      "places": [
+        "app_js.360"
+      ],
+      "files": [
+        "app.js"
+      ]
+    },
+    "ui.313": {
+      "area": "ui",
+      "ru": "{0} Актуальная дата Сегодня",
+      "flags": [
+        "число"
+      ],
+      "places": [
+        "index_html.036"
+      ],
+      "files": [
+        "index.html"
+      ]
+    },
+    "ui.314": {
+      "area": "ui",
+      "ru": "{0} Виджет",
+      "flags": [
+        "число"
+      ],
+      "places": [
+        "index_html.043"
+      ],
+      "files": [
+        "index.html"
+      ]
+    },
+    "ui.315": {
+      "area": "ui",
+      "ru": "{0} Добавить",
+      "flags": [
+        "число",
+        "повтор"
+      ],
+      "places": [
+        "index_html.047",
+        "index_html.061"
+      ],
+      "files": [
+        "index.html"
+      ]
+    },
+    "ui.316": {
+      "area": "ui",
+      "ru": "{0} Измерить окна",
+      "flags": [
+        "число"
+      ],
+      "places": [
+        "index_html.180"
+      ],
+      "files": [
+        "index.html"
+      ]
+    },
+    "ui.317": {
+      "area": "ui",
+      "ru": "{0} Импорт JSON",
+      "flags": [
+        "число"
+      ],
+      "places": [
+        "index_html.143"
+      ],
+      "files": [
+        "index.html"
+      ]
+    },
+    "ui.318": {
+      "area": "ui",
+      "ru": "{0} Настройки",
+      "flags": [
+        "число"
+      ],
+      "places": [
+        "index_html.044"
+      ],
+      "files": [
+        "index.html"
+      ]
+    },
+    "ui.319": {
+      "area": "ui",
+      "ru": "{0} Открыть Google",
+      "flags": [
+        "число"
+      ],
+      "places": [
+        "index_html.147"
+      ],
+      "files": [
+        "index.html"
+      ]
+    },
+    "ui.320": {
+      "area": "ui",
+      "ru": "{0} Открыть виджет",
+      "flags": [
+        "число"
+      ],
+      "places": [
+        "index_html.151"
+      ],
+      "files": [
+        "index.html"
+      ]
+    },
+    "ui.321": {
+      "area": "ui",
+      "ru": "{0} Поддержать проект",
+      "flags": [
+        "число"
+      ],
+      "places": [
+        "index_html.187"
+      ],
+      "files": [
+        "index.html"
+      ]
+    },
+    "ui.322": {
+      "area": "ui",
+      "ru": "{0} Подключить",
+      "flags": [
+        "число"
+      ],
+      "places": [
+        "index_html.167"
+      ],
+      "files": [
+        "index.html"
+      ]
+    },
+    "ui.323": {
+      "area": "ui",
+      "ru": "{0} Поиск",
+      "flags": [
+        "число"
+      ],
+      "places": [
+        "index_html.042"
+      ],
+      "files": [
+        "index.html"
+      ]
+    },
+    "ui.324": {
+      "area": "ui",
+      "ru": "{0} Синхронизировать сейчас",
+      "flags": [
+        "число"
+      ],
+      "places": [
+        "index_html.168"
+      ],
+      "files": [
+        "index.html"
+      ]
+    },
+    "ui.325": {
+      "area": "ui",
+      "ru": "{0} Скачать .ics",
+      "flags": [
+        "число"
+      ],
+      "places": [
+        "index_html.146"
+      ],
+      "files": [
+        "index.html"
+      ]
+    },
+    "ui.326": {
+      "area": "ui",
+      "ru": "{0} Скопировать отчёт",
+      "flags": [
+        "число"
+      ],
+      "places": [
+        "index_html.181"
+      ],
+      "files": [
+        "index.html"
+      ]
+    },
+    "ui.327": {
+      "area": "ui",
+      "ru": "{0} Сообщить о проблеме {1} Предложить идею {2} Написать на почту",
+      "flags": [
+        "число"
+      ],
+      "places": [
+        "index_html.185"
+      ],
+      "files": [
+        "index.html"
+      ]
+    },
+    "ui.328": {
+      "area": "ui",
+      "ru": "{0} Стереть безвозвратно",
+      "flags": [
+        "число"
+      ],
+      "places": [
+        "index_html.191"
+      ],
+      "files": [
+        "index.html"
+      ]
+    },
+    "ui.329": {
+      "area": "ui",
+      "ru": "{0} Удалить все задачи",
+      "flags": [
+        "число"
+      ],
+      "places": [
+        "index_html.190"
+      ],
+      "files": [
+        "index.html"
+      ]
+    },
+    "ui.330": {
+      "area": "ui",
+      "ru": "{0} Установить приложение",
+      "flags": [
+        "число"
+      ],
+      "places": [
+        "index_html.152"
+      ],
+      "files": [
+        "index.html"
+      ]
+    },
+    "ui.331": {
+      "area": "ui",
+      "ru": "{0} Экспорт JSON",
+      "flags": [
+        "число"
+      ],
+      "places": [
+        "index_html.142"
+      ],
+      "files": [
+        "index.html"
+      ]
+    },
+    "ui.332": {
+      "area": "ui",
+      "ru": "{0} год",
+      "flags": [
+        "число"
+      ],
+      "places": [
+        "app_js.331"
+      ],
+      "files": [
+        "app.js"
+      ]
+    },
+    "ui.333": {
+      "area": "ui",
+      "ru": "{0} из {1} выполнено",
+      "flags": [
+        "число"
+      ],
+      "places": [
+        "app_js.350"
+      ],
+      "files": [
+        "app.js"
+      ]
+    },
+    "ui.334": {
+      "area": "ui",
+      "ru": "{0} квартал {1}",
+      "flags": [
+        "число"
+      ],
+      "places": [
+        "app_js.329"
+      ],
+      "files": [
+        "app.js"
+      ]
+    },
+    "ui.335": {
+      "area": "ui",
+      "ru": "{0} — перетащите на другой день",
+      "flags": [
+        "число"
+      ],
+      "places": [
+        "app_js.341"
+      ],
+      "files": [
+        "app.js"
+      ]
+    },
+    "ui.336": {
+      "area": "ui",
+      "ru": "{0}-го числа каждого месяца",
+      "flags": [
+        "число"
+      ],
+      "places": [
+        "app_js.319"
+      ],
+      "files": [
+        "app.js"
+      ]
+    },
+    "ui.337": {
+      "area": "ui",
+      "ru": "{0}.{1} {2} {3}. Открыть список дел.",
+      "flags": [
+        "число"
+      ],
+      "places": [
+        "app_js.314"
+      ],
+      "files": [
+        "app.js"
+      ]
+    },
+    "ui.338": {
+      "area": "ui",
+      "ru": "{0}.{1} Задач нет. Открыть список дел.",
+      "flags": [
+        "число"
+      ],
+      "places": [
+        "app_js.313"
+      ],
+      "files": [
+        "app.js"
+      ]
+    },
+    "ui.001": {
+      "area": "ui",
+      "ru": "{0}Добавлено на {1}",
+      "flags": [
+        "число"
+      ],
+      "places": [
+        "app_js.409"
+      ],
+      "files": [
+        "app.js"
+      ]
+    },
+    "ui.012": {
+      "area": "ui",
+      "ru": "· время на устройствах расходится",
+      "flags": [],
+      "places": [
+        "app_js.471"
+      ],
+      "files": [
+        "app.js"
+      ]
+    },
+    "ui.013": {
+      "area": "ui",
+      "ru": "· всего",
+      "flags": [],
+      "places": [
+        "app_js.422"
+      ],
+      "files": [
+        "app.js"
+      ]
+    },
+    "ui.339": {
+      "area": "ui",
+      "ru": "· до {0}",
+      "flags": [
+        "число"
+      ],
+      "places": [
+        "app_js.325"
+      ],
+      "files": [
+        "app.js"
+      ]
+    },
+    "ui.014": {
+      "area": "ui",
+      "ru": "· лучший",
+      "flags": [],
+      "places": [
+        "app_js.421"
+      ],
+      "files": [
+        "app.js"
+      ]
+    },
+    "ui.015": {
+      "area": "ui",
+      "ru": "Август",
+      "flags": [],
+      "places": [
+        "app_js.230"
+      ],
+      "files": [
+        "app.js"
+      ]
+    },
+    "ui.016": {
+      "area": "ui",
+      "ru": "Авто",
+      "flags": [],
+      "places": [
+        "index_html.105"
+      ],
+      "files": [
+        "index.html"
+      ]
+    },
+    "ui.017": {
+      "area": "ui",
+      "ru": "Авто (декабрь–январь)",
+      "flags": [],
+      "places": [
+        "index_html.133"
+      ],
+      "files": [
+        "index.html"
+      ]
+    },
+    "ui.018": {
+      "area": "ui",
+      "ru": "Авто (на Android выкл.)",
+      "flags": [],
+      "places": [
+        "index_html.116"
+      ],
+      "files": [
+        "index.html"
+      ]
+    },
+    "ui.019": {
+      "area": "ui",
+      "ru": "Адрес вида http://192.168.1.5:8787",
+      "flags": [
+        "число"
+      ],
+      "places": [
+        "app_js.474"
+      ],
+      "files": [
+        "app.js"
+      ]
+    },
+    "ui.340": {
+      "area": "ui",
+      "ru": "Адрес сервера",
+      "flags": [],
+      "places": [
+        "index_html.165"
+      ],
+      "files": [
+        "index.html"
+      ]
+    },
+    "ui.341": {
+      "area": "ui",
+      "ru": "Анимации",
+      "flags": [],
+      "places": [
+        "index_html.111"
+      ],
+      "files": [
+        "index.html"
+      ]
+    },
+    "ui.342": {
+      "area": "ui",
+      "ru": "Анимации: {0} · окна: {1}",
+      "flags": [
+        "число"
+      ],
+      "places": [
+        "app_js.430"
+      ],
+      "files": [
+        "app.js"
+      ]
+    },
+    "ui.343": {
+      "area": "ui",
+      "ru": "Анимация окон",
+      "flags": [],
+      "places": [
+        "index_html.115"
+      ],
+      "files": [
+        "index.html"
+      ]
+    },
+    "ui.020": {
+      "area": "ui",
+      "ru": "Апрель",
+      "flags": [],
+      "places": [
+        "app_js.226"
+      ],
+      "files": [
+        "app.js"
+      ]
+    },
+    "ui.021": {
+      "area": "ui",
+      "ru": "Безвозвратное стирание убирает и следы удаления, и копии в этом браузере, а при настроенной синхронизации — и серверную копию. Спрашивает подтверждение дважды.",
+      "flags": [],
+      "places": [
+        "index_html.192"
+      ],
+      "files": [
+        "index.html"
+      ]
+    },
+    "ui.022": {
+      "area": "ui",
+      "ru": "Браузер не разрешил сохранить данные",
+      "flags": [],
+      "places": [
+        "app_js.315"
+      ],
+      "files": [
+        "app.js"
+      ]
+    },
+    "ui.344": {
+      "area": "ui",
+      "ru": "Быстро добавить задачу на выбранный день",
+      "flags": [],
+      "places": [
+        "index_html.046"
+      ],
+      "files": [
+        "index.html"
+      ]
+    },
+    "ui.345": {
+      "area": "ui",
+      "ru": "Быстро на сегодня",
+      "flags": [],
+      "places": [
+        "index_html.045"
+      ],
+      "files": [
+        "index.html"
+      ]
+    },
+    "ui.023": {
+      "area": "ui",
+      "ru": "Быстрое время",
+      "flags": [],
+      "places": [
+        "index_html.025"
+      ],
+      "files": [
+        "index.html"
+      ]
+    },
+    "ui.346": {
+      "area": "ui",
+      "ru": "Быстрое добавление на {0}",
+      "flags": [
+        "число"
+      ],
+      "places": [
+        "app_js.334"
+      ],
+      "files": [
+        "app.js"
+      ]
+    },
+    "ui.024": {
+      "area": "ui",
+      "ru": "Быстрые дела",
+      "flags": [
+        "повтор"
+      ],
+      "places": [
+        "index_html.021",
+        "index_html.160"
+      ],
+      "files": [
+        "index.html"
+      ]
+    },
+    "ui.347": {
+      "area": "ui",
+      "ru": "В консоли появятся адреса и {0} (32 знака; он же в файле {1}).",
+      "flags": [
+        "число"
+      ],
+      "places": [
+        "index_html.174"
+      ],
+      "files": [
+        "index.html"
+      ]
+    },
+    "ui.025": {
+      "area": "ui",
+      "ru": "В планах",
+      "flags": [
+        "повтор"
+      ],
+      "places": [
+        "index_html.091",
+        "app_js.418"
+      ],
+      "files": [
+        "index.html",
+        "app.js"
+      ]
+    },
+    "ui.348": {
+      "area": "ui",
+      "ru": "В срок",
+      "flags": [],
+      "places": [
+        "index_html.082"
+      ],
+      "files": [
+        "index.html"
+      ]
+    },
+    "ui.026": {
+      "area": "ui",
+      "ru": "В файле нет данных календаря",
+      "flags": [],
+      "places": [
+        "app_js.451"
+      ],
+      "files": [
+        "app.js"
+      ]
+    },
+    "ui.349": {
+      "area": "ui",
+      "ru": "Введи запрос",
+      "flags": [],
+      "places": [
+        "index_html.097"
+      ],
+      "files": [
+        "index.html"
+      ]
+    },
+    "ui.027": {
+      "area": "ui",
+      "ru": "Введите код подключения",
+      "flags": [],
+      "places": [
+        "app_js.475"
+      ],
+      "files": [
+        "app.js"
+      ]
+    },
+    "ui.028": {
+      "area": "ui",
+      "ru": "Вернулись к актуальной дате",
+      "flags": [],
+      "places": [
+        "app_js.344"
+      ],
+      "files": [
+        "app.js"
+      ]
+    },
+    "ui.350": {
+      "area": "ui",
+      "ru": "Версия: {0}",
+      "flags": [
+        "число"
+      ],
+      "places": [
+        "app_js.482"
+      ],
+      "files": [
+        "app.js"
+      ]
+    },
+    "ui.029": {
+      "area": "ui",
+      "ru": "Вид и производительность",
+      "flags": [],
+      "places": [
+        "index_html.103"
+      ],
+      "files": [
+        "index.html"
+      ]
+    },
+    "ui.030": {
+      "area": "ui",
+      "ru": "Вид календаря",
+      "flags": [],
+      "places": [
+        "index_html.005"
+      ],
+      "files": [
+        "index.html"
+      ]
+    },
+    "ui.031": {
+      "area": "ui",
+      "ru": "Включена",
+      "flags": [],
+      "places": [
+        "index_html.117"
+      ],
+      "files": [
+        "index.html"
+      ]
+    },
+    "ui.032": {
+      "area": "ui",
+      "ru": "Воскресенье",
+      "flags": [
+        "день недели",
+        "повтор"
+      ],
+      "places": [
+        "index_html.121",
+        "app_js.291"
+      ],
+      "files": [
+        "index.html",
+        "app.js"
+      ]
+    },
+    "ui.033": {
+      "area": "ui",
+      "ru": "Восстановить",
+      "flags": [],
+      "places": [
+        "index_html.195"
+      ],
+      "files": [
+        "index.html"
+      ]
+    },
+    "ui.351": {
+      "area": "ui",
+      "ru": "Время",
+      "flags": [],
+      "places": [
+        "index_html.080"
+      ],
+      "files": [
+        "index.html"
+      ]
+    },
+    "ui.034": {
+      "area": "ui",
+      "ru": "Время включает напоминание в приложении, повтор — превращает дело в серию.",
+      "flags": [],
+      "places": [
+        "app_js.376"
+      ],
+      "files": [
+        "app.js"
+      ]
+    },
+    "ui.035": {
+      "area": "ui",
+      "ru": "Время включит напоминание и поле «Заранее».",
+      "flags": [],
+      "places": [
+        "app_js.381"
+      ],
+      "files": [
+        "app.js"
+      ]
+    },
+    "ui.036": {
+      "area": "ui",
+      "ru": "Время напоминания",
+      "flags": [],
+      "places": [
+        "app_js.354"
+      ],
+      "files": [
+        "app.js"
+      ]
+    },
+    "ui.037": {
+      "area": "ui",
+      "ru": "Время напоминания для серии",
+      "flags": [],
+      "places": [
+        "app_js.357"
+      ],
+      "files": [
+        "app.js"
+      ]
+    },
+    "ui.352": {
+      "area": "ui",
+      "ru": "Время сводки",
+      "flags": [],
+      "places": [
+        "index_html.137"
+      ],
+      "files": [
+        "index.html"
+      ]
+    },
+    "ui.038": {
+      "area": "ui",
+      "ru": "Вс",
+      "flags": [],
+      "places": [
+        "index_html.078"
+      ],
+      "files": [
+        "index.html"
+      ]
+    },
+    "ui.039": {
+      "area": "ui",
+      "ru": "Все",
+      "flags": [],
+      "places": [
+        "index_html.090"
+      ],
+      "files": [
+        "index.html"
+      ]
+    },
+    "ui.040": {
+      "area": "ui",
+      "ru": "Все дела",
+      "flags": [],
+      "places": [
+        "index_html.094"
+      ],
+      "files": [
+        "index.html"
+      ]
+    },
+    "ui.041": {
+      "area": "ui",
+      "ru": "Все дела готовы — красота!",
+      "flags": [],
+      "places": [
+        "app_js.337"
+      ],
+      "files": [
+        "app.js"
+      ]
+    },
+    "ui.042": {
+      "area": "ui",
+      "ru": "Все задачи выполнены!",
+      "flags": [],
+      "places": [
+        "app_js.348"
+      ],
+      "files": [
+        "app.js"
+      ]
+    },
+    "ui.043": {
+      "area": "ui",
+      "ru": "Все задачи удалены",
+      "flags": [],
+      "places": [
+        "app_js.456"
+      ],
+      "files": [
+        "app.js"
+      ]
+    },
+    "ui.044": {
+      "area": "ui",
+      "ru": "Всегда включена",
+      "flags": [],
+      "places": [
+        "index_html.134"
+      ],
+      "files": [
+        "index.html"
+      ]
+    },
+    "ui.045": {
+      "area": "ui",
+      "ru": "Всегда включены",
+      "flags": [],
+      "places": [
+        "index_html.113"
+      ],
+      "files": [
+        "index.html"
+      ]
+    },
+    "ui.046": {
+      "area": "ui",
+      "ru": "Всегда день",
+      "flags": [],
+      "places": [
+        "index_html.124"
+      ],
+      "files": [
+        "index.html"
+      ]
+    },
+    "ui.047": {
+      "area": "ui",
+      "ru": "Всегда закат",
+      "flags": [],
+      "places": [
+        "index_html.126"
+      ],
+      "files": [
+        "index.html"
+      ]
+    },
+    "ui.048": {
+      "area": "ui",
+      "ru": "Всегда ночь",
+      "flags": [],
+      "places": [
+        "index_html.127"
+      ],
+      "files": [
+        "index.html"
+      ]
+    },
+    "ui.049": {
+      "area": "ui",
+      "ru": "Всегда рассвет",
+      "flags": [],
+      "places": [
+        "index_html.125"
+      ],
+      "files": [
+        "index.html"
+      ]
+    },
+    "ui.050": {
+      "area": "ui",
+      "ru": "Всю серию",
+      "flags": [],
+      "places": [
+        "app_js.369"
+      ],
+      "files": [
+        "app.js"
+      ]
+    },
+    "ui.051": {
+      "area": "ui",
+      "ru": "Всё сохраняется автоматически в этом браузере",
+      "flags": [
+        "повтор"
+      ],
+      "places": [
+        "index_html.053",
+        "app_js.510"
+      ],
+      "files": [
+        "index.html",
+        "app.js"
+      ]
+    },
+    "ui.052": {
+      "area": "ui",
+      "ru": "Всё сохраняется на устройстве",
+      "flags": [],
+      "places": [
+        "app_js.509"
+      ],
+      "files": [
+        "app.js"
+      ]
+    },
+    "ui.053": {
+      "area": "ui",
+      "ru": "Вт",
+      "flags": [],
+      "places": [
+        "index_html.073"
+      ],
+      "files": [
+        "index.html"
+      ]
+    },
+    "ui.054": {
+      "area": "ui",
+      "ru": "Вторник",
+      "flags": [
+        "день недели"
+      ],
+      "places": [
+        "app_js.286"
+      ],
+      "files": [
+        "app.js"
+      ]
+    },
+    "ui.055": {
+      "area": "ui",
+      "ru": "Выберите время — включится напоминание и появится поле «Заранее» (за 10 минут, за час, за день).",
+      "flags": [
+        "число",
+        "повтор"
+      ],
+      "places": [
+        "app_js.380",
+        "app_js.382"
+      ],
+      "files": [
+        "app.js"
+      ]
+    },
+    "ui.353": {
+      "area": "ui",
+      "ru": "Выбранные дни недели",
+      "flags": [],
+      "places": [
+        "index_html.070"
+      ],
+      "files": [
+        "index.html"
+      ]
+    },
+    "ui.056": {
+      "area": "ui",
+      "ru": "Выключена",
+      "flags": [
+        "повтор"
+      ],
+      "places": [
+        "index_html.118",
+        "index_html.135"
+      ],
+      "files": [
+        "index.html"
+      ]
+    },
+    "ui.057": {
+      "area": "ui",
+      "ru": "Выключены",
+      "flags": [],
+      "places": [
+        "index_html.114"
+      ],
+      "files": [
+        "index.html"
+      ]
+    },
+    "ui.058": {
+      "area": "ui",
+      "ru": "Выполненное дело убрано",
+      "flags": [],
+      "places": [
+        "app_js.398"
+      ],
+      "files": [
+        "app.js"
+      ]
+    },
+    "ui.354": {
+      "area": "ui",
+      "ru": "Выполнено 0 / 0",
+      "flags": [
+        "число"
+      ],
+      "places": [
+        "index_html.050"
+      ],
+      "files": [
+        "index.html"
+      ]
+    },
+    "ui.355": {
+      "area": "ui",
+      "ru": "Выполнено {0} из {1} задач",
+      "flags": [
+        "число"
+      ],
+      "places": [
+        "app_js.335"
+      ],
+      "files": [
+        "app.js"
+      ]
+    },
+    "ui.059": {
+      "area": "ui",
+      "ru": "Год",
+      "flags": [],
+      "places": [
+        "index_html.040"
+      ],
+      "files": [
+        "index.html"
+      ]
+    },
+    "ui.060": {
+      "area": "ui",
+      "ru": "Годовой вид · 12 месяцев",
+      "flags": [
+        "число"
+      ],
+      "places": [
+        "app_js.330"
+      ],
+      "files": [
+        "app.js"
+      ]
+    },
+    "ui.061": {
+      "area": "ui",
+      "ru": "Готово к подключению",
+      "flags": [],
+      "places": [
+        "app_js.473"
+      ],
+      "files": [
+        "app.js"
+      ]
+    },
+    "ui.062": {
+      "area": "ui",
+      "ru": "Готово! Ещё одно дело в кармане",
+      "flags": [],
+      "places": [
+        "app_js.390"
+      ],
+      "files": [
+        "app.js"
+      ]
+    },
+    "ui.063": {
+      "area": "ui",
+      "ru": "Данные восстановлены",
+      "flags": [],
+      "places": [
+        "app_js.498"
+      ],
+      "files": [
+        "app.js"
+      ]
+    },
+    "ui.064": {
+      "area": "ui",
+      "ru": "Данные и приложение",
+      "flags": [],
+      "places": [
+        "index_html.099"
+      ],
+      "files": [
+        "index.html"
+      ]
+    },
+    "ui.356": {
+      "area": "ui",
+      "ru": "Данные не прочитались Есть копия предыдущего сохранения.",
+      "flags": [],
+      "places": [
+        "index_html.194"
+      ],
+      "files": [
+        "index.html"
+      ]
+    },
+    "ui.065": {
+      "area": "ui",
+      "ru": "Данные не прочитались, повреждённая копия сохранена",
+      "flags": [],
+      "places": [
+        "app_js.504"
+      ],
+      "files": [
+        "app.js"
+      ]
+    },
+    "ui.357": {
+      "area": "ui",
+      "ru": "Данные не прочитались. Копия от {0}: {1}.",
+      "flags": [
+        "число"
+      ],
+      "places": [
+        "app_js.506"
+      ],
+      "files": [
+        "app.js"
+      ]
+    },
+    "ui.066": {
+      "area": "ui",
+      "ru": "Данные не прочитались. Повреждённую строку можно скачать и спасти вручную.",
+      "flags": [],
+      "places": [
+        "app_js.507"
+      ],
+      "files": [
+        "app.js"
+      ]
+    },
+    "ui.067": {
+      "area": "ui",
+      "ru": "Данные стёрты безвозвратно",
+      "flags": [],
+      "places": [
+        "app_js.465"
+      ],
+      "files": [
+        "app.js"
+      ]
+    },
+    "ui.068": {
+      "area": "ui",
+      "ru": "Данные, праздники и Google Календарь — в настройках",
+      "flags": [],
+      "places": [
+        "index_html.054"
+      ],
+      "files": [
+        "index.html"
+      ]
+    },
+    "ui.069": {
+      "area": "ui",
+      "ru": "Дата задачи",
+      "flags": [],
+      "places": [
+        "app_js.353"
+      ],
+      "files": [
+        "app.js"
+      ]
+    },
+    "ui.070": {
+      "area": "ui",
+      "ru": "Дата окончания не может быть раньше начала серии.",
+      "flags": [],
+      "places": [
+        "app_js.386"
+      ],
+      "files": [
+        "app.js"
+      ]
+    },
+    "ui.071": {
+      "area": "ui",
+      "ru": "Декабрь",
+      "flags": [],
+      "places": [
+        "app_js.234"
+      ],
+      "files": [
+        "app.js"
+      ]
+    },
+    "ui.358": {
+      "area": "ui",
+      "ru": "Декор: солнце, облака, острова",
+      "flags": [],
+      "places": [
+        "index_html.131"
+      ],
+      "files": [
+        "index.html"
+      ]
+    },
+    "ui.359": {
+      "area": "ui",
+      "ru": "Дело перенесено на {0}",
+      "flags": [
+        "число",
+        "повтор"
+      ],
+      "places": [
+        "app_js.373",
+        "app_js.410"
+      ],
+      "files": [
+        "app.js"
+      ]
+    },
+    "ui.072": {
+      "area": "ui",
+      "ru": "День Победы",
+      "flags": [
+        "повтор"
+      ],
+      "places": [
+        "app_js.303",
+        "widget_js.589"
+      ],
+      "files": [
+        "app.js",
+        "widget.js"
+      ]
+    },
+    "ui.073": {
+      "area": "ui",
+      "ru": "День России",
+      "flags": [
+        "повтор"
+      ],
+      "places": [
+        "app_js.304",
+        "widget_js.590"
+      ],
+      "files": [
+        "app.js",
+        "widget.js"
+      ]
+    },
+    "ui.074": {
+      "area": "ui",
+      "ru": "День защитника Отечества",
+      "flags": [
+        "повтор"
+      ],
+      "places": [
+        "app_js.300",
+        "widget_js.586"
+      ],
+      "files": [
+        "app.js",
+        "widget.js"
+      ]
+    },
+    "ui.075": {
+      "area": "ui",
+      "ru": "День народного единства",
+      "flags": [
+        "повтор"
+      ],
+      "places": [
+        "app_js.305",
+        "widget_js.591"
+      ],
+      "files": [
+        "app.js",
+        "widget.js"
+      ]
+    },
+    "ui.076": {
+      "area": "ui",
+      "ru": "День серии возвращён",
+      "flags": [],
+      "places": [
+        "app_js.404"
+      ],
+      "files": [
+        "app.js"
+      ]
+    },
+    "ui.077": {
+      "area": "ui",
+      "ru": "Диагностика",
+      "flags": [],
+      "places": [
+        "index_html.178"
+      ],
+      "files": [
+        "index.html"
+      ]
+    },
+    "ui.078": {
+      "area": "ui",
+      "ru": "Дни недели",
+      "flags": [],
+      "places": [
+        "index_html.024"
+      ],
+      "files": [
+        "index.html"
+      ]
+    },
+    "ui.360": {
+      "area": "ui",
+      "ru": "До",
+      "flags": [],
+      "places": [
+        "index_html.079"
+      ],
+      "files": [
+        "index.html"
+      ]
+    },
+    "ui.079": {
+      "area": "ui",
+      "ru": "Добавить быстрое дело на выбранный день",
+      "flags": [],
+      "places": [
+        "index_html.018"
+      ],
+      "files": [
+        "index.html"
+      ]
+    },
+    "ui.080": {
+      "area": "ui",
+      "ru": "Добавить в Google Календарь",
+      "flags": [],
+      "places": [
+        "app_js.362"
+      ],
+      "files": [
+        "app.js"
+      ]
+    },
+    "ui.361": {
+      "area": "ui",
+      "ru": "Добавить в Google Календарь: {0}",
+      "flags": [
+        "число"
+      ],
+      "places": [
+        "app_js.363"
+      ],
+      "files": [
+        "app.js"
+      ]
+    },
+    "ui.081": {
+      "area": "ui",
+      "ru": "Добавить задачу",
+      "flags": [],
+      "places": [
+        "index_html.023"
+      ],
+      "files": [
+        "index.html"
+      ]
+    },
+    "ui.082": {
+      "area": "ui",
+      "ru": "Добавлено из CachePixel",
+      "flags": [],
+      "places": [
+        "app_js.450"
+      ],
+      "files": [
+        "app.js"
+      ]
+    },
+    "ui.362": {
+      "area": "ui",
+      "ru": "Добавь первое дело — и день сразу станет чуточку интереснее.",
+      "flags": [],
+      "places": [
+        "index_html.203"
+      ],
+      "files": [
+        "index.html"
+      ]
+    },
+    "ui.363": {
+      "area": "ui",
+      "ru": "Доступна версия {0}",
+      "flags": [
+        "число"
+      ],
+      "places": [
+        "app_js.493"
+      ],
+      "files": [
+        "app.js"
+      ]
+    },
+    "ui.083": {
+      "area": "ui",
+      "ru": "Доступна новая версия",
+      "flags": [],
+      "places": [
+        "app_js.489"
+      ],
+      "files": [
+        "app.js"
+      ]
+    },
+    "ui.364": {
+      "area": "ui",
+      "ru": "Доступна новая версия Обновите приложение, чтобы получить свежие правки.",
+      "flags": [],
+      "places": [
+        "index_html.198"
+      ],
+      "files": [
+        "index.html"
+      ]
+    },
+    "ui.084": {
+      "area": "ui",
+      "ru": "Если браузер поддерживает установку, кнопка появится автоматически.",
+      "flags": [
+        "повтор"
+      ],
+      "places": [
+        "index_html.153",
+        "app_js.426"
+      ],
+      "files": [
+        "index.html",
+        "app.js"
+      ]
+    },
+    "ui.085": {
+      "area": "ui",
+      "ru": "Если интерфейс подлагивает, измерьте открытие окон. Приложение само снимет длительности кадров и покажет отчёт.",
+      "flags": [],
+      "places": [
+        "index_html.179"
+      ],
+      "files": [
+        "index.html"
+      ]
+    },
+    "ui.086": {
+      "area": "ui",
+      "ru": "Если настроена синхронизация, будет очищена и серверная копия. Отменить это нельзя.",
+      "flags": [],
+      "places": [
+        "app_js.458"
+      ],
+      "files": [
+        "app.js"
+      ]
+    },
+    "ui.365": {
+      "area": "ui",
+      "ru": "За 10 минут",
+      "flags": [
+        "число"
+      ],
+      "places": [
+        "index_html.083"
+      ],
+      "files": [
+        "index.html"
+      ]
+    },
+    "ui.087": {
+      "area": "ui",
+      "ru": "Задача выполнена!",
+      "flags": [],
+      "places": [
+        "app_js.347"
+      ],
+      "files": [
+        "app.js"
+      ]
+    },
+    "ui.088": {
+      "area": "ui",
+      "ru": "Задача добавлена в сундук",
+      "flags": [],
+      "places": [
+        "app_js.389"
+      ],
+      "files": [
+        "app.js"
+      ]
+    },
+    "ui.366": {
+      "area": "ui",
+      "ru": "Задача перенесена на {0}",
+      "flags": [
+        "число"
+      ],
+      "places": [
+        "app_js.396"
+      ],
+      "files": [
+        "app.js"
+      ]
+    },
+    "ui.089": {
+      "area": "ui",
+      "ru": "Задача снова в планах",
+      "flags": [],
+      "places": [
+        "app_js.391"
+      ],
+      "files": [
+        "app.js"
+      ]
+    },
+    "ui.090": {
+      "area": "ui",
+      "ru": "Задача удалена",
+      "flags": [],
+      "places": [
+        "app_js.399"
+      ],
+      "files": [
+        "app.js"
+      ]
+    },
+    "ui.367": {
+      "area": "ui",
+      "ru": "Задачи на {0}",
+      "flags": [
+        "число"
+      ],
+      "places": [
+        "app_js.351"
+      ],
+      "files": [
+        "app.js"
+      ]
+    },
+    "ui.091": {
+      "area": "ui",
+      "ru": "Задачи на день",
+      "flags": [],
+      "places": [
+        "index_html.020"
+      ],
+      "files": [
+        "index.html"
+      ]
+    },
+    "ui.092": {
+      "area": "ui",
+      "ru": "Закрыть настройки",
+      "flags": [],
+      "places": [
+        "index_html.030"
+      ],
+      "files": [
+        "index.html"
+      ]
+    },
+    "ui.093": {
+      "area": "ui",
+      "ru": "Закрыть окно дня",
+      "flags": [],
+      "places": [
+        "index_html.019"
+      ],
+      "files": [
+        "index.html"
+      ]
+    },
+    "ui.094": {
+      "area": "ui",
+      "ru": "Закрыть поиск",
+      "flags": [],
+      "places": [
+        "index_html.026"
+      ],
+      "files": [
+        "index.html"
+      ]
+    },
+    "ui.368": {
+      "area": "ui",
+      "ru": "Занято в синхронизации: ≈ 0 КБ",
+      "flags": [
+        "число"
+      ],
+      "places": [
+        "index_html.170"
+      ],
+      "files": [
+        "index.html"
+      ]
+    },
+    "ui.369": {
+      "area": "ui",
+      "ru": "Заранее",
+      "flags": [],
+      "places": [
+        "index_html.081"
+      ],
+      "files": [
+        "index.html"
+      ]
+    },
+    "ui.095": {
+      "area": "ui",
+      "ru": "Изменится вся серия",
+      "flags": [],
+      "places": [
+        "app_js.356"
+      ],
+      "files": [
+        "app.js"
+      ]
+    },
+    "ui.370": {
+      "area": "ui",
+      "ru": "Изменится вся серия · подряд {0}",
+      "flags": [
+        "число"
+      ],
+      "places": [
+        "app_js.355"
+      ],
+      "files": [
+        "app.js"
+      ]
+    },
+    "ui.096": {
+      "area": "ui",
+      "ru": "Измеряю…",
+      "flags": [],
+      "places": [
+        "app_js.436"
+      ],
+      "files": [
+        "app.js"
+      ]
+    },
+    "ui.097": {
+      "area": "ui",
+      "ru": "Импорт заменит текущие задачи и серии. Продолжить?",
+      "flags": [],
+      "places": [
+        "app_js.452"
+      ],
+      "files": [
+        "app.js"
+      ]
+    },
+    "ui.098": {
+      "area": "ui",
+      "ru": "Инструменты календаря",
+      "flags": [],
+      "places": [
+        "index_html.010"
+      ],
+      "files": [
+        "index.html"
+      ]
+    },
+    "ui.371": {
+      "area": "ui",
+      "ru": "История серии «{0}»: отмечено {1} из {2}",
+      "flags": [
+        "число"
+      ],
+      "places": [
+        "app_js.424"
+      ],
+      "files": [
+        "app.js"
+      ]
+    },
+    "ui.099": {
+      "area": "ui",
+      "ru": "Июль",
+      "flags": [],
+      "places": [
+        "app_js.229"
+      ],
+      "files": [
+        "app.js"
+      ]
+    },
+    "ui.100": {
+      "area": "ui",
+      "ru": "Июнь",
+      "flags": [],
+      "places": [
+        "app_js.228"
+      ],
+      "files": [
+        "app.js"
+      ]
+    },
+    "ui.372": {
+      "area": "ui",
+      "ru": "Каждую неделю",
+      "flags": [],
+      "places": [
+        "index_html.066"
+      ],
+      "files": [
+        "index.html"
+      ]
+    },
+    "ui.373": {
+      "area": "ui",
+      "ru": "Каждые N дней",
+      "flags": [],
+      "places": [
+        "index_html.069"
+      ],
+      "files": [
+        "index.html"
+      ]
+    },
+    "ui.374": {
+      "area": "ui",
+      "ru": "Каждые дней",
+      "flags": [],
+      "places": [
+        "index_html.071"
+      ],
+      "files": [
+        "index.html"
+      ]
+    },
+    "ui.375": {
+      "area": "ui",
+      "ru": "Каждый год",
+      "flags": [],
+      "places": [
+        "index_html.068"
+      ],
+      "files": [
+        "index.html"
+      ]
+    },
+    "ui.376": {
+      "area": "ui",
+      "ru": "Каждый день",
+      "flags": [],
+      "places": [
+        "index_html.064"
+      ],
+      "files": [
+        "index.html"
+      ]
+    },
+    "ui.377": {
+      "area": "ui",
+      "ru": "Каждый месяц",
+      "flags": [],
+      "places": [
+        "index_html.067"
+      ],
+      "files": [
+        "index.html"
+      ]
+    },
+    "ui.101": {
+      "area": "ui",
+      "ru": "Как в системе",
+      "flags": [
+        "повтор"
+      ],
+      "places": [
+        "index_html.112",
+        "index_html.129"
+      ],
+      "files": [
+        "index.html"
+      ]
+    },
+    "ui.102": {
+      "area": "ui",
+      "ru": "Как подключить",
+      "flags": [],
+      "places": [
+        "index_html.171"
+      ],
+      "files": [
+        "index.html"
+      ]
+    },
+    "ui.103": {
+      "area": "ui",
+      "ru": "Календарь",
+      "flags": [],
+      "places": [
+        "index_html.100"
+      ],
+      "files": [
+        "index.html"
+      ]
+    },
+    "ui.104": {
+      "area": "ui",
+      "ru": "Календарь бесплатный: без рекламы, подписок и платных функций. Если что-то сломалось или появилась идея — напишите, приложение развивается по таким письмам.",
+      "flags": [],
+      "places": [
+        "index_html.184"
+      ],
+      "files": [
+        "index.html"
+      ]
+    },
+    "ui.378": {
+      "area": "ui",
+      "ru": "Календарь сохранён: {0}",
+      "flags": [
+        "число"
+      ],
+      "places": [
+        "app_js.447"
+      ],
+      "files": [
+        "app.js"
+      ]
+    },
+    "ui.105": {
+      "area": "ui",
+      "ru": "Квартал",
+      "flags": [],
+      "places": [
+        "index_html.039"
+      ],
+      "files": [
+        "index.html"
+      ]
+    },
+    "ui.379": {
+      "area": "ui",
+      "ru": "Квартальный вид · {0} — {1}",
+      "flags": [
+        "число"
+      ],
+      "places": [
+        "app_js.328"
+      ],
+      "files": [
+        "app.js"
+      ]
+    },
+    "ui.380": {
+      "area": "ui",
+      "ru": "Код подключения",
+      "flags": [],
+      "places": [
+        "index_html.166"
+      ],
+      "files": [
+        "index.html"
+      ]
+    },
+    "ui.106": {
+      "area": "ui",
+      "ru": "Компактная",
+      "flags": [],
+      "places": [
+        "index_html.110"
+      ],
+      "files": [
+        "index.html"
+      ]
+    },
+    "ui.107": {
+      "area": "ui",
+      "ru": "Копии остались в хранилище",
+      "flags": [],
+      "places": [
+        "app_js.508"
+      ],
+      "files": [
+        "app.js"
+      ]
+    },
+    "ui.108": {
+      "area": "ui",
+      "ru": "Копии удалены",
+      "flags": [],
+      "places": [
+        "app_js.503"
+      ],
+      "files": [
+        "app.js"
+      ]
+    },
+    "ui.381": {
+      "area": "ui",
+      "ru": "Копия сохранена: {0}",
+      "flags": [
+        "число"
+      ],
+      "places": [
+        "app_js.444"
+      ],
+      "files": [
+        "app.js"
+      ]
+    },
+    "ui.109": {
+      "area": "ui",
+      "ru": "Копия тоже не читается",
+      "flags": [],
+      "places": [
+        "app_js.497"
+      ],
+      "files": [
+        "app.js"
+      ]
+    },
+    "ui.382": {
+      "area": "ui",
+      "ru": "Локальные данные стёрты. Серверная копия осталась: {0}.",
+      "flags": [
+        "число"
+      ],
+      "places": [
+        "app_js.463"
+      ],
+      "files": [
+        "app.js"
+      ]
+    },
+    "ui.110": {
+      "area": "ui",
+      "ru": "Май",
+      "flags": [],
+      "places": [
+        "app_js.227"
+      ],
+      "files": [
+        "app.js"
+      ]
+    },
+    "ui.111": {
+      "area": "ui",
+      "ru": "Март",
+      "flags": [],
+      "places": [
+        "app_js.225"
+      ],
+      "files": [
+        "app.js"
+      ]
+    },
+    "ui.112": {
+      "area": "ui",
+      "ru": "Международный женский день",
+      "flags": [
+        "повтор"
+      ],
+      "places": [
+        "app_js.301",
+        "widget_js.587"
+      ],
+      "files": [
+        "app.js",
+        "widget.js"
+      ]
+    },
+    "ui.113": {
+      "area": "ui",
+      "ru": "Месяц",
+      "flags": [],
+      "places": [
+        "index_html.038"
+      ],
+      "files": [
+        "index.html"
+      ]
+    },
+    "ui.114": {
+      "area": "ui",
+      "ru": "Месячный вид",
+      "flags": [],
+      "places": [
+        "index_html.048"
+      ],
+      "files": [
+        "index.html"
+      ]
+    },
+    "ui.383": {
+      "area": "ui",
+      "ru": "Месячный вид · {0}-я неделя года",
+      "flags": [
+        "число"
+      ],
+      "places": [
+        "app_js.327"
+      ],
+      "files": [
+        "app.js"
+      ]
+    },
+    "ui.115": {
+      "area": "ui",
+      "ru": "Милый пиксельный календарь с задачами по дням, повторами, поиском и экспортом в Google Календарь.",
+      "flags": [],
+      "places": [
+        "index_html.001"
+      ],
+      "files": [
+        "index.html"
+      ]
+    },
+    "ui.116": {
+      "area": "ui",
+      "ru": "Мини-виджет на сегодня",
+      "flags": [],
+      "places": [
+        "index_html.014"
+      ],
+      "files": [
+        "index.html"
+      ]
+    },
+    "ui.117": {
+      "area": "ui",
+      "ru": "Мобильный",
+      "flags": [],
+      "places": [
+        "index_html.106"
+      ],
+      "files": [
+        "index.html"
+      ]
+    },
+    "ui.118": {
+      "area": "ui",
+      "ru": "Мобильный профиль отключает размытие подложки и тяжёлые тени, поэтому меню открываются плавнее. «Авто» выбирает его сам на Android.",
+      "flags": [],
+      "places": [
+        "index_html.139"
+      ],
+      "files": [
+        "index.html"
+      ]
+    },
+    "ui.002": {
+      "area": "ui",
+      "ru": "На компьютере откройте терминал в папке проекта (там, где {0}) и выполните {1}. Он сам соберёт {2} и поднимет сервер на порту 8787; окно терминала держите открытым. Другие серверы вроде {3} не подходят — у них нет {4}.",
+      "flags": [
+        "число"
+      ],
+      "places": [
+        "index_html.172"
+      ],
+      "files": [
+        "index.html"
+      ]
+    },
+    "ui.384": {
+      "area": "ui",
+      "ru": "На компьютере приложение открывайте по {0}: только по этому адресу работает установка приложения и service worker. Адрес из строки «В сети» — для телефона.",
+      "flags": [
+        "число"
+      ],
+      "places": [
+        "index_html.175"
+      ],
+      "files": [
+        "index.html"
+      ]
+    },
+    "ui.385": {
+      "area": "ui",
+      "ru": "На телефоне введите адрес из строки «В сети» ({0}) и код, нажмите «Подключить».",
+      "flags": [
+        "число"
+      ],
+      "places": [
+        "index_html.176"
+      ],
+      "files": [
+        "index.html"
+      ]
+    },
+    "ui.119": {
+      "area": "ui",
+      "ru": "Навигация по календарю",
+      "flags": [],
+      "places": [
+        "index_html.006"
+      ],
+      "files": [
+        "index.html"
+      ]
+    },
+    "ui.386": {
+      "area": "ui",
+      "ru": "Нажми на день, чтобы открыть сундук с задачами. Дела можно перетаскивать между днями.",
+      "flags": [],
+      "places": [
+        "index_html.052"
+      ],
+      "files": [
+        "index.html"
+      ]
+    },
+    "ui.120": {
+      "area": "ui",
+      "ru": "Нажмите «назад» ещё раз, чтобы выйти",
+      "flags": [],
+      "places": [
+        "app_js.511"
+      ],
+      "files": [
+        "app.js"
+      ]
+    },
+    "ui.121": {
+      "area": "ui",
+      "ru": "Название задачи не может быть пустым",
+      "flags": [],
+      "places": [
+        "app_js.392"
+      ],
+      "files": [
+        "app.js"
+      ]
+    },
+    "ui.122": {
+      "area": "ui",
+      "ru": "Название обновлено",
+      "flags": [],
+      "places": [
+        "app_js.397"
+      ],
+      "files": [
+        "app.js"
+      ]
+    },
+    "ui.005": {
+      "area": "ui",
+      "ru": "Найдено: {0}{1}",
+      "flags": [
+        "число"
+      ],
+      "places": [
+        "app_js.411"
+      ],
+      "files": [
+        "app.js"
+      ]
+    },
+    "ui.123": {
+      "area": "ui",
+      "ru": "Найти дело",
+      "flags": [],
+      "places": [
+        "index_html.088"
+      ],
+      "files": [
+        "index.html"
+      ]
+    },
+    "ui.124": {
+      "area": "ui",
+      "ru": "Напиши, через сколько дней повторять: от 2 до 99.",
+      "flags": [
+        "число"
+      ],
+      "places": [
+        "app_js.384"
+      ],
+      "files": [
+        "app.js"
+      ]
+    },
+    "ui.125": {
+      "area": "ui",
+      "ru": "Напиши, что нужно сделать",
+      "flags": [
+        "повтор"
+      ],
+      "places": [
+        "app_js.408",
+        "widget_js.606"
+      ],
+      "files": [
+        "app.js",
+        "widget.js"
+      ]
+    },
+    "ui.126": {
+      "area": "ui",
+      "ru": "Напиши, что нужно сделать.",
+      "flags": [],
+      "places": [
+        "app_js.383"
+      ],
+      "files": [
+        "app.js"
+      ]
+    },
+    "ui.127": {
+      "area": "ui",
+      "ru": "Напоминания",
+      "flags": [],
+      "places": [
+        "index_html.156"
+      ],
+      "files": [
+        "index.html"
+      ]
+    },
+    "ui.128": {
+      "area": "ui",
+      "ru": "Напомню через час",
+      "flags": [],
+      "places": [
+        "app_js.480"
+      ],
+      "files": [
+        "app.js"
+      ]
+    },
+    "ui.129": {
+      "area": "ui",
+      "ru": "Например: подарок, зарядка, встреча...",
+      "flags": [],
+      "places": [
+        "index_html.027"
+      ],
+      "files": [
+        "index.html"
+      ]
+    },
+    "ui.130": {
+      "area": "ui",
+      "ru": "Настройки",
+      "flags": [
+        "повтор"
+      ],
+      "places": [
+        "index_html.098",
+        "app_js.439"
+      ],
+      "files": [
+        "index.html",
+        "app.js"
+      ]
+    },
+    "ui.131": {
+      "area": "ui",
+      "ru": "Настройки и данные",
+      "flags": [],
+      "places": [
+        "index_html.016"
+      ],
+      "files": [
+        "index.html"
+      ]
+    },
+    "ui.388": {
+      "area": "ui",
+      "ru": "Не повторять",
+      "flags": [],
+      "places": [
+        "index_html.063"
+      ],
+      "files": [
+        "index.html"
+      ]
+    },
+    "ui.132": {
+      "area": "ui",
+      "ru": "Не подключено",
+      "flags": [
+        "повтор"
+      ],
+      "places": [
+        "index_html.169",
+        "app_js.468"
+      ],
+      "files": [
+        "index.html",
+        "app.js"
+      ]
+    },
+    "ui.133": {
+      "area": "ui",
+      "ru": "Не удалось прочитать JSON-файл",
+      "flags": [],
+      "places": [
+        "app_js.454"
+      ],
+      "files": [
+        "app.js"
+      ]
+    },
+    "ui.134": {
+      "area": "ui",
+      "ru": "Не удалось скопировать — сделайте скриншот",
+      "flags": [],
+      "places": [
+        "app_js.442"
+      ],
+      "files": [
+        "app.js"
+      ]
+    },
+    "ui.135": {
+      "area": "ui",
+      "ru": "Не удалось сохранить копию. Попробуйте ещё раз.",
+      "flags": [
+        "повтор"
+      ],
+      "places": [
+        "app_js.443",
+        "app_js.500"
+      ],
+      "files": [
+        "app.js"
+      ]
+    },
+    "ui.136": {
+      "area": "ui",
+      "ru": "Не удалось сохранить файл. Попробуйте ещё раз.",
+      "flags": [],
+      "places": [
+        "app_js.446"
+      ],
+      "files": [
+        "app.js"
+      ]
+    },
+    "ui.389": {
+      "area": "ui",
+      "ru": "Небо",
+      "flags": [],
+      "places": [
+        "index_html.122"
+      ],
+      "files": [
+        "index.html"
+      ]
+    },
+    "ui.390": {
+      "area": "ui",
+      "ru": "Недельный вид · {0}-я неделя",
+      "flags": [
+        "число"
+      ],
+      "places": [
+        "app_js.326"
+      ],
+      "files": [
+        "app.js"
+      ]
+    },
+    "ui.137": {
+      "area": "ui",
+      "ru": "Неделя",
+      "flags": [],
+      "places": [
+        "index_html.037"
+      ],
+      "files": [
+        "index.html"
+      ]
+    },
+    "ui.138": {
+      "area": "ui",
+      "ru": "Некорректная дата",
+      "flags": [],
+      "places": [
+        "app_js.395"
+      ],
+      "files": [
+        "app.js"
+      ]
+    },
+    "ui.139": {
+      "area": "ui",
+      "ru": "Ничего не найдено",
+      "flags": [],
+      "places": [
+        "app_js.412"
+      ],
+      "files": [
+        "app.js"
+      ]
+    },
+    "ui.391": {
+      "area": "ui",
+      "ru": "Новая задача",
+      "flags": [],
+      "places": [
+        "index_html.060"
+      ],
+      "files": [
+        "index.html"
+      ]
+    },
+    "ui.140": {
+      "area": "ui",
+      "ru": "Новогодние каникулы",
+      "flags": [
+        "повтор"
+      ],
+      "places": [
+        "app_js.293",
+        "app_js.294",
+        "app_js.295",
+        "app_js.296",
+        "app_js.297",
+        "app_js.299",
+        "widget_js.579",
+        "widget_js.580",
+        "widget_js.581",
+        "widget_js.582",
+        "widget_js.583",
+        "widget_js.585"
+      ],
+      "files": [
+        "app.js",
+        "widget.js"
+      ]
+    },
+    "ui.392": {
+      "area": "ui",
+      "ru": "Новогодняя тема",
+      "flags": [],
+      "places": [
+        "index_html.132"
+      ],
+      "files": [
+        "index.html"
+      ]
+    },
+    "ui.141": {
+      "area": "ui",
+      "ru": "Новое дело для этого дня...",
+      "flags": [],
+      "places": [
+        "index_html.022"
+      ],
+      "files": [
+        "index.html"
+      ]
+    },
+    "ui.142": {
+      "area": "ui",
+      "ru": "Новое название задачи",
+      "flags": [],
+      "places": [
+        "app_js.352"
+      ],
+      "files": [
+        "app.js"
+      ]
+    },
+    "ui.143": {
+      "area": "ui",
+      "ru": "Новый год",
+      "flags": [
+        "повтор"
+      ],
+      "places": [
+        "app_js.292",
+        "widget_js.578"
+      ],
+      "files": [
+        "app.js",
+        "widget.js"
+      ]
+    },
+    "ui.144": {
+      "area": "ui",
+      "ru": "Ноябрь",
+      "flags": [],
+      "places": [
+        "app_js.233"
+      ],
+      "files": [
+        "app.js"
+      ]
+    },
+    "ui.145": {
+      "area": "ui",
+      "ru": "Ноябрь 2026",
+      "flags": [
+        "число"
+      ],
+      "places": [
+        "index_html.049"
+      ],
+      "files": [
+        "index.html"
+      ]
+    },
+    "ui.393": {
+      "area": "ui",
+      "ru": "Обмен с компьютером по домашней сети. На ПК запустите {0} — сервер покажет адрес и код подключения.",
+      "flags": [
+        "число"
+      ],
+      "places": [
+        "index_html.164"
+      ],
+      "files": [
+        "index.html"
+      ]
+    },
+    "ui.146": {
+      "area": "ui",
+      "ru": "Обновить",
+      "flags": [
+        "повтор"
+      ],
+      "places": [
+        "index_html.199",
+        "app_js.491"
+      ],
+      "files": [
+        "index.html",
+        "app.js"
+      ]
+    },
+    "ui.147": {
+      "area": "ui",
+      "ru": "Обновляем…",
+      "flags": [],
+      "places": [
+        "app_js.492"
+      ],
+      "files": [
+        "app.js"
+      ]
+    },
+    "ui.148": {
+      "area": "ui",
+      "ru": "Обычная",
+      "flags": [],
+      "places": [
+        "index_html.109"
+      ],
+      "files": [
+        "index.html"
+      ]
+    },
+    "ui.149": {
+      "area": "ui",
+      "ru": "Обычное дело",
+      "flags": [
+        "повтор"
+      ],
+      "places": [
+        "app_js.361",
+        "app_js.416"
+      ],
+      "files": [
+        "app.js"
+      ]
+    },
+    "ui.150": {
+      "area": "ui",
+      "ru": "Обычные",
+      "flags": [],
+      "places": [
+        "index_html.095"
+      ],
+      "files": [
+        "index.html"
+      ]
+    },
+    "ui.151": {
+      "area": "ui",
+      "ru": "Одно уведомление со списком дел на день в выбранное время. Работает в APK; по умолчанию выключено.",
+      "flags": [],
+      "places": [
+        "index_html.138"
+      ],
+      "files": [
+        "index.html"
+      ]
+    },
+    "ui.152": {
+      "area": "ui",
+      "ru": "Окно дня",
+      "flags": [],
+      "places": [
+        "app_js.437"
+      ],
+      "files": [
+        "app.js"
+      ]
+    },
+    "ui.153": {
+      "area": "ui",
+      "ru": "Октябрь",
+      "flags": [],
+      "places": [
+        "app_js.232"
+      ],
+      "files": [
+        "app.js"
+      ]
+    },
+    "ui.394": {
+      "area": "ui",
+      "ru": "Осталось {0} {1}",
+      "flags": [
+        "число"
+      ],
+      "places": [
+        "app_js.338"
+      ],
+      "files": [
+        "app.js"
+      ]
+    },
+    "ui.154": {
+      "area": "ui",
+      "ru": "Открываю Google Календарь",
+      "flags": [],
+      "places": [
+        "app_js.364"
+      ],
+      "files": [
+        "app.js"
+      ]
+    },
+    "ui.395": {
+      "area": "ui",
+      "ru": "Открыт {0} год",
+      "flags": [
+        "число"
+      ],
+      "places": [
+        "app_js.345"
+      ],
+      "files": [
+        "app.js"
+      ]
+    },
+    "ui.155": {
+      "area": "ui",
+      "ru": "Открыть мини-виджет на сегодня",
+      "flags": [],
+      "places": [
+        "index_html.013"
+      ],
+      "files": [
+        "index.html"
+      ]
+    },
+    "ui.156": {
+      "area": "ui",
+      "ru": "Открыть настройки, резервные копии и Google Календарь",
+      "flags": [],
+      "places": [
+        "index_html.015"
+      ],
+      "files": [
+        "index.html"
+      ]
+    },
+    "ui.157": {
+      "area": "ui",
+      "ru": "Открыть поиск и фильтры",
+      "flags": [],
+      "places": [
+        "index_html.011"
+      ],
+      "files": [
+        "index.html"
+      ]
+    },
+    "ui.158": {
+      "area": "ui",
+      "ru": "Отмена",
+      "flags": [],
+      "places": [
+        "app_js.370"
+      ],
+      "files": [
+        "app.js"
+      ]
+    },
+    "ui.159": {
+      "area": "ui",
+      "ru": "Отменить",
+      "flags": [
+        "повтор"
+      ],
+      "places": [
+        "index_html.201",
+        "app_js.400",
+        "app_js.403",
+        "app_js.406",
+        "app_js.466"
+      ],
+      "files": [
+        "index.html",
+        "app.js"
+      ]
+    },
+    "ui.160": {
+      "area": "ui",
+      "ru": "Отменить редактирование",
+      "flags": [],
+      "places": [
+        "app_js.359"
+      ],
+      "files": [
+        "app.js"
+      ]
+    },
+    "ui.161": {
+      "area": "ui",
+      "ru": "Отметь хотя бы один день недели — иначе серии не будет.",
+      "flags": [],
+      "places": [
+        "app_js.379"
+      ],
+      "files": [
+        "app.js"
+      ]
+    },
+    "ui.162": {
+      "area": "ui",
+      "ru": "Отметь хотя бы один день недели.",
+      "flags": [],
+      "places": [
+        "app_js.385"
+      ],
+      "files": [
+        "app.js"
+      ]
+    },
+    "ui.163": {
+      "area": "ui",
+      "ru": "Отмечено выполненным",
+      "flags": [],
+      "places": [
+        "app_js.479"
+      ],
+      "files": [
+        "app.js"
+      ]
+    },
+    "ui.164": {
+      "area": "ui",
+      "ru": "Отчёт скопирован",
+      "flags": [],
+      "places": [
+        "app_js.441"
+      ],
+      "files": [
+        "app.js"
+      ]
+    },
+    "ui.165": {
+      "area": "ui",
+      "ru": "Очистить данные",
+      "flags": [],
+      "places": [
+        "index_html.188"
+      ],
+      "files": [
+        "index.html"
+      ]
+    },
+    "ui.166": {
+      "area": "ui",
+      "ru": "Ошибка измерения",
+      "flags": [],
+      "places": [
+        "app_js.440"
+      ],
+      "files": [
+        "app.js"
+      ]
+    },
+    "ui.396": {
+      "area": "ui",
+      "ru": "Первый день недели",
+      "flags": [],
+      "places": [
+        "index_html.119"
+      ],
+      "files": [
+        "index.html"
+      ]
+    },
+    "ui.397": {
+      "area": "ui",
+      "ru": "Перейти к {0} году",
+      "flags": [
+        "число"
+      ],
+      "places": [
+        "app_js.332"
+      ],
+      "files": [
+        "app.js"
+      ]
+    },
+    "ui.398": {
+      "area": "ui",
+      "ru": "Перейти к календарю",
+      "flags": [],
+      "places": [
+        "index_html.035"
+      ],
+      "files": [
+        "index.html"
+      ]
+    },
+    "ui.167": {
+      "area": "ui",
+      "ru": "Перейти к текущему году",
+      "flags": [],
+      "places": [
+        "index_html.009"
+      ],
+      "files": [
+        "index.html"
+      ]
+    },
+    "ui.168": {
+      "area": "ui",
+      "ru": "Перенести на завтра",
+      "flags": [],
+      "places": [
+        "index_html.059"
+      ],
+      "files": [
+        "index.html"
+      ]
+    },
+    "ui.399": {
+      "area": "ui",
+      "ru": "Перенести незавершённое на {0}",
+      "flags": [
+        "число"
+      ],
+      "places": [
+        "app_js.372"
+      ],
+      "files": [
+        "app.js"
+      ]
+    },
+    "ui.169": {
+      "area": "ui",
+      "ru": "Перенести незавершённое на завтра",
+      "flags": [],
+      "places": [
+        "app_js.371"
+      ],
+      "files": [
+        "app.js"
+      ]
+    },
+    "ui.400": {
+      "area": "ui",
+      "ru": "План на день Пока пусто",
+      "flags": [],
+      "places": [
+        "index_html.058"
+      ],
+      "files": [
+        "index.html"
+      ]
+    },
+    "ui.401": {
+      "area": "ui",
+      "ru": "Плотность календаря",
+      "flags": [],
+      "places": [
+        "index_html.108"
+      ],
+      "files": [
+        "index.html"
+      ]
+    },
+    "ui.170": {
+      "area": "ui",
+      "ru": "Пн",
+      "flags": [],
+      "places": [
+        "index_html.072"
+      ],
+      "files": [
+        "index.html"
+      ]
+    },
+    "ui.402": {
+      "area": "ui",
+      "ru": "По будням",
+      "flags": [
+        "день недели"
+      ],
+      "places": [
+        "index_html.065"
+      ],
+      "files": [
+        "index.html"
+      ]
+    },
+    "ui.171": {
+      "area": "ui",
+      "ru": "По времени суток",
+      "flags": [],
+      "places": [
+        "index_html.123"
+      ],
+      "files": [
+        "index.html"
+      ]
+    },
+    "ui.172": {
+      "area": "ui",
+      "ru": "По одному делу в строке. В окне дня такие дела добавляются одним нажатием — с текущими повтором и временем.",
+      "flags": [],
+      "places": [
+        "index_html.161"
+      ],
+      "files": [
+        "index.html"
+      ]
+    },
+    "ui.403": {
+      "area": "ui",
+      "ru": "Повтор",
+      "flags": [],
+      "places": [
+        "index_html.062"
+      ],
+      "files": [
+        "index.html"
+      ]
+    },
+    "ui.173": {
+      "area": "ui",
+      "ru": "Повтор делает дело серией: оно видно во всех подходящих днях, а время включит напоминание в каждый такой день. Отметки и удаления хранятся отдельно для каждого дня.",
+      "flags": [],
+      "places": [
+        "app_js.375"
+      ],
+      "files": [
+        "app.js"
+      ]
+    },
+    "ui.404": {
+      "area": "ui",
+      "ru": "Повтор: {0} · Добавлено из CachePixel",
+      "flags": [
+        "число"
+      ],
+      "places": [
+        "app_js.449"
+      ],
+      "files": [
+        "app.js"
+      ]
+    },
+    "ui.174": {
+      "area": "ui",
+      "ru": "Повторяющаяся серия создана",
+      "flags": [],
+      "places": [
+        "app_js.388"
+      ],
+      "files": [
+        "app.js"
+      ]
+    },
+    "ui.175": {
+      "area": "ui",
+      "ru": "Повторяющаяся серия удалена",
+      "flags": [],
+      "places": [
+        "app_js.405"
+      ],
+      "files": [
+        "app.js"
+      ]
+    },
+    "ui.176": {
+      "area": "ui",
+      "ru": "Повторяющееся дело",
+      "flags": [],
+      "places": [
+        "app_js.415"
+      ],
+      "files": [
+        "app.js"
+      ]
+    },
+    "ui.177": {
+      "area": "ui",
+      "ru": "Повторяющиеся",
+      "flags": [],
+      "places": [
+        "index_html.096"
+      ],
+      "files": [
+        "index.html"
+      ]
+    },
+    "ui.178": {
+      "area": "ui",
+      "ru": "Повторяющиеся дела видны во всех подходящих днях.",
+      "flags": [],
+      "places": [
+        "index_html.086"
+      ],
+      "files": [
+        "index.html"
+      ]
+    },
+    "ui.179": {
+      "area": "ui",
+      "ru": "Повторяющихся дел пока нет.",
+      "flags": [],
+      "places": [
+        "app_js.419"
+      ],
+      "files": [
+        "app.js"
+      ]
+    },
+    "ui.180": {
+      "area": "ui",
+      "ru": "Подключено",
+      "flags": [],
+      "places": [
+        "app_js.476"
+      ],
+      "files": [
+        "app.js"
+      ]
+    },
+    "ui.181": {
+      "area": "ui",
+      "ru": "Подряд",
+      "flags": [],
+      "places": [
+        "app_js.420"
+      ],
+      "files": [
+        "app.js"
+      ]
+    },
+    "ui.182": {
+      "area": "ui",
+      "ru": "Поиск",
+      "flags": [],
+      "places": [
+        "app_js.438"
+      ],
+      "files": [
+        "app.js"
+      ]
+    },
+    "ui.405": {
+      "area": "ui",
+      "ru": "Поиск задач по названию",
+      "flags": [],
+      "places": [
+        "index_html.089"
+      ],
+      "files": [
+        "index.html"
+      ]
+    },
+    "ui.183": {
+      "area": "ui",
+      "ru": "Поиск и фильтры",
+      "flags": [],
+      "places": [
+        "index_html.012"
+      ],
+      "files": [
+        "index.html"
+      ]
+    },
+    "ui.184": {
+      "area": "ui",
+      "ru": "Поиск по всем дням",
+      "flags": [],
+      "places": [
+        "index_html.087"
+      ],
+      "files": [
+        "index.html"
+      ]
+    },
+    "ui.185": {
+      "area": "ui",
+      "ru": "Пока нет задач",
+      "flags": [
+        "повтор"
+      ],
+      "places": [
+        "index_html.051",
+        "app_js.336"
+      ],
+      "files": [
+        "index.html",
+        "app.js"
+      ]
+    },
+    "ui.186": {
+      "area": "ui",
+      "ru": "Пока пусто",
+      "flags": [],
+      "places": [
+        "app_js.346"
+      ],
+      "files": [
+        "app.js"
+      ]
+    },
+    "ui.406": {
+      "area": "ui",
+      "ru": "Показывать государственные праздники",
+      "flags": [],
+      "places": [
+        "index_html.101"
+      ],
+      "files": [
+        "index.html"
+      ]
+    },
+    "ui.187": {
+      "area": "ui",
+      "ru": "Полить цветы&#10;Позвонить маме&#10;Размяться",
+      "flags": [
+        "число"
+      ],
+      "places": [
+        "index_html.031"
+      ],
+      "files": [
+        "index.html"
+      ]
+    },
+    "ui.188": {
+      "area": "ui",
+      "ru": "Полный",
+      "flags": [],
+      "places": [
+        "index_html.107"
+      ],
+      "files": [
+        "index.html"
+      ]
+    },
+    "ui.189": {
+      "area": "ui",
+      "ru": "Помощь и поддержка",
+      "flags": [],
+      "places": [
+        "index_html.183"
+      ],
+      "files": [
+        "index.html"
+      ]
+    },
+    "ui.190": {
+      "area": "ui",
+      "ru": "Понедельник",
+      "flags": [
+        "день недели",
+        "повтор"
+      ],
+      "places": [
+        "index_html.056",
+        "index_html.120",
+        "widget_html.212",
+        "app_js.285"
+      ],
+      "files": [
+        "index.html",
+        "widget.html",
+        "app.js"
+      ]
+    },
+    "ui.191": {
+      "area": "ui",
+      "ru": "Попробуй другой запрос или сними фильтры.",
+      "flags": [],
+      "places": [
+        "app_js.414"
+      ],
+      "files": [
+        "app.js"
+      ]
+    },
+    "ui.407": {
+      "area": "ui",
+      "ru": "Почта для тех, у кого нет аккаунта GitHub: vlad-02_2014@mail.ru. В письме будет версия приложения — так проще найти причину.",
+      "flags": [
+        "число"
+      ],
+      "places": [
+        "index_html.186"
+      ],
+      "files": [
+        "index.html"
+      ]
+    },
+    "ui.192": {
+      "area": "ui",
+      "ru": "Праздник Весны и Труда",
+      "flags": [
+        "повтор"
+      ],
+      "places": [
+        "app_js.302",
+        "widget_js.588"
+      ],
+      "files": [
+        "app.js",
+        "widget.js"
+      ]
+    },
+    "ui.408": {
+      "area": "ui",
+      "ru": "Праздник: {0}.",
+      "flags": [
+        "число"
+      ],
+      "places": [
+        "app_js.312"
+      ],
+      "files": [
+        "app.js"
+      ]
+    },
+    "ui.193": {
+      "area": "ui",
+      "ru": "Праздники отмечаются звёздочкой в календаре и подписью в окне дня.",
+      "flags": [],
+      "places": [
+        "index_html.102"
+      ],
+      "files": [
+        "index.html"
+      ]
+    },
+    "ui.194": {
+      "area": "ui",
+      "ru": "Предыдущий период",
+      "flags": [],
+      "places": [
+        "index_html.007"
+      ],
+      "files": [
+        "index.html"
+      ]
+    },
+    "ui.195": {
+      "area": "ui",
+      "ru": "При следующей синхронизации записи вернутся с сервера.",
+      "flags": [],
+      "places": [
+        "app_js.464"
+      ],
+      "files": [
+        "app.js"
+      ]
+    },
+    "ui.196": {
+      "area": "ui",
+      "ru": "Приложение и виджет",
+      "flags": [],
+      "places": [
+        "index_html.149"
+      ],
+      "files": [
+        "index.html"
+      ]
+    },
+    "ui.197": {
+      "area": "ui",
+      "ru": "Приложение установлено. Ищи иконку на главном экране.",
+      "flags": [
+        "повтор"
+      ],
+      "places": [
+        "app_js.484",
+        "app_js.487"
+      ],
+      "files": [
+        "app.js"
+      ]
+    },
+    "ui.409": {
+      "area": "ui",
+      "ru": "Проверять обновления",
+      "flags": [],
+      "places": [
+        "index_html.154"
+      ],
+      "files": [
+        "index.html"
+      ]
+    },
+    "ui.410": {
+      "area": "ui",
+      "ru": "Профиль интерфейса",
+      "flags": [],
+      "places": [
+        "index_html.104"
+      ],
+      "files": [
+        "index.html"
+      ]
+    },
+    "ui.411": {
+      "area": "ui",
+      "ru": "Профиль: {0} · плотность: {1}",
+      "flags": [
+        "число"
+      ],
+      "places": [
+        "app_js.429"
+      ],
+      "files": [
+        "app.js"
+      ]
+    },
+    "ui.198": {
+      "area": "ui",
+      "ru": "Прямая двусторонняя синхронизация требует OAuth и сервера, поэтому офлайн-версия работает через импорт и экспорт.",
+      "flags": [],
+      "places": [
+        "index_html.148"
+      ],
+      "files": [
+        "index.html"
+      ]
+    },
+    "ui.199": {
+      "area": "ui",
+      "ru": "Пт",
+      "flags": [],
+      "places": [
+        "index_html.076"
+      ],
+      "files": [
+        "index.html"
+      ]
+    },
+    "ui.200": {
+      "area": "ui",
+      "ru": "Пятница",
+      "flags": [
+        "день недели"
+      ],
+      "places": [
+        "app_js.289"
+      ],
+      "files": [
+        "app.js"
+      ]
+    },
+    "ui.201": {
+      "area": "ui",
+      "ru": "Раз в полчаса приложение спрашивает у GitHub номер последней версии — уходит только запрос, без задач и настроек. Выключите, и сеть не используется вовсе.",
+      "flags": [],
+      "places": [
+        "index_html.155"
+      ],
+      "files": [
+        "index.html"
+      ]
+    },
+    "ui.202": {
+      "area": "ui",
+      "ru": "Разрешите Node.js доступ к частной сети, если спросит брандмауэр Windows.",
+      "flags": [],
+      "places": [
+        "index_html.173"
+      ],
+      "files": [
+        "index.html"
+      ]
+    },
+    "ui.412": {
+      "area": "ui",
+      "ru": "Редактировать: {0}",
+      "flags": [
+        "число"
+      ],
+      "places": [
+        "app_js.365"
+      ],
+      "files": [
+        "app.js"
+      ]
+    },
+    "ui.203": {
+      "area": "ui",
+      "ru": "Резервная копия",
+      "flags": [],
+      "places": [
+        "index_html.140"
+      ],
+      "files": [
+        "index.html"
+      ]
+    },
+    "ui.204": {
+      "area": "ui",
+      "ru": "Резервная копия загружена",
+      "flags": [],
+      "places": [
+        "app_js.453"
+      ],
+      "files": [
+        "app.js"
+      ]
+    },
+    "ui.205": {
+      "area": "ui",
+      "ru": "Резервная копия скачана",
+      "flags": [],
+      "places": [
+        "app_js.445"
+      ],
+      "files": [
+        "app.js"
+      ]
+    },
+    "ui.206": {
+      "area": "ui",
+      "ru": "Результаты поиска",
+      "flags": [],
+      "places": [
+        "index_html.029"
+      ],
+      "files": [
+        "index.html"
+      ]
+    },
+    "ui.207": {
+      "area": "ui",
+      "ru": "Рождество Христово",
+      "flags": [
+        "повтор"
+      ],
+      "places": [
+        "app_js.298",
+        "widget_js.584"
+      ],
+      "files": [
+        "app.js",
+        "widget.js"
+      ]
+    },
+    "ui.307": {
+      "area": "ui",
+      "ru": "Русский",
+      "flags": [],
+      "places": [
+        "index_html.130"
+      ],
+      "files": [
+        "index.html"
+      ]
+    },
+    "ui.208": {
+      "area": "ui",
+      "ru": "Сб",
+      "flags": [],
+      "places": [
+        "index_html.077"
+      ],
+      "files": [
+        "index.html"
+      ]
+    },
+    "ui.413": {
+      "area": "ui",
+      "ru": "Сборка: {0}",
+      "flags": [
+        "число",
+        "повтор"
+      ],
+      "places": [
+        "app_js.427",
+        "app_js.432"
+      ],
+      "files": [
+        "app.js"
+      ]
+    },
+    "ui.209": {
+      "area": "ui",
+      "ru": "Сборка: локальная",
+      "flags": [],
+      "places": [
+        "index_html.182"
+      ],
+      "files": [
+        "index.html"
+      ]
+    },
+    "ui.210": {
+      "area": "ui",
+      "ru": "Свободный день. Самое время для маленького приключения.",
+      "flags": [],
+      "places": [
+        "app_js.342"
+      ],
+      "files": [
+        "app.js"
+      ]
+    },
+    "ui.211": {
+      "area": "ui",
+      "ru": "Сентябрь",
+      "flags": [],
+      "places": [
+        "app_js.231"
+      ],
+      "files": [
+        "app.js"
+      ]
+    },
+    "ui.212": {
+      "area": "ui",
+      "ru": "Сервер недоступен",
+      "flags": [],
+      "places": [
+        "app_js.478"
+      ],
+      "files": [
+        "app.js"
+      ]
+    },
+    "ui.414": {
+      "area": "ui",
+      "ru": "Сервер недоступен: {0}",
+      "flags": [
+        "число"
+      ],
+      "places": [
+        "app_js.472"
+      ],
+      "files": [
+        "app.js"
+      ]
+    },
+    "ui.213": {
+      "area": "ui",
+      "ru": "Серии: подряд и история",
+      "flags": [],
+      "places": [
+        "index_html.158"
+      ],
+      "files": [
+        "index.html"
+      ]
+    },
+    "ui.214": {
+      "area": "ui",
+      "ru": "Серия восстановлена",
+      "flags": [],
+      "places": [
+        "app_js.407"
+      ],
+      "files": [
+        "app.js"
+      ]
+    },
+    "ui.215": {
+      "area": "ui",
+      "ru": "Серия обновлена",
+      "flags": [],
+      "places": [
+        "app_js.394"
+      ],
+      "files": [
+        "app.js"
+      ]
+    },
+    "ui.415": {
+      "area": "ui",
+      "ru": "Серия обновлена · напоминание в {0}",
+      "flags": [
+        "число"
+      ],
+      "places": [
+        "app_js.393"
+      ],
+      "files": [
+        "app.js"
+      ]
+    },
+    "ui.416": {
+      "area": "ui",
+      "ru": "Серия повторится через {0} {1}, считая от дня начала.",
+      "flags": [
+        "число"
+      ],
+      "places": [
+        "app_js.377"
+      ],
+      "files": [
+        "app.js"
+      ]
+    },
+    "ui.306": {
+      "area": "ui",
+      "ru": "Серия появится по {0}.",
+      "flags": [
+        "число"
+      ],
+      "places": [
+        "app_js.378"
+      ],
+      "files": [
+        "app.js"
+      ]
+    },
+    "ui.417": {
+      "area": "ui",
+      "ru": "Серия создана · напоминание в {0}",
+      "flags": [
+        "число"
+      ],
+      "places": [
+        "app_js.387"
+      ],
+      "files": [
+        "app.js"
+      ]
+    },
+    "ui.216": {
+      "area": "ui",
+      "ru": "Синхронизация",
+      "flags": [],
+      "places": [
+        "index_html.163"
+      ],
+      "files": [
+        "index.html"
+      ]
+    },
+    "ui.217": {
+      "area": "ui",
+      "ru": "Синхронизация…",
+      "flags": [],
+      "places": [
+        "app_js.469"
+      ],
+      "files": [
+        "app.js"
+      ]
+    },
+    "ui.218": {
+      "area": "ui",
+      "ru": "Синхронизировано",
+      "flags": [],
+      "places": [
+        "app_js.477"
+      ],
+      "files": [
+        "app.js"
+      ]
+    },
+    "ui.418": {
+      "area": "ui",
+      "ru": "Синхронизировано в {0}",
+      "flags": [
+        "число"
+      ],
+      "places": [
+        "app_js.470"
+      ],
+      "files": [
+        "app.js"
+      ]
+    },
+    "ui.219": {
+      "area": "ui",
+      "ru": "Скачай файл .ics и импортируй его в Google Календарь: «Настройки → Импорт и экспорт». Повторяющиеся дела станут сериями событий. Отдельное дело можно отправить в Google кнопкой календаря в списке задач.",
+      "flags": [],
+      "places": [
+        "index_html.145"
+      ],
+      "files": [
+        "index.html"
+      ]
+    },
+    "ui.220": {
+      "area": "ui",
+      "ru": "Скачайте APK и установите поверх — дела и настройки сохранятся.",
+      "flags": [],
+      "places": [
+        "app_js.494"
+      ],
+      "files": [
+        "app.js"
+      ]
+    },
+    "ui.221": {
+      "area": "ui",
+      "ru": "Скачать",
+      "flags": [],
+      "places": [
+        "app_js.495"
+      ],
+      "files": [
+        "app.js"
+      ]
+    },
+    "ui.222": {
+      "area": "ui",
+      "ru": "Скачать копию",
+      "flags": [],
+      "places": [
+        "index_html.196"
+      ],
+      "files": [
+        "index.html"
+      ]
+    },
+    "ui.223": {
+      "area": "ui",
+      "ru": "Сколько раз подряд вы отмечали повторяющиеся дела. Клетка — день серии: залитая — сделано, светлая — пропущено, пустая — по расписанию дня не было.",
+      "flags": [],
+      "places": [
+        "index_html.159"
+      ],
+      "files": [
+        "index.html"
+      ]
+    },
+    "ui.224": {
+      "area": "ui",
+      "ru": "Скрыть плашку, копии останутся",
+      "flags": [],
+      "places": [
+        "index_html.033"
+      ],
+      "files": [
+        "index.html"
+      ]
+    },
+    "ui.225": {
+      "area": "ui",
+      "ru": "Скрыть сообщение об обновлении",
+      "flags": [],
+      "places": [
+        "index_html.034"
+      ],
+      "files": [
+        "index.html"
+      ]
+    },
+    "ui.226": {
+      "area": "ui",
+      "ru": "Следующий период",
+      "flags": [],
+      "places": [
+        "index_html.008"
+      ],
+      "files": [
+        "index.html"
+      ]
+    },
+    "ui.227": {
+      "area": "ui",
+      "ru": "Слово не совпало — данные не тронуты",
+      "flags": [],
+      "places": [
+        "app_js.461"
+      ],
+      "files": [
+        "app.js"
+      ]
+    },
+    "ui.419": {
+      "area": "ui",
+      "ru": "Сохранено",
+      "flags": [],
+      "places": [
+        "index_html.200"
+      ],
+      "files": [
+        "index.html"
+      ]
+    },
+    "ui.228": {
+      "area": "ui",
+      "ru": "Сохрани дела в JSON, чтобы перенести их на другое устройство или восстановить после очистки браузера.",
+      "flags": [],
+      "places": [
+        "index_html.141"
+      ],
+      "files": [
+        "index.html"
+      ]
+    },
+    "ui.229": {
+      "area": "ui",
+      "ru": "Сохранить задачу",
+      "flags": [],
+      "places": [
+        "app_js.358"
+      ],
+      "files": [
+        "app.js"
+      ]
+    },
+    "ui.230": {
+      "area": "ui",
+      "ru": "Сохранять нечего",
+      "flags": [],
+      "places": [
+        "app_js.499"
+      ],
+      "files": [
+        "app.js"
+      ]
+    },
+    "ui.420": {
+      "area": "ui",
+      "ru": "Список дел",
+      "flags": [],
+      "places": [
+        "index_html.162"
+      ],
+      "files": [
+        "index.html"
+      ]
+    },
+    "ui.231": {
+      "area": "ui",
+      "ru": "Ср",
+      "flags": [],
+      "places": [
+        "index_html.074"
+      ],
+      "files": [
+        "index.html"
+      ]
+    },
+    "ui.232": {
+      "area": "ui",
+      "ru": "Среда",
+      "flags": [
+        "день недели"
+      ],
+      "places": [
+        "app_js.287"
+      ],
+      "files": [
+        "app.js"
+      ]
+    },
+    "ui.233": {
+      "area": "ui",
+      "ru": "Стереть все задачи и серии безвозвратно? Копии в этом браузере тоже удалятся.",
+      "flags": [],
+      "places": [
+        "app_js.457"
+      ],
+      "files": [
+        "app.js"
+      ]
+    },
+    "ui.234": {
+      "area": "ui",
+      "ru": "Страница перезагрузится и покажет свежие правки.",
+      "flags": [],
+      "places": [
+        "app_js.490"
+      ],
+      "files": [
+        "app.js"
+      ]
+    },
+    "ui.235": {
+      "area": "ui",
+      "ru": "Суббота",
+      "flags": [
+        "день недели"
+      ],
+      "places": [
+        "app_js.290"
+      ],
+      "files": [
+        "app.js"
+      ]
+    },
+    "ui.421": {
+      "area": "ui",
+      "ru": "Сундук пока пуст",
+      "flags": [],
+      "places": [
+        "index_html.202"
+      ],
+      "files": [
+        "index.html"
+      ]
+    },
+    "ui.236": {
+      "area": "ui",
+      "ru": "Сундук пуст",
+      "flags": [],
+      "places": [
+        "app_js.413"
+      ],
+      "files": [
+        "app.js"
+      ]
+    },
+    "ui.237": {
+      "area": "ui",
+      "ru": "Сырая строка сохранена",
+      "flags": [],
+      "places": [
+        "app_js.502"
+      ],
+      "files": [
+        "app.js"
+      ]
+    },
+    "ui.422": {
+      "area": "ui",
+      "ru": "Сырая строка сохранена: {0}",
+      "flags": [
+        "число"
+      ],
+      "places": [
+        "app_js.501"
+      ],
+      "files": [
+        "app.js"
+      ]
+    },
+    "ui.423": {
+      "area": "ui",
+      "ru": "Телефон и компьютер должны быть в одной Wi-Fi-сети, VPN выключен. Если порт 8787 занят, запустите с другим: {0} и укажите новый порт в адресах. HTTP и смешанный контент разрешены в APK обеих сборок; браузерная версия по HTTPS (демо на GitHub Pages) запрос к {1} заблокирует.",
+      "flags": [
+        "число"
+      ],
+      "places": [
+        "index_html.177"
+      ],
+      "files": [
+        "index.html"
+      ]
+    },
+    "ui.424": {
+      "area": "ui",
+      "ru": "Тип",
+      "flags": [],
+      "places": [
+        "index_html.093"
+      ],
+      "files": [
+        "index.html"
+      ]
+    },
+    "ui.238": {
+      "area": "ui",
+      "ru": "Только этот день",
+      "flags": [],
+      "places": [
+        "app_js.368"
+      ],
+      "files": [
+        "app.js"
+      ]
+    },
+    "ui.239": {
+      "area": "ui",
+      "ru": "Убрать копии",
+      "flags": [],
+      "places": [
+        "index_html.197"
+      ],
+      "files": [
+        "index.html"
+      ]
+    },
+    "ui.240": {
+      "area": "ui",
+      "ru": "Удаление отменено",
+      "flags": [],
+      "places": [
+        "app_js.401"
+      ],
+      "files": [
+        "app.js"
+      ]
+    },
+    "ui.241": {
+      "area": "ui",
+      "ru": "Удалить все задачи и повторяющиеся серии? Это действие нельзя отменить.",
+      "flags": [],
+      "places": [
+        "app_js.455"
+      ],
+      "files": [
+        "app.js"
+      ]
+    },
+    "ui.242": {
+      "area": "ui",
+      "ru": "Удалить повторяющееся дело?",
+      "flags": [],
+      "places": [
+        "app_js.367"
+      ],
+      "files": [
+        "app.js"
+      ]
+    },
+    "ui.425": {
+      "area": "ui",
+      "ru": "Удалить: {0}",
+      "flags": [
+        "число"
+      ],
+      "places": [
+        "app_js.366"
+      ],
+      "files": [
+        "app.js"
+      ]
+    },
+    "ui.243": {
+      "area": "ui",
+      "ru": "Удаляет все дела и повторяющиеся серии из этого браузера. Отменить это действие нельзя.",
+      "flags": [],
+      "places": [
+        "index_html.189"
+      ],
+      "files": [
+        "index.html"
+      ]
+    },
+    "ui.244": {
+      "area": "ui",
+      "ru": "Укажите время у задачи — в APK придёт системное уведомление в этот день. В браузере системных напоминаний нет: они работают только в установленном приложении. У повторяющихся дел время задаётся так же: напоминание придёт в каждый подходящий день.",
+      "flags": [],
+      "places": [
+        "index_html.157"
+      ],
+      "files": [
+        "index.html"
+      ]
+    },
+    "ui.245": {
+      "area": "ui",
+      "ru": "Установи календарь как приложение (PWA) или открой компактный мини-виджет «Сегодня». Настоящий виджет на главном экране Android появится в APK-версии.",
+      "flags": [],
+      "places": [
+        "index_html.150"
+      ],
+      "files": [
+        "index.html"
+      ]
+    },
+    "ui.246": {
+      "area": "ui",
+      "ru": "Установка PWA доступна при открытии сайта через http:// или https://. Сейчас страница открыта как файл.",
+      "flags": [],
+      "places": [
+        "app_js.425"
+      ],
+      "files": [
+        "app.js"
+      ]
+    },
+    "ui.247": {
+      "area": "ui",
+      "ru": "Установку можно продолжить позже через меню браузера.",
+      "flags": [],
+      "places": [
+        "app_js.485"
+      ],
+      "files": [
+        "app.js"
+      ]
+    },
+    "ui.426": {
+      "area": "ui",
+      "ru": "Устройство: {0}",
+      "flags": [
+        "число"
+      ],
+      "places": [
+        "app_js.483"
+      ],
+      "files": [
+        "app.js"
+      ]
+    },
+    "ui.248": {
+      "area": "ui",
+      "ru": "Файл .ics готов для Google Календаря",
+      "flags": [],
+      "places": [
+        "app_js.448"
+      ],
+      "files": [
+        "app.js"
+      ]
+    },
+    "ui.249": {
+      "area": "ui",
+      "ru": "Февраль",
+      "flags": [],
+      "places": [
+        "app_js.224"
+      ],
+      "files": [
+        "app.js"
+      ]
+    },
+    "ui.250": {
+      "area": "ui",
+      "ru": "Фильтр по статусу",
+      "flags": [],
+      "places": [
+        "index_html.028"
+      ],
+      "files": [
+        "index.html"
+      ]
+    },
+    "ui.251": {
+      "area": "ui",
+      "ru": "Четверг",
+      "flags": [
+        "день недели"
+      ],
+      "places": [
+        "app_js.288"
+      ],
+      "files": [
+        "app.js"
+      ]
+    },
+    "ui.252": {
+      "area": "ui",
+      "ru": "Чт",
+      "flags": [],
+      "places": [
+        "index_html.075"
+      ],
+      "files": [
+        "index.html"
+      ]
+    },
+    "ui.253": {
+      "area": "ui",
+      "ru": "Что нужно сделать?",
+      "flags": [],
+      "places": [
+        "index_html.017"
+      ],
+      "files": [
+        "index.html"
+      ]
+    },
+    "ui.254": {
+      "area": "ui",
+      "ru": "Что случилось или что хочется добавить:",
+      "flags": [],
+      "places": [
+        "app_js.481"
+      ],
+      "files": [
+        "app.js"
+      ]
+    },
+    "ui.255": {
+      "area": "ui",
+      "ru": "Чтобы подтвердить стирание, введите слово «стереть».",
+      "flags": [],
+      "places": [
+        "app_js.459"
+      ],
+      "files": [
+        "app.js"
+      ]
+    },
+    "ui.437": {
+      "area": "ui",
+      "ru": "Экран: {0}×{1} @{2}x",
+      "flags": [
+        "число"
+      ],
+      "places": [
+        "app_js.431"
+      ],
+      "files": [
+        "app.js"
+      ]
+    },
+    "ui.256": {
+      "area": "ui",
+      "ru": "Этот день серии удалён",
+      "flags": [],
+      "places": [
+        "app_js.402"
+      ],
+      "files": [
+        "app.js"
+      ]
+    },
+    "ui.427": {
+      "area": "ui",
+      "ru": "Язык интерфейса",
+      "flags": [],
+      "places": [
+        "index_html.128"
+      ],
+      "files": [
+        "index.html"
+      ]
+    },
+    "ui.257": {
+      "area": "ui",
+      "ru": "Январь",
+      "flags": [],
+      "places": [
+        "app_js.223"
+      ],
+      "files": [
+        "app.js"
+      ]
+    },
+    "ui.258": {
+      "area": "ui",
+      "ru": "авг",
+      "flags": [],
+      "places": [
+        "app_js.266"
+      ],
+      "files": [
+        "app.js"
+      ]
+    },
+    "ui.438": {
+      "area": "ui",
+      "ru": "авг.",
+      "flags": [],
+      "places": [
+        "app_js.254"
+      ],
+      "files": [
+        "app.js"
+      ]
+    },
+    "ui.259": {
+      "area": "ui",
+      "ru": "апр",
+      "flags": [],
+      "places": [
+        "app_js.262"
+      ],
+      "files": [
+        "app.js"
+      ]
+    },
+    "ui.439": {
+      "area": "ui",
+      "ru": "апр.",
+      "flags": [],
+      "places": [
+        "app_js.250"
+      ],
+      "files": [
+        "app.js"
+      ]
+    },
+    "ui.260": {
+      "area": "ui",
+      "ru": "без дел, только настройки",
+      "flags": [],
+      "places": [
+        "app_js.505"
+      ],
+      "files": [
+        "app.js"
+      ]
+    },
+    "ui.261": {
+      "area": "ui",
+      "ru": "воскресенье",
+      "flags": [
+        "день недели",
+        "повтор"
+      ],
+      "places": [
+        "app_js.271",
+        "widget_js.559"
+      ],
+      "files": [
+        "app.js",
+        "widget.js"
+      ]
+    },
+    "ui.262": {
+      "area": "ui",
+      "ru": "вс",
+      "flags": [],
+      "places": [
+        "app_js.284"
+      ],
+      "files": [
+        "app.js"
+      ]
+    },
+    "ui.263": {
+      "area": "ui",
+      "ru": "вт",
+      "flags": [],
+      "places": [
+        "app_js.279"
+      ],
+      "files": [
+        "app.js"
+      ]
+    },
+    "ui.264": {
+      "area": "ui",
+      "ru": "вторник",
+      "flags": [
+        "день недели",
+        "повтор"
+      ],
+      "places": [
+        "app_js.273",
+        "widget_js.561"
+      ],
+      "files": [
+        "app.js",
+        "widget.js"
+      ]
+    },
+    "ui.265": {
+      "area": "ui",
+      "ru": "дек",
+      "flags": [],
+      "places": [
+        "app_js.270"
+      ],
+      "files": [
+        "app.js"
+      ]
+    },
+    "ui.440": {
+      "area": "ui",
+      "ru": "дек.",
+      "flags": [],
+      "places": [
+        "app_js.258"
+      ],
+      "files": [
+        "app.js"
+      ]
+    },
+    "ui.266": {
+      "area": "ui",
+      "ru": "день перенесён",
+      "flags": [],
+      "places": [
+        "app_js.221"
+      ],
+      "files": [
+        "app.js"
+      ]
+    },
+    "ui.267": {
+      "area": "ui",
+      "ru": "добавить",
+      "flags": [],
+      "places": [
+        "app_js.343"
+      ],
+      "files": [
+        "app.js"
+      ]
+    },
+    "ui.428": {
+      "area": "ui",
+      "ru": "дольше 33 мс: {0} · дольше 50 мс: {1}",
+      "flags": [
+        "число"
+      ],
+      "places": [
+        "app_js.435"
+      ],
+      "files": [
+        "app.js"
+      ]
+    },
+    "ui.268": {
+      "area": "ui",
+      "ru": "ещё не отмечено",
+      "flags": [],
+      "places": [
+        "app_js.220"
+      ],
+      "files": [
+        "app.js"
+      ]
+    },
+    "ui.269": {
+      "area": "ui",
+      "ru": "задач",
+      "flags": [],
+      "places": [
+        "app_js.308"
+      ],
+      "files": [
+        "app.js"
+      ]
+    },
+    "ui.270": {
+      "area": "ui",
+      "ru": "задача",
+      "flags": [],
+      "places": [
+        "app_js.306"
+      ],
+      "files": [
+        "app.js"
+      ]
+    },
+    "ui.271": {
+      "area": "ui",
+      "ru": "задачи",
+      "flags": [],
+      "places": [
+        "app_js.307"
+      ],
+      "files": [
+        "app.js"
+      ]
+    },
+    "ui.429": {
+      "area": "ui",
+      "ru": "из {0}",
+      "flags": [
+        "число"
+      ],
+      "places": [
+        "app_js.423"
+      ],
+      "files": [
+        "app.js"
+      ]
+    },
+    "ui.272": {
+      "area": "ui",
+      "ru": "июл",
+      "flags": [],
+      "places": [
+        "app_js.265"
+      ],
+      "files": [
+        "app.js"
+      ]
+    },
+    "ui.441": {
+      "area": "ui",
+      "ru": "июл.",
+      "flags": [],
+      "places": [
+        "app_js.253"
+      ],
+      "files": [
+        "app.js"
+      ]
+    },
+    "ui.273": {
+      "area": "ui",
+      "ru": "июн",
+      "flags": [],
+      "places": [
+        "app_js.264"
+      ],
+      "files": [
+        "app.js"
+      ]
+    },
+    "ui.442": {
+      "area": "ui",
+      "ru": "июн.",
+      "flags": [],
+      "places": [
+        "app_js.252"
+      ],
+      "files": [
+        "app.js"
+      ]
+    },
+    "ui.430": {
+      "area": "ui",
+      "ru": "кадры: {0} · средний {1} мс · максимум {2} мс",
+      "flags": [
+        "число",
+        "день недели"
+      ],
+      "places": [
+        "app_js.434"
+      ],
+      "files": [
+        "app.js"
+      ]
+    },
+    "ui.431": {
+      "area": "ui",
+      "ru": "каждые {0} {1}",
+      "flags": [
+        "число"
+      ],
+      "places": [
+        "app_js.321"
+      ],
+      "files": [
+        "app.js"
+      ]
+    },
+    "ui.432": {
+      "area": "ui",
+      "ru": "каждый {0}",
+      "flags": [
+        "число"
+      ],
+      "places": [
+        "app_js.318"
+      ],
+      "files": [
+        "app.js"
+      ]
+    },
+    "ui.274": {
+      "area": "ui",
+      "ru": "каждый день",
+      "flags": [
+        "повтор"
+      ],
+      "places": [
+        "app_js.316",
+        "app_js.320",
+        "widget_js.593"
+      ],
+      "files": [
+        "app.js",
+        "widget.js"
+      ]
+    },
+    "ui.275": {
+      "area": "ui",
+      "ru": "локальная",
+      "flags": [],
+      "places": [
+        "app_js.428"
+      ],
+      "files": [
+        "app.js"
+      ]
+    },
+    "ui.276": {
+      "area": "ui",
+      "ru": "май",
+      "flags": [],
+      "places": [
+        "app_js.263"
+      ],
+      "files": [
+        "app.js"
+      ]
+    },
+    "ui.277": {
+      "area": "ui",
+      "ru": "мар",
+      "flags": [],
+      "places": [
+        "app_js.261"
+      ],
+      "files": [
+        "app.js"
+      ]
+    },
+    "ui.443": {
+      "area": "ui",
+      "ru": "мар.",
+      "flags": [],
+      "places": [
+        "app_js.249"
+      ],
+      "files": [
+        "app.js"
+      ]
+    },
+    "ui.278": {
+      "area": "ui",
+      "ru": "например, 4f2a9c1e",
+      "flags": [
+        "число"
+      ],
+      "places": [
+        "index_html.032"
+      ],
+      "files": [
+        "index.html"
+      ]
+    },
+    "ui.279": {
+      "area": "ui",
+      "ru": "неизвестное время",
+      "flags": [],
+      "places": [
+        "app_js.496"
+      ],
+      "files": [
+        "app.js"
+      ]
+    },
+    "ui.280": {
+      "area": "ui",
+      "ru": "ноя",
+      "flags": [],
+      "places": [
+        "app_js.269"
+      ],
+      "files": [
+        "app.js"
+      ]
+    },
+    "ui.444": {
+      "area": "ui",
+      "ru": "нояб.",
+      "flags": [],
+      "places": [
+        "app_js.257"
+      ],
+      "files": [
+        "app.js"
+      ]
+    },
+    "ui.281": {
+      "area": "ui",
+      "ru": "окт",
+      "flags": [],
+      "places": [
+        "app_js.268"
+      ],
+      "files": [
+        "app.js"
+      ]
+    },
+    "ui.445": {
+      "area": "ui",
+      "ru": "окт.",
+      "flags": [],
+      "places": [
+        "app_js.256"
+      ],
+      "files": [
+        "app.js"
+      ]
+    },
+    "ui.433": {
+      "area": "ui",
+      "ru": "открытие (JS + showModal): {0} мс",
+      "flags": [
+        "число"
+      ],
+      "places": [
+        "app_js.433"
+      ],
+      "files": [
+        "app.js"
+      ]
+    },
+    "ui.282": {
+      "area": "ui",
+      "ru": "ошибка сети",
+      "flags": [],
+      "places": [
+        "app_js.462"
+      ],
+      "files": [
+        "app.js"
+      ]
+    },
+    "ui.283": {
+      "area": "ui",
+      "ru": "пн",
+      "flags": [],
+      "places": [
+        "app_js.278"
+      ],
+      "files": [
+        "app.js"
+      ]
+    },
+    "ui.434": {
+      "area": "ui",
+      "ru": "по {0}",
+      "flags": [
+        "число"
+      ],
+      "places": [
+        "app_js.322"
+      ],
+      "files": [
+        "app.js"
+      ]
+    },
+    "ui.284": {
+      "area": "ui",
+      "ru": "по будням",
+      "flags": [
+        "день недели",
+        "повтор"
+      ],
+      "places": [
+        "app_js.317",
+        "widget_js.594"
+      ],
+      "files": [
+        "app.js",
+        "widget.js"
+      ]
+    },
+    "ui.285": {
+      "area": "ui",
+      "ru": "по выбранным дням",
+      "flags": [],
+      "places": [
+        "app_js.323"
+      ],
+      "files": [
+        "app.js"
+      ]
+    },
+    "ui.286": {
+      "area": "ui",
+      "ru": "по расписанию дня нет",
+      "flags": [],
+      "places": [
+        "app_js.222"
+      ],
+      "files": [
+        "app.js"
+      ]
+    },
+    "ui.287": {
+      "area": "ui",
+      "ru": "понедельник",
+      "flags": [
+        "день недели",
+        "повтор"
+      ],
+      "places": [
+        "app_js.272",
+        "widget_js.560"
+      ],
+      "files": [
+        "app.js",
+        "widget.js"
+      ]
+    },
+    "ui.288": {
+      "area": "ui",
+      "ru": "пропущено",
+      "flags": [],
+      "places": [
+        "app_js.219"
+      ],
+      "files": [
+        "app.js"
+      ]
+    },
+    "ui.289": {
+      "area": "ui",
+      "ru": "пт",
+      "flags": [],
+      "places": [
+        "app_js.282"
+      ],
+      "files": [
+        "app.js"
+      ]
+    },
+    "ui.290": {
+      "area": "ui",
+      "ru": "пятница",
+      "flags": [
+        "день недели",
+        "повтор"
+      ],
+      "places": [
+        "app_js.276",
+        "widget_js.564"
+      ],
+      "files": [
+        "app.js",
+        "widget.js"
+      ]
+    },
+    "ui.291": {
+      "area": "ui",
+      "ru": "сб",
+      "flags": [],
+      "places": [
+        "app_js.283"
+      ],
+      "files": [
+        "app.js"
+      ]
+    },
+    "ui.292": {
+      "area": "ui",
+      "ru": "сделано",
+      "flags": [],
+      "places": [
+        "app_js.218"
+      ],
+      "files": [
+        "app.js"
+      ]
+    },
+    "ui.293": {
+      "area": "ui",
+      "ru": "сегодня",
+      "flags": [
+        "повтор"
+      ],
+      "places": [
+        "app_js.339",
+        "app_js.340"
+      ],
+      "files": [
+        "app.js"
+      ]
+    },
+    "ui.435": {
+      "area": "ui",
+      "ru": "сегодня, {0}",
+      "flags": [
+        "число"
+      ],
+      "places": [
+        "app_js.333"
+      ],
+      "files": [
+        "app.js"
+      ]
+    },
+    "ui.294": {
+      "area": "ui",
+      "ru": "сен",
+      "flags": [],
+      "places": [
+        "app_js.267"
+      ],
+      "files": [
+        "app.js"
+      ]
+    },
+    "ui.446": {
+      "area": "ui",
+      "ru": "сент.",
+      "flags": [],
+      "places": [
+        "app_js.255"
+      ],
+      "files": [
+        "app.js"
+      ]
+    },
+    "ui.295": {
+      "area": "ui",
+      "ru": "серии",
+      "flags": [],
+      "places": [
+        "app_js.310"
+      ],
+      "files": [
+        "app.js"
+      ]
+    },
+    "ui.296": {
+      "area": "ui",
+      "ru": "серий",
+      "flags": [],
+      "places": [
+        "app_js.311"
+      ],
+      "files": [
+        "app.js"
+      ]
+    },
+    "ui.297": {
+      "area": "ui",
+      "ru": "серия",
+      "flags": [],
+      "places": [
+        "app_js.309"
+      ],
+      "files": [
+        "app.js"
+      ]
+    },
+    "ui.298": {
+      "area": "ui",
+      "ru": "ср",
+      "flags": [],
+      "places": [
+        "app_js.280"
+      ],
+      "files": [
+        "app.js"
+      ]
+    },
+    "ui.299": {
+      "area": "ui",
+      "ru": "среда",
+      "flags": [
+        "день недели",
+        "повтор"
+      ],
+      "places": [
+        "app_js.274",
+        "widget_js.562"
+      ],
+      "files": [
+        "app.js",
+        "widget.js"
+      ]
+    },
+    "ui.300": {
+      "area": "ui",
+      "ru": "стереть",
+      "flags": [],
+      "places": [
+        "app_js.460"
+      ],
+      "files": [
+        "app.js"
+      ]
+    },
+    "ui.301": {
+      "area": "ui",
+      "ru": "суббота",
+      "flags": [
+        "день недели",
+        "повтор"
+      ],
+      "places": [
+        "app_js.277",
+        "widget_js.565"
+      ],
+      "files": [
+        "app.js",
+        "widget.js"
+      ]
+    },
+    "ui.302": {
+      "area": "ui",
+      "ru": "фев",
+      "flags": [],
+      "places": [
+        "app_js.260"
+      ],
+      "files": [
+        "app.js"
+      ]
+    },
+    "ui.447": {
+      "area": "ui",
+      "ru": "февр.",
+      "flags": [],
+      "places": [
+        "app_js.248"
+      ],
+      "files": [
+        "app.js"
+      ]
+    },
+    "ui.303": {
+      "area": "ui",
+      "ru": "четверг",
+      "flags": [
+        "день недели",
+        "повтор"
+      ],
+      "places": [
+        "app_js.275",
+        "widget_js.563"
+      ],
+      "files": [
+        "app.js",
+        "widget.js"
+      ]
+    },
+    "ui.304": {
+      "area": "ui",
+      "ru": "чт",
+      "flags": [],
+      "places": [
+        "app_js.281"
+      ],
+      "files": [
+        "app.js"
+      ]
+    },
+    "ui.305": {
+      "area": "ui",
+      "ru": "янв",
+      "flags": [],
+      "places": [
+        "app_js.259"
+      ],
+      "files": [
+        "app.js"
+      ]
+    },
+    "ui.448": {
+      "area": "ui",
+      "ru": "янв.",
+      "flags": [],
+      "places": [
+        "app_js.247"
+      ],
+      "files": [
+        "app.js"
+      ]
+    },
+    "ui.436": {
+      "area": "ui",
+      "ru": "≈ {0} КБ",
+      "flags": [
+        "число"
+      ],
+      "places": [
+        "app_js.467"
+      ],
+      "files": [
+        "app.js"
+      ]
+    },
+    "widget.018": {
+      "area": "widget",
+      "ru": "{0} CachePixel Сегодня",
+      "flags": [
+        "число"
+      ],
+      "places": [
+        "widget_html.211"
+      ],
+      "files": [
+        "widget.html"
+      ]
+    },
+    "widget.001": {
+      "area": "widget",
+      "ru": "Готово!",
+      "flags": [],
+      "places": [
+        "widget_js.604"
+      ],
+      "files": [
+        "widget.js"
+      ]
+    },
+    "widget.002": {
+      "area": "widget",
+      "ru": "День свободен",
+      "flags": [],
+      "places": [
+        "widget_js.600"
+      ],
+      "files": [
+        "widget.js"
+      ]
+    },
+    "widget.003": {
+      "area": "widget",
+      "ru": "Добавить дело на сегодня...",
+      "flags": [],
+      "places": [
+        "widget_html.208"
+      ],
+      "files": [
+        "widget.html"
+      ]
+    },
+    "widget.004": {
+      "area": "widget",
+      "ru": "Добавить задачу на сегодня",
+      "flags": [],
+      "places": [
+        "widget_html.209"
+      ],
+      "files": [
+        "widget.html"
+      ]
+    },
+    "widget.005": {
+      "area": "widget",
+      "ru": "Добавлено на сегодня",
+      "flags": [],
+      "places": [
+        "widget_js.607"
+      ],
+      "files": [
+        "widget.js"
+      ]
+    },
+    "widget.006": {
+      "area": "widget",
+      "ru": "Добавь первое дело — и день сразу станет интереснее.",
+      "flags": [],
+      "places": [
+        "widget_js.601"
+      ],
+      "files": [
+        "widget.js"
+      ]
+    },
+    "widget.019": {
+      "area": "widget",
+      "ru": "Ещё {0} — открой календарь",
+      "flags": [
+        "число"
+      ],
+      "places": [
+        "widget_js.603"
+      ],
+      "files": [
+        "widget.js"
+      ]
+    },
+    "widget.007": {
+      "area": "widget",
+      "ru": "Задачи на сегодня",
+      "flags": [],
+      "places": [
+        "widget_html.207"
+      ],
+      "files": [
+        "widget.html"
+      ]
+    },
+    "widget.008": {
+      "area": "widget",
+      "ru": "Мини-виджет пиксельного календаря: план на сегодня и быстрые дела.",
+      "flags": [],
+      "places": [
+        "widget_html.204"
+      ],
+      "files": [
+        "widget.html"
+      ]
+    },
+    "widget.009": {
+      "area": "widget",
+      "ru": "Не удалось сохранить изменения",
+      "flags": [],
+      "places": [
+        "widget_js.592"
+      ],
+      "files": [
+        "widget.js"
+      ]
+    },
+    "widget.020": {
+      "area": "widget",
+      "ru": "Новая задача на сегодня",
+      "flags": [],
+      "places": [
+        "widget_html.216"
+      ],
+      "files": [
+        "widget.html"
+      ]
+    },
+    "widget.010": {
+      "area": "widget",
+      "ru": "Открыть полный календарь",
+      "flags": [],
+      "places": [
+        "widget_html.205"
+      ],
+      "files": [
+        "widget.html"
+      ]
+    },
+    "widget.021": {
+      "area": "widget",
+      "ru": "План на сегодня 0 / 0",
+      "flags": [
+        "число"
+      ],
+      "places": [
+        "widget_html.215"
+      ],
+      "files": [
+        "widget.html"
+      ]
+    },
+    "widget.011": {
+      "area": "widget",
+      "ru": "Прогресс на сегодня",
+      "flags": [],
+      "places": [
+        "widget_html.206"
+      ],
+      "files": [
+        "widget.html"
+      ]
+    },
+    "widget.022": {
+      "area": "widget",
+      "ru": "Сегодня · CachePixel",
+      "flags": [],
+      "places": [
+        "widget_html.210"
+      ],
+      "files": [
+        "widget.html"
+      ]
+    },
+    "widget.023": {
+      "area": "widget",
+      "ru": "Сегодня, {0} {1} · CachePixel",
+      "flags": [
+        "число"
+      ],
+      "places": [
+        "widget_js.599"
+      ],
+      "files": [
+        "widget.js"
+      ]
+    },
+    "widget.012": {
+      "area": "widget",
+      "ru": "Снова в планах",
+      "flags": [],
+      "places": [
+        "widget_js.605"
+      ],
+      "files": [
+        "widget.js"
+      ]
+    },
+    "widget.024": {
+      "area": "widget",
+      "ru": "Сохраняется автоматически Весь календарь →",
+      "flags": [],
+      "places": [
+        "widget_html.217"
+      ],
+      "files": [
+        "widget.html"
+      ]
+    },
+    "widget.013": {
+      "area": "widget",
+      "ru": "каждую неделю",
+      "flags": [],
+      "places": [
+        "widget_js.595"
+      ],
+      "files": [
+        "widget.js"
+      ]
+    },
+    "widget.014": {
+      "area": "widget",
+      "ru": "каждые N дней",
+      "flags": [],
+      "places": [
+        "widget_js.596"
+      ],
+      "files": [
+        "widget.js"
+      ]
+    },
+    "widget.015": {
+      "area": "widget",
+      "ru": "каждый месяц",
+      "flags": [],
+      "places": [
+        "widget_js.598"
+      ],
+      "files": [
+        "widget.js"
+      ]
+    },
+    "widget.016": {
+      "area": "widget",
+      "ru": "по дням недели",
+      "flags": [],
+      "places": [
+        "widget_js.597"
+      ],
+      "files": [
+        "widget.js"
+      ]
+    },
+    "widget.017": {
+      "area": "widget",
+      "ru": "повторяется",
+      "flags": [],
+      "places": [
+        "widget_js.602"
+      ],
+      "files": [
+        "widget.js"
+      ]
+    },
+    "android.001": {
+      "area": "android",
+      "ru": "10 ноября 2026",
+      "flags": [
+        "число",
+        "дата словом",
+        "повтор"
+      ],
+      "places": [
+        "calendar_widget_xml.619",
+        "calendar_widget_night_xml.622"
+      ],
+      "files": [
+        "calendar_widget.xml",
+        "calendar_widget_night.xml"
+      ]
+    },
+    "android.002": {
+      "area": "android",
+      "ru": "ВОСКРЕСЕНЬЕ",
+      "flags": [
+        "день недели",
+        "повтор"
+      ],
+      "places": [
+        "calendar_widget_xml.618",
+        "calendar_widget_night_xml.621"
+      ],
+      "files": [
+        "calendar_widget.xml",
+        "calendar_widget_night.xml"
+      ]
+    },
+    "android.003": {
+      "area": "android",
+      "ru": "День свободен. Добавь первое дело в приложении.",
+      "flags": [
+        "повтор"
+      ],
+      "places": [
+        "calendar_widget_xml.620",
+        "calendar_widget_night_xml.623"
+      ],
+      "files": [
+        "calendar_widget.xml",
+        "calendar_widget_night.xml"
+      ]
+    },
+    "manifest.001": {
+      "area": "manifest",
+      "ru": "CachePixel — милый пиксельный календарь с задачами по дням, повторами, поиском и мини-виджетом.",
+      "flags": [],
+      "places": [
+        "manifest_webmanifest.609"
+      ],
+      "files": [
+        "manifest.webmanifest"
+      ]
+    },
+    "manifest.002": {
+      "area": "manifest",
+      "ru": "Виджет",
+      "flags": [],
+      "places": [
+        "manifest_webmanifest.613"
+      ],
+      "files": [
+        "manifest.webmanifest"
+      ]
+    },
+    "manifest.003": {
+      "area": "manifest",
+      "ru": "Дело на завтра",
+      "flags": [],
+      "places": [
+        "manifest_webmanifest.616"
+      ],
+      "files": [
+        "manifest.webmanifest"
+      ]
+    },
+    "manifest.004": {
+      "area": "manifest",
+      "ru": "Добавить",
+      "flags": [],
+      "places": [
+        "manifest_webmanifest.615"
+      ],
+      "files": [
+        "manifest.webmanifest"
+      ]
+    },
+    "manifest.005": {
+      "area": "manifest",
+      "ru": "Добавить дело",
+      "flags": [],
+      "places": [
+        "manifest_webmanifest.614"
+      ],
+      "files": [
+        "manifest.webmanifest"
+      ]
+    },
+    "manifest.006": {
+      "area": "manifest",
+      "ru": "Мини-виджет",
+      "flags": [],
+      "places": [
+        "manifest_webmanifest.612"
+      ],
+      "files": [
+        "manifest.webmanifest"
+      ]
+    },
+    "manifest.007": {
+      "area": "manifest",
+      "ru": "На завтра",
+      "flags": [],
+      "places": [
+        "manifest_webmanifest.617"
+      ],
+      "files": [
+        "manifest.webmanifest"
+      ]
+    },
+    "manifest.008": {
+      "area": "manifest",
+      "ru": "Сегодня",
+      "flags": [
+        "повтор"
+      ],
+      "places": [
+        "index_html.041",
+        "manifest_webmanifest.610",
+        "manifest_webmanifest.611"
+      ],
+      "files": [
+        "index.html",
+        "manifest.webmanifest"
+      ]
+    },
+    "sync.001": {
+      "area": "sync",
+      "ru": "Идёт стирание данных",
+      "flags": [],
+      "places": [
+        "sync_js.535"
+      ],
+      "files": [
+        "sync.js"
+      ]
+    },
+    "sync.002": {
+      "area": "sync",
+      "ru": "Не указан адрес или код подключения",
+      "flags": [],
+      "places": [
+        "sync_js.536"
+      ],
+      "files": [
+        "sync.js"
+      ]
+    },
+    "sync.003": {
+      "area": "sync",
+      "ru": "Неверный код подключения",
+      "flags": [
+        "повтор"
+      ],
+      "places": [
+        "sync_js.539",
+        "sync_js.546"
+      ],
+      "files": [
+        "sync.js"
+      ]
+    },
+    "sync.004": {
+      "area": "sync",
+      "ru": "Ошибка сети",
+      "flags": [
+        "повтор"
+      ],
+      "places": [
+        "sync_js.543",
+        "sync_js.549"
+      ],
+      "files": [
+        "sync.js"
+      ]
+    },
+    "sync.005": {
+      "area": "sync",
+      "ru": "Сервер вернул неожиданный ответ",
+      "flags": [],
+      "places": [
+        "sync_js.541"
+      ],
+      "files": [
+        "sync.js"
+      ]
+    },
+    "sync.006": {
+      "area": "sync",
+      "ru": "Сервер не ответил за 8 секунд",
+      "flags": [
+        "число",
+        "повтор"
+      ],
+      "places": [
+        "sync_js.542",
+        "sync_js.548"
+      ],
+      "files": [
+        "sync.js"
+      ]
+    },
+    "sync.009": {
+      "area": "sync",
+      "ru": "Сервер ответил {0}",
+      "flags": [
+        "число",
+        "повтор"
+      ],
+      "places": [
+        "sync_js.540",
+        "sync_js.547"
+      ],
+      "files": [
+        "sync.js"
+      ]
+    },
+    "sync.007": {
+      "area": "sync",
+      "ru": "Синхронизация не настроена",
+      "flags": [],
+      "places": [
+        "sync_js.544"
+      ],
+      "files": [
+        "sync.js"
+      ]
+    },
+    "sync.008": {
+      "area": "sync",
+      "ru": "Синхронизация недоступна",
+      "flags": [
+        "повтор"
+      ],
+      "places": [
+        "sync_js.537",
+        "sync_js.538",
+        "sync_js.545"
+      ],
+      "files": [
+        "sync.js"
+      ]
+    },
+    "notify.001": {
+      "area": "notify",
+      "ru": "Готово",
+      "flags": [
+        "повтор"
+      ],
+      "places": [
+        "index_html.092",
+        "app_js.417",
+        "notifications_js.550"
+      ],
+      "files": [
+        "index.html",
+        "app.js",
+        "notifications.js"
+      ]
+    },
+    "notify.006": {
+      "area": "notify",
+      "ru": "Дел: {0} {1}",
+      "flags": [
+        "число"
+      ],
+      "places": [
+        "notifications_js.556"
+      ],
+      "files": [
+        "notifications.js"
+      ]
+    },
+    "notify.007": {
+      "area": "notify",
+      "ru": "За {0} мин",
+      "flags": [
+        "число"
+      ],
+      "places": [
+        "notifications_js.554"
+      ],
+      "files": [
+        "notifications.js"
+      ]
+    },
+    "notify.002": {
+      "area": "notify",
+      "ru": "За день",
+      "flags": [
+        "повтор"
+      ],
+      "places": [
+        "index_html.085",
+        "notifications_js.552"
+      ],
+      "files": [
+        "index.html",
+        "notifications.js"
+      ]
+    },
+    "notify.003": {
+      "area": "notify",
+      "ru": "За час",
+      "flags": [
+        "повтор"
+      ],
+      "places": [
+        "index_html.084",
+        "notifications_js.553"
+      ],
+      "files": [
+        "index.html",
+        "notifications.js"
+      ]
+    },
+    "notify.008": {
+      "area": "notify",
+      "ru": "Отложено · {0} {1}",
+      "flags": [
+        "число"
+      ],
+      "places": [
+        "notifications_js.555"
+      ],
+      "files": [
+        "notifications.js"
+      ]
+    },
+    "notify.004": {
+      "area": "notify",
+      "ru": "Отложить на час",
+      "flags": [],
+      "places": [
+        "notifications_js.551"
+      ],
+      "files": [
+        "notifications.js"
+      ]
+    },
+    "notify.005": {
+      "area": "notify",
+      "ru": "Утренняя сводка",
+      "flags": [
+        "повтор"
+      ],
+      "places": [
+        "index_html.136",
+        "notifications_js.558"
+      ],
+      "files": [
+        "index.html",
+        "notifications.js"
+      ]
+    },
+    "notify.009": {
+      "area": "notify",
+      "ru": "и ещё {0}",
+      "flags": [
+        "число"
+      ],
+      "places": [
+        "notifications_js.557"
+      ],
+      "files": [
+        "notifications.js"
+      ]
+    },
+    "domain.001": {
+      "area": "domain",
+      "ru": "Один добрый поступок вдохновляет на новые",
+      "flags": [
+        "повтор"
+      ],
+      "places": [
+        "index_html.055",
+        "core_js.533"
+      ],
+      "files": [
+        "index.html",
+        "core.js"
+      ]
+    },
+    "domain.002": {
+      "area": "domain",
+      "ru": "Порядок в делах — тишина в голове",
+      "flags": [],
+      "places": [
+        "core_js.534"
+      ],
+      "files": [
+        "core.js"
+      ]
+    },
+    "domain.003": {
+      "area": "domain",
+      "ru": "августа",
+      "flags": [
+        "повтор"
+      ],
+      "places": [
+        "app_js.242",
+        "core_js.519",
+        "widget_js.573"
+      ],
+      "files": [
+        "app.js",
+        "core.js",
+        "widget.js"
+      ]
+    },
+    "domain.004": {
+      "area": "domain",
+      "ru": "апреля",
+      "flags": [
+        "повтор"
+      ],
+      "places": [
+        "app_js.238",
+        "core_js.515",
+        "widget_js.569"
+      ],
+      "files": [
+        "app.js",
+        "core.js",
+        "widget.js"
+      ]
+    },
+    "domain.005": {
+      "area": "domain",
+      "ru": "вечера",
+      "flags": [
+        "повтор"
+      ],
+      "places": [
+        "core_js.527",
+        "core_js.531"
+      ],
+      "files": [
+        "core.js"
+      ]
+    },
+    "domain.006": {
+      "area": "domain",
+      "ru": "декабря",
+      "flags": [
+        "повтор"
+      ],
+      "places": [
+        "app_js.246",
+        "core_js.523",
+        "widget_js.577"
+      ],
+      "files": [
+        "app.js",
+        "core.js",
+        "widget.js"
+      ]
+    },
+    "domain.007": {
+      "area": "domain",
+      "ru": "дня",
+      "flags": [
+        "повтор"
+      ],
+      "places": [
+        "core_js.525",
+        "core_js.526",
+        "core_js.530"
+      ],
+      "files": [
+        "core.js"
+      ]
+    },
+    "domain.008": {
+      "area": "domain",
+      "ru": "июля",
+      "flags": [
+        "повтор"
+      ],
+      "places": [
+        "app_js.241",
+        "core_js.518",
+        "widget_js.572"
+      ],
+      "files": [
+        "app.js",
+        "core.js",
+        "widget.js"
+      ]
+    },
+    "domain.009": {
+      "area": "domain",
+      "ru": "июня",
+      "flags": [
+        "повтор"
+      ],
+      "places": [
+        "app_js.240",
+        "core_js.517",
+        "widget_js.571"
+      ],
+      "files": [
+        "app.js",
+        "core.js",
+        "widget.js"
+      ]
+    },
+    "domain.010": {
+      "area": "domain",
+      "ru": "марта",
+      "flags": [
+        "повтор"
+      ],
+      "places": [
+        "app_js.237",
+        "core_js.514",
+        "widget_js.568"
+      ],
+      "files": [
+        "app.js",
+        "core.js",
+        "widget.js"
+      ]
+    },
+    "domain.011": {
+      "area": "domain",
+      "ru": "мая",
+      "flags": [
+        "повтор"
+      ],
+      "places": [
+        "app_js.239",
+        "app_js.251",
+        "core_js.516",
+        "widget_js.570"
+      ],
+      "files": [
+        "app.js",
+        "core.js",
+        "widget.js"
+      ]
+    },
+    "domain.012": {
+      "area": "domain",
+      "ru": "ночи",
+      "flags": [
+        "повтор"
+      ],
+      "places": [
+        "core_js.528",
+        "core_js.532"
+      ],
+      "files": [
+        "core.js"
+      ]
+    },
+    "domain.013": {
+      "area": "domain",
+      "ru": "ноября",
+      "flags": [
+        "повтор"
+      ],
+      "places": [
+        "app_js.245",
+        "core_js.522",
+        "widget_js.576"
+      ],
+      "files": [
+        "app.js",
+        "core.js",
+        "widget.js"
+      ]
+    },
+    "domain.014": {
+      "area": "domain",
+      "ru": "октября",
+      "flags": [
+        "повтор"
+      ],
+      "places": [
+        "app_js.244",
+        "core_js.521",
+        "widget_js.575"
+      ],
+      "files": [
+        "app.js",
+        "core.js",
+        "widget.js"
+      ]
+    },
+    "domain.015": {
+      "area": "domain",
+      "ru": "сентября",
+      "flags": [
+        "повтор"
+      ],
+      "places": [
+        "app_js.243",
+        "core_js.520",
+        "widget_js.574"
+      ],
+      "files": [
+        "app.js",
+        "core.js",
+        "widget.js"
+      ]
+    },
+    "domain.016": {
+      "area": "domain",
+      "ru": "утра",
+      "flags": [
+        "повтор"
+      ],
+      "places": [
+        "core_js.524",
+        "core_js.529"
+      ],
+      "files": [
+        "core.js"
+      ]
+    },
+    "domain.017": {
+      "area": "domain",
+      "ru": "февраля",
+      "flags": [
+        "повтор"
+      ],
+      "places": [
+        "app_js.236",
+        "core_js.513",
+        "widget_js.567"
+      ],
+      "files": [
+        "app.js",
+        "core.js",
+        "widget.js"
+      ]
+    },
+    "domain.018": {
+      "area": "domain",
+      "ru": "января",
+      "flags": [
+        "повтор"
+      ],
+      "places": [
+        "app_js.235",
+        "core_js.512",
+        "widget_js.566"
+      ],
+      "files": [
+        "app.js",
+        "core.js",
+        "widget.js"
+      ]
+    },
+    "a11y.001": {
+      "area": "a11y",
+      "ru": "CachePixel, день",
+      "flags": [],
+      "places": [
+        "sign_js.608"
+      ],
+      "files": [
+        "sign.js"
+      ]
+    }
+  }
+}

@@ -12,6 +12,9 @@ const FILES = [
   "app.mobile.css",
   "core.js",
   "sign.js",
+  "i18n.js",
+  "i18n/ru.js",
+  "i18n/en.js",
   "boot.js",
   "app.js",
   "update.js",
@@ -31,7 +34,9 @@ fs.rmSync(OUT, { recursive: true, force: true });
 fs.mkdirSync(OUT, { recursive: true });
 
 for (const file of FILES) {
-  fs.copyFileSync(path.join(ROOT, file), path.join(OUT, file));
+  const target = path.join(OUT, file);
+  fs.mkdirSync(path.dirname(target), { recursive: true });
+  fs.copyFileSync(path.join(ROOT, file), target);
 }
 
 // Кэш service worker привязан к версии пакета: иначе CACHE_NAME бампали руками

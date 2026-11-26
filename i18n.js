@@ -1,0 +1,189 @@
+// Локализация CachePixel: ключ → строка, формы числа, выбор языка.
+//
+// Модуль сознательно не знает ни о DOM, ни о состоянии приложения, ни о других
+// модулях: он одинаково работает в браузере (app.js, widget.js), в service worker
+// и в тестах node --test. Словари подключаются отдельными файлами (i18n/ru.js,
+// i18n/en.js) через addLocale, поэтому сборка может не тащить неиспользуемый язык.
+//
+// Правило фолбэка: если строки нет в текущем языке — берём русскую. Пустой перевод
+// в en.js значит «ещё не переведено», а не «показать пустоту».
+(function (root) {
+  "use strict";
+
+  const LANGUAGES = ["auto", "ru", "en"];
+  const DEFAULT_LANGUAGE = "ru";
+  const STORAGE_KEY = "cachepixel-lang";
+  // Язык по умолчанию, пока английский словарь не объявлен полным (complete: true).
+  const locales = {};
+  let current = DEFAULT_LANGUAGE;
+  let listener = null;
+
+  function storage() {
+    try {
+      return typeof localStorage === "undefined" ? null : localStorage;
+    } catch (error) {
+      // Приватный режим или запрет хранилища: работаем без запоминания языка.
+      return null;
+    }
+  }
+
+  function addLocale(code, dictionary, options) {
+    locales[code] = {
+      strings: dictionary || {},
+      complete: Boolean(options && options.complete)
+    };
+    return locales[code];
+  }
+
+  function has(code) {
+    return Boolean(locales[code]);
+  }
+
+  function isComplete(code) {
+    return Boolean(locales[code] && locales[code].complete);
+  }
+
+  // Язык системы: ru-RU → ru, en-GB → en. Незнакомый язык отдаём как есть,
+  // чтобы решение «показывать или нет» принимал вызывающий.
+  function systemLanguage() {
+    const tag = (typeof navigator !== "undefined" && (navigator.language || navigator.userLanguage)) || "";
+    return String(tag).toLowerCase().split("-")[0];
+  }
+
+  // Что значит «auto» на практике: язык системы, если он есть и полон, иначе русский.
+  function resolve(requested) {
+    if (requested && requested !== "auto" && has(requested)) return requested;
+    const system = systemLanguage();
+    if (system && system !== DEFAULT_LANGUAGE && has(system) && isComplete(system)) return system;
+    return DEFAULT_LANGUAGE;
+  }
+
+  function storedLanguage() {
+    const store = storage();
+    const saved = store ? store.getItem(STORAGE_KEY) : null;
+    return LANGUAGES.indexOf(saved) >= 0 ? saved : null;
+  }
+
+  function setLanguage(requested) {
+    const wanted = LANGUAGES.indexOf(requested) >= 0 ? requested : "auto";
+    const store = storage();
+    if (store) store.setItem(STORAGE_KEY, wanted);
+    apply(requested);
+    return current;
+  }
+
+  function language() {
+    return current;
+  }
+
+  function requested() {
+    return storedLanguage() || "auto";
+  }
+
+  function lookup(dictionary, key) {
+    if (!dictionary) return undefined;
+    const value = dictionary[key];
+    // Пустая строка значит «ещё не переведено», а не «показать пустоту»: иначе
+    // скелет en.js глушил бы русский текст вместо фолбэка.
+    return typeof value === "string" && value ? value : undefined;
+  }
+
+  // Подстановка {0}, {1} по порядку. Лишние значения игнорируем, недостающие
+  // оставляем как есть: лучше видимый {1} в строке, чем «undefined» или падение.
+  function substitute(template, params) {
+    if (!template) return "";
+    if (!params || !params.length) return template;
+    return template.replace(/\{(\d+)\}/g, (match, index) => {
+      const value = params[Number(index)];
+      return value === undefined || value === null ? match : String(value);
+    });
+  }
+
+  function t(key, params) {
+    const active = locales[current] && locales[current].strings;
+    const fallback = locales[DEFAULT_LANGUAGE] && locales[DEFAULT_LANGUAGE].strings;
+    const template = lookup(active, key) !== undefined ? lookup(active, key) : lookup(fallback, key);
+    if (template === undefined) return key;
+    return substitute(template, params);
+  }
+
+  // Форма числа: в русском one/few/many, в английском one/other. Intl.PluralRules
+  // знает правила обоих языков и не требует таблиц в коде.
+  const rules = {};
+  function pluralCategory(count, code) {
+    const tag = code || current;
+    try {
+      if (!rules[tag]) rules[tag] = new Intl.PluralRules(tag);
+      return rules[tag].select(count);
+    } catch (error) {
+      return "other";
+    }
+  }
+
+  // forms: { one, few, many, other } — что есть, то и используется.
+  function plural(count, forms) {
+    if (!forms) return "";
+    const category = pluralCategory(count);
+    const value = forms[category] || forms.other || forms.many || forms.one;
+    return substitute(value, [count]);
+  }
+
+  // Применение языка к документу. Вызывается из boot.js до первой отрисовки,
+  // иначе видно вспышку не того языка.
+  function apply(requestedLanguage) {
+    const wanted = requestedLanguage === undefined ? requested() : requestedLanguage;
+    current = resolve(wanted);
+    if (typeof document !== "undefined" && document.documentElement) {
+      document.documentElement.lang = current;
+      document.documentElement.dataset.lang = current;
+    }
+    if (listener) {
+      try {
+        listener(current);
+      } catch (error) {
+        // Подписчик не должен ломать применение языка.
+      }
+    }
+    return current;
+  }
+
+  function onChange(fn) {
+    listener = typeof fn === "function" ? fn : null;
+  }
+
+  function hasKey(key) {
+    return lookup(locales[current] && locales[current].strings, key) !== undefined
+      || lookup(locales[DEFAULT_LANGUAGE] && locales[DEFAULT_LANGUAGE].strings, key) !== undefined;
+  }
+
+  function keys(code) {
+    const locale = locales[code || current];
+    return locale ? Object.keys(locale.strings).sort() : [];
+  }
+
+  const PixelI18n = {
+    LANGUAGES,
+    DEFAULT_LANGUAGE,
+    STORAGE_KEY,
+    addLocale,
+    has,
+    isComplete,
+    systemLanguage,
+    resolve,
+    setLanguage,
+    language,
+    requested,
+    storedLanguage,
+    t,
+    plural,
+    pluralCategory,
+    apply,
+    onChange,
+    hasKey,
+    keys,
+    substitute
+  };
+
+  root.PixelI18n = PixelI18n;
+  if (typeof module !== "undefined" && module.exports) module.exports = PixelI18n;
+})(typeof window !== "undefined" ? window : globalThis);

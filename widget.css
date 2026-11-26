@@ -38,6 +38,16 @@
   font-weight: 400 700;
   font-display: swap;
 }
+/* Ark Pixel 10px — лицо виджета. Один subset без unicode-range; годится только
+   в кеглях, кратных 10 (10 / 20 / 30 / 40). Вес диапазоном 100 900 — чтобы
+   единственная начерталка не превращалась в синтетический жирный. */
+@font-face {
+  font-family: "Ark Pixel";
+  src: url("assets/fonts/arkpixel10.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+}
 
 :root {
   --ink: #342416;
@@ -50,10 +60,10 @@
   --green-light: #ccf6a9;
   --gold: #ffd45f;
   --red: #a73228;
-  --font-pixel: "Pixelify Sans", "Trebuchet MS", sans-serif;
+  --font-pixel: "Ark Pixel", "Pixelify Sans", monospace;
   --font-body: "Nunito", "Segoe UI", sans-serif;
-  --font-display: "Tiny5", var(--font-pixel), monospace;
-  --font-num: var(--font-body);
+  --font-display: var(--font-pixel);
+  --font-num: "Ark Pixel", "Nunito", monospace;
 }
 
 *,
@@ -232,7 +242,7 @@ input:focus-visible {
   display: block;
   color: #3f6d34;
   font-family: var(--font-pixel);
-  font-size: 8.5px;
+  font-size: 10px;
   font-weight: 600;
   letter-spacing: 0.11em;
   text-transform: uppercase;
@@ -315,7 +325,7 @@ input:focus-visible {
 
 .widget-day {
   font-family: var(--font-display);
-  font-size: 43px;
+  font-size: 40px;
   font-weight: 700;
   line-height: 0.9;
   color: #17310f;
@@ -334,7 +344,7 @@ input:focus-visible {
   background: rgba(255, 255, 255, 0.42);
   border: 1px solid rgba(23, 49, 15, 0.35);
   font-family: var(--font-num);
-  font-size: 11px;
+  font-size: 10px;
   font-weight: 800;
   font-variant-numeric: tabular-nums;
 }
@@ -352,13 +362,15 @@ input:focus-visible {
   right: 12px;
   color: #17310f;
   font-family: var(--font-num);
-  font-size: 14px;
+  font-size: 20px;
   font-weight: 800;
   font-variant-numeric: tabular-nums;
   letter-spacing: 0.04em;
 }
 
 .widget-date-label {
+  font-family: var(--font-num);
+  font-size: 10px;
   position: absolute;
   width: 1px;
   height: 1px;
@@ -384,7 +396,7 @@ input:focus-visible {
   justify-content: space-between;
   gap: 10px;
   font-family: var(--font-pixel);
-  font-size: 10.5px;
+  font-size: 10px;
   font-weight: 600;
   letter-spacing: 0.05em;
   text-transform: uppercase;
@@ -394,7 +406,7 @@ input:focus-visible {
 .widget-plan-head strong {
   color: #3d5e2d;
   font-family: var(--font-num);
-  font-size: 14px;
+  font-size: 10px;
   font-weight: 800;
   font-variant-numeric: tabular-nums;
 }
@@ -532,7 +544,7 @@ input:focus-visible {
   padding: 5px 8px;
   color: #70573b;
   font-family: var(--font-num);
-  font-size: 10.5px;
+  font-size: 10px;
   font-weight: 800;
   font-variant-numeric: tabular-nums;
   text-align: center;
@@ -553,7 +565,7 @@ input:focus-visible {
   margin: 0;
   color: #6f5939;
   font-family: var(--font-pixel);
-  font-size: 17px;
+  font-size: 20px;
   font-weight: 700;
 }
 
@@ -613,7 +625,7 @@ input:focus-visible {
     inset 0 -3px 0 #4d9b35;
   color: #17310f;
   font-family: var(--font-pixel);
-  font-size: 24px;
+  font-size: 20px;
   font-weight: 700;
   line-height: 1;
   cursor: pointer;
@@ -707,15 +719,15 @@ input:focus-visible {
   }
 
   .widget-day {
-    font-size: 38px;
+    font-size: 40px;
   }
 
   .widget-month {
-    font-size: 18px;
+    font-size: 20px;
   }
 
   .widget-clock {
-    font-size: 12px;
+    font-size: 10px;
   }
 
   .widget-footer {

@@ -41,6 +41,9 @@
   const DIALOG_ANIM_MODES = ["auto", "on", "off"];
   const SKY_MODES = ["auto", "day", "dawn", "dusk", "night"];
   const HOLIDAY_MODES = ["auto", "on", "off"];
+  const LANGUAGE_MODES = window.PixelI18n && Array.isArray(window.PixelI18n.LANGUAGES)
+    ? window.PixelI18n.LANGUAGES
+    : ["auto", "ru", "en"];
   const THEME_COLORS = {
     day: "#8bd8ff",
     dawn: "#f2a5a0",
@@ -57,6 +60,7 @@
     decor: true,
     sky: "auto",
     holiday: "auto",
+    language: "auto",
     weekStart: 1,
     morningDigest: false,
     digestTime: DIGEST_TIME_DEFAULT,
@@ -185,6 +189,7 @@
     dialogAnimSelect: document.getElementById("dialogAnimSelect"),
     weekStartSelect: document.getElementById("weekStartSelect"),
     skySelect: document.getElementById("skySelect"),
+    languageSelect: document.getElementById("languageSelect"),
     holidaySelect: document.getElementById("holidaySelect"),
     digestRow: document.getElementById("digestRow"),
     digestToggle: document.getElementById("digestToggle"),
@@ -546,6 +551,7 @@ const TOAST_ACTION_MS = 6000;
         decor: rawSettings.decor !== false,
         sky: SKY_MODES.includes(rawSettings.sky) ? rawSettings.sky : DEFAULT_SETTINGS.sky,
         holiday: HOLIDAY_MODES.includes(rawSettings.holiday) ? rawSettings.holiday : DEFAULT_SETTINGS.holiday,
+        language: LANGUAGE_MODES.includes(rawSettings.language) ? rawSettings.language : DEFAULT_SETTINGS.language,
         weekStart: rawSettings.weekStart === 0 ? 0 : 1,
         morningDigest: rawSettings.morningDigest === true,
         digestTime: normalizeDigestTimeValue(rawSettings.digestTime),
@@ -2399,6 +2405,7 @@ const TOAST_ACTION_MS = 6000;
     els.decorToggle.checked = state.settings.decor;
     els.weekStartSelect.value = String(state.settings.weekStart);
     els.skySelect.value = state.settings.sky;
+    els.languageSelect.value = state.settings.language;
     els.holidaySelect.value = state.settings.holiday;
     els.digestToggle.checked = state.settings.morningDigest;
     if (els.updateCheckToggle) els.updateCheckToggle.checked = updateCheckEnabled();
@@ -3604,6 +3611,16 @@ const TOAST_ACTION_MS = 6000;
       state.settings.sky = SKY_MODES.includes(els.skySelect.value) ? els.skySelect.value : "auto";
       saveStore();
       applyDaytime();
+    });
+
+    els.languageSelect.addEventListener("change", () => {
+      state.settings.language = LANGUAGE_MODES.includes(els.languageSelect.value)
+        ? els.languageSelect.value
+        : "auto";
+      if (window.PixelI18n && typeof window.PixelI18n.setLanguage === "function") {
+        window.PixelI18n.setLanguage(state.settings.language);
+      }
+      saveStore();
     });
 
     els.holidaySelect.addEventListener("change", () => {
