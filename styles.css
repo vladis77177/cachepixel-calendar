@@ -126,6 +126,224 @@
     --sky-glow 1.2s ease;
 }
 
+/* ——— Токены поверхностей (волна тем, шаг токенизации) ———
+   Одна запись = один литерал прежнего styles.css, поэтому вид не изменился
+   (доказано preview/theme-lab/pixdiff.js). Скин переопределяет эти имена. */
+:root {
+  --fn-14261361: rgba(20, 38, 19, 0.38);
+  --fn-2f2013: #2f2013;
+  --fn-2f532e33: rgba(47, 83, 46, 0.2);
+  --fn-2f532e38: rgba(47, 83, 46, 0.22);
+  --fn-2f5520: #2f5520;
+  --fn-2f6721: #2f6721;
+  --fn-322213: #322213;
+  --fn-32661f: #32661f;
+  --fn-34241614: rgba(52, 36, 22, 0.08);
+  --fn-3a1006: #3a1006;
+  --fn-3a291b1a: rgba(58, 41, 27, 0.1);
+  --fn-3a291b8c: rgba(58, 41, 27, 0.55);
+  --fn-3a291bcc: rgba(58, 41, 27, 0.8);
+  --fn-3a291bd1: rgba(58, 41, 27, 0.82);
+  --fn-3d5e2d: #3d5e2d;
+  --fn-3d6b2f: #3d6b2f;
+  --fn-3d702b: #3d702b;
+  --fn-3e522f: #3e522f;
+  --fn-3e6b2e: #3e6b2e;
+  --fn-3f6d34: #3f6d34;
+  --fn-3f762c: #3f762c;
+  --fn-44301c: #44301c;
+  --fn-45652f: #45652f;
+  --fn-47321d: #47321d;
+  --fn-478c31: #478c31;
+  --fn-496333: #496333;
+  --fn-4b371f: #4b371f;
+  --fn-4b8735: #4b8735;
+  --fn-4c5a34: #4c5a34;
+  --fn-4d3a24: #4d3a24;
+  --fn-4d7cae: #4d7cae;
+  --fn-4f8f39: #4f8f39;
+  --fn-533b20: #533b20;
+  --fn-577a43: #577a43;
+  --fn-62b845: #62b845;
+  --fn-69b64d: #69b64d;
+  --fn-6b5433: #6b5433;
+  --fn-6c5537: #6c5537;
+  --fn-6f5333: #6f5333;
+  --fn-6f5939: #6f5939;
+  --fn-725b3a: #725b3a;
+  --fn-745f3e: #745f3e;
+  --fn-74603e: #74603e;
+  --fn-77603e: #77603e;
+  --fn-7a6444: #7a6444;
+  --fn-7ebc5e: #7ebc5e;
+  --fn-816947: #816947;
+  --fn-83b766: #83b766;
+  --fn-8560322e: rgba(133, 96, 50, 0.18);
+  --fn-8a7453: #8a7453;
+  --fn-8ad969: #8ad969;
+  --fn-8b3a2b: #8b3a2b;
+  --fn-8b5a2b: #8b5a2b;
+  --fn-8b653712: rgba(139, 101, 55, 0.07);
+  --fn-8dbd70: #8dbd70;
+  --fn-8e673426: rgba(142, 103, 52, 0.15);
+  --fn-8e7f6a: #8e7f6a;
+  --fn-9a8b74: #9a8b74;
+  --fn-9d7a46: #9d7a46;
+  --fn-a18b6a: #a18b6a;
+  --fn-a28d6c: #a28d6c;
+  --fn-a58f6d: #a58f6d;
+  --fn-a74437: #a74437;
+  --fn-action-ink: #745b3a;
+  --fn-ad9879: #ad9879;
+  --fn-b75848: #b75848;
+  --fn-b88c4f21: rgba(184, 140, 79, 0.13);
+  --fn-bevel-bottom: #edddb9;
+  --fn-body-ink: #3f2e1d;
+  --fn-border-8a7448: #8a7448;
+  --fn-border-b99761: #b99761;
+  --fn-border-c3a16b: #c3a16b;
+  --fn-border-c9ad78: #c9ad78;
+  --fn-border-d8c294: #d8c294;
+  --fn-border-d8c29a: #d8c29a;
+  --fn-border-d99a8b: #d99a8b;
+  --fn-border-d9bf86: #d9bf86;
+  --fn-border-soft-2: #d8c49a;
+  --fn-border-soft-d3c5aa: #d3c5aa;
+  --fn-border-soft-d6c5a1: #d6c5a1;
+  --fn-btn-bottom: #4d9b35;
+  --fn-btn-face: #f4e2b7;
+  --fn-btn-hover: #7bd257;
+  --fn-btn-ink: #17310f;
+  --fn-btn-ink-172f10: #172f10;
+  --fn-btn-top: #b9f397;
+  --fn-btn-top-a8eb87: #a8eb87;
+  --fn-btn-top-b2ef91: #b2ef91;
+  --fn-btn-top-soft: #fff6d7;
+  --fn-c8a975: #c8a975;
+  --fn-card: #fffdf7;
+  --fn-card-alt: #fffef9;
+  --fn-card-alt-f0e9da: #f0e9da;
+  --fn-card-alt-fff6e5: #fff6e5;
+  --fn-card-alt-fffdf4: #fffdf4;
+  --fn-card-alt-fffef7: #fffef7;
+  --fn-card-alt-ffffff: #ffffff;
+  --fn-card-fbecc9: #fbecc9;
+  --fn-card-ffefc9: #ffefc9;
+  --fn-card-fff0ea: #fff0ea;
+  --fn-card-fff2ce: #fff2ce;
+  --fn-card-fff4d6: #fff4d6;
+  --fn-card-fff4dc: #fff4dc;
+  --fn-card-fff7e3: #fff7e3;
+  --fn-card-ffffff14: rgba(255, 255, 255, 0.08);
+  --fn-card-ffffffa6: rgba(255, 255, 255, 0.65);
+  --fn-card-ffffffcc: rgba(255, 255, 255, 0.8);
+  --fn-card-out: #f1e7d0;
+  --fn-card-out-e4d5b5: #e4d5b5;
+  --fn-card-out-faf3e2: #faf3e2;
+  --fn-cde6b4: #cde6b4;
+  --fn-cell: #fffbf1;
+  --fn-cell-hover-inset: #e8f3d5;
+  --fn-cell-hover-shadow: #b8d79f;
+  --fn-d8a79a: #d8a79a;
+  --fn-d8f5c0: #d8f5c0;
+  --fn-d9a32c: #d9a32c;
+  --fn-danger-hover: #ffc9bc;
+  --fn-danger-ink: #8c2e24;
+  --fn-dash: #d2b886;
+  --fn-dash-d8b39f: #d8b39f;
+  --fn-dash-e0cca4: #e0cca4;
+  --fn-dash-e2cfa8: #e2cfa8;
+  --fn-dcaa36: #dcaa36;
+  --fn-dialog-shadow: rgba(20, 38, 19, 0.32);
+  --fn-dim: rgba(58, 41, 27, 0.18);
+  --fn-dim-3a291b26: rgba(58, 41, 27, 0.15);
+  --fn-dim-573e222e: rgba(87, 62, 34, 0.18);
+  --fn-drop-fill: #f1ffe6;
+  --fn-drop-ring: #b7eb95;
+  --fn-e0704f: #e0704f;
+  --fn-eaf8dc: #eaf8dc;
+  --fn-empty-border: #d4bd8d;
+  --fn-empty-wash: rgba(255, 251, 241, 0.45);
+  --fn-f6b39b: #f6b39b;
+  --fn-faffec: #faffec;
+  --fn-ffdf7c: #ffdf7c;
+  --fn-fff0ec: #fff0ec;
+  --fn-fff2a6: #fff2a6;
+  --fn-fffaeb9e: rgba(255, 250, 235, 0.62);
+  --fn-fffbf1eb: rgba(255, 251, 241, 0.92);
+  --fn-ffffff1f: rgba(255, 255, 255, 0.12);
+  --fn-ffffff40: rgba(255, 255, 255, 0.25);
+  --fn-ffffff47: rgba(255, 255, 255, 0.28);
+  --fn-ffffff6b: rgba(255, 255, 255, 0.42);
+  --fn-ffffff80: rgba(255, 255, 255, 0.5);
+  --fn-ffffff8c: rgba(255, 255, 255, 0.55);
+  --fn-field-border: #b99d6b;
+  --fn-field-label-ink: #4f3b23;
+  --fn-focus-inset: #e7f6d9;
+  --fn-focus-ring: #2f7fff;
+  --fn-focus-ring-green: #c7f0a9;
+  --fn-gold-ink: #6b4a15;
+  --fn-gold-ink-5f4517: #5f4517;
+  --fn-gold-ink-6d4c14: #6d4c14;
+  --fn-gold-ink-8e5e18: #8e5e18;
+  --fn-green-ink: #315922;
+  --fn-header-ink-1c3d12: #1c3d12;
+  --fn-holiday-red: #9c3329;
+  --fn-inset: #f0e4c7;
+  --fn-inset-eee2c8: #eee2c8;
+  --fn-mini-ink: #4a361f;
+  --fn-muted-ink: #6f5a3b;
+  --fn-note-faint: #947f5e;
+  --fn-outside-ink: #75603f;
+  --fn-panel: #fbf0d5;
+  --fn-panel-2: #f4e6c5;
+  --fn-panel-2-1f2a1b: #1f2a1b;
+  --fn-panel-2-e7d1a3: #e7d1a3;
+  --fn-panel-2-f1e3c6: #f1e3c6;
+  --fn-panel-2-f7e6ba: #f7e6ba;
+  --fn-panel-2-f7ecd2: #f7ecd2;
+  --fn-panel-dots: rgba(139, 101, 55, 0.09);
+  --fn-panel-f5e6c1: #f5e6c1;
+  --fn-panel-gloss: rgba(255, 255, 255, 0.38);
+  --fn-pill: #edfadd;
+  --fn-pill-danger: #ffd9cf;
+  --fn-pill-done: #eee8db;
+  --fn-pill-done-ink: #756752;
+  --fn-pill-done-ink-8d816c: #8d816c;
+  --fn-pill-done-ink-b1a58f: #b1a58f;
+  --fn-pill-done-ink-c2b79f: #c2b79f;
+  --fn-pill-e7f7d9: #e7f7d9;
+  --fn-pill-edge: #6dbd4e;
+  --fn-pill-ink: #355c28;
+  --fn-pill-srs: #eaf2ff;
+  --fn-pill-srs-e8f2ff: #e8f2ff;
+  --fn-pill-srs-f4f9ff: #f4f9ff;
+  --fn-pill-srs-ink: #355c85;
+  --fn-pill-srs-ink-245d96: #245d96;
+  --fn-pill-srs-ink-33557a: #33557a;
+  --fn-pill-srs-ink-3f6590: #3f6590;
+  --fn-pill-srs-ink-a9c6e8: #a9c6e8;
+  --fn-scrim: rgba(30, 46, 28, 0.58);
+  --fn-scroll-thumb: #b79a63;
+  --fn-selected-bevel: #ead7a7;
+  --fn-selected-ring: #ffe8a1;
+  --fn-series-blue: #5b8fc9;
+  --fn-shadow-hard-logo: rgba(58, 41, 27, 0.85);
+  --fn-strong-ink: #3a2918;
+  --fn-task-dot: #e59b32;
+  --fn-task-dot-done: #5eb53d;
+  --fn-tick-ink: #1f4614;
+  --fn-tile-border: #ddc89d;
+  --fn-today-bevel: #d5edba;
+  --fn-today-ring: #c5f3a5;
+  --fn-track: #e5d2a9;
+  --fn-track-border: #8c734b;
+  --fn-track-stripe-dark: #62b744;
+  --fn-track-stripe-light: #6fc54e;
+  --fn-weekday-ink: #6b5432;
+  --fn-weekend-ink: #884c39;
+}
+
 /* ——— Фазы суток ——— */
 
 html[data-daytime="dawn"] {
@@ -223,7 +441,7 @@ a {
 button:focus-visible,
 a:focus-visible,
 input:focus-visible {
-  outline: 3px solid #2f7fff;
+  outline: 3px solid var(--fn-focus-ring);
   outline-offset: 2px;
 }
 
@@ -1101,7 +1319,7 @@ html[data-holiday="on"] .island-grass {
   flex: 0 0 auto;
   padding: 3px;
   background: var(--line);
-  box-shadow: 5px 5px 0 rgba(58, 41, 27, 0.85);
+  box-shadow: 5px 5px 0 var(--fn-shadow-hard-logo);
   transform: rotate(-2deg);
   transition: transform 0.16s steps(2, end);
 }
@@ -1123,11 +1341,11 @@ html[data-holiday="on"] .island-grass {
   gap: 1px;
   min-width: 0;
   padding: 7px 13px 8px;
-  background-color: #fff8e7;
-  background-image: radial-gradient(rgba(139, 101, 55, 0.07) 1px, transparent 1.4px);
+  background-color: var(--paper);
+  background-image: radial-gradient(var(--fn-8b653712) 1px, transparent 1.4px);
   background-size: 14px 14px;
   border: 3px solid var(--line);
-  box-shadow: 4px 4px 0 rgba(58, 41, 27, 0.82);
+  box-shadow: 4px 4px 0 var(--fn-3a291bd1);
 }
 
 .brand-eyebrow {
@@ -1136,8 +1354,8 @@ html[data-holiday="on"] .island-grass {
   font-weight: 600;
   letter-spacing: 1px;
   text-transform: uppercase;
-  color: #3f6d34;
-  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.8);
+  color: var(--fn-3f6d34);
+  text-shadow: 0 1px 0 var(--fn-card-ffffffcc);
 }
 
 .brand-title {
@@ -1146,10 +1364,10 @@ html[data-holiday="on"] .island-grass {
   font-weight: 700;
   line-height: 0.96;
   letter-spacing: 0;
-  color: #2f2013;
+  color: var(--fn-2f2013);
   text-shadow:
-    2px 2px 0 #fff8e7,
-    4px 4px 0 rgba(58, 41, 27, 0.18);
+    2px 2px 0 var(--paper),
+    4px 4px 0 var(--fn-dim);
 }
 
 .today-chip {
@@ -1160,7 +1378,7 @@ html[data-holiday="on"] .island-grass {
   padding: 8px 14px 8px 10px;
   background: var(--paper);
   border: 3px solid var(--line);
-  box-shadow: var(--shadow-hard), inset 0 3px 0 #fffdf4;
+  box-shadow: var(--shadow-hard), inset 0 3px 0 var(--fn-card-alt-fffdf4);
 }
 
 .today-icon {
@@ -1170,8 +1388,8 @@ html[data-holiday="on"] .island-grass {
   height: 34px;
   background: var(--gold);
   border: 2px solid var(--line);
-  color: #6b4a15;
-  box-shadow: inset 0 -3px 0 #dcaa36;
+  color: var(--fn-gold-ink);
+  box-shadow: inset 0 -3px 0 var(--fn-dcaa36);
 }
 
 .today-icon .icon {
@@ -1190,7 +1408,7 @@ html[data-holiday="on"] .island-grass {
   font-size: 20px;
   letter-spacing: 1px;
   text-transform: uppercase;
-  color: #577a43;
+  color: var(--fn-577a43);
 }
 
 .today-copy strong {
@@ -1198,7 +1416,7 @@ html[data-holiday="on"] .island-grass {
   margin-top: 2px;
   font-size: 30px;
   font-weight: 800;
-  color: #44301c;
+  color: var(--fn-44301c);
   white-space: nowrap;
 }
 
@@ -1207,17 +1425,17 @@ html[data-holiday="on"] .island-grass {
 .game-panel {
   position: relative;
   padding: clamp(12px, 2.1vw, 24px);
-  background-color: #fbf0d5;
+  background-color: var(--fn-panel);
   background-image:
-    radial-gradient(rgba(139, 101, 55, 0.09) 1px, transparent 1.5px),
-    linear-gradient(135deg, rgba(255, 255, 255, 0.28), transparent 38%);
+    radial-gradient(var(--fn-panel-dots) 1px, transparent 1.5px),
+    linear-gradient(135deg, var(--fn-ffffff47), transparent 38%);
   background-size: 15px 15px, 100% 100%;
   border: 4px solid var(--line);
   box-shadow:
     0 8px 0 var(--line),
-    0 22px 48px rgba(47, 83, 46, 0.22),
-    inset 0 0 0 4px rgba(255, 255, 255, 0.42),
-    inset 0 -8px 0 rgba(184, 140, 79, 0.13);
+    0 22px 48px var(--fn-2f532e38),
+    inset 0 0 0 4px var(--fn-ffffff6b),
+    inset 0 -8px 0 var(--fn-b88c4f21);
   animation: panel-in 0.5s 0.08s cubic-bezier(0.2, 0.8, 0.2, 1) both;
 }
 
@@ -1227,7 +1445,7 @@ html[data-holiday="on"] .island-grass {
   left: 3px;
   right: 3px;
   height: 3px;
-  background: rgba(255, 255, 255, 0.65);
+  background: var(--fn-card-ffffffa6);
   pointer-events: none;
 }
 
@@ -1244,11 +1462,11 @@ html[data-holiday="on"] .island-grass {
   display: inline-flex;
   gap: 4px;
   padding: 4px;
-  background: #e7d1a3;
+  background: var(--fn-panel-2-e7d1a3);
   border: 3px solid var(--line);
   box-shadow:
-    inset 2px 2px 0 rgba(255, 255, 255, 0.5),
-    inset -2px -3px 0 rgba(133, 96, 50, 0.18);
+    inset 2px 2px 0 var(--fn-ffffff80),
+    inset -2px -3px 0 var(--fn-8560322e);
 }
 
 .view-tab {
@@ -1261,7 +1479,7 @@ html[data-holiday="on"] .island-grass {
   font-size: 30px;
   font-weight: 600;
   line-height: 1;
-  color: #6c5537;
+  color: var(--fn-6c5537);
   cursor: pointer;
   transition:
     background-color 0.13s ease,
@@ -1271,7 +1489,7 @@ html[data-holiday="on"] .island-grass {
 }
 
 .view-tab:hover {
-  background: rgba(255, 250, 235, 0.62);
+  background: var(--fn-fffaeb9e);
   color: var(--ink);
 }
 
@@ -1279,11 +1497,11 @@ html[data-holiday="on"] .island-grass {
    быстрого ввода (.quick-add-btn), только тень на 3px: ряд табов низкий.
    Размеры прежние: высоту задаёт .view-tab. */
 .view-tab.is-active {
-  --btn-top: #b9f397;
-  --btn-bottom: #4d9b35;
+  --btn-top: var(--fn-btn-top);
+  --btn-bottom: var(--fn-btn-bottom);
   background: var(--green);
   border-color: var(--line);
-  color: #17310f;
+  color: var(--fn-btn-ink);
   box-shadow:
     inset 0 2px 0 var(--btn-top),
     inset 0 -3px 0 var(--btn-bottom),
@@ -1311,13 +1529,13 @@ html[data-holiday="on"] .island-grass {
   gap: 6px;
   min-height: 42px;
   padding: 8px 13px;
-  background: #f4e2b7;
+  background: var(--fn-btn-face);
   border: 3px solid var(--line);
   /* Фаски кнопки держим в переменных: :hover и :active переписывают box-shadow
      целиком и раньше подставляли кремовые фаски любой кнопке — у зелёных и
      красных они выглядели жёлто-белым бликом. */
-  --btn-top: #fff6d7;
-  --btn-bottom: #d9bf86;
+  --btn-top: var(--fn-btn-top-soft);
+  --btn-bottom: var(--fn-border-d9bf86);
   box-shadow:
     0 4px 0 var(--line),
     inset 0 2px 0 var(--btn-top),
@@ -1335,7 +1553,7 @@ html[data-holiday="on"] .island-grass {
 }
 
 .pixel-btn:hover {
-  background: #ffefc9;
+  background: var(--fn-card-ffefc9);
   transform: translateY(-1px);
   box-shadow:
     0 5px 0 var(--line),
@@ -1370,8 +1588,8 @@ html[data-holiday="on"] .island-grass {
   position: relative;
   background: var(--gold);
   font-size: 30px;
-  --btn-top: #fff2a6;
-  --btn-bottom: #d9a32c;
+  --btn-top: var(--fn-fff2a6);
+  --btn-bottom: var(--fn-d9a32c);
   box-shadow:
     0 4px 0 var(--line),
     inset 0 2px 0 var(--btn-top),
@@ -1379,13 +1597,13 @@ html[data-holiday="on"] .island-grass {
 }
 
 .year-jump:hover {
-  background: #ffdf7c;
+  background: var(--fn-ffdf7c);
 }
 
 .year-jump-star {
   display: grid;
   place-items: center;
-  color: #6d4c14;
+  color: var(--fn-gold-ink-6d4c14);
 }
 
 .year-jump-star .icon {
@@ -1408,11 +1626,11 @@ html[data-holiday="on"] .island-grass {
 
 .calendar-card {
   padding: clamp(10px, 1.7vw, 18px);
-  background: #f5e6c1;
-  border: 3px solid #b99761;
+  background: var(--fn-panel-f5e6c1);
+  border: 3px solid var(--fn-border-b99761);
   box-shadow:
-    inset 0 3px 0 rgba(255, 255, 255, 0.55),
-    inset 0 -4px 0 rgba(142, 103, 52, 0.15);
+    inset 0 3px 0 var(--fn-ffffff8c),
+    inset 0 -4px 0 var(--fn-8e673426);
 }
 
 .calendar-head {
@@ -1434,7 +1652,7 @@ html[data-holiday="on"] .island-grass {
   font-weight: 600;
   letter-spacing: 1px;
   text-transform: uppercase;
-  color: #6b5432;
+  color: var(--fn-weekday-ink);
 }
 
 .period-copy h2 {
@@ -1444,19 +1662,19 @@ html[data-holiday="on"] .island-grass {
   font-weight: 700;
   line-height: 1.05;
   letter-spacing: 0;
-  color: #322213;
-  text-shadow: 2px 2px 0 rgba(255, 255, 255, 0.65);
+  color: var(--fn-322213);
+  text-shadow: 2px 2px 0 var(--fn-card-ffffffa6);
 }
 
 .progress-card {
   width: 214px;
   flex: 0 0 auto;
   padding: 8px 11px 7px;
-  background: #fff7e3;
-  border: 2px solid #c3a16b;
+  background: var(--fn-card-fff7e3);
+  border: 2px solid var(--fn-border-c3a16b);
   box-shadow:
-    0 3px 0 #c8a975,
-    inset 0 2px 0 #fffdf7;
+    0 3px 0 var(--fn-c8a975),
+    inset 0 2px 0 var(--fn-card);
 }
 
 .progress-top {
@@ -1472,7 +1690,7 @@ html[data-holiday="on"] .island-grass {
   font-weight: 800;
   letter-spacing: 1px;
   text-transform: uppercase;
-  color: #77603e;
+  color: var(--fn-77603e);
 }
 
 .progress-value {
@@ -1480,7 +1698,7 @@ html[data-holiday="on"] .island-grass {
   font-size: 20px;
   font-weight: 800;
   font-variant-numeric: tabular-nums;
-  color: #3d5e2d;
+  color: var(--fn-3d5e2d);
   white-space: nowrap;
 }
 
@@ -1488,9 +1706,9 @@ html[data-holiday="on"] .island-grass {
   height: 14px;
   margin-top: 5px;
   padding: 2px;
-  background: #e5d2a9;
-  border: 2px solid #8c734b;
-  box-shadow: inset 0 2px 0 rgba(87, 62, 34, 0.18);
+  background: var(--fn-track);
+  border: 2px solid var(--fn-track-border);
+  box-shadow: inset 0 2px 0 var(--fn-dim-573e222e);
 }
 
 .progress-track span {
@@ -1498,7 +1716,7 @@ html[data-holiday="on"] .island-grass {
   width: 0;
   height: 100%;
   background:
-    repeating-linear-gradient(90deg, #6fc54e 0 6px, #62b744 6px 12px);
+    repeating-linear-gradient(90deg, var(--fn-track-stripe-light) 0 6px, var(--fn-track-stripe-dark) 6px 12px);
   transition: width 0.34s cubic-bezier(0.22, 0.9, 0.3, 1);
 }
 
@@ -1506,7 +1724,7 @@ html[data-holiday="on"] .island-grass {
   font-family: var(--font-pixel);
   margin: 5px 0 0;
   overflow: hidden;
-  color: #6f5a3b;
+  color: var(--fn-muted-ink);
   font-size: 10px;
   font-weight: 700;
   line-height: 1.2;
@@ -1520,8 +1738,8 @@ html[data-holiday="on"] .island-grass {
   gap: 8px;
   margin: 0 0 12px;
   padding-bottom: 9px;
-  border-bottom: 2px dashed #d2b886;
-  color: #6b5433;
+  border-bottom: 2px dashed var(--fn-dash);
+  color: var(--fn-6b5433);
   font-size: 12px;
   font-weight: 700;
 }
@@ -1533,7 +1751,7 @@ html[data-holiday="on"] .island-grass {
   background: var(--green);
   box-shadow:
     0 0 0 2px var(--line),
-    inset 0 2px 0 #b9f397;
+    inset 0 2px 0 var(--fn-btn-top);
 }
 
 /* Перетаскивание дела между днями работает только на ПК (HTML5 drag, тач его не даёт).
@@ -1748,11 +1966,11 @@ html[data-platform="web"] .tip-drag {
   letter-spacing: 1px;
   text-transform: uppercase;
   text-align: center;
-  color: #6b5432;
+  color: var(--fn-weekday-ink);
 }
 
 .weekday-name.is-weekend {
-  color: #884c39;
+  color: var(--fn-weekend-ink);
 }
 
 .month-grid {
@@ -1771,11 +1989,11 @@ html[data-platform="web"] .tip-drag {
   min-height: 116px;
   padding: 8px 8px 7px;
   overflow: hidden;
-  background: #fffbf1;
-  border: 2px solid #ddc89d;
+  background: var(--fn-cell);
+  border: 2px solid var(--fn-tile-border);
   box-shadow:
-    inset 0 -4px 0 #edddb9,
-    inset 0 2px 0 #fffef9;
+    inset 0 -4px 0 var(--fn-bevel-bottom),
+    inset 0 2px 0 var(--fn-card-alt);
   text-align: left;
   cursor: pointer;
   transition:
@@ -1786,29 +2004,29 @@ html[data-platform="web"] .tip-drag {
 }
 
 .day-cell.is-weekend {
-  background: #fff6e5;
+  background: var(--fn-card-alt-fff6e5);
 }
 
 .day-cell.is-outside {
-  background: #f1e7d0;
-  border-color: #d6c5a1;
-  color: #a28d6c;
-  box-shadow: inset 0 -4px 0 #e4d5b5;
+  background: var(--fn-card-out);
+  border-color: var(--fn-border-soft-d6c5a1);
+  color: var(--fn-a28d6c);
+  box-shadow: inset 0 -4px 0 var(--fn-card-out-e4d5b5);
 }
 
 .day-cell.is-today {
-  border-color: #478c31;
+  border-color: var(--fn-478c31);
   box-shadow:
-    inset 0 0 0 2px #c5f3a5,
-    inset 0 -4px 0 #d5edba,
-    0 0 0 1px #478c31;
+    inset 0 0 0 2px var(--fn-today-ring),
+    inset 0 -4px 0 var(--fn-today-bevel),
+    0 0 0 1px var(--fn-478c31);
 }
 
 .day-cell.is-selected:not(.is-today) {
   border-color: var(--gold-deep);
   box-shadow:
-    inset 0 0 0 2px #ffe8a1,
-    inset 0 -4px 0 #ead7a7,
+    inset 0 0 0 2px var(--fn-selected-ring),
+    inset 0 -4px 0 var(--fn-selected-bevel),
     0 0 0 1px var(--gold-deep);
 }
 
@@ -1826,15 +2044,15 @@ html[data-platform="web"] .tip-drag {
   font-weight: 800;
   font-variant-numeric: tabular-nums;
   line-height: 1;
-  color: #4b371f;
+  color: var(--fn-4b371f);
 }
 
 .is-outside .day-number {
-  color: #75603f;
+  color: var(--fn-outside-ink);
 }
 
 .is-today .day-number {
-  color: #2f6721;
+  color: var(--fn-2f6721);
 }
 
 .day-badges {
@@ -1862,14 +2080,14 @@ html[data-platform="web"] .tip-drag {
 
 .today-pin {
   background: var(--green-light);
-  color: #315922;
+  color: var(--fn-green-ink);
 }
 
 .task-count {
   min-width: 16px;
   padding-inline: 3px;
   background: var(--gold);
-  color: #5f4517;
+  color: var(--fn-gold-ink-5f4517);
 }
 
 .day-tasks {
@@ -1885,9 +2103,9 @@ html[data-platform="web"] .tip-drag {
   max-width: 100%;
   padding: 2px 5px 3px;
   overflow: hidden;
-  background: #edfadd;
-  border-left: 3px solid #6dbd4e;
-  color: #355c28;
+  background: var(--fn-pill);
+  border-left: 3px solid var(--fn-pill-edge);
+  color: var(--fn-pill-ink);
   font-size: 11px;
   font-weight: 700;
   line-height: 1.25;
@@ -1896,15 +2114,15 @@ html[data-platform="web"] .tip-drag {
 }
 
 .task-pill.is-done {
-  background: #eee8db;
-  border-left-color: #b1a58f;
-  color: #756752;
+  background: var(--fn-pill-done);
+  border-left-color: var(--fn-pill-done-ink-b1a58f);
+  color: var(--fn-pill-done-ink);
   text-decoration: line-through;
 }
 
 .task-more {
   padding-left: 4px;
-  color: #6f5a3b;
+  color: var(--fn-muted-ink);
   font-family: var(--font-pixel);
   font-size: 10px;
   font-weight: 600;
@@ -1920,13 +2138,13 @@ html[data-platform="web"] .tip-drag {
 .day-dot {
   width: 6px;
   height: 6px;
-  background: #69b64d;
-  border: 1px solid #3e6b2e;
+  background: var(--fn-69b64d);
+  border: 1px solid var(--fn-3e6b2e);
 }
 
 .day-dot.is-done {
-  background: #c2b79f;
-  border-color: #8d816c;
+  background: var(--fn-pill-done-ink-c2b79f);
+  border-color: var(--fn-pill-done-ink-8d816c);
 }
 
 .day-add {
@@ -1936,9 +2154,9 @@ html[data-platform="web"] .tip-drag {
   width: 18px;
   height: 18px;
   margin-top: auto;
-  background: #e7f7d9;
-  border: 1px solid #8dbd70;
-  color: #4b8735;
+  background: var(--fn-pill-e7f7d9);
+  border: 1px solid var(--fn-8dbd70);
+  color: var(--fn-4b8735);
   opacity: 0;
   transition: opacity 0.12s ease;
 }
@@ -1963,11 +2181,11 @@ html[data-platform="web"] .tip-drag {
   min-width: 0;
   min-height: 272px;
   padding: 9px;
-  background: #fffbf1;
-  border: 2px solid #ddc89d;
+  background: var(--fn-cell);
+  border: 2px solid var(--fn-tile-border);
   box-shadow:
-    inset 0 -4px 0 #edddb9,
-    inset 0 2px 0 #fffef9;
+    inset 0 -4px 0 var(--fn-bevel-bottom),
+    inset 0 2px 0 var(--fn-card-alt);
   text-align: left;
   cursor: pointer;
   transition:
@@ -1977,21 +2195,21 @@ html[data-platform="web"] .tip-drag {
 }
 
 .week-day.is-weekend {
-  background: #fff6e5;
+  background: var(--fn-card-alt-fff6e5);
 }
 
 .week-day.is-today {
-  border-color: #478c31;
+  border-color: var(--fn-478c31);
   box-shadow:
-    inset 0 0 0 2px #c5f3a5,
-    inset 0 -4px 0 #d5edba;
+    inset 0 0 0 2px var(--fn-today-ring),
+    inset 0 -4px 0 var(--fn-today-bevel);
 }
 
 .week-day.is-selected:not(.is-today) {
   border-color: var(--gold-deep);
   box-shadow:
-    inset 0 0 0 2px #ffe8a1,
-    inset 0 -4px 0 #ead7a7;
+    inset 0 0 0 2px var(--fn-selected-ring),
+    inset 0 -4px 0 var(--fn-selected-bevel);
 }
 
 .week-day-top {
@@ -1999,7 +2217,7 @@ html[data-platform="web"] .tip-drag {
   flex-direction: column;
   gap: 2px;
   padding-bottom: 7px;
-  border-bottom: 2px dashed #e0cca4;
+  border-bottom: 2px dashed var(--fn-dash-e0cca4);
 }
 
 .week-day-name {
@@ -2008,11 +2226,11 @@ html[data-platform="web"] .tip-drag {
   font-weight: 600;
   letter-spacing: 1px;
   text-transform: uppercase;
-  color: #6b5432;
+  color: var(--fn-weekday-ink);
 }
 
 .week-day.is-weekend .week-day-name {
-  color: #884c39;
+  color: var(--fn-weekend-ink);
 }
 
 .week-date-line {
@@ -2028,11 +2246,11 @@ html[data-platform="web"] .tip-drag {
   font-weight: 800;
   font-variant-numeric: tabular-nums;
   line-height: 1;
-  color: #47321d;
+  color: var(--fn-47321d);
 }
 
 .week-month {
-  color: #725b3a;
+  color: var(--fn-725b3a);
   font-size: 10px;
   font-weight: 800;
   text-transform: lowercase;
@@ -2053,11 +2271,11 @@ html[data-platform="web"] .tip-drag {
   font-size: 11px;
   font-weight: 700;
   line-height: 1.2;
-  color: #3e522f;
+  color: var(--fn-3e522f);
 }
 
 .week-task.is-done {
-  color: #756752;
+  color: var(--fn-pill-done-ink);
   text-decoration: line-through;
 }
 
@@ -2066,13 +2284,13 @@ html[data-platform="web"] .tip-drag {
   height: 7px;
   margin-top: 3px;
   flex: 0 0 auto;
-  background: #6dbd4e;
-  border: 1px solid #3f762c;
+  background: var(--fn-pill-edge);
+  border: 1px solid var(--fn-3f762c);
 }
 
 .week-task.is-done .week-task-cube {
-  background: #c2b79f;
-  border-color: #8d816c;
+  background: var(--fn-pill-done-ink-c2b79f);
+  border-color: var(--fn-pill-done-ink-8d816c);
 }
 
 .week-task-text {
@@ -2082,7 +2300,7 @@ html[data-platform="web"] .tip-drag {
 
 .week-empty {
   margin-top: 14px;
-  color: #75603f;
+  color: var(--fn-outside-ink);
   font-size: 10px;
   font-weight: 700;
   line-height: 1.25;
@@ -2094,7 +2312,7 @@ html[data-platform="web"] .tip-drag {
   gap: 4px;
   margin-top: auto;
   padding-top: 9px;
-  color: #3d702b;
+  color: var(--fn-3d702b);
   font-family: var(--font-pixel);
   font-size: 10px;
   font-weight: 600;
@@ -2123,11 +2341,11 @@ html[data-platform="web"] .tip-drag {
   min-width: 0;
   padding: 10px;
   contain: content;
-  background: #fffbf1;
-  border: 2px solid #ddc89d;
+  background: var(--fn-cell);
+  border: 2px solid var(--fn-tile-border);
   box-shadow:
-    inset 0 -4px 0 #edddb9,
-    inset 0 2px 0 #fffef9;
+    inset 0 -4px 0 var(--fn-bevel-bottom),
+    inset 0 2px 0 var(--fn-card-alt);
 }
 
 .mini-head {
@@ -2137,7 +2355,7 @@ html[data-platform="web"] .tip-drag {
   gap: 6px;
   margin-bottom: 6px;
   padding-bottom: 5px;
-  border-bottom: 2px dashed #e2cfa8;
+  border-bottom: 2px dashed var(--fn-dash-e2cfa8);
 }
 
 .mini-title {
@@ -2146,7 +2364,7 @@ html[data-platform="web"] .tip-drag {
   font-size: 20px;
   font-weight: 700;
   line-height: 1;
-  color: #3a2918;
+  color: var(--fn-strong-ink);
   text-transform: capitalize;
 }
 
@@ -2154,7 +2372,7 @@ html[data-platform="web"] .tip-drag {
   font-family: var(--font-pixel);
   font-size: 10px;
   font-weight: 600;
-  color: #7b6442;
+  color: var(--ink-faint);
 }
 
 .mini-weekdays,
@@ -2172,7 +2390,7 @@ html[data-platform="web"] .tip-drag {
   letter-spacing: 0;
   text-transform: uppercase;
   text-align: center;
-  color: #74603e;
+  color: var(--fn-74603e);
 }
 
 .mini-day {
@@ -2185,7 +2403,7 @@ html[data-platform="web"] .tip-drag {
   aspect-ratio: 1;
   border: 1px solid transparent;
   background: transparent;
-  color: #4a361f;
+  color: var(--fn-mini-ink);
   font-family: var(--font-num);
   font-size: 10px;
   font-weight: 800;
@@ -2198,14 +2416,14 @@ html[data-platform="web"] .tip-drag {
 
 .mini-day:hover {
   background: var(--green-light);
-  border-color: #7ebc5e;
+  border-color: var(--fn-7ebc5e);
 }
 
 .mini-day.is-today {
   background: var(--green);
   border-color: var(--line);
-  color: #172f10;
-  box-shadow: inset 0 2px 0 #b2ef91;
+  color: var(--fn-btn-ink-172f10);
+  box-shadow: inset 0 2px 0 var(--fn-btn-top-b2ef91);
 }
 
 .mini-day.is-selected:not(.is-today) {
@@ -2221,13 +2439,13 @@ html[data-platform="web"] .tip-drag {
   width: 4px;
   height: 4px;
   margin-left: -2px;
-  background: #e59b32;
-  border: 1px solid #8e5e18;
+  background: var(--fn-task-dot);
+  border: 1px solid var(--fn-gold-ink-8e5e18);
 }
 
 .mini-day.all-done::after {
-  background: #5eb53d;
-  border-color: #32661f;
+  background: var(--fn-task-dot-done);
+  border-color: var(--fn-32661f);
 }
 
 .mini-empty {
@@ -2242,7 +2460,7 @@ html[data-platform="web"] .tip-drag {
   justify-content: space-between;
   gap: 14px;
   padding: 15px 4px 2px;
-  color: #6f5a3b;
+  color: var(--fn-muted-ink);
   font-size: 11.5px;
   font-weight: 700;
 }
@@ -2264,14 +2482,14 @@ html[data-platform="web"] .tip-drag {
   flex: 0 0 auto;
   background: var(--green);
   border: 1px solid var(--line);
-  box-shadow: inset 0 2px 0 #b9f397;
+  box-shadow: inset 0 2px 0 var(--fn-btn-top);
 }
 
 .pixel-signature {
   font-family: var(--font-pixel);
   font-size: 10px;
   letter-spacing: 0;
-  color: #745f3e;
+  color: var(--fn-745f3e);
 }
 
 /* Подвал стоит внизу страницы, поверх травы и земли, а не на кремовой бумаге:
@@ -2284,10 +2502,10 @@ html[data-platform="web"] .tip-drag {
   gap: 12px;
   margin-top: 14px;
   padding: 10px 12px;
-  background: rgba(255, 251, 241, 0.92);
-  border: 2px solid rgba(58, 41, 27, 0.55);
-  box-shadow: inset 0 -3px 0 rgba(58, 41, 27, 0.1);
-  color: #4c5a34;
+  background: var(--fn-fffbf1eb);
+  border: 2px solid var(--fn-3a291b8c);
+  box-shadow: inset 0 -3px 0 var(--fn-3a291b1a);
+  color: var(--fn-4c5a34);
   font-size: 11.5px;
   font-weight: 800;
 }
@@ -2338,7 +2556,7 @@ html[data-daytime="night"] .page-footer {
 }
 
 .day-dialog::backdrop {
-  background: rgba(30, 46, 28, 0.58);
+  background: var(--fn-scrim);
 }
 
 /* Размытие подложки — только в полном профиле: на Android это дорогая операция. */
@@ -2351,14 +2569,14 @@ html[data-profile="full"] .day-dialog::backdrop {
   flex-direction: column;
   max-height: calc(100dvh - 28px);
   overflow: hidden;
-  background-color: #fbf0d5;
-  background-image: radial-gradient(rgba(139, 101, 55, 0.09) 1px, transparent 1.5px);
+  background-color: var(--fn-panel);
+  background-image: radial-gradient(var(--fn-panel-dots) 1px, transparent 1.5px);
   background-size: 15px 15px;
   border: 4px solid var(--line);
   box-shadow:
     0 8px 0 var(--line),
-    0 24px 60px rgba(20, 38, 19, 0.38),
-    inset 0 0 0 3px rgba(255, 255, 255, 0.38);
+    0 24px 60px var(--fn-14261361),
+    inset 0 0 0 3px var(--fn-panel-gloss);
   /* Слой создаётся заранее: анимация открытия не заставляет перерисовывать
      карточку с тенью и тайловым фоном на каждом кадре. */
   will-change: transform;
@@ -2393,11 +2611,11 @@ html[data-profile="full"] .day-dialog::backdrop {
   touch-action: none;
   background-color: var(--green);
   background-image:
-    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.12) 0 8px, transparent 8px 16px),
-    linear-gradient(180deg, #8ad969, #62b845);
+    repeating-linear-gradient(90deg, var(--fn-ffffff1f) 0 8px, transparent 8px 16px),
+    linear-gradient(180deg, var(--fn-8ad969), var(--fn-62b845));
   border-bottom: 3px solid var(--line);
-  box-shadow: inset 0 3px 0 #b9f397;
-  color: #172f10;
+  box-shadow: inset 0 3px 0 var(--fn-btn-top);
+  color: var(--fn-btn-ink-172f10);
 }
 
 .dialog-heading {
@@ -2412,7 +2630,7 @@ html[data-profile="full"] .day-dialog::backdrop {
   letter-spacing: 1px;
   text-transform: uppercase;
   /* На зелёной полосе заголовка тёмный подзаголовок давал 4.2:1 — дожимаем. */
-  color: #1c3d12;
+  color: var(--fn-header-ink-1c3d12);
 }
 
 .dialog-head h3 {
@@ -2421,8 +2639,8 @@ html[data-profile="full"] .day-dialog::backdrop {
   font-size: 30px;
   font-weight: 700;
   line-height: 1;
-  color: #17310f;
-  text-shadow: 1px 1px 0 rgba(255, 255, 255, 0.25);
+  color: var(--fn-btn-ink);
+  text-shadow: 1px 1px 0 var(--fn-ffffff40);
 }
 
 /* Цифры внутри подписей набираем Nunito: у Tiny5 на мелком кегле просвет в 1 px,
@@ -2444,12 +2662,12 @@ html[data-profile="full"] .day-dialog::backdrop {
   height: 38px;
   flex: 0 0 auto;
   padding: 0;
-  background: #f7e6ba;
+  background: var(--fn-panel-2-f7e6ba);
   border: 3px solid var(--line);
   box-shadow:
     0 3px 0 var(--line),
-    inset 0 2px 0 #fff6d7;
-  color: #533b20;
+    inset 0 2px 0 var(--fn-btn-top-soft);
+  color: var(--fn-533b20);
   cursor: pointer;
   transition:
     transform 0.08s steps(2, end),
@@ -2457,14 +2675,14 @@ html[data-profile="full"] .day-dialog::backdrop {
 }
 
 .dialog-close:hover {
-  background: #fff2ce;
+  background: var(--fn-card-fff2ce);
 }
 
 .dialog-close:active {
   transform: translateY(2px);
   box-shadow:
     0 1px 0 var(--line),
-    inset 0 2px 0 #fff6d7;
+    inset 0 2px 0 var(--fn-btn-top-soft);
 }
 
 .dialog-close .icon {
@@ -2477,7 +2695,7 @@ html[data-profile="full"] .day-dialog::backdrop {
   overflow-y: auto;
   overscroll-behavior: contain;
   scrollbar-width: thin;
-  scrollbar-color: #b79a63 transparent;
+  scrollbar-color: var(--fn-scroll-thumb) transparent;
   /* Скролл-контейнер обрывает цепочку touch-action: без этого правила браузер
      забирает горизонтальный жест себе и гасит его pointercancel — свайп по телу
      окна не листал бы день (проверено на настоящих touch-событиях). pan-y
@@ -2490,15 +2708,15 @@ html[data-profile="full"] .day-dialog::backdrop {
 }
 
 .dialog-body::-webkit-scrollbar-thumb {
-  background: #b79a63;
-  border: 2px solid #fbf0d5;
+  background: var(--fn-scroll-thumb);
+  border: 2px solid var(--fn-panel);
 }
 
 .day-summary {
   padding: 9px 11px;
-  background: #fff8e7;
-  border: 2px solid #d8c294;
-  box-shadow: inset 0 2px 0 #fffef7;
+  background: var(--paper);
+  border: 2px solid var(--fn-border-d8c294);
+  box-shadow: inset 0 2px 0 var(--fn-card-alt-fffef7);
 }
 
 .day-summary-info {
@@ -2513,14 +2731,14 @@ html[data-profile="full"] .day-dialog::backdrop {
   font-size: 10px;
   letter-spacing: 1px;
   text-transform: uppercase;
-  color: #816947;
+  color: var(--fn-816947);
 }
 
 .day-summary-info strong {
   overflow: hidden;
   font-size: 12px;
   font-weight: 800;
-  color: #496333;
+  color: var(--fn-496333);
   text-overflow: ellipsis;
   white-space: nowrap;
 }
@@ -2529,15 +2747,15 @@ html[data-profile="full"] .day-dialog::backdrop {
   height: 13px;
   margin-top: 6px;
   padding: 2px;
-  background: #e5d2a9;
-  border: 2px solid #8c734b;
+  background: var(--fn-track);
+  border: 2px solid var(--fn-track-border);
 }
 
 .day-progress span {
   display: block;
   width: 0;
   height: 100%;
-  background: repeating-linear-gradient(90deg, #6fc54e 0 6px, #62b744 6px 12px);
+  background: repeating-linear-gradient(90deg, var(--fn-track-stripe-light) 0 6px, var(--fn-track-stripe-dark) 6px 12px);
   transition: width 0.3s cubic-bezier(0.22, 0.9, 0.3, 1);
 }
 
@@ -2562,15 +2780,15 @@ html[data-profile="full"] .day-dialog::backdrop {
   min-height: 38px;
   margin: 10px 0 2px;
   padding: 7px 12px;
-  background: #f4e2b7;
+  background: var(--fn-btn-face);
   /* Рамка на тон светлее var(--line): кнопка вторичная, чёрный контур здесь
      звучал бы громче зелёной. */
-  border: 2px solid #8a7448;
+  border: 2px solid var(--fn-border-8a7448);
   box-shadow:
-    0 3px 0 #b79a63,
-    inset 0 2px 0 #fff6d7,
-    inset 0 -2px 0 #d9bf86;
-  color: #3a2918;
+    0 3px 0 var(--fn-scroll-thumb),
+    inset 0 2px 0 var(--fn-btn-top-soft),
+    inset 0 -2px 0 var(--fn-border-d9bf86);
+  color: var(--fn-strong-ink);
   font-family: var(--font-pixel);
   font-size: 10px;
   font-weight: 700;
@@ -2588,20 +2806,20 @@ html[data-profile="full"] .day-dialog::backdrop {
 /* .pixel-btn:hover/:active поднимали кнопку на 1px и красили тень в var(--line);
    для вторичной кнопки это слишком громко — свой, более тихий отклик. */
 .move-tomorrow-btn:hover {
-  background: #fbecc9;
+  background: var(--fn-card-fbecc9);
   transform: translateY(-1px);
   box-shadow:
-    0 4px 0 #b79a63,
-    inset 0 2px 0 #fff6d7,
-    inset 0 -2px 0 #d9bf86;
+    0 4px 0 var(--fn-scroll-thumb),
+    inset 0 2px 0 var(--fn-btn-top-soft),
+    inset 0 -2px 0 var(--fn-border-d9bf86);
 }
 
 .move-tomorrow-btn:active {
   transform: translateY(1px);
   box-shadow:
-    0 1px 0 #b79a63,
-    inset 0 2px 0 #fff6d7,
-    inset 0 -2px 0 #d9bf86;
+    0 1px 0 var(--fn-scroll-thumb),
+    inset 0 2px 0 var(--fn-btn-top-soft),
+    inset 0 -2px 0 var(--fn-border-d9bf86);
 }
 
 .move-tomorrow-btn:focus-visible {
@@ -2615,16 +2833,16 @@ html[data-profile="full"] .day-dialog::backdrop {
   gap: 9px;
   min-width: 0;
   padding: 8px 8px 8px 9px;
-  background: #fffbf1;
-  border: 2px solid #ddc89d;
+  background: var(--fn-cell);
+  border: 2px solid var(--fn-tile-border);
   box-shadow:
-    inset 0 2px 0 #fffef9,
-    inset 0 -3px 0 #edddb9;
+    inset 0 2px 0 var(--fn-card-alt),
+    inset 0 -3px 0 var(--fn-bevel-bottom);
 }
 
 .task-item.is-done {
-  background: #f0e9da;
-  border-color: #d3c5aa;
+  background: var(--fn-card-alt-f0e9da);
+  border-color: var(--fn-border-soft-d3c5aa);
 }
 
 .task-check-wrap {
@@ -2649,9 +2867,9 @@ html[data-profile="full"] .day-dialog::backdrop {
   place-items: center;
   width: 24px;
   height: 24px;
-  background: #fffdf7;
+  background: var(--fn-card);
   border: 3px solid var(--line);
-  box-shadow: inset 0 3px 0 #f0e4c7;
+  box-shadow: inset 0 3px 0 var(--fn-inset);
   transition: background-color 0.1s ease;
 }
 
@@ -2660,8 +2878,8 @@ html[data-profile="full"] .day-dialog::backdrop {
   width: 5px;
   height: 10px;
   margin-top: -2px;
-  border-right: 3px solid #1f4614;
-  border-bottom: 3px solid #1f4614;
+  border-right: 3px solid var(--fn-tick-ink);
+  border-bottom: 3px solid var(--fn-tick-ink);
   opacity: 0;
   transform: rotate(45deg) scale(0.6);
   transition:
@@ -2671,7 +2889,7 @@ html[data-profile="full"] .day-dialog::backdrop {
 
 .task-check:checked + .task-checkmark {
   background: var(--green);
-  box-shadow: inset 0 3px 0 #a8eb87;
+  box-shadow: inset 0 3px 0 var(--fn-btn-top-a8eb87);
 }
 
 .task-check:checked + .task-checkmark::after {
@@ -2680,7 +2898,7 @@ html[data-profile="full"] .day-dialog::backdrop {
 }
 
 .task-check:focus-visible + .task-checkmark {
-  outline: 3px solid #2f7fff;
+  outline: 3px solid var(--fn-focus-ring);
   outline-offset: 2px;
 }
 
@@ -2696,11 +2914,11 @@ html[data-profile="full"] .day-dialog::backdrop {
   font-size: 14px;
   font-weight: 700;
   line-height: 1.35;
-  color: #3f2e1d;
+  color: var(--fn-body-ink);
 }
 
 .task-item.is-done .task-text {
-  color: #8e7f6a;
+  color: var(--fn-8e7f6a);
   text-decoration: line-through;
 }
 
@@ -2717,9 +2935,9 @@ html[data-profile="full"] .day-dialog::backdrop {
   width: 28px;
   height: 28px;
   padding: 0;
-  background: #f4e6c5;
-  border: 2px solid #b99d6b;
-  color: #745b3a;
+  background: var(--fn-panel-2);
+  border: 2px solid var(--fn-field-border);
+  color: var(--fn-action-ink);
   cursor: pointer;
   transition:
     background-color 0.1s ease,
@@ -2728,15 +2946,15 @@ html[data-profile="full"] .day-dialog::backdrop {
 }
 
 .task-action:hover {
-  background: #fff4d6;
+  background: var(--fn-card-fff4d6);
   border-color: var(--line);
   color: var(--ink);
 }
 
 .task-action.delete:hover {
-  background: #ffd9cf;
-  border-color: #a74437;
-  color: #8c2e24;
+  background: var(--fn-pill-danger);
+  border-color: var(--fn-a74437);
+  color: var(--fn-danger-ink);
 }
 
 .task-action .icon {
@@ -2756,7 +2974,7 @@ html[data-profile="full"] .day-dialog::backdrop {
   flex: 1;
   min-width: 0;
   padding: 5px 7px;
-  background: #fffdf7;
+  background: var(--fn-card);
   border: 2px solid var(--line);
   color: var(--ink);
   font-size: 13px;
@@ -2774,13 +2992,13 @@ html[data-profile="full"] .day-dialog::backdrop {
   padding: 0;
   background: var(--green);
   border: 2px solid var(--line);
-  color: #17310f;
+  color: var(--fn-btn-ink);
   cursor: pointer;
 }
 
 .task-edit-cancel {
-  background: #f4e6c5;
-  color: #745b3a;
+  background: var(--fn-panel-2);
+  color: var(--fn-action-ink);
 }
 
 .task-edit-save .icon,
@@ -2795,16 +3013,16 @@ html[data-profile="full"] .day-dialog::backdrop {
   align-items: center;
   gap: 8px;
   padding: 20px 10px 18px;
-  border: 2px dashed #d4bd8d;
-  background: rgba(255, 251, 241, 0.45);
+  border: 2px dashed var(--fn-empty-border);
+  background: var(--fn-empty-wash);
   text-align: center;
 }
 
 .empty-chest {
   width: 58px;
   height: 58px;
-  color: #9d7a46;
-  filter: drop-shadow(3px 3px 0 rgba(58, 41, 27, 0.15));
+  color: var(--fn-9d7a46);
+  filter: drop-shadow(3px 3px 0 var(--fn-dim-3a291b26));
 }
 
 .empty-title {
@@ -2812,13 +3030,13 @@ html[data-profile="full"] .day-dialog::backdrop {
   font-family: var(--font-pixel);
   font-size: 20px;
   font-weight: 700;
-  color: #6f5939;
+  color: var(--fn-6f5939);
 }
 
 .empty-note {
   margin: 0;
   max-width: 270px;
-  color: #947f5e;
+  color: var(--fn-note-faint);
   font-size: 12px;
   font-weight: 700;
   line-height: 1.35;
@@ -2829,7 +3047,7 @@ html[data-profile="full"] .day-dialog::backdrop {
   gap: 7px;
   margin-top: 13px;
   padding-top: 13px;
-  border-top: 2px dashed #d2b886;
+  border-top: 2px dashed var(--fn-dash);
 }
 
 .task-input {
@@ -2837,11 +3055,11 @@ html[data-profile="full"] .day-dialog::backdrop {
   min-width: 0;
   min-height: 44px;
   padding: 9px 11px;
-  background: #fffdf7;
+  background: var(--fn-card);
   border: 3px solid var(--line);
   box-shadow:
-    inset 0 3px 0 #eee2c8,
-    0 3px 0 #d8c294;
+    inset 0 3px 0 var(--fn-inset-eee2c8),
+    0 3px 0 var(--fn-border-d8c294);
   color: var(--ink);
   font-family: var(--font-body);
   font-size: 14px;
@@ -2849,18 +3067,18 @@ html[data-profile="full"] .day-dialog::backdrop {
 }
 
 .task-input::placeholder {
-  color: #ad9879;
+  color: var(--fn-ad9879);
   font-weight: 700;
 }
 
 .task-input:focus {
-  background: #fff;
+  background: var(--fn-card-alt-ffffff);
   outline: none;
-  border-color: #4f8f39;
+  border-color: var(--fn-4f8f39);
   box-shadow:
-    inset 0 3px 0 #e7f6d9,
-    0 0 0 2px #c7f0a9,
-    0 3px 0 #d8c294;
+    inset 0 3px 0 var(--fn-focus-inset),
+    0 0 0 2px var(--fn-focus-ring-green),
+    0 3px 0 var(--fn-border-d8c294);
 }
 
 .add-btn {
@@ -2868,9 +3086,9 @@ html[data-profile="full"] .day-dialog::backdrop {
   min-height: 44px;
   padding-inline: 13px;
   background: var(--green);
-  color: #17310f;
-  --btn-top: #b9f397;
-  --btn-bottom: #4d9b35;
+  color: var(--fn-btn-ink);
+  --btn-top: var(--fn-btn-top);
+  --btn-bottom: var(--fn-btn-bottom);
   box-shadow:
     0 4px 0 var(--line),
     inset 0 2px 0 var(--btn-top),
@@ -2878,7 +3096,7 @@ html[data-profile="full"] .day-dialog::backdrop {
 }
 
 .add-btn:hover {
-  background: #7bd257;
+  background: var(--fn-btn-hover);
 }
 
 .add-btn .icon {
@@ -2911,7 +3129,7 @@ html[data-profile="full"] .day-dialog::backdrop {
   background: var(--paper);
   border: 3px solid var(--line);
   box-shadow: 0 4px 0 var(--line);
-  color: #3a2918;
+  color: var(--fn-strong-ink);
   font-size: 10px;
   font-weight: 800;
   opacity: 0;
@@ -2934,7 +3152,7 @@ html[data-profile="full"] .day-dialog::backdrop {
   background: var(--green);
   box-shadow:
     0 0 0 2px var(--line),
-    inset 0 2px 0 #b9f397;
+    inset 0 2px 0 var(--fn-btn-top);
 }
 
 /* Клики ловит только кнопка: у самого тоста pointer-events: none. */
@@ -2944,13 +3162,13 @@ html[data-profile="full"] .day-dialog::backdrop {
   margin-left: 4px;
   min-height: 32px;
   padding: 0 10px;
-  background: #f2e3bf;
+  background: var(--paper-deep);
   border: 2px solid var(--line);
   box-shadow:
     0 2px 0 var(--line),
-    inset 0 2px 0 #fff6d7,
-    inset 0 -2px 0 #d9bf86;
-  color: #3a2918;
+    inset 0 2px 0 var(--fn-btn-top-soft),
+    inset 0 -2px 0 var(--fn-border-d9bf86);
+  color: var(--fn-strong-ink);
   font-family: var(--font-pixel);
   font-size: 10px;
   font-weight: 700;
@@ -2979,15 +3197,15 @@ html[data-profile="full"] .day-dialog::backdrop {
 }
 
 .toast-action:hover {
-  background: #fff6d7;
+  background: var(--fn-btn-top-soft);
 }
 
 .toast-action:active {
   transform: translateY(1px);
   box-shadow:
     0 1px 0 var(--line),
-    inset 0 2px 0 #fff6d7,
-    inset 0 -1px 0 #d9bf86;
+    inset 0 2px 0 var(--fn-btn-top-soft),
+    inset 0 -1px 0 var(--fn-border-d9bf86);
 }
 
 .toast-action:focus-visible {
@@ -3032,8 +3250,8 @@ html[data-profile="full"] .day-dialog::backdrop {
   flex: 0 0 auto;
   background: var(--green);
   border: 2px solid var(--line);
-  box-shadow: inset 0 2px 0 #b9f397;
-  color: #17310f;
+  box-shadow: inset 0 2px 0 var(--fn-btn-top);
+  color: var(--fn-btn-ink);
   font-family: var(--font-pixel);
   font-size: 10px;
   font-weight: 700;
@@ -3070,15 +3288,15 @@ html[data-profile="full"] .day-dialog::backdrop {
 
 /* Второстепенные действия плашки: тот же пиксельный вид, но светлее акцента. */
 .update-action-ghost {
-  background: #f7ecd2;
+  background: var(--fn-panel-2-f7ecd2);
   box-shadow:
     0 3px 0 var(--line),
-    inset 0 2px 0 #fff8e7,
-    inset 0 -2px 0 #d8c49a;
+    inset 0 2px 0 var(--paper),
+    inset 0 -2px 0 var(--fn-border-soft-2);
 }
 
 .update-action-ghost:hover {
-  background: #fff4dc;
+  background: var(--fn-card-fff4dc);
 }
 
 html[data-daytime="night"] .update-action-ghost {
@@ -3151,9 +3369,9 @@ body.has-recover-bar .toast {
 
 /* Восстановление: акцентная плашка поверх обычной и в ночной теме тоже. */
 .update-badge-warn {
-  background: #e0704f;
-  box-shadow: inset 0 2px 0 #f6b39b;
-  color: #3a1006;
+  background: var(--fn-e0704f);
+  box-shadow: inset 0 2px 0 var(--fn-f6b39b);
+  color: var(--fn-3a1006);
 }
 
 html[data-daytime="night"] .update-badge-warn {
@@ -3331,16 +3549,16 @@ html[data-daytime="night"] .update-badge-warn {
   .day-cell:hover,
   .week-day:hover {
     z-index: 1;
-    background: #ffffff;
-    border-color: #83b766;
+    background: var(--fn-card-alt-ffffff);
+    border-color: var(--fn-83b766);
     transform: translateY(-2px);
     box-shadow:
-      inset 0 -4px 0 #e8f3d5,
-      0 3px 0 #b8d79f;
+      inset 0 -4px 0 var(--fn-cell-hover-inset),
+      0 3px 0 var(--fn-cell-hover-shadow);
   }
 
   .day-cell.is-outside:hover {
-    background: #faf3e2;
+    background: var(--fn-card-out-faf3e2);
   }
 
   .day-cell:hover .day-add {
@@ -3399,8 +3617,8 @@ html[data-daytime="night"] .update-badge-warn {
     border-width: 3px;
     box-shadow:
       0 6px 0 var(--line),
-      0 16px 36px rgba(47, 83, 46, 0.2),
-      inset 0 0 0 3px rgba(255, 255, 255, 0.38);
+      0 16px 36px var(--fn-2f532e33),
+      inset 0 0 0 3px var(--fn-panel-gloss);
   }
 
   .toolbar {
@@ -3493,8 +3711,8 @@ html[data-daytime="night"] .update-badge-warn {
     padding: 5px;
     border-width: 1.5px;
     box-shadow:
-      inset 0 -3px 0 #edddb9,
-      inset 0 1px 0 #fffef9;
+      inset 0 -3px 0 var(--fn-bevel-bottom),
+      inset 0 1px 0 var(--fn-card-alt);
   }
 
   .day-number {
@@ -3615,7 +3833,7 @@ html[data-daytime="night"] .update-badge-warn {
     border-left: 0;
     box-shadow:
       0 -8px 0 var(--line),
-      0 -8px 22px rgba(20, 38, 19, 0.32);
+      0 -8px 22px var(--fn-dialog-shadow);
   }
 
   .day-dialog[open] .dialog-card {
@@ -3667,12 +3885,12 @@ html[data-daytime="night"] .update-badge-warn {
   gap: 9px;
   margin-bottom: 14px;
   padding: 9px 10px;
-  background: #eaf8dc;
+  background: var(--fn-eaf8dc);
   border: 3px solid var(--line);
   box-shadow:
-    0 4px 0 rgba(58, 41, 27, 0.8),
-    inset 0 3px 0 #faffec,
-    inset 0 -3px 0 #cde6b4;
+    0 4px 0 var(--fn-3a291bcc),
+    inset 0 3px 0 var(--fn-faffec),
+    inset 0 -3px 0 var(--fn-cde6b4);
 }
 
 .quick-add-label {
@@ -3684,12 +3902,12 @@ html[data-daytime="night"] .update-badge-warn {
   font-size: 10px;
   font-weight: 600;
   letter-spacing: 0;
-  color: #45652f;
+  color: var(--fn-45652f);
   white-space: nowrap;
 }
 
 .quick-add-label strong {
-  color: #2f5520;
+  color: var(--fn-2f5520);
   font-weight: 700;
 }
 
@@ -3700,7 +3918,7 @@ html[data-daytime="night"] .update-badge-warn {
   background: var(--green);
   box-shadow:
     0 0 0 2px var(--line),
-    inset 0 2px 0 #b9f397;
+    inset 0 2px 0 var(--fn-btn-top);
 }
 
 .quick-add-input {
@@ -3708,25 +3926,25 @@ html[data-daytime="night"] .update-badge-warn {
   min-width: 0;
   min-height: 40px;
   padding: 7px 10px;
-  background: #fffdf7;
+  background: var(--fn-card);
   border: 3px solid var(--line);
-  box-shadow: inset 0 3px 0 #eee2c8;
+  box-shadow: inset 0 3px 0 var(--fn-inset-eee2c8);
   color: var(--ink);
   font-size: 13.5px;
   font-weight: 700;
 }
 
 .quick-add-input::placeholder {
-  color: #a18b6a;
+  color: var(--fn-a18b6a);
   font-weight: 700;
 }
 
 .quick-add-input:focus {
   outline: none;
-  border-color: #4f8f39;
+  border-color: var(--fn-4f8f39);
   box-shadow:
-    inset 0 3px 0 #e7f6d9,
-    0 0 0 2px #c7f0a9;
+    inset 0 3px 0 var(--fn-focus-inset),
+    0 0 0 2px var(--fn-focus-ring-green);
 }
 
 .quick-add-btn {
@@ -3734,9 +3952,9 @@ html[data-daytime="night"] .update-badge-warn {
   min-height: 40px;
   padding-inline: 12px;
   background: var(--green);
-  color: #17310f;
-  --btn-top: #b9f397;
-  --btn-bottom: #4d9b35;
+  color: var(--fn-btn-ink);
+  --btn-top: var(--fn-btn-top);
+  --btn-bottom: var(--fn-btn-bottom);
   box-shadow:
     0 4px 0 var(--line),
     inset 0 2px 0 var(--btn-top),
@@ -3744,7 +3962,7 @@ html[data-daytime="night"] .update-badge-warn {
 }
 
 .quick-add-btn:hover {
-  background: #7bd257;
+  background: var(--fn-btn-hover);
 }
 
 .quick-add-btn .icon {
@@ -3762,14 +3980,14 @@ html[data-daytime="night"] .update-badge-warn {
 }
 
 .day-cell.is-holiday:not(.is-today) .day-number {
-  color: #9c3329;
+  color: var(--fn-holiday-red);
 }
 
 .day-holiday {
   display: block;
   margin-top: 2px;
   overflow: hidden;
-  color: #9c3329;
+  color: var(--fn-holiday-red);
   font-size: 10px;
   font-weight: 800;
   line-height: 1.2;
@@ -3782,38 +4000,38 @@ html[data-daytime="night"] .update-badge-warn {
   align-items: center;
   gap: 3px;
   margin-top: 2px;
-  color: #9c3329;
+  color: var(--fn-holiday-red);
   font-size: 9.5px;
   font-weight: 800;
   line-height: 1.2;
 }
 
 .mini-day.is-holiday {
-  color: #9c3329;
+  color: var(--fn-holiday-red);
 }
 
 /* Повторяющиеся задачи */
 
 .task-pill.is-series {
-  background: #eaf2ff;
-  border-left-color: #5b8fc9;
-  color: #33557a;
+  background: var(--fn-pill-srs);
+  border-left-color: var(--fn-series-blue);
+  color: var(--fn-pill-srs-ink-33557a);
 }
 
 .day-dot.is-series {
-  background: #5b8fc9;
-  border-color: #355c85;
+  background: var(--fn-series-blue);
+  border-color: var(--fn-pill-srs-ink);
 }
 
 .week-task.is-series .week-task-cube {
-  background: #5b8fc9;
-  border-color: #355c85;
+  background: var(--fn-series-blue);
+  border-color: var(--fn-pill-srs-ink);
 }
 
 .week-task-repeat {
   margin-left: auto;
   flex: 0 0 auto;
-  color: #4d7cae;
+  color: var(--fn-4d7cae);
   font-size: 11px;
   font-weight: 800;
 }
@@ -3826,7 +4044,7 @@ html[data-daytime="night"] .update-badge-warn {
   display: block;
   margin-top: 2px;
   overflow: hidden;
-  color: #7b6442;
+  color: var(--ink-faint);
   font-size: 11px;
   font-weight: 800;
   line-height: 1.25;
@@ -3835,15 +4053,15 @@ html[data-daytime="night"] .update-badge-warn {
 }
 
 .task-item.is-done .task-meta {
-  color: #9a8b74;
+  color: var(--fn-9a8b74);
 }
 
 .series-edit-note {
   flex: 0 0 auto;
   padding: 4px 5px;
-  background: #eaf2ff;
-  border: 1px solid #a9c6e8;
-  color: #3f6590;
+  background: var(--fn-pill-srs);
+  border: 1px solid var(--fn-pill-srs-ink-a9c6e8);
+  color: var(--fn-pill-srs-ink-3f6590);
   font-size: 9.5px;
   font-weight: 800;
   line-height: 1.2;
@@ -3854,7 +4072,7 @@ html[data-daytime="night"] .update-badge-warn {
   flex: 0 0 128px;
   min-height: 32px;
   padding: 3px 5px;
-  background: #fffdf7;
+  background: var(--fn-card);
   border: 2px solid var(--line);
   color: var(--ink);
   font-size: 12px;
@@ -3871,15 +4089,15 @@ html[data-daytime="night"] .update-badge-warn {
 }
 
 .task-action.google {
-  background: #e8f2ff;
-  border-color: #a9c6e8;
-  color: #3d78b9;
+  background: var(--fn-pill-srs-e8f2ff);
+  border-color: var(--fn-pill-srs-ink-a9c6e8);
+  color: var(--blue);
 }
 
 .task-action.google:hover {
-  background: #f4f9ff;
-  border-color: #3d78b9;
-  color: #245d96;
+  background: var(--fn-pill-srs-f4f9ff);
+  border-color: var(--blue);
+  color: var(--fn-pill-srs-ink-245d96);
 }
 
 .task-item {
@@ -3894,12 +4112,12 @@ html[data-daytime="night"] .update-badge-warn {
   gap: 5px;
   margin-top: 7px;
   padding-top: 7px;
-  border-top: 2px dashed #d8b39f;
+  border-top: 2px dashed var(--fn-dash-d8b39f);
 }
 
 .delete-confirm-text {
   flex: 1 1 100%;
-  color: #8c2e24;
+  color: var(--fn-danger-ink);
   font-size: 11px;
   font-weight: 800;
 }
@@ -3908,26 +4126,26 @@ html[data-daytime="night"] .update-badge-warn {
   appearance: none;
   min-height: 28px;
   padding: 4px 7px;
-  background: #f4e6c5;
-  border: 2px solid #b99d6b;
-  color: #6f5333;
+  background: var(--fn-panel-2);
+  border: 2px solid var(--fn-field-border);
+  color: var(--fn-6f5333);
   font-size: 10.5px;
   font-weight: 800;
   cursor: pointer;
 }
 
 .delete-confirm-btn.is-danger {
-  background: #ffd9cf;
-  border-color: #b75848;
-  color: #8c2e24;
+  background: var(--fn-pill-danger);
+  border-color: var(--fn-b75848);
+  color: var(--fn-danger-ink);
 }
 
 .delete-confirm-btn:hover {
-  background: #fff4d6;
+  background: var(--fn-card-fff4d6);
 }
 
 .delete-confirm-btn.is-danger:hover {
-  background: #ffc9bc;
+  background: var(--fn-danger-hover);
 }
 
 /* Перетаскивание задач */
@@ -3944,11 +4162,11 @@ html[data-daytime="night"] .update-badge-warn {
 
 .day-cell.is-drop-target,
 .week-day.is-drop-target {
-  border-color: #397326 !important;
-  background: #f1ffe6 !important;
+  border-color: var(--green-dark) !important;
+  background: var(--fn-drop-fill) !important;
   box-shadow:
-    inset 0 0 0 3px #b7eb95,
-    0 0 0 2px #397326 !important;
+    inset 0 0 0 3px var(--fn-drop-ring),
+    0 0 0 2px var(--green-dark) !important;
 }
 
 /* Форма добавления с повтором */
@@ -3978,7 +4196,7 @@ html[data-daytime="night"] .update-badge-warn {
   flex-direction: column;
   gap: 3px;
   min-width: 0;
-  color: #6f5a3b;
+  color: var(--fn-muted-ink);
   font-family: var(--font-pixel);
   font-size: 10px;
   font-weight: 600;
@@ -4001,8 +4219,8 @@ html[data-daytime="night"] .update-badge-warn {
 .chip-btn {
   min-height: 30px;
   padding: 3px 9px;
-  background: #fffdf7;
-  border: 2px solid #b99d6b;
+  background: var(--fn-card);
+  border: 2px solid var(--fn-field-border);
   box-shadow: 0 3px 0 var(--line);
   color: var(--ink-soft);
   font-family: var(--font-num);
@@ -4062,8 +4280,8 @@ html[data-daytime="night"] .update-badge-warn {
 
 .series-card {
   padding: 9px 10px;
-  background: #fffdf7;
-  border: 2px solid #b99d6b;
+  background: var(--fn-card);
+  border: 2px solid var(--fn-field-border);
   box-shadow: 0 3px 0 var(--line);
 }
 
@@ -4109,7 +4327,7 @@ html[data-daytime="night"] .update-badge-warn {
   width: 9px;
   height: 9px;
   background: var(--paper-shadow);
-  border: 1px solid rgba(52, 36, 22, 0.08);
+  border: 1px solid var(--fn-34241614);
 }
 
 .heat-cell[data-state="done"] {
@@ -4121,8 +4339,8 @@ html[data-daytime="night"] .update-badge-warn {
 }
 
 .heat-cell[data-state="pending"] {
-  background: #fffdf7;
-  border-color: #b99d6b;
+  background: var(--fn-card);
+  border-color: var(--fn-field-border);
 }
 
 .heat-cell[data-state="skipped"] {
@@ -4141,8 +4359,8 @@ html[data-daytime="night"] .update-badge-warn {
   min-height: 36px;
   max-width: 100%;
   padding: 5px 7px;
-  background: #fffdf7;
-  border: 2px solid #b99d6b;
+  background: var(--fn-card);
+  border: 2px solid var(--fn-field-border);
   color: var(--ink);
   font-family: var(--font-body);
   font-size: 12px;
@@ -4184,7 +4402,7 @@ html[data-daytime="night"] .update-badge-warn {
 .task-date:focus,
 .task-time:focus,
 .task-number:focus {
-  outline: 3px solid #2f7fff;
+  outline: 3px solid var(--fn-focus-ring);
   outline-offset: 1px;
 }
 
@@ -4200,7 +4418,7 @@ html[data-daytime="night"] .update-badge-warn {
   flex: 1 1 180px;
   margin: 0;
   align-self: center;
-  color: #7b6442;
+  color: var(--ink-faint);
   font-size: 10px;
   font-weight: 700;
   line-height: 1.25;
@@ -4233,7 +4451,7 @@ html[data-daytime="night"] .update-badge-warn {
 }
 
 .tool-dialog::backdrop {
-  background: rgba(30, 46, 28, 0.58);
+  background: var(--fn-scrim);
 }
 
 html[data-profile="full"] .tool-dialog::backdrop {
@@ -4253,17 +4471,17 @@ html[data-profile="full"] .tool-dialog::backdrop {
   align-items: center;
   gap: 8px;
   padding: 3px 9px;
-  background: #fffdf7;
+  background: var(--fn-card);
   border: 3px solid var(--line);
   box-shadow:
-    inset 0 3px 0 #eee2c8,
-    0 3px 0 #d8c294;
+    inset 0 3px 0 var(--fn-inset-eee2c8),
+    0 3px 0 var(--fn-border-d8c294);
 }
 
 .search-bar .icon {
   width: 19px;
   height: 19px;
-  color: #6f5a3b;
+  color: var(--fn-muted-ink);
 }
 
 .search-input {
@@ -4283,11 +4501,11 @@ html[data-profile="full"] .tool-dialog::backdrop {
 }
 
 .search-bar:focus-within {
-  border-color: #4f8f39;
+  border-color: var(--fn-4f8f39);
   box-shadow:
-    inset 0 3px 0 #e7f6d9,
-    0 0 0 2px #c7f0a9,
-    0 3px 0 #d8c294;
+    inset 0 3px 0 var(--fn-focus-inset),
+    0 0 0 2px var(--fn-focus-ring-green),
+    0 3px 0 var(--fn-border-d8c294);
 }
 
 .filter-row {
@@ -4301,9 +4519,9 @@ html[data-profile="full"] .tool-dialog::backdrop {
   appearance: none;
   min-height: 34px;
   padding: 5px 10px;
-  background: #f4e6c5;
-  border: 2px solid #b99d6b;
-  color: #6f5333;
+  background: var(--fn-panel-2);
+  border: 2px solid var(--fn-field-border);
+  color: var(--fn-6f5333);
   font-family: var(--font-pixel);
   font-size: 10px;
   font-weight: 600;
@@ -4313,8 +4531,8 @@ html[data-profile="full"] .tool-dialog::backdrop {
 .filter-chip.is-active {
   background: var(--green);
   border-color: var(--line);
-  color: #17310f;
-  box-shadow: inset 0 2px 0 #b9f397;
+  color: var(--fn-btn-ink);
+  box-shadow: inset 0 2px 0 var(--fn-btn-top);
 }
 
 .search-options {
@@ -4326,7 +4544,7 @@ html[data-profile="full"] .tool-dialog::backdrop {
 }
 
 .search-type-label {
-  color: #6f5a3b;
+  color: var(--fn-muted-ink);
   font-family: var(--font-pixel);
   font-size: 10px;
   font-weight: 600;
@@ -4340,7 +4558,7 @@ html[data-profile="full"] .tool-dialog::backdrop {
 
 .search-count {
   margin-left: auto;
-  color: #7b6442;
+  color: var(--ink-faint);
   font-size: 11px;
   font-weight: 800;
 }
@@ -4362,16 +4580,16 @@ html[data-profile="full"] .tool-dialog::backdrop {
   gap: 9px;
   width: 100%;
   padding: 8px;
-  background: #fffbf1;
-  border: 2px solid #ddc89d;
-  box-shadow: inset 0 2px 0 #fffef9;
+  background: var(--fn-cell);
+  border: 2px solid var(--fn-tile-border);
+  box-shadow: inset 0 2px 0 var(--fn-card-alt);
   text-align: left;
   cursor: pointer;
 }
 
 .search-result:hover {
-  background: #fff;
-  border-color: #83b766;
+  background: var(--fn-card-alt-ffffff);
+  border-color: var(--fn-83b766);
 }
 
 .search-date {
@@ -4380,8 +4598,8 @@ html[data-profile="full"] .tool-dialog::backdrop {
   align-items: center;
   justify-content: center;
   padding: 4px 2px;
-  background: #f2e3bf;
-  border: 1px solid #c9ad78;
+  background: var(--paper-deep);
+  border: 1px solid var(--fn-border-c9ad78);
 }
 
 .search-day {
@@ -4390,19 +4608,19 @@ html[data-profile="full"] .tool-dialog::backdrop {
   font-weight: 800;
   font-variant-numeric: tabular-nums;
   line-height: 1;
-  color: #3f2e1d;
+  color: var(--fn-body-ink);
 }
 
 .search-month {
   font-family: var(--font-num);
-  color: #70573b;
+  color: var(--ink-soft);
   font-size: 10px;
   font-weight: 800;
 }
 
 .search-year {
   font-family: var(--font-num);
-  color: #8a7453;
+  color: var(--fn-8a7453);
   font-size: 10px;
   font-weight: 800;
 }
@@ -4415,7 +4633,7 @@ html[data-profile="full"] .tool-dialog::backdrop {
 }
 
 .search-result-text {
-  color: #3f2e1d;
+  color: var(--fn-body-ink);
   font-size: 13px;
   font-weight: 800;
   overflow-wrap: anywhere;
@@ -4423,7 +4641,7 @@ html[data-profile="full"] .tool-dialog::backdrop {
 
 .search-result-meta {
   overflow: hidden;
-  color: #7b6442;
+  color: var(--ink-faint);
   font-size: 10px;
   font-weight: 700;
   text-overflow: ellipsis;
@@ -4432,9 +4650,9 @@ html[data-profile="full"] .tool-dialog::backdrop {
 
 .search-badge {
   padding: 2px 5px;
-  background: #f4e6c5;
-  border: 1px solid #b99d6b;
-  color: #6f5333;
+  background: var(--fn-panel-2);
+  border: 1px solid var(--fn-field-border);
+  color: var(--fn-6f5333);
   font-family: var(--font-pixel);
   font-size: 10px;
   font-weight: 600;
@@ -4443,8 +4661,8 @@ html[data-profile="full"] .tool-dialog::backdrop {
 
 .search-badge.is-done {
   background: var(--green-light);
-  border-color: #7ebc5e;
-  color: #315922;
+  border-color: var(--fn-7ebc5e);
+  color: var(--fn-green-ink);
 }
 
 .search-empty {
@@ -4453,14 +4671,14 @@ html[data-profile="full"] .tool-dialog::backdrop {
   align-items: center;
   gap: 5px;
   padding: 22px 10px;
-  border: 2px dashed #d4bd8d;
-  background: rgba(255, 251, 241, 0.45);
+  border: 2px dashed var(--fn-empty-border);
+  background: var(--fn-empty-wash);
   text-align: center;
 }
 
 .search-empty-title {
   margin: 0;
-  color: #6f5939;
+  color: var(--fn-6f5939);
   font-family: var(--font-pixel);
   font-size: 20px;
   font-weight: 700;
@@ -4468,7 +4686,7 @@ html[data-profile="full"] .tool-dialog::backdrop {
 
 .search-empty-note {
   margin: 0;
-  color: #947f5e;
+  color: var(--fn-note-faint);
   font-size: 12px;
   font-weight: 700;
 }
@@ -4483,14 +4701,14 @@ html[data-profile="full"] .tool-dialog::backdrop {
 
 .settings-section {
   padding: 10px 11px 11px;
-  background: #fff8e7;
-  border: 2px solid #d8c294;
-  box-shadow: inset 0 2px 0 #fffef7;
+  background: var(--paper);
+  border: 2px solid var(--fn-border-d8c294);
+  box-shadow: inset 0 2px 0 var(--fn-card-alt-fffef7);
 }
 
 .settings-title {
   margin: 0 0 5px;
-  color: #4a361f;
+  color: var(--fn-mini-ink);
   font-family: var(--font-pixel);
   font-size: 20px;
   font-weight: 700;
@@ -4499,7 +4717,7 @@ html[data-profile="full"] .tool-dialog::backdrop {
 
 .settings-note {
   margin: 0;
-  color: #70573b;
+  color: var(--ink-soft);
   font-size: 11.5px;
   font-weight: 700;
   line-height: 1.35;
@@ -4511,7 +4729,7 @@ html[data-profile="full"] .tool-dialog::backdrop {
   justify-content: space-between;
   gap: 10px;
   margin-bottom: 7px;
-  color: #4f3b23;
+  color: var(--fn-field-label-ink);
   font-size: 12.5px;
   font-weight: 800;
 }
@@ -4525,9 +4743,9 @@ html[data-profile="full"] .tool-dialog::backdrop {
   min-height: 32px;
   max-width: 62%;
   padding: 3px 6px;
-  background: #fffdf7;
+  background: var(--fn-card);
   border: 3px solid var(--line);
-  box-shadow: inset 0 3px 0 #f0e4c7;
+  box-shadow: inset 0 3px 0 var(--fn-inset);
   color: var(--ink);
   /* Системный список выбора красится темой Android: без color-scheme он открывается
      тёмной подкладкой даже в светлой теме приложения. */
@@ -4547,9 +4765,9 @@ html[data-profile="full"] .tool-dialog::backdrop {
   width: 100%;
   min-height: 32px;
   padding: 3px 7px;
-  background: #fffdf7;
+  background: var(--fn-card);
   border: 3px solid var(--line);
-  box-shadow: inset 0 3px 0 #f0e4c7;
+  box-shadow: inset 0 3px 0 var(--fn-inset);
   color: var(--ink);
   font-family: var(--font-body);
   font-size: 12px;
@@ -4557,12 +4775,12 @@ html[data-profile="full"] .tool-dialog::backdrop {
 }
 
 .settings-field input::placeholder {
-  color: #a58f6d;
+  color: var(--fn-a58f6d);
   font-weight: 700;
 }
 
 .settings-field input:focus-visible {
-  outline: 3px solid #2f7fff;
+  outline: 3px solid var(--fn-focus-ring);
   outline-offset: 2px;
 }
 
@@ -4585,16 +4803,16 @@ html[data-profile="full"] .tool-dialog::backdrop {
 }
 
 .sync-status[data-state="ok"] {
-  color: #3d6b2f;
+  color: var(--fn-3d6b2f);
 }
 
 .sync-status[data-state="error"] {
-  color: #8b3a2b;
+  color: var(--fn-8b3a2b);
 }
 
 .sync-help {
   margin-top: 10px;
-  color: #6f5a3b;
+  color: var(--fn-muted-ink);
   font-size: 11px;
   line-height: 1.45;
 }
@@ -4604,11 +4822,11 @@ html[data-profile="full"] .tool-dialog::backdrop {
   font-family: var(--font-pixel);
   font-size: 10px;
   letter-spacing: 0;
-  color: #4d3a24;
+  color: var(--fn-4d3a24);
 }
 
 .sync-help summary:focus-visible {
-  outline: 3px solid #2f7fff;
+  outline: 3px solid var(--fn-focus-ring);
   outline-offset: 2px;
 }
 
@@ -4623,18 +4841,18 @@ html[data-profile="full"] .tool-dialog::backdrop {
 
 .sync-help code {
   padding: 1px 3px;
-  background: #f1e3c6;
-  border: 1px solid #d8c29a;
+  background: var(--fn-panel-2-f1e3c6);
+  border: 1px solid var(--fn-border-d8c29a);
   font-size: 10.5px;
 }
 
 .sync-help-note {
   margin: 7px 0 0;
-  color: #7a6444;
+  color: var(--fn-7a6444);
 }
 
 .settings-field select:focus-visible {
-  outline: 3px solid #2f7fff;
+  outline: 3px solid var(--fn-focus-ring);
   outline-offset: 2px;
 }
 
@@ -4680,19 +4898,19 @@ html[data-profile="full"] .tool-dialog::backdrop {
 
 .settings-warning {
   margin-top: 7px;
-  color: #8b5a2b;
+  color: var(--fn-8b5a2b);
 }
 
 .settings-danger {
-  background: #fff0ec;
-  border-color: #d8a79a;
+  background: var(--fn-fff0ec);
+  border-color: var(--fn-d8a79a);
 }
 
 .danger-btn {
-  background: #ffd9cf;
-  color: #8c2e24;
-  --btn-top: #fff0ea;
-  --btn-bottom: #d99a8b;
+  background: var(--fn-pill-danger);
+  color: var(--fn-danger-ink);
+  --btn-top: var(--fn-card-fff0ea);
+  --btn-bottom: var(--fn-border-d99a8b);
   box-shadow:
     0 4px 0 var(--line),
     inset 0 2px 0 var(--btn-top),
@@ -4700,14 +4918,14 @@ html[data-profile="full"] .tool-dialog::backdrop {
 }
 
 .danger-btn:hover {
-  background: #ffc9bc;
+  background: var(--fn-danger-hover);
 }
 
 .toggle-row {
   display: flex;
   align-items: center;
   gap: 8px;
-  color: #4f3b23;
+  color: var(--fn-field-label-ink);
   font-size: 12.5px;
   font-weight: 800;
   cursor: pointer;
@@ -4725,14 +4943,14 @@ html[data-profile="full"] .tool-dialog::backdrop {
   width: 22px;
   height: 22px;
   flex: 0 0 auto;
-  background: #fffdf7;
+  background: var(--fn-card);
   border: 3px solid var(--line);
-  box-shadow: inset 0 3px 0 #f0e4c7;
+  box-shadow: inset 0 3px 0 var(--fn-inset);
 }
 
 .toggle-row input:checked + .toggle-mark {
   background: var(--green);
-  box-shadow: inset 0 3px 0 #a8eb87;
+  box-shadow: inset 0 3px 0 var(--fn-btn-top-a8eb87);
 }
 
 .toggle-row input:checked + .toggle-mark::after {
@@ -4742,19 +4960,19 @@ html[data-profile="full"] .tool-dialog::backdrop {
   top: 1px;
   width: 5px;
   height: 10px;
-  border-right: 3px solid #1f4614;
-  border-bottom: 3px solid #1f4614;
+  border-right: 3px solid var(--fn-tick-ink);
+  border-bottom: 3px solid var(--fn-tick-ink);
   transform: rotate(45deg);
 }
 
 .toggle-row input:focus-visible + .toggle-mark {
-  outline: 3px solid #2f7fff;
+  outline: 3px solid var(--fn-focus-ring);
   outline-offset: 2px;
 }
 
 .settings-meta {
   margin: 0;
-  color: #7b6442;
+  color: var(--ink-faint);
   font-family: var(--font-pixel);
   font-size: 10px;
   font-weight: 600;
@@ -4767,10 +4985,10 @@ html[data-profile="full"] .tool-dialog::backdrop {
   padding: 9px 10px;
   max-height: 230px;
   overflow: auto;
-  background: #1f2a1b;
+  background: var(--fn-panel-2-1f2a1b);
   border: 2px solid var(--line);
-  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.08);
-  color: #d8f5c0;
+  box-shadow: inset 0 2px 0 var(--fn-card-ffffff14);
+  color: var(--fn-d8f5c0);
   font-family: ui-monospace, "Consolas", "Courier New", monospace;
   font-size: 11px;
   line-height: 1.45;
@@ -4784,7 +5002,7 @@ html[data-profile="full"] .tool-dialog::backdrop {
   font-family: var(--font-pixel);
   font-size: 10px;
   letter-spacing: 0;
-  color: #7b6442;
+  color: var(--ink-faint);
 }
 
 @media (max-width: 760px) {
@@ -4861,7 +5079,7 @@ html[data-profile="full"] .tool-dialog::backdrop {
     border-left: 0;
     box-shadow:
       0 -8px 0 var(--line),
-      0 -8px 22px rgba(20, 38, 19, 0.32);
+      0 -8px 22px var(--fn-dialog-shadow);
   }
 
   .tool-dialog[open] .dialog-card {
@@ -5016,7 +5234,7 @@ html[data-profile="full"] .tool-dialog::backdrop {
   .logo-block {
     width: 44px;
     height: 44px;
-    box-shadow: 4px 4px 0 rgba(58, 41, 27, 0.85);
+    box-shadow: 4px 4px 0 var(--fn-shadow-hard-logo);
   }
 
   .brand-eyebrow {
@@ -5026,7 +5244,7 @@ html[data-profile="full"] .tool-dialog::backdrop {
 
   .brand-title {
     font-size: 20px;
-    text-shadow: 1px 1px 0 #fff8e7;
+    text-shadow: 1px 1px 0 var(--paper);
   }
 
   .today-chip {
