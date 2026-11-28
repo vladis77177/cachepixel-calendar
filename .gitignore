@@ -13,3 +13,5 @@ local.properties
 /sync-server/data/
 preview/
 /data/
+# Артефакты стендов лабораторий (снимки и дампы): пересоздаются инструментами
+/tools/theme-lab/pixdiff/

@@ -342,6 +342,7 @@
   --fn-track-stripe-light: #6fc54e;
   --fn-weekday-ink: #6b5432;
   --fn-weekend-ink: #884c39;
+  --night-veil: #a3947c;
 }
 
 /* ——— Фазы суток ——— */
@@ -714,22 +715,22 @@ html[data-daytime="night"] .garland {
    Множительная подложка поверх панелей гасит яркость крема, не трогая
    пиксельные тени и градиенты: текст и фон темнеют вместе, контраст держится. */
 
-html[data-daytime="night"] .game-panel,
-html[data-daytime="night"] .dialog-card,
-html[data-daytime="night"] .brand-copy,
-html[data-daytime="night"] .today-chip {
+html[data-daytime="night"]:not([data-veil="off"]) .game-panel,
+html[data-daytime="night"]:not([data-veil="off"]) .dialog-card,
+html[data-daytime="night"]:not([data-veil="off"]) .brand-copy,
+html[data-daytime="night"]:not([data-veil="off"]) .today-chip {
   position: relative;
 }
 
-html[data-daytime="night"] .game-panel::after,
-html[data-daytime="night"] .dialog-card::after,
-html[data-daytime="night"] .brand-copy::after,
-html[data-daytime="night"] .today-chip::after {
+html[data-daytime="night"]:not([data-veil="off"]) .game-panel::after,
+html[data-daytime="night"]:not([data-veil="off"]) .dialog-card::after,
+html[data-daytime="night"]:not([data-veil="off"]) .brand-copy::after,
+html[data-daytime="night"]:not([data-veil="off"]) .today-chip::after {
   content: "";
   position: absolute;
   inset: 0;
   z-index: 20;
-  background: #a3947c;
+  background: var(--night-veil);
   mix-blend-mode: multiply;
   pointer-events: none;
 }
@@ -737,77 +738,77 @@ html[data-daytime="night"] .today-chip::after {
 /* Подложка выше гасит бумагу сильнее, чем текст (#fff8e7 → #a09070, а текст
    #6b5432 → #443418), поэтому в панели ночью оставалось 3.0–3.8:1. Дожимаем
    сам текст: он темнее подложки и под ней остаётся ≥4.5:1. Схему слоя не трогаем. */
-html[data-daytime="night"] .view-tab:not(.is-active),
-html[data-daytime="night"] .period-kicker,
-html[data-daytime="night"] .weekday-name,
-html[data-daytime="night"] .day-number,
-html[data-daytime="night"] .task-count,
-html[data-daytime="night"] .progress-label,
-html[data-daytime="night"] .progress-value,
-html[data-daytime="night"] .progress-note,
-html[data-daytime="night"] .panel-footer,
-html[data-daytime="night"] .save-note,
-html[data-daytime="night"] .pixel-signature,
-html[data-daytime="night"] .mini-weekday,
-html[data-daytime="night"] .mini-year,
-html[data-daytime="night"] .calendar-tip {
+html[data-daytime="night"]:not([data-veil="off"]) .view-tab:not(.is-active),
+html[data-daytime="night"]:not([data-veil="off"]) .period-kicker,
+html[data-daytime="night"]:not([data-veil="off"]) .weekday-name,
+html[data-daytime="night"]:not([data-veil="off"]) .day-number,
+html[data-daytime="night"]:not([data-veil="off"]) .task-count,
+html[data-daytime="night"]:not([data-veil="off"]) .progress-label,
+html[data-daytime="night"]:not([data-veil="off"]) .progress-value,
+html[data-daytime="night"]:not([data-veil="off"]) .progress-note,
+html[data-daytime="night"]:not([data-veil="off"]) .panel-footer,
+html[data-daytime="night"]:not([data-veil="off"]) .save-note,
+html[data-daytime="night"]:not([data-veil="off"]) .pixel-signature,
+html[data-daytime="night"]:not([data-veil="off"]) .mini-weekday,
+html[data-daytime="night"]:not([data-veil="off"]) .mini-year,
+html[data-daytime="night"]:not([data-veil="off"]) .calendar-tip {
   color: #2a1c0b;
 }
 
 /* Полоса заголовка диалога ночью: под множительным слоем текст может только
    темнеть, поэтому светлее делаем не текст, а саму полосу — тёмно-зелёная
    полоса с кремовым текстом даёт ~6:1 (было 2.8:1). */
-html[data-daytime="night"] .dialog-head {
+html[data-daytime="night"]:not([data-veil="off"]) .dialog-head {
   background: #16260a;
   border-bottom-color: #38452a;
   box-shadow: inset 0 3px 0 rgba(255, 248, 231, 0.08);
   color: #fff8e7;
 }
 
-html[data-daytime="night"] .dialog-head h3,
-html[data-daytime="night"] .dialog-eyebrow {
+html[data-daytime="night"]:not([data-veil="off"]) .dialog-head h3,
+html[data-daytime="night"]:not([data-veil="off"]) .dialog-eyebrow {
   color: #fff8e7;
 }
 
 /* Панель вкладок темнее бумаги, поэтому там текст ещё темнее. Выбранный вид
    не трогаем: у него текст как у зелёной кнопки. */
-html[data-daytime="night"] .view-tab:not(.is-active) {
+html[data-daytime="night"]:not([data-veil="off"]) .view-tab:not(.is-active) {
   color: #261b0b;
 }
 
 /* Погасшие дни соседних месяцев остаются бледнее, но уже не сереют. */
-html[data-daytime="night"] .day-cell.is-outside .day-number {
+html[data-daytime="night"]:not([data-veil="off"]) .day-cell.is-outside .day-number {
   color: #463621;
 }
 
-html[data-daytime="night"] .brand-eyebrow,
-html[data-daytime="night"] .quick-add-label,
-html[data-daytime="night"] .quick-add-label strong,
-html[data-daytime="night"] .today-label,
-html[data-daytime="night"] .task-pill,
-html[data-daytime="night"] .today-pin {
+html[data-daytime="night"]:not([data-veil="off"]) .brand-eyebrow,
+html[data-daytime="night"]:not([data-veil="off"]) .quick-add-label,
+html[data-daytime="night"]:not([data-veil="off"]) .quick-add-label strong,
+html[data-daytime="night"]:not([data-veil="off"]) .today-label,
+html[data-daytime="night"]:not([data-veil="off"]) .task-pill,
+html[data-daytime="night"]:not([data-veil="off"]) .today-pin {
   color: #1f3a12;
 }
 
-html[data-daytime="night"] .task-pill.is-done {
+html[data-daytime="night"]:not([data-veil="off"]) .task-pill.is-done {
   color: #3a2f22;
 }
 
-html[data-daytime="night"] .task-pill.is-series {
+html[data-daytime="night"]:not([data-veil="off"]) .task-pill.is-series {
   color: #1e3a5c;
 }
 
-html[data-daytime="night"] .weekday-name.is-weekend,
-html[data-daytime="night"] .day-cell.is-holiday:not(.is-today) .day-number,
-html[data-daytime="night"] .day-holiday,
-html[data-daytime="night"] .mini-day.is-holiday,
-html[data-daytime="night"] .holiday-star {
+html[data-daytime="night"]:not([data-veil="off"]) .weekday-name.is-weekend,
+html[data-daytime="night"]:not([data-veil="off"]) .day-cell.is-holiday:not(.is-today) .day-number,
+html[data-daytime="night"]:not([data-veil="off"]) .day-holiday,
+html[data-daytime="night"]:not([data-veil="off"]) .mini-day.is-holiday,
+html[data-daytime="night"]:not([data-veil="off"]) .holiday-star {
   color: #5a1c10;
 }
 
 /* Зелёные плашки: светлый текст под множительным слоем уходит в беж и теряет
    контраст, поэтому ночью берём тёмную зелень и кремовый текст. */
-html[data-daytime="night"] .mini-day.is-today {
+html[data-daytime="night"]:not([data-veil="off"]) .mini-day.is-today {
   background: #32481f;
   color: #fff8e7;
 }
@@ -815,7 +816,7 @@ html[data-daytime="night"] .mini-day.is-today {
 /* Ночью выбранный вид остаётся тем же зелёным, что зелёные кнопки: под
    множительным слоем зелень гаснет до (70,114,37), где тёмный текст даёт лишь
    2.5:1. Поэтому таб поднимается над слоем тем же приёмом, что кнопки ниже. */
-html[data-daytime="night"] .view-tab.is-active {
+html[data-daytime="night"]:not([data-veil="off"]) .view-tab.is-active {
   position: relative;
   z-index: 21;
 }
@@ -825,8 +826,8 @@ html[data-daytime="night"] .view-tab.is-active {
    текст даёт лишь 4.16:1 — то есть день-в-ночь цветом не подделать. Поэтому
    поднимаем сами кнопки над слоем: лицо остаётся дневным #6ec44c, а тёмный
    текст на нём даёт 8.2:1. */
-html[data-daytime="night"] .quick-add-btn,
-html[data-daytime="night"] .add-btn {
+html[data-daytime="night"]:not([data-veil="off"]) .quick-add-btn,
+html[data-daytime="night"]:not([data-veil="off"]) .add-btn {
   position: relative;
   z-index: 21;
 }
@@ -834,7 +835,7 @@ html[data-daytime="night"] .add-btn {
 /* Обёртка быстрого ввода: дневной светло-зелёный #eaf8dc под слоем выцветал в
    серо-оливковый (149,144,107) — берём насыщенную зелень, которая после слоя
    остаётся зелёной (128,148,81), и тёмную фаску. */
-html[data-daytime="night"] .quick-add {
+html[data-daytime="night"]:not([data-veil="off"]) .quick-add {
   background: #c8ffa6;
   box-shadow:
     0 4px 0 rgba(58, 41, 27, 0.8),
@@ -842,12 +843,12 @@ html[data-daytime="night"] .quick-add {
     inset 0 -3px 0 #7fae5f;
 }
 
-html[data-daytime="night"] .quick-add-input {
+html[data-daytime="night"]:not([data-veil="off"]) .quick-add-input {
   background: #fffdf7;
   box-shadow: inset 0 3px 0 #e9dbbc;
 }
 
-html[data-daytime="night"] .quick-add-input::placeholder {
+html[data-daytime="night"]:not([data-veil="off"]) .quick-add-input::placeholder {
   /* На тёмной бумаге светлая подсказка не читается: 5.0:1. */
   color: #4e3b1e;
 }
@@ -893,7 +894,7 @@ html[data-daytime="night"] .toast-action:active {
 
 /* Крестик закрытия: светлая плашка была вторым по яркости предметом после
    полосы заголовка. Ночью — тёмная зелень со светлой рамкой (иконка 4.7:1). */
-html[data-daytime="night"] .dialog-close {
+html[data-daytime="night"]:not([data-veil="off"]) .dialog-close {
   background: #2b3d1f;
   border-color: #55684a;
   box-shadow:
@@ -902,7 +903,7 @@ html[data-daytime="night"] .dialog-close {
   color: #f2e8d5;
 }
 
-html[data-daytime="night"] .dialog-close:hover {
+html[data-daytime="night"]:not([data-veil="off"]) .dialog-close:hover {
   background: #36502a;
 }
 
@@ -910,7 +911,7 @@ html[data-daytime="night"] .dialog-close:hover {
    сливалась с бумагой карточки (156,131,89 против 147,122,82). Поднимаем её
    над слоем, как зелёную «Добавить», но оставляем кремовой и глуше — это
    второе по важности действие, а не главное. */
-html[data-daytime="night"] .move-tomorrow-btn {
+html[data-daytime="night"]:not([data-veil="off"]) .move-tomorrow-btn {
   position: relative;
   z-index: 21;
   background: #ddc9a2;
@@ -922,11 +923,11 @@ html[data-daytime="night"] .move-tomorrow-btn {
   color: #2f2113;
 }
 
-html[data-daytime="night"] .move-tomorrow-btn:hover {
+html[data-daytime="night"]:not([data-veil="off"]) .move-tomorrow-btn:hover {
   background: #e8d7b2;
 }
 
-html[data-daytime="night"] .move-tomorrow-btn:active {
+html[data-daytime="night"]:not([data-veil="off"]) .move-tomorrow-btn:active {
   box-shadow:
     0 1px 0 #120c05,
     inset 0 2px 0 #f2e6c8,
@@ -936,11 +937,11 @@ html[data-daytime="night"] .move-tomorrow-btn:active {
 /* Настройки ночью: карточка и секции почти сливались (после слоя #fbf0d5 даёт
    160,139,103, а секция #fff8e7 — 163,146,118). Разводим по яркости, как днём,
    где секция светлее карточки, и возвращаем секции видимую рамку. */
-html[data-daytime="night"] .dialog-card {
+html[data-daytime="night"]:not([data-veil="off"]) .dialog-card {
   background-color: #e4d3a8;
 }
 
-html[data-daytime="night"] .settings-section {
+html[data-daytime="night"]:not([data-veil="off"]) .settings-section {
   background: #fff9ea;
   border-color: #7a653d;
   box-shadow: inset 0 2px 0 #fffef8;
@@ -955,23 +956,23 @@ html[data-daytime="night"] .settings-field input[type="time"] {
 
 /* Неделя ночью: явные ночные цвета получил только месячный вид, поэтому здесь
    подписи выцветали — «Свободный день…» давал 3.1:1, названия дней 3.9–4.2:1. */
-html[data-daytime="night"] .week-day-name,
-html[data-daytime="night"] .week-month,
-html[data-daytime="night"] .week-empty,
-html[data-daytime="night"] .week-date {
+html[data-daytime="night"]:not([data-veil="off"]) .week-day-name,
+html[data-daytime="night"]:not([data-veil="off"]) .week-month,
+html[data-daytime="night"]:not([data-veil="off"]) .week-empty,
+html[data-daytime="night"]:not([data-veil="off"]) .week-date {
   color: #402f1a;
 }
 
-html[data-daytime="night"] .week-day.is-weekend .week-day-name {
+html[data-daytime="night"]:not([data-veil="off"]) .week-day.is-weekend .week-day-name {
   color: #4a2018;
 }
 
-html[data-daytime="night"] .week-task,
-html[data-daytime="night"] .week-add {
+html[data-daytime="night"]:not([data-veil="off"]) .week-task,
+html[data-daytime="night"]:not([data-veil="off"]) .week-add {
   color: #24421a;
 }
 
-html[data-daytime="night"] .week-task.is-done {
+html[data-daytime="night"]:not([data-veil="off"]) .week-task.is-done {
   color: #4a3b26;
 }
 
