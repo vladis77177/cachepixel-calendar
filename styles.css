@@ -1187,7 +1187,7 @@ html[data-holiday="on"] .island-grass {
 
 .today-label {
   font-family: var(--font-pixel);
-  font-size: 10px;
+  font-size: 20px;
   letter-spacing: 1px;
   text-transform: uppercase;
   color: #577a43;
@@ -1196,7 +1196,7 @@ html[data-holiday="on"] .island-grass {
 .today-copy strong {
   font-family: var(--font-pixel);
   margin-top: 2px;
-  font-size: 20px;
+  font-size: 30px;
   font-weight: 800;
   color: #44301c;
   white-space: nowrap;
@@ -1258,7 +1258,7 @@ html[data-holiday="on"] .island-grass {
   border: 2px solid transparent;
   background: transparent;
   font-family: var(--font-pixel);
-  font-size: 20px;
+  font-size: 30px;
   font-weight: 600;
   line-height: 1;
   color: #6c5537;
@@ -1363,11 +1363,13 @@ html[data-holiday="on"] .island-grass {
 
 .today-btn {
   padding-inline: 15px;
+  font-size: 30px;
 }
 
 .year-jump {
   position: relative;
   background: var(--gold);
+  font-size: 30px;
   --btn-top: #fff2a6;
   --btn-bottom: #d9a32c;
   box-shadow:
@@ -1466,7 +1468,7 @@ html[data-holiday="on"] .island-grass {
 
 .progress-label {
   font-family: var(--font-num);
-  font-size: 10px;
+  font-size: 20px;
   font-weight: 800;
   letter-spacing: 1px;
   text-transform: uppercase;
@@ -1479,6 +1481,7 @@ html[data-holiday="on"] .island-grass {
   font-weight: 800;
   font-variant-numeric: tabular-nums;
   color: #3d5e2d;
+  white-space: nowrap;
 }
 
 .progress-track {
@@ -1531,6 +1534,16 @@ html[data-holiday="on"] .island-grass {
   box-shadow:
     0 0 0 2px var(--line),
     inset 0 2px 0 #b9f397;
+}
+
+/* Перетаскивание дела между днями работает только на ПК (HTML5 drag, тач его не даёт).
+   По умолчанию скрыто, чтобы на Android текст не мигнул до простановки data-platform. */
+.tip-drag {
+  display: none;
+}
+
+html[data-platform="web"] .tip-drag {
+  display: inline;
 }
 
 .calendar-view {
@@ -3399,12 +3412,12 @@ html[data-daytime="night"] .update-badge-warn {
 
   .view-switcher {
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(4, minmax(min-content, 1fr));
   }
 
   .view-tab {
     padding-inline: 3px;
-    font-size: 10px;
+    font-size: 20px;
   }
 
   .nav-tools {
@@ -5047,13 +5060,18 @@ html[data-profile="full"] .tool-dialog::backdrop {
   }
 
   .view-tab {
-    font-size: 10px;
+    font-size: 20px;
     min-height: 39px;
   }
 
   .pixel-btn {
     min-height: 39px;
     font-size: 10px;
+  }
+
+  .today-btn,
+  .year-jump {
+    font-size: 20px;
   }
 
   .icon-btn {
@@ -5245,12 +5263,27 @@ html[data-profile="full"] .tool-dialog::backdrop {
     width: calc(100% - 10px);
   }
 
+  /* 320px: имя приложения и плашка даты держатся в одну строку только с мелким отступом. */
+  .topbar {
+    gap: 6px;
+  }
+
+  .today-chip {
+    padding-inline: 4px;
+    gap: 6px;
+  }
+
   .view-tab {
     font-size: 10px;
   }
 
   .pixel-btn {
     font-size: 10px;
+  }
+
+  .today-btn,
+  .year-jump {
+    font-size: 20px;
   }
 
   .year-jump-star {
@@ -5279,18 +5312,58 @@ html[data-profile="full"] .tool-dialog::backdrop {
 }
 
 /* На узких ноутбуках тулбар должен оставаться в одну строку. */
-@media (min-width: 761px) and (max-width: 1100px) {
+@media (min-width: 761px) {
+  /* После подъёма кеглей группа вкладок выросла: место отбираем у отступов,
+     а не у шрифта. */
   .view-tab {
-    padding-inline: 12px;
+    padding-inline: 8px;
+  }
+
+  .today-btn {
+    padding-inline: 8px;
+  }
+
+  .year-jump {
+    padding-inline: 8px;
   }
 
   .toolbar {
     gap: 10px;
   }
 
-  /* Иконки без подписей: подписи не помещаются в одну строку с видами. */
+  .tool-btn {
+    padding-inline: 6px;
+  }
+
+  .utility-tools {
+    gap: 4px;
+  }
+}
+
+/* Подписи «Поиск / Виджет / Настройки» не помещаются в одну строку с видами
+   ниже 1160px — прячем их, как и раньше делали до 1100px. */
+@media (min-width: 761px) and (max-width: 1100px) {
   .utility-tools .tool-btn span {
     display: none;
+  }
+}
+
+/* Узкая полоса сразу за порогом: подписи уже видны, поэтому паддинги ещё мельче. */
+@media (min-width: 1101px) and (max-width: 1159px) {
+  .view-tab {
+    padding-inline: 4px;
+  }
+
+  .today-btn {
+    padding-inline: 4px;
+  }
+
+  .year-jump {
+    padding-inline: 4px;
+  }
+
+  .tool-btn {
+    padding-inline: 3px;
   }
 }
 
