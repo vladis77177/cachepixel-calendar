@@ -89,7 +89,13 @@ test("«авто» берёт язык системы только у полно
   assert.equal(I18n.resolve("en"), "en");
   assert.equal(I18n.resolve("de"), "ru", "незнакомый язык падает на русский");
   I18n.addLocale("en", EN, { complete: true });
-  assert.equal(I18n.resolve("auto"), "ru", "русская система остаётся русской");
+  // Язык системы у машины свой (ru-RU дома, en-US на CI), поэтому ожидание берём
+  // из самого модуля, а не пишем «ru»: полный английский включается только у
+  // английской системы, у русской остаётся русский.
+  const system = I18n.systemLanguage();
+  const expected = system === "en" ? "en" : "ru";
+  assert.equal(I18n.resolve("auto"), expected, `система ${system || "неизвестна"} → ${expected}`);
+  assert.equal(I18n.resolve("auto"), I18n.resolve(I18n.systemLanguage() === "en" ? "en" : "ru"));
   assert.equal(I18n.has("en"), true);
 });
 
