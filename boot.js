@@ -46,6 +46,28 @@
     return phase;
   }
 
+  // Тема — из тех же настроек, до первой отрисовки: иначе видно вспышку встроенной
+  // палитры, а затем перекраску. Применяем палитру для уже известной фазы.
+  function storedTheme() {
+    try {
+      const raw = readSettingsRaw();
+      if (!raw) return null;
+      const parsed = JSON.parse(raw);
+      const settings = parsed && parsed.settings;
+      if (!settings) return null;
+      return settings.themePack && settings.themePack.id ? settings.themePack : null;
+    } catch (error) {
+      return null;
+    }
+  }
+
+  function applyTheme(doc) {
+    const theme = root.PixelTheme;
+    if (!theme || !doc) return false;
+    const night = doc.documentElement.dataset.daytime === "night";
+    return theme.apply(doc, storedTheme(), { night });
+  }
+
   // Применение языка к документу до первой отрисовки; без i18n.js молча ничего не делаем.
   function applyLanguage(doc) {
     const i18n = root.PixelI18n;
@@ -56,9 +78,10 @@
     return active;
   }
 
-  root.PixelBoot = { apply, storedSky, storedLanguage, applyLanguage };
+  root.PixelBoot = { apply, storedSky, storedLanguage, applyLanguage, storedTheme, applyTheme };
   if (typeof document !== "undefined") {
     apply(document, new Date());
+    applyTheme(document);
     applyLanguage(document);
   }
   if (typeof module !== "undefined" && module.exports) module.exports = root.PixelBoot;

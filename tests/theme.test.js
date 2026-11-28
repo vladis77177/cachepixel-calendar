@@ -1,0 +1,144 @@
+// Темы (скины): валидация пака, белый список токенов, применение палитры.
+const test = require("node:test");
+const assert = require("node:assert");
+const fs = require("node:fs");
+const path = require("node:path");
+
+const ROOT = path.join(__dirname, "..");
+const Theme = require(path.join(ROOT, "theme.js"));
+
+test("белый список не пуст и согласован с BUILTIN", () => {
+  assert.ok(Theme.WHITELIST.length > 100, `подозрительно мало токенов: ${Theme.WHITELIST.length}`);
+  Theme.WHITELIST.forEach((name) => {
+    assert.match(name, /^--/, `имя не с --: ${name}`);
+    assert.ok(Object.prototype.hasOwnProperty.call(Theme.BUILTIN, name), `нет встроенного значения для ${name}`);
+    assert.ok(Theme.isColor(Theme.BUILTIN[name]), `встроенное значение ${name} не цвет: ${Theme.BUILTIN[name]}`);
+  });
+});
+
+test("белый список не тянет шрифты, кегли и тени", () => {
+  ["--font-pixel", "--font-body", "--font-num", "--text-lg", "--shadow-hard"].forEach((name) => {
+    assert.equal(Theme.has(name), false, `${name} не должен быть токеном темы`);
+  });
+});
+
+test("белый список совпадает со styles.css (не разъехался)", () => {
+  const css = fs.readFileSync(path.join(ROOT, "styles.css"), "utf8");
+  const re = /:root\s*\{([\s\S]*?)\n\}/g;
+  const isColor = (v) => /^#[0-9a-fA-F]{3,8}$/.test(v) || /^rgba?\(/.test(v);
+  const found = new Set();
+  let m;
+  while ((m = re.exec(css))) {
+    for (const line of m[1].split(";")) {
+      const c = line.indexOf(":");
+      if (c < 0) continue;
+      const n = line.slice(0, c).trim();
+      const v = line.slice(c + 1).trim();
+      if (n.startsWith("--") && isColor(v)) found.add(n);
+    }
+  }
+  const missing = [...found].filter((n) => !Theme.has(n));
+  const extra = Theme.WHITELIST.filter((n) => !found.has(n));
+  assert.deepEqual(missing, [], "в theme.js нет токенов из styles.css");
+  assert.deepEqual(extra, [], "в theme.js токены, которых нет в styles.css");
+});
+
+test("валидный пак проходит проверку", () => {
+  const pack = { format: 1, id: "forest-night", name: "Лесная ночь", author: "vladis", day: { "--paper": "#f4f6e2" }, night: { "--paper": "#101d15" } };
+  const result = Theme.validate(pack);
+  assert.equal(result.ok, true, result.errors.join("; "));
+  assert.equal(result.pack.id, "forest-night");
+  assert.equal(result.pack.day["--paper"], "#f4f6e2");
+});
+
+test("пак может задать одно подмножество токенов — этого достаточно", () => {
+  const result = Theme.validate({ id: "minimal", name: "Мини", day: { "--ink": "#000000" } });
+  assert.equal(result.ok, true, result.errors.join("; "));
+  assert.deepEqual(Object.keys(result.pack.day), ["--ink"]);
+});
+
+test("незнакомый токен отклоняется, пак не проходит", () => {
+  const result = Theme.validate({ id: "x", name: "X", day: { "--not-a-token": "#ffffff" } });
+  assert.equal(result.ok, false);
+  assert.ok(result.errors.some((e) => e.includes("белом списке")), result.errors.join("; "));
+  assert.equal(result.pack, null);
+});
+
+test("значение не-цвет отклоняется", () => {
+  ["url(http://evil)", "red; background: url(x)", "expression(alert(1))", "#12345", "var(--ink)"].forEach((bad) => {
+    const result = Theme.validate({ id: "x", name: "X", day: { "--paper": bad } });
+    assert.equal(result.ok, false, `должно было отклониться: ${bad}`);
+  });
+});
+
+test("rgba и короткий hex принимаются", () => {
+  const result = Theme.validate({ id: "x", name: "X", day: { "--ink": "#abc", "--line": "rgba(0, 0, 0, 0.5)" } });
+  assert.equal(result.ok, true, result.errors.join("; "));
+});
+
+test("id проверяется по шаблону, «default» зарезервирован", () => {
+  assert.equal(Theme.validate({ id: "UPPER", name: "X", day: { "--ink": "#000" } }).ok, false);
+  assert.equal(Theme.validate({ id: "with space", name: "X", day: { "--ink": "#000" } }).ok, false);
+  assert.equal(Theme.validate({ id: "default", name: "X", day: { "--ink": "#000" } }).ok, false);
+  assert.equal(Theme.validate({ id: "ok-id-1", name: "X", day: { "--ink": "#000" } }).ok, true);
+});
+
+test("формат новее поддерживаемого отклоняется с понятным текстом", () => {
+  const result = Theme.validate({ format: 2, id: "x", name: "X", day: { "--ink": "#000" } });
+  assert.equal(result.ok, false);
+  assert.ok(result.errors[0].includes("формат"), result.errors[0]);
+});
+
+test("слишком большой пак отклоняется", () => {
+  const day = {};
+  // заведомо больше 16 КБ
+  for (let i = 0; i < 400; i += 1) day["--fn-" + i] = "#ffffff";
+  const result = Theme.validate({ id: "big", name: "Big", day });
+  assert.equal(result.ok, false);
+});
+
+test("из JSON: битый текст не роняет, а объясняет", () => {
+  const result = Theme.fromJson("{ это не json }");
+  assert.equal(result.ok, false);
+  assert.ok(result.errors[0].includes("JSON"));
+});
+
+test("paletteFor: ночь берёт night, при пустом — day", () => {
+  const pack = { id: "x", day: { "--ink": "#111111" }, night: { "--ink": "#eeeeee" } };
+  assert.equal(Theme.paletteFor(pack, false)["--ink"], "#111111");
+  assert.equal(Theme.paletteFor(pack, true)["--ink"], "#eeeeee");
+  const dayOnly = { id: "y", day: { "--ink": "#111111" }, night: {} };
+  assert.equal(Theme.paletteFor(dayOnly, true)["--ink"], "#111111");
+});
+
+test("apply ставит свойства темы и снимает их для default", () => {
+  const props = new Map();
+  const el = {
+    dataset: {},
+    style: {
+      setProperty: (n, v) => props.set(n, v),
+      removeProperty: (n) => props.delete(n)
+    }
+  };
+  const doc = { documentElement: el };
+  const pack = { id: "forest-night", day: { "--paper": "#f4f6e2" }, night: { "--paper": "#101d15" } };
+  Theme.apply(doc, pack, { night: false });
+  assert.equal(props.get("--paper"), "#f4f6e2");
+  assert.equal(el.dataset.theme, "forest-night");
+  // не заданные темой свойства сняты (вернулись к встроенным)
+  assert.equal(props.has("--ink"), false);
+  Theme.apply(doc, pack, { night: true });
+  assert.equal(props.get("--paper"), "#101d15");
+  Theme.apply(doc, { id: "default" }, {});
+  assert.equal(props.size, 0, "для default все переопределения сняты");
+  assert.equal(el.dataset.theme, undefined);
+});
+
+test("apply с паком veil:false гасит множительный слой", () => {
+  const el = { dataset: {}, style: { setProperty() {}, removeProperty() {} } };
+  Theme.apply({ documentElement: el }, { id: "forest-night", veil: false, day: { "--paper": "#fff" } }, {});
+  assert.equal(el.dataset.veil, "off");
+  const el2 = { dataset: {}, style: { setProperty() {}, removeProperty() {} } };
+  Theme.apply({ documentElement: el2 }, { id: "forest-night", day: { "--paper": "#fff" } }, {});
+  assert.equal(el2.dataset.veil, undefined);
+});

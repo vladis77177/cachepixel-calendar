@@ -65,7 +65,9 @@
     morningDigest: false,
     digestTime: DIGEST_TIME_DEFAULT,
     updateCheck: true,
-    templates: []
+    templates: [],
+    themeId: "default",
+    themePack: null
   };
   const REPEATS = ["none", "daily", "weekdays", "weekly", "monthly", "yearly", "custom-days", "custom-weekdays"];
   // Быстрые дела: сколько строк храним и какой длины.
@@ -206,6 +208,10 @@
     exportJsonBtn: document.getElementById("exportJsonBtn"),
     importJsonBtn: document.getElementById("importJsonBtn"),
     importFile: document.getElementById("importFile"),
+    themeCurrent: document.getElementById("themeCurrent"),
+    themeImportBtn: document.getElementById("themeImportBtn"),
+    themeResetBtn: document.getElementById("themeResetBtn"),
+    themeFile: document.getElementById("themeFile"),
     exportIcsBtn: document.getElementById("exportIcsBtn"),
     clearDataBtn: document.getElementById("clearDataBtn"),
     wipeDataBtn: document.getElementById("wipeDataBtn"),
@@ -557,6 +563,8 @@ const TOAST_ACTION_MS = 6000;
         digestTime: normalizeDigestTimeValue(rawSettings.digestTime),
         updateCheck: rawSettings.updateCheck !== false,
         templates: normalizeTemplates(rawSettings.templates),
+        themeId: normalizeThemeId(rawSettings.themeId),
+        themePack: normalizeThemePack(normalizeThemeId(rawSettings.themeId), rawSettings.themePack),
         updatedAt: Number(rawSettings.updatedAt) || 0
       }
     };
@@ -785,6 +793,32 @@ const TOAST_ACTION_MS = 6000;
       list.push(text);
     });
     return list.slice(0, MAX_TEMPLATES);
+  }
+
+  // Тема — настройка; пак валидируется тем же модулем, что и в sync.js. Без
+  // PixelTheme пак не принимаем (встроенная тема), id сводим к "default".
+  function normalizeThemeId(raw) {
+    if (typeof raw !== "string") return "default";
+    const id = raw.trim();
+    if (id === "" || id === "default") return "default";
+    const theme = window.PixelTheme;
+    return theme && theme.ID_PATTERN.test(id) ? id : "default";
+  }
+
+  function normalizeThemePack(themeId, raw) {
+    if (!raw || typeof raw !== "object" || Array.isArray(raw)) return null;
+    const theme = window.PixelTheme;
+    if (!theme || typeof theme.validate !== "function") return null;
+    const result = theme.validate(raw);
+    return result.ok && result.pack && result.pack.id === themeId ? result.pack : null;
+  }
+
+  // Палитра активной темы на <html>. Флаг множительного слоя ставит сам модуль.
+  function applyTheme() {
+    const theme = window.PixelTheme;
+    if (!theme) return;
+    const night = document.documentElement.dataset.daytime === "night";
+    theme.apply(document, state.settings.themePack, { night });
   }
 
   function getEntries(iso) {
@@ -2419,6 +2453,20 @@ const TOAST_ACTION_MS = 6000;
     if (els.updateCheckRow) els.updateCheckRow.hidden = !isNativeApp();
     if (els.updateCheckNote) els.updateCheckNote.hidden = !isNativeApp();
     if (els.templatesInput) els.templatesInput.value = state.settings.templates.join("\n");
+    renderThemeRow();
+  }
+
+  // Строка темы: имя активной темы и кнопка возврата к встроенной.
+  function renderThemeRow() {
+    if (!els.themeCurrent) return;
+    const pack = state.settings.themePack;
+    if (pack && pack.id) {
+      els.themeCurrent.textContent = pack.author ? `${pack.name} · ${pack.author}` : pack.name;
+      if (els.themeResetBtn) els.themeResetBtn.hidden = false;
+    } else {
+      els.themeCurrent.textContent = "Встроенная тема";
+      if (els.themeResetBtn) els.themeResetBtn.hidden = true;
+    }
   }
 
   function openSettings() {
@@ -2738,6 +2786,37 @@ const TOAST_ACTION_MS = 6000;
     });
     if (entry.isSeries) params.set("recur", rruleForSeries(entry.series));
     return `https://calendar.google.com/calendar/render?${params.toString()}`;
+  }
+
+  // Импорт файла темы: тот же валидатор, что и у покупки/пользовательской темы.
+  async function handleThemeFile(event) {
+    const file = event.target.files && event.target.files[0];
+    event.target.value = "";
+    if (!file) return;
+    try {
+      const result = window.PixelTheme.fromJson(await file.text());
+      if (!result.ok) {
+        showToast("Тема не подошла: " + result.errors[0]);
+        return;
+      }
+      state.settings.themeId = result.pack.id;
+      state.settings.themePack = result.pack;
+      saveStore();
+      applyTheme();
+      renderThemeRow();
+      showToast(`Тема «${result.pack.name}» включена`);
+    } catch (error) {
+      showToast("Не удалось прочитать файл темы");
+    }
+  }
+
+  function resetTheme() {
+    state.settings.themeId = "default";
+    state.settings.themePack = null;
+    saveStore();
+    applyTheme();
+    renderThemeRow();
+    showToast("Включена встроенная тема");
   }
 
   async function handleImportFile(event) {
@@ -3631,6 +3710,10 @@ const TOAST_ACTION_MS = 6000;
       applyHoliday();
     });
 
+    if (els.themeImportBtn) els.themeImportBtn.addEventListener("click", () => els.themeFile.click());
+    if (els.themeFile) els.themeFile.addEventListener("change", handleThemeFile);
+    if (els.themeResetBtn) els.themeResetBtn.addEventListener("click", resetTheme);
+
     els.digestToggle.addEventListener("change", () => {
       state.settings.morningDigest = els.digestToggle.checked;
       if (els.digestTime) els.digestTime.disabled = !state.settings.morningDigest;
@@ -4183,6 +4266,8 @@ const TOAST_ACTION_MS = 6000;
     root.dataset.daytime = phase;
     const meta = document.querySelector('meta[name="theme-color"]');
     if (meta) meta.setAttribute("content", THEME_COLORS[phase] || THEME_COLORS.day);
+    // Ночная ветка палитры темы отличается от дневной.
+    applyTheme();
   }
 
   // Новогодняя тема: auto = декабрь и январь.

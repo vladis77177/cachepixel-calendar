@@ -43,6 +43,8 @@ function state(tasks, series, settings) {
       digestTime: "08:00",
       updateCheck: true,
       templates: [],
+      themeId: "default",
+      themePack: null,
       updatedAt: 0,
       ...(settings || {})
     }
@@ -266,6 +268,39 @@ test("пустые настройки сервера не обнуляют ин�
 
   const migrated = migrateState({ tasks: {} });
   assert.equal(migrated.settings.density, "comfortable");
+});
+
+test("тема — аддитивное поле схемы v4: по умолчанию встроенная", () => {
+  const migrated = migrateState({ tasks: {} });
+  assert.equal(migrated.settings.themeId, "default");
+  assert.equal(migrated.settings.themePack, null);
+});
+
+test("старый клиент v4 сохраняет поля темы при обмене", () => {
+  globalThis.PixelTheme = require("../theme.js");
+  try {
+    // Пак с id, совпадающим с themeId, остаётся объектом.
+    const remote = {
+      version: 4, view: "month", tasks: {}, series: [],
+      settings: {
+        themeId: "forest-night",
+        themePack: { format: 1, id: "forest-night", name: "Лес", day: { "--paper": "#fff" }, night: {} },
+        updatedAt: 10
+      }
+    };
+    const local = state({}, [], { updatedAt: 0 });
+    const merged = mergeStates(local, remote);
+    assert.equal(merged.settings.themeId, "forest-night");
+    assert.equal(merged.settings.themePack && merged.settings.themePack.id, "forest-night");
+  } finally {
+    delete globalThis.PixelTheme;
+  }
+});
+
+test("без валидатора пак не принимается, id сводится к default", () => {
+  const merged = migrateState({ tasks: {}, settings: { themeId: "forest-night", themePack: { id: "forest-night" } } });
+  assert.equal(merged.settings.themePack, null);
+  assert.equal(merged.settings.themeId, "default");
 });
 
 test("пустые состояния не ломают слияние", () => {

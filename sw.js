@@ -9,6 +9,7 @@ const ASSETS = [
   "./i18n.js",
   "./i18n/ru.js",
   "./i18n/en.js",
+  "./theme.js",
   "./boot.js",
   "./app.js",
   "./update.js",

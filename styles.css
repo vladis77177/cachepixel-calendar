@@ -4724,6 +4724,13 @@ html[data-profile="full"] .tool-dialog::backdrop {
   line-height: 1.35;
 }
 
+.settings-current {
+  font-family: var(--font-num);
+  font-size: 10px;
+  font-weight: 800;
+  color: var(--ink);
+}
+
 .settings-field {
   display: flex;
   align-items: center;

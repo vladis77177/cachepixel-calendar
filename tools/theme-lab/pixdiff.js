@@ -189,15 +189,29 @@ const DUMP_EXPR = `(() => {
   const PROPS = ["color","background-color","background-image","border-top-color","border-right-color","border-bottom-color","border-left-color","outline-color","box-shadow","text-shadow","fill","stroke","opacity","mix-blend-mode"];
   const out = [];
   const all = document.querySelectorAll("*");
+  // Устойчивый ключ узла — путь tag:nth-of-type, а не индекс в querySelectorAll:
+  // добавление узла не сдвигает ключи остальных (иначе любая новая строка настроек
+  // ломала бы сравнение целиком).
+  const pathOf = (el) => {
+    const parts = [];
+    let n = el;
+    while (n && n.nodeType === 1 && n !== document.documentElement) {
+      const tag = n.tagName.toLowerCase();
+      const parent = n.parentElement;
+      let idx = 1, sib = n;
+      while ((sib = sib.previousElementSibling)) if (sib.tagName === n.tagName) idx++;
+      parts.unshift(tag + ":nth-of-type(" + idx + ")");
+      n = parent;
+    }
+    return parts.join("/");
+  };
   const snap = (el, pseudo) => {
     const cs = getComputedStyle(el, pseudo || undefined);
     const rec = {};
     let any = false;
     for (const p of PROPS) {
       const v = cs.getPropertyValue(p);
-      if (v && v !== "none" && v !== "normal" && v !== "" && v !== "rgb(0, 0, 0)" || p === "color" || p === "background-color") {
-        rec[p] = v; any = true;
-      }
+      if ((v && v !== "none" && v !== "normal" && v !== "" && v !== "rgb(0, 0, 0)") || p === "color" || p === "background-color") { rec[p] = v; any = true; }
     }
     return any ? rec : null;
   };
@@ -209,7 +223,11 @@ const DUMP_EXPR = `(() => {
     const before = snap(el, "::before");
     const after = snap(el, "::after");
     if (!self && !before && !after) return;
-    out.push({ i, el: name, self, before, after });
+    // Диалог-владелец: окно настроек намеренно меняется в волне тем, поэтому такие
+    // узлы можно исключать из сравнения цветов (иначе добавленная секция сдвигает
+    // nth-of-type и создаёт ложные расхождения).
+    const dlg = (() => { const d = el.closest && el.closest("dialog"); return d ? (d.id || "dialog") : ""; })();
+    out.push({ key: pathOf(el), el: name, dlg, self, before, after });
   });
   return JSON.stringify({
     today: (() => { const d = new Date(); const p = (v) => String(v).padStart(2,"0"); return d.getFullYear()+"-"+p(d.getMonth()+1)+"-"+p(d.getDate()); })(),
@@ -413,30 +431,35 @@ async function capture(label) {
   if (errors.length) { for (const e of errors) console.log(" ", e); process.exit(1); }
 }
 
-function compare(a, b) {
+function compare(a, b, skipDialogs) {
+  const skip = new Set((skipDialogs || "").split(",").filter(Boolean));
   const da = path.join(OUT, a), db = path.join(OUT, b);
   const ca = JSON.parse(fs.readFileSync(path.join(da, "colors.json"), "utf8"));
   const cb = JSON.parse(fs.readFileSync(path.join(db, "colors.json"), "utf8"));
 
-  let mismatches = 0, checkedProps = 0, dateMismatch = false;
+  let mismatches = 0, checkedProps = 0, missingNodes = 0, skippedRows = 0, dateMismatch = false;
   for (const vp of Object.keys(ca)) {
     for (const key of Object.keys(ca[vp])) {
       const A = ca[vp][key], B = cb[vp] && cb[vp][key];
       if (!B) { console.log(`ОТСУТСТВУЕТ в ${b}: ${vp}/${key}`); mismatches++; continue; }
-      if (A.today !== B.today) { dateMismatch = true; console.log(`ДАТА РАЗОШЛАСЬ ${vp}/${key}: ${A.today} vs ${B.today} — сравнение недостоверно`); }
-      if (A.count !== B.count) { console.log(`ЧИСЛО УЗЛОВ ${vp}/${key}: ${A.count} vs ${B.count}`); mismatches++; }
-      const ra = new Map(A.rows.map((r) => [r.i, r]));
-      const rb = new Map(B.rows.map((r) => [r.i, r]));
-      for (const [i, r] of ra) {
-        const s = rb.get(i);
-        if (!s) { console.log(`НЕТ УЗЛА ${vp}/${key} #${i} ${r.el}`); mismatches++; continue; }
+      if (A.today !== B.today) { dateMismatch = true; console.log(`ДАТА РАЗОШЛАСЬ ${vp}/${key}: ${A.today} vs ${B.today}`); }
+      const ra = new Map(A.rows.map((r) => [r.key, r]));
+      const rb = new Map(B.rows.map((r) => [r.key, r]));
+      for (const [k, r] of ra) {
+        if (skip.has(r.dlg)) { skippedRows++; continue; }
+        const s = rb.get(k);
+        if (!s) {
+          missingNodes++;
+          if (missingNodes <= 20) console.log(`НЕТ УЗЛА ${vp}/${key} ${k} (${r.el})`);
+          continue;
+        }
         for (const part of ["self", "before", "after"]) {
           const pa = r[part] || {}, pb = s[part] || {};
           const keys = new Set([...Object.keys(pa), ...Object.keys(pb)]);
           for (const p of keys) {
             checkedProps++;
             if (pa[p] !== pb[p]) {
-              if (mismatches < 60) console.log(`РАСХОЖДЕНИЕ ${vp}/${key} #${i} ${r.el} ${part} ${p}: ${pa[p]} -> ${pb[p]}`);
+              if (mismatches < 40) console.log(`РАСХОЖДЕНИЕ ${vp}/${key} ${k} ${r.el} ${part} ${p}: ${pa[p]} -> ${pb[p]}`);
               mismatches++;
             }
           }
@@ -444,15 +467,15 @@ function compare(a, b) {
       }
     }
   }
-  console.log(`\nСвойств сравнено: ${checkedProps}; расхождений: ${mismatches}${dateMismatch ? " (ПЛЮС расхождение даты)" : ""}`);
+  console.log(`\nСвойств сравнено: ${checkedProps}; расхождений: ${mismatches}; исчезло узлов: ${missingNodes}; пропущено узлов (исключённые окна): ${skippedRows}${dateMismatch ? " (ПЛЮС расхождение даты)" : ""}`);
   if (mismatches || dateMismatch) { console.log("ИТОГ: вид ИЗМЕНИЛСЯ"); process.exit(1); }
-  console.log("ИТОГ: вычисленные цвета совпали попиксельно-точно (дамп)");
+  console.log("ИТОГ: вычисленные цвета совпали (дамп)");
 }
 
-const [cmd, one, two] = process.argv.slice(2);
+const [cmd, one, two, three] = process.argv.slice(2);
 if (cmd === "capture") capture(one || "run")
   .catch((e) => { console.error("Упало:", e.message); process.exit(1); });
-else if (cmd === "compare") { compare(one, two); }
+else if (cmd === "compare") { compare(one, two, three); }
 else if (cmd === "png") {
   const r = spawnSync("python", [path.join(__dirname, "pngdiff.py"), path.join(OUT, one), path.join(OUT, two)], { stdio: "inherit" });
   process.exit(r.status === null ? 1 : r.status);

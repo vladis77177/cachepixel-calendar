@@ -94,22 +94,44 @@ const SETTLE = `new Promise((r) => requestAnimationFrame(() => requestAnimationF
     const withVeil = JSON.parse(await cdp.eval(`(async () => { document.documentElement.dataset.veil = "on"; document.documentElement.dataset.daytime = "night"; await ${SETTLE}; return ${PROBE_EXPR}; })()`));
     const noVeil = JSON.parse(await cdp.eval(`(async () => { document.documentElement.dataset.veil = "off"; document.documentElement.dataset.daytime = "night"; await ${SETTLE}; return ${PROBE_EXPR}; })()`));
 
+    // Проверка через модуль тем: пак с veil:false сам выставляет флаг.
+    const viaTheme = JSON.parse(await cdp.eval(`(async () => {
+      delete document.documentElement.dataset.veil;
+      window.PixelTheme.apply(document, { id: "forest-night", veil: false, day: { "--paper": "#f4f6e2" } }, { night: true });
+      document.documentElement.dataset.daytime = "night";
+      await ${SETTLE};
+      return ${PROBE_EXPR};
+    })()`));
+    const backToDefault = JSON.parse(await cdp.eval(`(async () => {
+      window.PixelTheme.apply(document, { id: "default" }, {});
+      document.documentElement.dataset.daytime = "night";
+      await ${SETTLE};
+      return ${PROBE_EXPR};
+    })()`));
+
     console.log("проба".padEnd(46), "veil=on".padEnd(26), "veil=off");
     let ok = true;
     for (const [sel, pseudo, prop] of PROBES) {
       const key = sel + (pseudo || "");
       const a = withVeil[key], c = noVeil[key];
+      const t = viaTheme[key];
+      const d = backToDefault[key];
       const changed = a !== c;
       const isContainer = pseudo === "::after";
       const isToast = /toast|update-bar/.test(sel);
       let verdict = "—";
-      if (isContainer) verdict = (a !== "none" && c === "none") ? "слой снят ✓" : "ОШИБКА ✗";
-      else if (isToast) verdict = !changed ? "не тронут ✓" : "ОШИБКА: изменился ✗";
-      else verdict = changed ? "компенсация снята ✓" : "ОШИБКА: не снята ✗";
+      if (isContainer) verdict = (a !== "none" && c === "none" && t === "none" && d !== "none") ? "слой снят ✓" : "ОШИБКА ✗";
+      else if (isToast) verdict = (!changed && t === a && d === a) ? "не тронут ✓" : "ОШИБКА: изменился ✗";
+      else verdict = (changed && t === c && d === a) ? "компенсация снята ✓" : "ОШИБКА: не снята ✗";
       if (verdict.includes("✗")) ok = false;
       console.log(key.padEnd(46), String(a).slice(0, 24).padEnd(26), String(c).slice(0, 24), verdict);
     }
-    console.log("\nИТОГ:", ok ? "флаг действует как задумано" : "ФЛАГ РАБОТАЕТ НЕ ТАК");
+    const themeMatchesOff = PROBES.every(([s, p]) => viaTheme[s + (p || "")] === noVeil[s + (p || "")]);
+    const defaultRestored = PROBES.every(([s, p]) => backToDefault[s + (p || "")] === withVeil[s + (p || "")]);
+    console.log("\nпак veil:false даёт то же, что флаг вручную:", themeMatchesOff);
+    console.log("возврат к встроенной теме восстановил вид:", defaultRestored);
+    if (!themeMatchesOff || !defaultRestored) ok = false;
+    console.log("\nИТОГ:", ok ? "флаг и пак действуют как задумано" : "ФЛАГ РАБОТАЕТ НЕ ТАК");
     if (!ok) process.exitCode = 1;
   } finally {
     if (cdp) { try { await cdp.send("Browser.close"); } catch (e) {} }

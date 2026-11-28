@@ -30,6 +30,7 @@
   <script src="i18n.js"></script>
   <script src="i18n/ru.js"></script>
   <script src="i18n/en.js"></script>
+  <script src="theme.js"></script>
   <script src="boot.js"></script>
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -576,6 +577,25 @@
             <p class="settings-note">Одно уведомление со списком дел на день в выбранное время. Работает в APK; по умолчанию выключено.</p>
           </div>
           <p class="settings-note">Мобильный профиль отключает размытие подложки и тяжёлые тени, поэтому меню открываются плавнее. «Авто» выбирает его сам на Android.</p>
+        </section>
+
+        <section class="settings-section">
+          <h4 class="settings-title">Тема оформления</h4>
+          <p class="settings-note">Тема меняет палитру интерфейса, не затрагивая задачи. Загрузи файл темы (<code>.json</code>) или верни встроенную.</p>
+          <div class="settings-field settings-field-stack">
+            <span class="settings-current" id="themeCurrent">Встроенная тема</span>
+          </div>
+          <div class="settings-actions">
+            <button class="pixel-btn settings-btn" id="themeImportBtn" type="button">
+              <svg class="icon"><use href="#i-upload"></use></svg>
+              <span>Загрузить тему</span>
+            </button>
+            <button class="pixel-btn settings-btn" id="themeResetBtn" type="button" hidden>
+              <svg class="icon"><use href="#i-download"></use></svg>
+              <span>Встроенная тема</span>
+            </button>
+            <input type="file" id="themeFile" accept=".json,application/json" hidden>
+          </div>
         </section>
 
         <section class="settings-section">

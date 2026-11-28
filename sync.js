@@ -28,6 +28,8 @@
     digestTime: "08:00",
     updateCheck: true,
     templates: [],
+    themeId: "default",
+    themePack: null,
     updatedAt: 0
   };
 
@@ -45,6 +47,31 @@
     return list.slice(0, 12);
   }
 
+  // Тема — настройка: id строкой, пак объектом. Пак принимается только если он
+  // проходит валидатор и его id совпадает с themeId, иначе null (встроенная тема).
+  // Валидатор один — window.PixelTheme; без него (старый клиент) пак не трогаем.
+  function normalizeThemeId(raw) {
+    if (typeof raw !== "string") return DEFAULT_SETTINGS.themeId;
+    const id = raw.trim();
+    if (id === "" || id === "default") return "default";
+    const theme = Theme();
+    return theme && theme.ID_PATTERN.test(id) ? id : "default";
+  }
+
+  function normalizeThemePack(themeId, raw) {
+    if (!raw || typeof raw !== "object" || Array.isArray(raw)) return null;
+    const theme = Theme();
+    // Без валидатора (клиент без модуля тем) пак не принимаем: непроверенные цвета
+    // в настройках не нужны, а вернуть тему можно повторным импортом файла.
+    if (!theme || typeof theme.validate !== "function") return null;
+    const result = theme.validate(raw);
+    return result.ok && result.pack && result.pack.id === themeId ? result.pack : null;
+  }
+
+  function Theme() {
+    return root.PixelTheme;
+  }
+
   // Настройки синхронизируются блоком: недостающие поля заполняем
   // значениями по умолчанию, иначе пустой сервер обнулит интерфейс.
   function normalizeSettings(raw) {
@@ -59,6 +86,8 @@
       // всё остальное — включено по умолчанию, как и раньше.
       updateCheck: source.updateCheck !== false,
       templates: normalizeTemplates(source.templates),
+      themeId: normalizeThemeId(source.themeId),
+      themePack: normalizeThemePack(source.themeId, source.themePack),
       updatedAt: timeMs(source.updatedAt)
     };
   }
@@ -585,6 +614,7 @@
     TOMBSTONE_SYNC_GRACE_MS,
     pruneTombstones,
     normalizeTime,
+    normalizeSettings,
     configure,
     syncNow,
     wipeRemote,
