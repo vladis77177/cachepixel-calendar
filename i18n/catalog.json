@@ -1,9 +1,9 @@
 {
   "note": "Уникальные строки CachePixel для перевода. `keys` — места в коде из inventory.json. `flags` отмечает то, что нельзя перевести заменой слова: числа, подстановки, даты словом, дни недели.",
-  "total": 518,
+  "total": 527,
   "byArea": {
     "смешанная": 39,
-    "ui": 425,
+    "ui": 434,
     "domain": 5,
     "sync": 9,
     "android": 3,
@@ -13,9 +13,9 @@
     "widget": 24
   },
   "flags": {
-    "повтор": 71,
+    "повтор": 72,
     "день недели": 18,
-    "число": 109,
+    "число": 113,
     "дата словом": 2
   },
   "strings": [
@@ -31,18 +31,18 @@
         "widget.js"
       ],
       "keys": [
-        "app_js.293",
-        "app_js.294",
-        "app_js.295",
-        "app_js.296",
-        "app_js.297",
+        "app_js.298",
         "app_js.299",
-        "widget_js.579",
-        "widget_js.580",
-        "widget_js.581",
-        "widget_js.582",
-        "widget_js.583",
-        "widget_js.585"
+        "app_js.300",
+        "app_js.301",
+        "app_js.302",
+        "app_js.304",
+        "widget_js.589",
+        "widget_js.590",
+        "widget_js.591",
+        "widget_js.592",
+        "widget_js.593",
+        "widget_js.595"
       ],
       "flags": [
         "повтор"
@@ -59,11 +59,11 @@
         "app.js"
       ],
       "keys": [
-        "index_html.201",
-        "app_js.400",
-        "app_js.403",
-        "app_js.406",
-        "app_js.466"
+        "index_html.206",
+        "app_js.405",
+        "app_js.408",
+        "app_js.411",
+        "app_js.476"
       ],
       "flags": [
         "повтор"
@@ -84,8 +84,8 @@
       "keys": [
         "index_html.056",
         "index_html.120",
-        "widget_html.212",
-        "app_js.285"
+        "widget_html.217",
+        "app_js.290"
       ],
       "flags": [
         "день недели",
@@ -106,10 +106,10 @@
         "widget.js"
       ],
       "keys": [
-        "app_js.239",
-        "app_js.251",
-        "core_js.516",
-        "widget_js.570"
+        "app_js.244",
+        "app_js.256",
+        "core_js.526",
+        "widget_js.580"
       ],
       "flags": [
         "повтор"
@@ -125,9 +125,9 @@
         "core.js"
       ],
       "keys": [
-        "core_js.525",
-        "core_js.526",
-        "core_js.530"
+        "core_js.535",
+        "core_js.536",
+        "core_js.540"
       ],
       "flags": [
         "повтор"
@@ -143,9 +143,9 @@
         "sync.js"
       ],
       "keys": [
-        "sync_js.537",
-        "sync_js.538",
-        "sync_js.545"
+        "sync_js.547",
+        "sync_js.548",
+        "sync_js.555"
       ],
       "flags": [
         "повтор"
@@ -164,8 +164,8 @@
       ],
       "keys": [
         "index_html.057",
-        "widget_html.213",
-        "widget_html.214"
+        "widget_html.218",
+        "widget_html.219"
       ],
       "flags": [
         "число",
@@ -187,8 +187,8 @@
       ],
       "keys": [
         "index_html.092",
-        "app_js.417",
-        "notifications_js.550"
+        "app_js.422",
+        "notifications_js.560"
       ],
       "flags": [
         "повтор"
@@ -207,8 +207,8 @@
       ],
       "keys": [
         "index_html.041",
-        "manifest_webmanifest.610",
-        "manifest_webmanifest.611"
+        "manifest_webmanifest.620",
+        "manifest_webmanifest.621"
       ],
       "flags": [
         "повтор"
@@ -228,9 +228,9 @@
         "widget.js"
       ],
       "keys": [
-        "app_js.242",
-        "core_js.519",
-        "widget_js.573"
+        "app_js.247",
+        "core_js.529",
+        "widget_js.583"
       ],
       "flags": [
         "повтор"
@@ -250,9 +250,9 @@
         "widget.js"
       ],
       "keys": [
-        "app_js.238",
-        "core_js.515",
-        "widget_js.569"
+        "app_js.243",
+        "core_js.525",
+        "widget_js.579"
       ],
       "flags": [
         "повтор"
@@ -272,9 +272,9 @@
         "widget.js"
       ],
       "keys": [
-        "app_js.246",
-        "core_js.523",
-        "widget_js.577"
+        "app_js.251",
+        "core_js.533",
+        "widget_js.587"
       ],
       "flags": [
         "повтор"
@@ -294,9 +294,9 @@
         "widget.js"
       ],
       "keys": [
-        "app_js.241",
-        "core_js.518",
-        "widget_js.572"
+        "app_js.246",
+        "core_js.528",
+        "widget_js.582"
       ],
       "flags": [
         "повтор"
@@ -316,9 +316,9 @@
         "widget.js"
       ],
       "keys": [
-        "app_js.240",
-        "core_js.517",
-        "widget_js.571"
+        "app_js.245",
+        "core_js.527",
+        "widget_js.581"
       ],
       "flags": [
         "повтор"
@@ -336,9 +336,9 @@
         "widget.js"
       ],
       "keys": [
-        "app_js.316",
-        "app_js.320",
-        "widget_js.593"
+        "app_js.321",
+        "app_js.325",
+        "widget_js.603"
       ],
       "flags": [
         "повтор"
@@ -358,9 +358,9 @@
         "widget.js"
       ],
       "keys": [
-        "app_js.237",
-        "core_js.514",
-        "widget_js.568"
+        "app_js.242",
+        "core_js.524",
+        "widget_js.578"
       ],
       "flags": [
         "повтор"
@@ -380,9 +380,9 @@
         "widget.js"
       ],
       "keys": [
-        "app_js.245",
-        "core_js.522",
-        "widget_js.576"
+        "app_js.250",
+        "core_js.532",
+        "widget_js.586"
       ],
       "flags": [
         "повтор"
@@ -402,9 +402,9 @@
         "widget.js"
       ],
       "keys": [
-        "app_js.244",
-        "core_js.521",
-        "widget_js.575"
+        "app_js.249",
+        "core_js.531",
+        "widget_js.585"
       ],
       "flags": [
         "повтор"
@@ -424,9 +424,9 @@
         "widget.js"
       ],
       "keys": [
-        "app_js.243",
-        "core_js.520",
-        "widget_js.574"
+        "app_js.248",
+        "core_js.530",
+        "widget_js.584"
       ],
       "flags": [
         "повтор"
@@ -446,9 +446,9 @@
         "widget.js"
       ],
       "keys": [
-        "app_js.236",
-        "core_js.513",
-        "widget_js.567"
+        "app_js.241",
+        "core_js.523",
+        "widget_js.577"
       ],
       "flags": [
         "повтор"
@@ -468,9 +468,9 @@
         "widget.js"
       ],
       "keys": [
-        "app_js.235",
-        "core_js.512",
-        "widget_js.566"
+        "app_js.240",
+        "core_js.522",
+        "widget_js.576"
       ],
       "flags": [
         "повтор"
@@ -487,8 +487,8 @@
         "calendar_widget_night.xml"
       ],
       "keys": [
-        "calendar_widget_xml.619",
-        "calendar_widget_night_xml.622"
+        "calendar_widget_xml.629",
+        "calendar_widget_night_xml.632"
       ],
       "flags": [
         "число",
@@ -507,8 +507,8 @@
         "calendar_widget_night.xml"
       ],
       "keys": [
-        "calendar_widget_xml.618",
-        "calendar_widget_night_xml.621"
+        "calendar_widget_xml.628",
+        "calendar_widget_night_xml.631"
       ],
       "flags": [
         "день недели",
@@ -526,8 +526,8 @@
         "calendar_widget_night.xml"
       ],
       "keys": [
-        "calendar_widget_xml.620",
-        "calendar_widget_night_xml.623"
+        "calendar_widget_xml.630",
+        "calendar_widget_night_xml.633"
       ],
       "flags": [
         "повтор"
@@ -543,8 +543,8 @@
         "core.js"
       ],
       "keys": [
-        "core_js.527",
-        "core_js.531"
+        "core_js.537",
+        "core_js.541"
       ],
       "flags": [
         "повтор"
@@ -560,8 +560,8 @@
         "core.js"
       ],
       "keys": [
-        "core_js.528",
-        "core_js.532"
+        "core_js.538",
+        "core_js.542"
       ],
       "flags": [
         "повтор"
@@ -577,8 +577,8 @@
         "core.js"
       ],
       "keys": [
-        "core_js.524",
-        "core_js.529"
+        "core_js.534",
+        "core_js.539"
       ],
       "flags": [
         "повтор"
@@ -594,8 +594,8 @@
         "sync.js"
       ],
       "keys": [
-        "sync_js.539",
-        "sync_js.546"
+        "sync_js.549",
+        "sync_js.556"
       ],
       "flags": [
         "повтор"
@@ -611,8 +611,8 @@
         "sync.js"
       ],
       "keys": [
-        "sync_js.543",
-        "sync_js.549"
+        "sync_js.553",
+        "sync_js.559"
       ],
       "flags": [
         "повтор"
@@ -628,8 +628,8 @@
         "sync.js"
       ],
       "keys": [
-        "sync_js.542",
-        "sync_js.548"
+        "sync_js.552",
+        "sync_js.558"
       ],
       "flags": [
         "число",
@@ -646,8 +646,8 @@
         "sync.js"
       ],
       "keys": [
-        "sync_js.540",
-        "sync_js.547"
+        "sync_js.550",
+        "sync_js.557"
       ],
       "flags": [
         "число",
@@ -683,7 +683,7 @@
       ],
       "keys": [
         "index_html.021",
-        "index_html.160"
+        "index_html.165"
       ],
       "flags": [
         "повтор"
@@ -701,7 +701,7 @@
       ],
       "keys": [
         "index_html.091",
-        "app_js.418"
+        "app_js.423"
       ],
       "flags": [
         "повтор"
@@ -719,10 +719,28 @@
       ],
       "keys": [
         "index_html.121",
-        "app_js.291"
+        "app_js.296"
       ],
       "flags": [
         "день недели",
+        "повтор"
+      ]
+    },
+    {
+      "ru": "Встроенная тема",
+      "area": "ui",
+      "areas": [
+        "ui"
+      ],
+      "files": [
+        "index.html",
+        "app.js"
+      ],
+      "keys": [
+        "index_html.142",
+        "app_js.430"
+      ],
+      "flags": [
         "повтор"
       ]
     },
@@ -738,7 +756,7 @@
       ],
       "keys": [
         "index_html.053",
-        "app_js.510"
+        "app_js.520"
       ],
       "flags": [
         "повтор"
@@ -754,8 +772,8 @@
         "app.js"
       ],
       "keys": [
-        "app_js.380",
-        "app_js.382"
+        "app_js.385",
+        "app_js.387"
       ],
       "flags": [
         "число",
@@ -789,8 +807,8 @@
         "app.js"
       ],
       "keys": [
-        "app_js.373",
-        "app_js.410"
+        "app_js.378",
+        "app_js.415"
       ],
       "flags": [
         "число",
@@ -808,8 +826,8 @@
         "app.js"
       ],
       "keys": [
-        "index_html.153",
-        "app_js.426"
+        "index_html.158",
+        "app_js.432"
       ],
       "flags": [
         "повтор"
@@ -844,7 +862,7 @@
       ],
       "keys": [
         "index_html.098",
-        "app_js.439"
+        "app_js.445"
       ],
       "flags": [
         "повтор"
@@ -861,8 +879,8 @@
         "app.js"
       ],
       "keys": [
-        "index_html.169",
-        "app_js.468"
+        "index_html.174",
+        "app_js.478"
       ],
       "flags": [
         "повтор"
@@ -878,8 +896,8 @@
         "app.js"
       ],
       "keys": [
-        "app_js.443",
-        "app_js.500"
+        "app_js.449",
+        "app_js.510"
       ],
       "flags": [
         "повтор"
@@ -896,8 +914,8 @@
         "app.js"
       ],
       "keys": [
-        "index_html.199",
-        "app_js.491"
+        "index_html.204",
+        "app_js.501"
       ],
       "flags": [
         "повтор"
@@ -913,8 +931,8 @@
         "app.js"
       ],
       "keys": [
-        "app_js.361",
-        "app_js.416"
+        "app_js.366",
+        "app_js.421"
       ],
       "flags": [
         "повтор"
@@ -932,7 +950,7 @@
       ],
       "keys": [
         "index_html.051",
-        "app_js.336"
+        "app_js.341"
       ],
       "flags": [
         "повтор"
@@ -948,8 +966,8 @@
         "app.js"
       ],
       "keys": [
-        "app_js.484",
-        "app_js.487"
+        "app_js.494",
+        "app_js.497"
       ],
       "flags": [
         "повтор"
@@ -965,8 +983,8 @@
         "app.js"
       ],
       "keys": [
-        "app_js.427",
-        "app_js.432"
+        "app_js.433",
+        "app_js.438"
       ],
       "flags": [
         "число",
@@ -983,8 +1001,8 @@
         "app.js"
       ],
       "keys": [
-        "app_js.339",
-        "app_js.340"
+        "app_js.344",
+        "app_js.345"
       ],
       "flags": [
         "повтор"
@@ -1002,8 +1020,8 @@
         "widget.js"
       ],
       "keys": [
-        "app_js.303",
-        "widget_js.589"
+        "app_js.308",
+        "widget_js.599"
       ],
       "flags": [
         "повтор"
@@ -1021,8 +1039,8 @@
         "widget.js"
       ],
       "keys": [
-        "app_js.304",
-        "widget_js.590"
+        "app_js.309",
+        "widget_js.600"
       ],
       "flags": [
         "повтор"
@@ -1040,8 +1058,8 @@
         "widget.js"
       ],
       "keys": [
-        "app_js.300",
-        "widget_js.586"
+        "app_js.305",
+        "widget_js.596"
       ],
       "flags": [
         "повтор"
@@ -1059,8 +1077,8 @@
         "widget.js"
       ],
       "keys": [
-        "app_js.305",
-        "widget_js.591"
+        "app_js.310",
+        "widget_js.601"
       ],
       "flags": [
         "повтор"
@@ -1079,7 +1097,7 @@
       ],
       "keys": [
         "index_html.085",
-        "notifications_js.552"
+        "notifications_js.562"
       ],
       "flags": [
         "повтор"
@@ -1098,7 +1116,7 @@
       ],
       "keys": [
         "index_html.084",
-        "notifications_js.553"
+        "notifications_js.563"
       ],
       "flags": [
         "повтор"
@@ -1116,8 +1134,8 @@
         "widget.js"
       ],
       "keys": [
-        "app_js.301",
-        "widget_js.587"
+        "app_js.306",
+        "widget_js.597"
       ],
       "flags": [
         "повтор"
@@ -1135,8 +1153,8 @@
         "widget.js"
       ],
       "keys": [
-        "app_js.408",
-        "widget_js.606"
+        "app_js.413",
+        "widget_js.616"
       ],
       "flags": [
         "повтор"
@@ -1154,8 +1172,8 @@
         "widget.js"
       ],
       "keys": [
-        "app_js.292",
-        "widget_js.578"
+        "app_js.297",
+        "widget_js.588"
       ],
       "flags": [
         "повтор"
@@ -1174,7 +1192,7 @@
       ],
       "keys": [
         "index_html.055",
-        "core_js.533"
+        "core_js.543"
       ],
       "flags": [
         "повтор"
@@ -1192,8 +1210,8 @@
         "widget.js"
       ],
       "keys": [
-        "app_js.302",
-        "widget_js.588"
+        "app_js.307",
+        "widget_js.598"
       ],
       "flags": [
         "повтор"
@@ -1211,8 +1229,8 @@
         "widget.js"
       ],
       "keys": [
-        "app_js.298",
-        "widget_js.584"
+        "app_js.303",
+        "widget_js.594"
       ],
       "flags": [
         "повтор"
@@ -1231,7 +1249,7 @@
       ],
       "keys": [
         "index_html.136",
-        "notifications_js.558"
+        "notifications_js.568"
       ],
       "flags": [
         "повтор"
@@ -1249,8 +1267,8 @@
         "widget.js"
       ],
       "keys": [
-        "app_js.271",
-        "widget_js.559"
+        "app_js.276",
+        "widget_js.569"
       ],
       "flags": [
         "день недели",
@@ -1269,8 +1287,8 @@
         "widget.js"
       ],
       "keys": [
-        "app_js.273",
-        "widget_js.561"
+        "app_js.278",
+        "widget_js.571"
       ],
       "flags": [
         "день недели",
@@ -1289,8 +1307,8 @@
         "widget.js"
       ],
       "keys": [
-        "app_js.317",
-        "widget_js.594"
+        "app_js.322",
+        "widget_js.604"
       ],
       "flags": [
         "день недели",
@@ -1309,8 +1327,8 @@
         "widget.js"
       ],
       "keys": [
-        "app_js.272",
-        "widget_js.560"
+        "app_js.277",
+        "widget_js.570"
       ],
       "flags": [
         "день недели",
@@ -1329,8 +1347,8 @@
         "widget.js"
       ],
       "keys": [
-        "app_js.276",
-        "widget_js.564"
+        "app_js.281",
+        "widget_js.574"
       ],
       "flags": [
         "день недели",
@@ -1349,8 +1367,8 @@
         "widget.js"
       ],
       "keys": [
-        "app_js.274",
-        "widget_js.562"
+        "app_js.279",
+        "widget_js.572"
       ],
       "flags": [
         "день недели",
@@ -1369,8 +1387,8 @@
         "widget.js"
       ],
       "keys": [
-        "app_js.277",
-        "widget_js.565"
+        "app_js.282",
+        "widget_js.575"
       ],
       "flags": [
         "день недели",
@@ -1389,8 +1407,8 @@
         "widget.js"
       ],
       "keys": [
-        "app_js.275",
-        "widget_js.563"
+        "app_js.280",
+        "widget_js.573"
       ],
       "flags": [
         "день недели",
@@ -1407,7 +1425,7 @@
         "sign.js"
       ],
       "keys": [
-        "sign_js.608"
+        "sign_js.618"
       ],
       "flags": []
     },
@@ -1421,7 +1439,7 @@
         "core.js"
       ],
       "keys": [
-        "core_js.534"
+        "core_js.544"
       ],
       "flags": []
     },
@@ -1435,7 +1453,7 @@
         "manifest.webmanifest"
       ],
       "keys": [
-        "manifest_webmanifest.609"
+        "manifest_webmanifest.619"
       ],
       "flags": []
     },
@@ -1449,7 +1467,7 @@
         "manifest.webmanifest"
       ],
       "keys": [
-        "manifest_webmanifest.613"
+        "manifest_webmanifest.623"
       ],
       "flags": []
     },
@@ -1463,7 +1481,7 @@
         "manifest.webmanifest"
       ],
       "keys": [
-        "manifest_webmanifest.616"
+        "manifest_webmanifest.626"
       ],
       "flags": []
     },
@@ -1477,7 +1495,7 @@
         "manifest.webmanifest"
       ],
       "keys": [
-        "manifest_webmanifest.615"
+        "manifest_webmanifest.625"
       ],
       "flags": []
     },
@@ -1491,7 +1509,7 @@
         "manifest.webmanifest"
       ],
       "keys": [
-        "manifest_webmanifest.614"
+        "manifest_webmanifest.624"
       ],
       "flags": []
     },
@@ -1505,7 +1523,7 @@
         "manifest.webmanifest"
       ],
       "keys": [
-        "manifest_webmanifest.612"
+        "manifest_webmanifest.622"
       ],
       "flags": []
     },
@@ -1519,7 +1537,7 @@
         "manifest.webmanifest"
       ],
       "keys": [
-        "manifest_webmanifest.617"
+        "manifest_webmanifest.627"
       ],
       "flags": []
     },
@@ -1533,7 +1551,7 @@
         "notifications.js"
       ],
       "keys": [
-        "notifications_js.556"
+        "notifications_js.566"
       ],
       "flags": [
         "число"
@@ -1549,7 +1567,7 @@
         "notifications.js"
       ],
       "keys": [
-        "notifications_js.554"
+        "notifications_js.564"
       ],
       "flags": [
         "число"
@@ -1565,7 +1583,7 @@
         "notifications.js"
       ],
       "keys": [
-        "notifications_js.555"
+        "notifications_js.565"
       ],
       "flags": [
         "число"
@@ -1581,7 +1599,7 @@
         "notifications.js"
       ],
       "keys": [
-        "notifications_js.551"
+        "notifications_js.561"
       ],
       "flags": []
     },
@@ -1595,7 +1613,7 @@
         "notifications.js"
       ],
       "keys": [
-        "notifications_js.557"
+        "notifications_js.567"
       ],
       "flags": [
         "число"
@@ -1611,7 +1629,7 @@
         "sync.js"
       ],
       "keys": [
-        "sync_js.535"
+        "sync_js.545"
       ],
       "flags": []
     },
@@ -1625,7 +1643,7 @@
         "sync.js"
       ],
       "keys": [
-        "sync_js.536"
+        "sync_js.546"
       ],
       "flags": []
     },
@@ -1639,7 +1657,7 @@
         "sync.js"
       ],
       "keys": [
-        "sync_js.541"
+        "sync_js.551"
       ],
       "flags": []
     },
@@ -1653,7 +1671,7 @@
         "sync.js"
       ],
       "keys": [
-        "sync_js.544"
+        "sync_js.554"
       ],
       "flags": []
     },
@@ -1667,7 +1685,7 @@
         "index.html"
       ],
       "keys": [
-        "index_html.193"
+        "index_html.198"
       ],
       "flags": [
         "число"
@@ -1683,7 +1701,7 @@
         "app.js"
       ],
       "keys": [
-        "app_js.486"
+        "app_js.496"
       ],
       "flags": []
     },
@@ -1697,7 +1715,7 @@
         "app.js"
       ],
       "keys": [
-        "app_js.488"
+        "app_js.498"
       ],
       "flags": []
     },
@@ -1753,7 +1771,7 @@
         "index.html"
       ],
       "keys": [
-        "index_html.144"
+        "index_html.149"
       ],
       "flags": []
     },
@@ -1767,7 +1785,7 @@
         "app.js"
       ],
       "keys": [
-        "app_js.349"
+        "app_js.354"
       ],
       "flags": [
         "число"
@@ -1783,7 +1801,7 @@
         "app.js"
       ],
       "keys": [
-        "app_js.374"
+        "app_js.379"
       ],
       "flags": [
         "число"
@@ -1799,7 +1817,7 @@
         "app.js"
       ],
       "keys": [
-        "app_js.324"
+        "app_js.329"
       ],
       "flags": [
         "число"
@@ -1815,7 +1833,7 @@
         "app.js"
       ],
       "keys": [
-        "app_js.360"
+        "app_js.365"
       ],
       "flags": [
         "число"
@@ -1854,6 +1872,38 @@
       ]
     },
     {
+      "ru": "{0} Встроенная тема",
+      "area": "ui",
+      "areas": [
+        "ui"
+      ],
+      "files": [
+        "index.html"
+      ],
+      "keys": [
+        "index_html.144"
+      ],
+      "flags": [
+        "число"
+      ]
+    },
+    {
+      "ru": "{0} Загрузить тему",
+      "area": "ui",
+      "areas": [
+        "ui"
+      ],
+      "files": [
+        "index.html"
+      ],
+      "keys": [
+        "index_html.143"
+      ],
+      "flags": [
+        "число"
+      ]
+    },
+    {
       "ru": "{0} Измерить окна",
       "area": "ui",
       "areas": [
@@ -1863,7 +1913,7 @@
         "index.html"
       ],
       "keys": [
-        "index_html.180"
+        "index_html.185"
       ],
       "flags": [
         "число"
@@ -1879,7 +1929,7 @@
         "index.html"
       ],
       "keys": [
-        "index_html.143"
+        "index_html.148"
       ],
       "flags": [
         "число"
@@ -1911,7 +1961,7 @@
         "index.html"
       ],
       "keys": [
-        "index_html.147"
+        "index_html.152"
       ],
       "flags": [
         "число"
@@ -1927,7 +1977,7 @@
         "index.html"
       ],
       "keys": [
-        "index_html.151"
+        "index_html.156"
       ],
       "flags": [
         "число"
@@ -1943,7 +1993,7 @@
         "index.html"
       ],
       "keys": [
-        "index_html.187"
+        "index_html.192"
       ],
       "flags": [
         "число"
@@ -1959,7 +2009,7 @@
         "index.html"
       ],
       "keys": [
-        "index_html.167"
+        "index_html.172"
       ],
       "flags": [
         "число"
@@ -1991,7 +2041,7 @@
         "index.html"
       ],
       "keys": [
-        "index_html.168"
+        "index_html.173"
       ],
       "flags": [
         "число"
@@ -2007,7 +2057,7 @@
         "index.html"
       ],
       "keys": [
-        "index_html.146"
+        "index_html.151"
       ],
       "flags": [
         "число"
@@ -2023,7 +2073,7 @@
         "index.html"
       ],
       "keys": [
-        "index_html.181"
+        "index_html.186"
       ],
       "flags": [
         "число"
@@ -2039,7 +2089,7 @@
         "index.html"
       ],
       "keys": [
-        "index_html.185"
+        "index_html.190"
       ],
       "flags": [
         "число"
@@ -2055,7 +2105,7 @@
         "index.html"
       ],
       "keys": [
-        "index_html.191"
+        "index_html.196"
       ],
       "flags": [
         "число"
@@ -2071,7 +2121,7 @@
         "index.html"
       ],
       "keys": [
-        "index_html.190"
+        "index_html.195"
       ],
       "flags": [
         "число"
@@ -2087,7 +2137,7 @@
         "index.html"
       ],
       "keys": [
-        "index_html.152"
+        "index_html.157"
       ],
       "flags": [
         "число"
@@ -2103,7 +2153,7 @@
         "index.html"
       ],
       "keys": [
-        "index_html.142"
+        "index_html.147"
       ],
       "flags": [
         "число"
@@ -2119,7 +2169,7 @@
         "app.js"
       ],
       "keys": [
-        "app_js.331"
+        "app_js.336"
       ],
       "flags": [
         "число"
@@ -2135,7 +2185,7 @@
         "app.js"
       ],
       "keys": [
-        "app_js.350"
+        "app_js.355"
       ],
       "flags": [
         "число"
@@ -2151,7 +2201,7 @@
         "app.js"
       ],
       "keys": [
-        "app_js.329"
+        "app_js.334"
       ],
       "flags": [
         "число"
@@ -2167,7 +2217,7 @@
         "app.js"
       ],
       "keys": [
-        "app_js.341"
+        "app_js.346"
       ],
       "flags": [
         "число"
@@ -2183,7 +2233,7 @@
         "app.js"
       ],
       "keys": [
-        "app_js.319"
+        "app_js.324"
       ],
       "flags": [
         "число"
@@ -2199,7 +2249,7 @@
         "app.js"
       ],
       "keys": [
-        "app_js.314"
+        "app_js.319"
       ],
       "flags": [
         "число"
@@ -2215,7 +2265,7 @@
         "app.js"
       ],
       "keys": [
-        "app_js.313"
+        "app_js.318"
       ],
       "flags": [
         "число"
@@ -2231,7 +2281,7 @@
         "app.js"
       ],
       "keys": [
-        "app_js.409"
+        "app_js.414"
       ],
       "flags": [
         "число"
@@ -2247,7 +2297,7 @@
         "app.js"
       ],
       "keys": [
-        "app_js.471"
+        "app_js.481"
       ],
       "flags": []
     },
@@ -2261,7 +2311,7 @@
         "app.js"
       ],
       "keys": [
-        "app_js.422"
+        "app_js.427"
       ],
       "flags": []
     },
@@ -2275,7 +2325,7 @@
         "app.js"
       ],
       "keys": [
-        "app_js.325"
+        "app_js.330"
       ],
       "flags": [
         "число"
@@ -2291,7 +2341,7 @@
         "app.js"
       ],
       "keys": [
-        "app_js.421"
+        "app_js.426"
       ],
       "flags": []
     },
@@ -2305,7 +2355,7 @@
         "app.js"
       ],
       "keys": [
-        "app_js.230"
+        "app_js.235"
       ],
       "flags": []
     },
@@ -2361,7 +2411,7 @@
         "app.js"
       ],
       "keys": [
-        "app_js.474"
+        "app_js.484"
       ],
       "flags": [
         "число"
@@ -2377,7 +2427,7 @@
         "index.html"
       ],
       "keys": [
-        "index_html.165"
+        "index_html.170"
       ],
       "flags": []
     },
@@ -2405,7 +2455,7 @@
         "app.js"
       ],
       "keys": [
-        "app_js.430"
+        "app_js.436"
       ],
       "flags": [
         "число"
@@ -2435,7 +2485,7 @@
         "app.js"
       ],
       "keys": [
-        "app_js.226"
+        "app_js.231"
       ],
       "flags": []
     },
@@ -2449,7 +2499,7 @@
         "index.html"
       ],
       "keys": [
-        "index_html.192"
+        "index_html.197"
       ],
       "flags": []
     },
@@ -2463,7 +2513,7 @@
         "app.js"
       ],
       "keys": [
-        "app_js.315"
+        "app_js.320"
       ],
       "flags": []
     },
@@ -2519,7 +2569,7 @@
         "app.js"
       ],
       "keys": [
-        "app_js.334"
+        "app_js.339"
       ],
       "flags": [
         "число"
@@ -2535,7 +2585,7 @@
         "index.html"
       ],
       "keys": [
-        "index_html.174"
+        "index_html.179"
       ],
       "flags": [
         "число"
@@ -2565,7 +2615,7 @@
         "app.js"
       ],
       "keys": [
-        "app_js.451"
+        "app_js.461"
       ],
       "flags": []
     },
@@ -2593,7 +2643,7 @@
         "app.js"
       ],
       "keys": [
-        "app_js.475"
+        "app_js.485"
       ],
       "flags": []
     },
@@ -2607,7 +2657,7 @@
         "app.js"
       ],
       "keys": [
-        "app_js.344"
+        "app_js.349"
       ],
       "flags": []
     },
@@ -2621,7 +2671,7 @@
         "app.js"
       ],
       "keys": [
-        "app_js.482"
+        "app_js.492"
       ],
       "flags": [
         "число"
@@ -2670,6 +2720,20 @@
       "flags": []
     },
     {
+      "ru": "Включена встроенная тема",
+      "area": "ui",
+      "areas": [
+        "ui"
+      ],
+      "files": [
+        "app.js"
+      ],
+      "keys": [
+        "app_js.460"
+      ],
+      "flags": []
+    },
+    {
       "ru": "Восстановить",
       "area": "ui",
       "areas": [
@@ -2679,7 +2743,7 @@
         "index.html"
       ],
       "keys": [
-        "index_html.195"
+        "index_html.200"
       ],
       "flags": []
     },
@@ -2707,7 +2771,7 @@
         "app.js"
       ],
       "keys": [
-        "app_js.376"
+        "app_js.381"
       ],
       "flags": []
     },
@@ -2721,7 +2785,7 @@
         "app.js"
       ],
       "keys": [
-        "app_js.381"
+        "app_js.386"
       ],
       "flags": []
     },
@@ -2735,7 +2799,7 @@
         "app.js"
       ],
       "keys": [
-        "app_js.354"
+        "app_js.359"
       ],
       "flags": []
     },
@@ -2749,7 +2813,7 @@
         "app.js"
       ],
       "keys": [
-        "app_js.357"
+        "app_js.362"
       ],
       "flags": []
     },
@@ -2819,7 +2883,7 @@
         "app.js"
       ],
       "keys": [
-        "app_js.337"
+        "app_js.342"
       ],
       "flags": []
     },
@@ -2833,7 +2897,7 @@
         "app.js"
       ],
       "keys": [
-        "app_js.348"
+        "app_js.353"
       ],
       "flags": []
     },
@@ -2847,7 +2911,7 @@
         "app.js"
       ],
       "keys": [
-        "app_js.456"
+        "app_js.466"
       ],
       "flags": []
     },
@@ -2945,7 +3009,7 @@
         "app.js"
       ],
       "keys": [
-        "app_js.369"
+        "app_js.374"
       ],
       "flags": []
     },
@@ -2959,7 +3023,7 @@
         "app.js"
       ],
       "keys": [
-        "app_js.509"
+        "app_js.519"
       ],
       "flags": []
     },
@@ -2987,7 +3051,7 @@
         "app.js"
       ],
       "keys": [
-        "app_js.286"
+        "app_js.291"
       ],
       "flags": [
         "день недели"
@@ -3031,7 +3095,7 @@
         "app.js"
       ],
       "keys": [
-        "app_js.398"
+        "app_js.403"
       ],
       "flags": []
     },
@@ -3061,7 +3125,7 @@
         "app.js"
       ],
       "keys": [
-        "app_js.335"
+        "app_js.340"
       ],
       "flags": [
         "число"
@@ -3091,7 +3155,7 @@
         "app.js"
       ],
       "keys": [
-        "app_js.330"
+        "app_js.335"
       ],
       "flags": [
         "число"
@@ -3107,7 +3171,7 @@
         "app.js"
       ],
       "keys": [
-        "app_js.473"
+        "app_js.483"
       ],
       "flags": []
     },
@@ -3121,7 +3185,7 @@
         "app.js"
       ],
       "keys": [
-        "app_js.390"
+        "app_js.395"
       ],
       "flags": []
     },
@@ -3135,7 +3199,7 @@
         "app.js"
       ],
       "keys": [
-        "app_js.498"
+        "app_js.508"
       ],
       "flags": []
     },
@@ -3163,7 +3227,7 @@
         "index.html"
       ],
       "keys": [
-        "index_html.194"
+        "index_html.199"
       ],
       "flags": []
     },
@@ -3177,7 +3241,7 @@
         "app.js"
       ],
       "keys": [
-        "app_js.504"
+        "app_js.514"
       ],
       "flags": []
     },
@@ -3191,7 +3255,7 @@
         "app.js"
       ],
       "keys": [
-        "app_js.506"
+        "app_js.516"
       ],
       "flags": [
         "число"
@@ -3207,7 +3271,7 @@
         "app.js"
       ],
       "keys": [
-        "app_js.507"
+        "app_js.517"
       ],
       "flags": []
     },
@@ -3221,7 +3285,7 @@
         "app.js"
       ],
       "keys": [
-        "app_js.465"
+        "app_js.475"
       ],
       "flags": []
     },
@@ -3249,7 +3313,7 @@
         "app.js"
       ],
       "keys": [
-        "app_js.353"
+        "app_js.358"
       ],
       "flags": []
     },
@@ -3263,7 +3327,7 @@
         "app.js"
       ],
       "keys": [
-        "app_js.386"
+        "app_js.391"
       ],
       "flags": []
     },
@@ -3277,7 +3341,7 @@
         "app.js"
       ],
       "keys": [
-        "app_js.234"
+        "app_js.239"
       ],
       "flags": []
     },
@@ -3305,7 +3369,7 @@
         "app.js"
       ],
       "keys": [
-        "app_js.404"
+        "app_js.409"
       ],
       "flags": []
     },
@@ -3319,7 +3383,7 @@
         "index.html"
       ],
       "keys": [
-        "index_html.178"
+        "index_html.183"
       ],
       "flags": []
     },
@@ -3375,7 +3439,7 @@
         "app.js"
       ],
       "keys": [
-        "app_js.362"
+        "app_js.367"
       ],
       "flags": []
     },
@@ -3389,7 +3453,7 @@
         "app.js"
       ],
       "keys": [
-        "app_js.363"
+        "app_js.368"
       ],
       "flags": [
         "число"
@@ -3419,7 +3483,7 @@
         "app.js"
       ],
       "keys": [
-        "app_js.450"
+        "app_js.456"
       ],
       "flags": []
     },
@@ -3433,7 +3497,7 @@
         "index.html"
       ],
       "keys": [
-        "index_html.203"
+        "index_html.208"
       ],
       "flags": []
     },
@@ -3447,7 +3511,7 @@
         "app.js"
       ],
       "keys": [
-        "app_js.493"
+        "app_js.503"
       ],
       "flags": [
         "число"
@@ -3463,7 +3527,7 @@
         "app.js"
       ],
       "keys": [
-        "app_js.489"
+        "app_js.499"
       ],
       "flags": []
     },
@@ -3477,7 +3541,7 @@
         "index.html"
       ],
       "keys": [
-        "index_html.198"
+        "index_html.203"
       ],
       "flags": []
     },
@@ -3491,7 +3555,7 @@
         "index.html"
       ],
       "keys": [
-        "index_html.179"
+        "index_html.184"
       ],
       "flags": []
     },
@@ -3505,7 +3569,7 @@
         "app.js"
       ],
       "keys": [
-        "app_js.458"
+        "app_js.468"
       ],
       "flags": []
     },
@@ -3535,7 +3599,7 @@
         "app.js"
       ],
       "keys": [
-        "app_js.347"
+        "app_js.352"
       ],
       "flags": []
     },
@@ -3549,7 +3613,7 @@
         "app.js"
       ],
       "keys": [
-        "app_js.389"
+        "app_js.394"
       ],
       "flags": []
     },
@@ -3563,7 +3627,7 @@
         "app.js"
       ],
       "keys": [
-        "app_js.396"
+        "app_js.401"
       ],
       "flags": [
         "число"
@@ -3579,7 +3643,7 @@
         "app.js"
       ],
       "keys": [
-        "app_js.391"
+        "app_js.396"
       ],
       "flags": []
     },
@@ -3593,7 +3657,7 @@
         "app.js"
       ],
       "keys": [
-        "app_js.399"
+        "app_js.404"
       ],
       "flags": []
     },
@@ -3607,7 +3671,7 @@
         "app.js"
       ],
       "keys": [
-        "app_js.351"
+        "app_js.356"
       ],
       "flags": [
         "число"
@@ -3679,7 +3743,7 @@
         "index.html"
       ],
       "keys": [
-        "index_html.170"
+        "index_html.175"
       ],
       "flags": [
         "число"
@@ -3709,7 +3773,7 @@
         "app.js"
       ],
       "keys": [
-        "app_js.356"
+        "app_js.361"
       ],
       "flags": []
     },
@@ -3723,7 +3787,7 @@
         "app.js"
       ],
       "keys": [
-        "app_js.355"
+        "app_js.360"
       ],
       "flags": [
         "число"
@@ -3739,7 +3803,7 @@
         "app.js"
       ],
       "keys": [
-        "app_js.436"
+        "app_js.442"
       ],
       "flags": []
     },
@@ -3753,7 +3817,7 @@
         "app.js"
       ],
       "keys": [
-        "app_js.452"
+        "app_js.462"
       ],
       "flags": []
     },
@@ -3781,7 +3845,7 @@
         "app.js"
       ],
       "keys": [
-        "app_js.424"
+        "app_js.429"
       ],
       "flags": [
         "число"
@@ -3797,7 +3861,7 @@
         "app.js"
       ],
       "keys": [
-        "app_js.229"
+        "app_js.234"
       ],
       "flags": []
     },
@@ -3811,7 +3875,7 @@
         "app.js"
       ],
       "keys": [
-        "app_js.228"
+        "app_js.233"
       ],
       "flags": []
     },
@@ -3909,7 +3973,7 @@
         "index.html"
       ],
       "keys": [
-        "index_html.171"
+        "index_html.176"
       ],
       "flags": []
     },
@@ -3937,7 +4001,7 @@
         "index.html"
       ],
       "keys": [
-        "index_html.184"
+        "index_html.189"
       ],
       "flags": []
     },
@@ -3951,7 +4015,7 @@
         "app.js"
       ],
       "keys": [
-        "app_js.447"
+        "app_js.453"
       ],
       "flags": [
         "число"
@@ -3981,7 +4045,7 @@
         "app.js"
       ],
       "keys": [
-        "app_js.328"
+        "app_js.333"
       ],
       "flags": [
         "число"
@@ -3997,7 +4061,7 @@
         "index.html"
       ],
       "keys": [
-        "index_html.166"
+        "index_html.171"
       ],
       "flags": []
     },
@@ -4025,7 +4089,7 @@
         "app.js"
       ],
       "keys": [
-        "app_js.508"
+        "app_js.518"
       ],
       "flags": []
     },
@@ -4039,7 +4103,7 @@
         "app.js"
       ],
       "keys": [
-        "app_js.503"
+        "app_js.513"
       ],
       "flags": []
     },
@@ -4053,7 +4117,7 @@
         "app.js"
       ],
       "keys": [
-        "app_js.444"
+        "app_js.450"
       ],
       "flags": [
         "число"
@@ -4069,7 +4133,7 @@
         "app.js"
       ],
       "keys": [
-        "app_js.497"
+        "app_js.507"
       ],
       "flags": []
     },
@@ -4083,7 +4147,7 @@
         "app.js"
       ],
       "keys": [
-        "app_js.463"
+        "app_js.473"
       ],
       "flags": [
         "число"
@@ -4099,7 +4163,7 @@
         "app.js"
       ],
       "keys": [
-        "app_js.227"
+        "app_js.232"
       ],
       "flags": []
     },
@@ -4113,7 +4177,7 @@
         "app.js"
       ],
       "keys": [
-        "app_js.225"
+        "app_js.230"
       ],
       "flags": []
     },
@@ -4155,7 +4219,7 @@
         "app.js"
       ],
       "keys": [
-        "app_js.327"
+        "app_js.332"
       ],
       "flags": [
         "число"
@@ -4227,7 +4291,7 @@
         "index.html"
       ],
       "keys": [
-        "index_html.172"
+        "index_html.177"
       ],
       "flags": [
         "число"
@@ -4243,7 +4307,7 @@
         "index.html"
       ],
       "keys": [
-        "index_html.175"
+        "index_html.180"
       ],
       "flags": [
         "число"
@@ -4259,7 +4323,7 @@
         "index.html"
       ],
       "keys": [
-        "index_html.176"
+        "index_html.181"
       ],
       "flags": [
         "число"
@@ -4303,7 +4367,7 @@
         "app.js"
       ],
       "keys": [
-        "app_js.511"
+        "app_js.521"
       ],
       "flags": []
     },
@@ -4317,7 +4381,7 @@
         "app.js"
       ],
       "keys": [
-        "app_js.392"
+        "app_js.397"
       ],
       "flags": []
     },
@@ -4331,7 +4395,7 @@
         "app.js"
       ],
       "keys": [
-        "app_js.397"
+        "app_js.402"
       ],
       "flags": []
     },
@@ -4345,7 +4409,7 @@
         "app.js"
       ],
       "keys": [
-        "app_js.411"
+        "app_js.416"
       ],
       "flags": [
         "число"
@@ -4375,7 +4439,7 @@
         "app.js"
       ],
       "keys": [
-        "app_js.384"
+        "app_js.389"
       ],
       "flags": [
         "число"
@@ -4391,7 +4455,7 @@
         "app.js"
       ],
       "keys": [
-        "app_js.383"
+        "app_js.388"
       ],
       "flags": []
     },
@@ -4405,7 +4469,7 @@
         "index.html"
       ],
       "keys": [
-        "index_html.156"
+        "index_html.161"
       ],
       "flags": []
     },
@@ -4419,7 +4483,7 @@
         "app.js"
       ],
       "keys": [
-        "app_js.480"
+        "app_js.490"
       ],
       "flags": []
     },
@@ -4475,7 +4539,21 @@
         "app.js"
       ],
       "keys": [
-        "app_js.454"
+        "app_js.464"
+      ],
+      "flags": []
+    },
+    {
+      "ru": "Не удалось прочитать файл темы",
+      "area": "ui",
+      "areas": [
+        "ui"
+      ],
+      "files": [
+        "app.js"
+      ],
+      "keys": [
+        "app_js.459"
       ],
       "flags": []
     },
@@ -4489,7 +4567,7 @@
         "app.js"
       ],
       "keys": [
-        "app_js.442"
+        "app_js.448"
       ],
       "flags": []
     },
@@ -4503,7 +4581,7 @@
         "app.js"
       ],
       "keys": [
-        "app_js.446"
+        "app_js.452"
       ],
       "flags": []
     },
@@ -4531,7 +4609,7 @@
         "app.js"
       ],
       "keys": [
-        "app_js.326"
+        "app_js.331"
       ],
       "flags": [
         "число"
@@ -4561,7 +4639,7 @@
         "app.js"
       ],
       "keys": [
-        "app_js.395"
+        "app_js.400"
       ],
       "flags": []
     },
@@ -4575,7 +4653,7 @@
         "app.js"
       ],
       "keys": [
-        "app_js.412"
+        "app_js.417"
       ],
       "flags": []
     },
@@ -4631,7 +4709,7 @@
         "app.js"
       ],
       "keys": [
-        "app_js.352"
+        "app_js.357"
       ],
       "flags": []
     },
@@ -4645,7 +4723,7 @@
         "app.js"
       ],
       "keys": [
-        "app_js.233"
+        "app_js.238"
       ],
       "flags": []
     },
@@ -4675,7 +4753,7 @@
         "index.html"
       ],
       "keys": [
-        "index_html.164"
+        "index_html.169"
       ],
       "flags": [
         "число"
@@ -4691,7 +4769,7 @@
         "app.js"
       ],
       "keys": [
-        "app_js.492"
+        "app_js.502"
       ],
       "flags": []
     },
@@ -4747,7 +4825,7 @@
         "app.js"
       ],
       "keys": [
-        "app_js.437"
+        "app_js.443"
       ],
       "flags": []
     },
@@ -4761,7 +4839,7 @@
         "app.js"
       ],
       "keys": [
-        "app_js.232"
+        "app_js.237"
       ],
       "flags": []
     },
@@ -4775,7 +4853,7 @@
         "app.js"
       ],
       "keys": [
-        "app_js.338"
+        "app_js.343"
       ],
       "flags": [
         "число"
@@ -4791,7 +4869,7 @@
         "app.js"
       ],
       "keys": [
-        "app_js.364"
+        "app_js.369"
       ],
       "flags": []
     },
@@ -4805,7 +4883,7 @@
         "app.js"
       ],
       "keys": [
-        "app_js.345"
+        "app_js.350"
       ],
       "flags": [
         "число"
@@ -4863,7 +4941,7 @@
         "app.js"
       ],
       "keys": [
-        "app_js.370"
+        "app_js.375"
       ],
       "flags": []
     },
@@ -4877,7 +4955,7 @@
         "app.js"
       ],
       "keys": [
-        "app_js.359"
+        "app_js.364"
       ],
       "flags": []
     },
@@ -4891,7 +4969,7 @@
         "app.js"
       ],
       "keys": [
-        "app_js.379"
+        "app_js.384"
       ],
       "flags": []
     },
@@ -4905,7 +4983,7 @@
         "app.js"
       ],
       "keys": [
-        "app_js.385"
+        "app_js.390"
       ],
       "flags": []
     },
@@ -4919,7 +4997,7 @@
         "app.js"
       ],
       "keys": [
-        "app_js.479"
+        "app_js.489"
       ],
       "flags": []
     },
@@ -4933,7 +5011,7 @@
         "app.js"
       ],
       "keys": [
-        "app_js.441"
+        "app_js.447"
       ],
       "flags": []
     },
@@ -4947,7 +5025,7 @@
         "index.html"
       ],
       "keys": [
-        "index_html.188"
+        "index_html.193"
       ],
       "flags": []
     },
@@ -4961,7 +5039,7 @@
         "app.js"
       ],
       "keys": [
-        "app_js.440"
+        "app_js.446"
       ],
       "flags": []
     },
@@ -4989,7 +5067,7 @@
         "app.js"
       ],
       "keys": [
-        "app_js.332"
+        "app_js.337"
       ],
       "flags": [
         "число"
@@ -5047,7 +5125,7 @@
         "app.js"
       ],
       "keys": [
-        "app_js.372"
+        "app_js.377"
       ],
       "flags": [
         "число"
@@ -5063,7 +5141,7 @@
         "app.js"
       ],
       "keys": [
-        "app_js.371"
+        "app_js.376"
       ],
       "flags": []
     },
@@ -5149,7 +5227,7 @@
         "index.html"
       ],
       "keys": [
-        "index_html.161"
+        "index_html.166"
       ],
       "flags": []
     },
@@ -5177,7 +5255,7 @@
         "app.js"
       ],
       "keys": [
-        "app_js.375"
+        "app_js.380"
       ],
       "flags": []
     },
@@ -5191,7 +5269,7 @@
         "app.js"
       ],
       "keys": [
-        "app_js.449"
+        "app_js.455"
       ],
       "flags": [
         "число"
@@ -5207,7 +5285,7 @@
         "app.js"
       ],
       "keys": [
-        "app_js.388"
+        "app_js.393"
       ],
       "flags": []
     },
@@ -5221,7 +5299,7 @@
         "app.js"
       ],
       "keys": [
-        "app_js.405"
+        "app_js.410"
       ],
       "flags": []
     },
@@ -5235,7 +5313,7 @@
         "app.js"
       ],
       "keys": [
-        "app_js.415"
+        "app_js.420"
       ],
       "flags": []
     },
@@ -5277,7 +5355,7 @@
         "app.js"
       ],
       "keys": [
-        "app_js.419"
+        "app_js.424"
       ],
       "flags": []
     },
@@ -5291,7 +5369,7 @@
         "app.js"
       ],
       "keys": [
-        "app_js.476"
+        "app_js.486"
       ],
       "flags": []
     },
@@ -5305,7 +5383,7 @@
         "app.js"
       ],
       "keys": [
-        "app_js.420"
+        "app_js.425"
       ],
       "flags": []
     },
@@ -5319,7 +5397,7 @@
         "app.js"
       ],
       "keys": [
-        "app_js.438"
+        "app_js.444"
       ],
       "flags": []
     },
@@ -5375,7 +5453,7 @@
         "app.js"
       ],
       "keys": [
-        "app_js.346"
+        "app_js.351"
       ],
       "flags": []
     },
@@ -5433,7 +5511,7 @@
         "index.html"
       ],
       "keys": [
-        "index_html.183"
+        "index_html.188"
       ],
       "flags": []
     },
@@ -5447,7 +5525,7 @@
         "app.js"
       ],
       "keys": [
-        "app_js.414"
+        "app_js.419"
       ],
       "flags": []
     },
@@ -5461,7 +5539,7 @@
         "index.html"
       ],
       "keys": [
-        "index_html.186"
+        "index_html.191"
       ],
       "flags": [
         "число"
@@ -5477,7 +5555,7 @@
         "app.js"
       ],
       "keys": [
-        "app_js.312"
+        "app_js.317"
       ],
       "flags": [
         "число"
@@ -5521,7 +5599,7 @@
         "app.js"
       ],
       "keys": [
-        "app_js.464"
+        "app_js.474"
       ],
       "flags": []
     },
@@ -5535,7 +5613,7 @@
         "index.html"
       ],
       "keys": [
-        "index_html.149"
+        "index_html.154"
       ],
       "flags": []
     },
@@ -5549,7 +5627,7 @@
         "index.html"
       ],
       "keys": [
-        "index_html.154"
+        "index_html.159"
       ],
       "flags": []
     },
@@ -5577,7 +5655,7 @@
         "app.js"
       ],
       "keys": [
-        "app_js.429"
+        "app_js.435"
       ],
       "flags": [
         "число"
@@ -5593,7 +5671,7 @@
         "index.html"
       ],
       "keys": [
-        "index_html.148"
+        "index_html.153"
       ],
       "flags": []
     },
@@ -5621,7 +5699,7 @@
         "app.js"
       ],
       "keys": [
-        "app_js.289"
+        "app_js.294"
       ],
       "flags": [
         "день недели"
@@ -5637,7 +5715,7 @@
         "index.html"
       ],
       "keys": [
-        "index_html.155"
+        "index_html.160"
       ],
       "flags": []
     },
@@ -5651,7 +5729,7 @@
         "index.html"
       ],
       "keys": [
-        "index_html.173"
+        "index_html.178"
       ],
       "flags": []
     },
@@ -5665,7 +5743,7 @@
         "app.js"
       ],
       "keys": [
-        "app_js.365"
+        "app_js.370"
       ],
       "flags": [
         "число"
@@ -5681,7 +5759,7 @@
         "index.html"
       ],
       "keys": [
-        "index_html.140"
+        "index_html.145"
       ],
       "flags": []
     },
@@ -5695,7 +5773,7 @@
         "app.js"
       ],
       "keys": [
-        "app_js.453"
+        "app_js.463"
       ],
       "flags": []
     },
@@ -5709,7 +5787,7 @@
         "app.js"
       ],
       "keys": [
-        "app_js.445"
+        "app_js.451"
       ],
       "flags": []
     },
@@ -5765,7 +5843,7 @@
         "index.html"
       ],
       "keys": [
-        "index_html.182"
+        "index_html.187"
       ],
       "flags": []
     },
@@ -5779,7 +5857,7 @@
         "app.js"
       ],
       "keys": [
-        "app_js.342"
+        "app_js.347"
       ],
       "flags": []
     },
@@ -5793,7 +5871,7 @@
         "app.js"
       ],
       "keys": [
-        "app_js.231"
+        "app_js.236"
       ],
       "flags": []
     },
@@ -5807,7 +5885,7 @@
         "app.js"
       ],
       "keys": [
-        "app_js.478"
+        "app_js.488"
       ],
       "flags": []
     },
@@ -5821,7 +5899,7 @@
         "app.js"
       ],
       "keys": [
-        "app_js.472"
+        "app_js.482"
       ],
       "flags": [
         "число"
@@ -5837,7 +5915,7 @@
         "index.html"
       ],
       "keys": [
-        "index_html.158"
+        "index_html.163"
       ],
       "flags": []
     },
@@ -5851,7 +5929,7 @@
         "app.js"
       ],
       "keys": [
-        "app_js.407"
+        "app_js.412"
       ],
       "flags": []
     },
@@ -5865,7 +5943,7 @@
         "app.js"
       ],
       "keys": [
-        "app_js.394"
+        "app_js.399"
       ],
       "flags": []
     },
@@ -5879,7 +5957,7 @@
         "app.js"
       ],
       "keys": [
-        "app_js.393"
+        "app_js.398"
       ],
       "flags": [
         "число"
@@ -5895,7 +5973,7 @@
         "app.js"
       ],
       "keys": [
-        "app_js.377"
+        "app_js.382"
       ],
       "flags": [
         "число"
@@ -5911,7 +5989,7 @@
         "app.js"
       ],
       "keys": [
-        "app_js.378"
+        "app_js.383"
       ],
       "flags": [
         "число"
@@ -5927,7 +6005,7 @@
         "app.js"
       ],
       "keys": [
-        "app_js.387"
+        "app_js.392"
       ],
       "flags": [
         "число"
@@ -5943,7 +6021,7 @@
         "index.html"
       ],
       "keys": [
-        "index_html.163"
+        "index_html.168"
       ],
       "flags": []
     },
@@ -5957,7 +6035,7 @@
         "app.js"
       ],
       "keys": [
-        "app_js.469"
+        "app_js.479"
       ],
       "flags": []
     },
@@ -5971,7 +6049,7 @@
         "app.js"
       ],
       "keys": [
-        "app_js.477"
+        "app_js.487"
       ],
       "flags": []
     },
@@ -5985,7 +6063,7 @@
         "app.js"
       ],
       "keys": [
-        "app_js.470"
+        "app_js.480"
       ],
       "flags": [
         "число"
@@ -6001,7 +6079,7 @@
         "index.html"
       ],
       "keys": [
-        "index_html.145"
+        "index_html.150"
       ],
       "flags": []
     },
@@ -6015,7 +6093,7 @@
         "app.js"
       ],
       "keys": [
-        "app_js.494"
+        "app_js.504"
       ],
       "flags": []
     },
@@ -6029,7 +6107,7 @@
         "app.js"
       ],
       "keys": [
-        "app_js.495"
+        "app_js.505"
       ],
       "flags": []
     },
@@ -6043,7 +6121,7 @@
         "index.html"
       ],
       "keys": [
-        "index_html.196"
+        "index_html.201"
       ],
       "flags": []
     },
@@ -6057,7 +6135,7 @@
         "index.html"
       ],
       "keys": [
-        "index_html.159"
+        "index_html.164"
       ],
       "flags": []
     },
@@ -6113,7 +6191,7 @@
         "app.js"
       ],
       "keys": [
-        "app_js.461"
+        "app_js.471"
       ],
       "flags": []
     },
@@ -6127,7 +6205,7 @@
         "index.html"
       ],
       "keys": [
-        "index_html.200"
+        "index_html.205"
       ],
       "flags": []
     },
@@ -6141,7 +6219,7 @@
         "index.html"
       ],
       "keys": [
-        "index_html.141"
+        "index_html.146"
       ],
       "flags": []
     },
@@ -6155,7 +6233,7 @@
         "app.js"
       ],
       "keys": [
-        "app_js.358"
+        "app_js.363"
       ],
       "flags": []
     },
@@ -6169,7 +6247,7 @@
         "app.js"
       ],
       "keys": [
-        "app_js.499"
+        "app_js.509"
       ],
       "flags": []
     },
@@ -6183,7 +6261,7 @@
         "index.html"
       ],
       "keys": [
-        "index_html.162"
+        "index_html.167"
       ],
       "flags": []
     },
@@ -6211,7 +6289,7 @@
         "app.js"
       ],
       "keys": [
-        "app_js.287"
+        "app_js.292"
       ],
       "flags": [
         "день недели"
@@ -6227,7 +6305,7 @@
         "app.js"
       ],
       "keys": [
-        "app_js.457"
+        "app_js.467"
       ],
       "flags": []
     },
@@ -6241,7 +6319,7 @@
         "app.js"
       ],
       "keys": [
-        "app_js.490"
+        "app_js.500"
       ],
       "flags": []
     },
@@ -6255,7 +6333,7 @@
         "app.js"
       ],
       "keys": [
-        "app_js.290"
+        "app_js.295"
       ],
       "flags": [
         "день недели"
@@ -6271,7 +6349,7 @@
         "index.html"
       ],
       "keys": [
-        "index_html.202"
+        "index_html.207"
       ],
       "flags": []
     },
@@ -6285,7 +6363,7 @@
         "app.js"
       ],
       "keys": [
-        "app_js.413"
+        "app_js.418"
       ],
       "flags": []
     },
@@ -6299,7 +6377,7 @@
         "app.js"
       ],
       "keys": [
-        "app_js.502"
+        "app_js.512"
       ],
       "flags": []
     },
@@ -6313,7 +6391,7 @@
         "app.js"
       ],
       "keys": [
-        "app_js.501"
+        "app_js.511"
       ],
       "flags": [
         "число"
@@ -6329,11 +6407,71 @@
         "index.html"
       ],
       "keys": [
-        "index_html.177"
+        "index_html.182"
       ],
       "flags": [
         "число"
       ]
+    },
+    {
+      "ru": "Тема «{0}» включена",
+      "area": "ui",
+      "areas": [
+        "ui"
+      ],
+      "files": [
+        "app.js"
+      ],
+      "keys": [
+        "app_js.458"
+      ],
+      "flags": [
+        "число"
+      ]
+    },
+    {
+      "ru": "Тема меняет палитру интерфейса, не затрагивая задачи. Загрузи файл темы ({0}) или верни встроенную.",
+      "area": "ui",
+      "areas": [
+        "ui"
+      ],
+      "files": [
+        "index.html"
+      ],
+      "keys": [
+        "index_html.141"
+      ],
+      "flags": [
+        "число"
+      ]
+    },
+    {
+      "ru": "Тема не подошла:",
+      "area": "ui",
+      "areas": [
+        "ui"
+      ],
+      "files": [
+        "app.js"
+      ],
+      "keys": [
+        "app_js.457"
+      ],
+      "flags": []
+    },
+    {
+      "ru": "Тема оформления",
+      "area": "ui",
+      "areas": [
+        "ui"
+      ],
+      "files": [
+        "index.html"
+      ],
+      "keys": [
+        "index_html.140"
+      ],
+      "flags": []
     },
     {
       "ru": "Тип",
@@ -6359,7 +6497,7 @@
         "app.js"
       ],
       "keys": [
-        "app_js.368"
+        "app_js.373"
       ],
       "flags": []
     },
@@ -6373,7 +6511,7 @@
         "index.html"
       ],
       "keys": [
-        "index_html.197"
+        "index_html.202"
       ],
       "flags": []
     },
@@ -6387,7 +6525,7 @@
         "app.js"
       ],
       "keys": [
-        "app_js.401"
+        "app_js.406"
       ],
       "flags": []
     },
@@ -6401,7 +6539,7 @@
         "app.js"
       ],
       "keys": [
-        "app_js.455"
+        "app_js.465"
       ],
       "flags": []
     },
@@ -6415,7 +6553,7 @@
         "app.js"
       ],
       "keys": [
-        "app_js.367"
+        "app_js.372"
       ],
       "flags": []
     },
@@ -6429,7 +6567,7 @@
         "app.js"
       ],
       "keys": [
-        "app_js.366"
+        "app_js.371"
       ],
       "flags": [
         "число"
@@ -6445,7 +6583,7 @@
         "index.html"
       ],
       "keys": [
-        "index_html.189"
+        "index_html.194"
       ],
       "flags": []
     },
@@ -6459,7 +6597,7 @@
         "index.html"
       ],
       "keys": [
-        "index_html.157"
+        "index_html.162"
       ],
       "flags": []
     },
@@ -6473,7 +6611,7 @@
         "index.html"
       ],
       "keys": [
-        "index_html.150"
+        "index_html.155"
       ],
       "flags": []
     },
@@ -6487,7 +6625,7 @@
         "app.js"
       ],
       "keys": [
-        "app_js.425"
+        "app_js.431"
       ],
       "flags": []
     },
@@ -6501,7 +6639,7 @@
         "app.js"
       ],
       "keys": [
-        "app_js.485"
+        "app_js.495"
       ],
       "flags": []
     },
@@ -6515,7 +6653,7 @@
         "app.js"
       ],
       "keys": [
-        "app_js.483"
+        "app_js.493"
       ],
       "flags": [
         "число"
@@ -6531,7 +6669,7 @@
         "app.js"
       ],
       "keys": [
-        "app_js.448"
+        "app_js.454"
       ],
       "flags": []
     },
@@ -6545,7 +6683,7 @@
         "app.js"
       ],
       "keys": [
-        "app_js.224"
+        "app_js.229"
       ],
       "flags": []
     },
@@ -6573,7 +6711,7 @@
         "app.js"
       ],
       "keys": [
-        "app_js.288"
+        "app_js.293"
       ],
       "flags": [
         "день недели"
@@ -6617,7 +6755,7 @@
         "app.js"
       ],
       "keys": [
-        "app_js.481"
+        "app_js.491"
       ],
       "flags": []
     },
@@ -6631,7 +6769,7 @@
         "app.js"
       ],
       "keys": [
-        "app_js.459"
+        "app_js.469"
       ],
       "flags": []
     },
@@ -6645,7 +6783,7 @@
         "app.js"
       ],
       "keys": [
-        "app_js.431"
+        "app_js.437"
       ],
       "flags": [
         "число"
@@ -6661,7 +6799,7 @@
         "app.js"
       ],
       "keys": [
-        "app_js.402"
+        "app_js.407"
       ],
       "flags": []
     },
@@ -6689,7 +6827,7 @@
         "app.js"
       ],
       "keys": [
-        "app_js.223"
+        "app_js.228"
       ],
       "flags": []
     },
@@ -6703,7 +6841,7 @@
         "app.js"
       ],
       "keys": [
-        "app_js.266"
+        "app_js.271"
       ],
       "flags": []
     },
@@ -6717,7 +6855,7 @@
         "app.js"
       ],
       "keys": [
-        "app_js.254"
+        "app_js.259"
       ],
       "flags": []
     },
@@ -6731,7 +6869,7 @@
         "app.js"
       ],
       "keys": [
-        "app_js.262"
+        "app_js.267"
       ],
       "flags": []
     },
@@ -6745,7 +6883,7 @@
         "app.js"
       ],
       "keys": [
-        "app_js.250"
+        "app_js.255"
       ],
       "flags": []
     },
@@ -6759,7 +6897,7 @@
         "app.js"
       ],
       "keys": [
-        "app_js.505"
+        "app_js.515"
       ],
       "flags": []
     },
@@ -6773,7 +6911,7 @@
         "app.js"
       ],
       "keys": [
-        "app_js.284"
+        "app_js.289"
       ],
       "flags": []
     },
@@ -6787,7 +6925,7 @@
         "app.js"
       ],
       "keys": [
-        "app_js.279"
+        "app_js.284"
       ],
       "flags": []
     },
@@ -6801,7 +6939,7 @@
         "app.js"
       ],
       "keys": [
-        "app_js.270"
+        "app_js.275"
       ],
       "flags": []
     },
@@ -6815,7 +6953,7 @@
         "app.js"
       ],
       "keys": [
-        "app_js.258"
+        "app_js.263"
       ],
       "flags": []
     },
@@ -6829,7 +6967,7 @@
         "app.js"
       ],
       "keys": [
-        "app_js.221"
+        "app_js.226"
       ],
       "flags": []
     },
@@ -6843,7 +6981,7 @@
         "app.js"
       ],
       "keys": [
-        "app_js.343"
+        "app_js.348"
       ],
       "flags": []
     },
@@ -6857,7 +6995,7 @@
         "app.js"
       ],
       "keys": [
-        "app_js.435"
+        "app_js.441"
       ],
       "flags": [
         "число"
@@ -6873,7 +7011,7 @@
         "app.js"
       ],
       "keys": [
-        "app_js.220"
+        "app_js.225"
       ],
       "flags": []
     },
@@ -6887,7 +7025,7 @@
         "app.js"
       ],
       "keys": [
-        "app_js.308"
+        "app_js.313"
       ],
       "flags": []
     },
@@ -6901,7 +7039,7 @@
         "app.js"
       ],
       "keys": [
-        "app_js.306"
+        "app_js.311"
       ],
       "flags": []
     },
@@ -6915,7 +7053,7 @@
         "app.js"
       ],
       "keys": [
-        "app_js.307"
+        "app_js.312"
       ],
       "flags": []
     },
@@ -6929,7 +7067,7 @@
         "app.js"
       ],
       "keys": [
-        "app_js.423"
+        "app_js.428"
       ],
       "flags": [
         "число"
@@ -6945,7 +7083,7 @@
         "app.js"
       ],
       "keys": [
-        "app_js.265"
+        "app_js.270"
       ],
       "flags": []
     },
@@ -6959,7 +7097,7 @@
         "app.js"
       ],
       "keys": [
-        "app_js.253"
+        "app_js.258"
       ],
       "flags": []
     },
@@ -6973,7 +7111,7 @@
         "app.js"
       ],
       "keys": [
-        "app_js.264"
+        "app_js.269"
       ],
       "flags": []
     },
@@ -6987,7 +7125,7 @@
         "app.js"
       ],
       "keys": [
-        "app_js.252"
+        "app_js.257"
       ],
       "flags": []
     },
@@ -7001,7 +7139,7 @@
         "app.js"
       ],
       "keys": [
-        "app_js.434"
+        "app_js.440"
       ],
       "flags": [
         "число",
@@ -7018,7 +7156,7 @@
         "app.js"
       ],
       "keys": [
-        "app_js.321"
+        "app_js.326"
       ],
       "flags": [
         "число"
@@ -7034,7 +7172,7 @@
         "app.js"
       ],
       "keys": [
-        "app_js.318"
+        "app_js.323"
       ],
       "flags": [
         "число"
@@ -7050,7 +7188,7 @@
         "app.js"
       ],
       "keys": [
-        "app_js.428"
+        "app_js.434"
       ],
       "flags": []
     },
@@ -7064,7 +7202,7 @@
         "app.js"
       ],
       "keys": [
-        "app_js.263"
+        "app_js.268"
       ],
       "flags": []
     },
@@ -7078,7 +7216,7 @@
         "app.js"
       ],
       "keys": [
-        "app_js.261"
+        "app_js.266"
       ],
       "flags": []
     },
@@ -7092,7 +7230,7 @@
         "app.js"
       ],
       "keys": [
-        "app_js.249"
+        "app_js.254"
       ],
       "flags": []
     },
@@ -7122,7 +7260,7 @@
         "app.js"
       ],
       "keys": [
-        "app_js.496"
+        "app_js.506"
       ],
       "flags": []
     },
@@ -7136,7 +7274,7 @@
         "app.js"
       ],
       "keys": [
-        "app_js.269"
+        "app_js.274"
       ],
       "flags": []
     },
@@ -7150,7 +7288,7 @@
         "app.js"
       ],
       "keys": [
-        "app_js.257"
+        "app_js.262"
       ],
       "flags": []
     },
@@ -7164,7 +7302,7 @@
         "app.js"
       ],
       "keys": [
-        "app_js.268"
+        "app_js.273"
       ],
       "flags": []
     },
@@ -7178,7 +7316,7 @@
         "app.js"
       ],
       "keys": [
-        "app_js.256"
+        "app_js.261"
       ],
       "flags": []
     },
@@ -7192,7 +7330,7 @@
         "app.js"
       ],
       "keys": [
-        "app_js.433"
+        "app_js.439"
       ],
       "flags": [
         "число"
@@ -7208,7 +7346,7 @@
         "app.js"
       ],
       "keys": [
-        "app_js.462"
+        "app_js.472"
       ],
       "flags": []
     },
@@ -7222,7 +7360,7 @@
         "app.js"
       ],
       "keys": [
-        "app_js.278"
+        "app_js.283"
       ],
       "flags": []
     },
@@ -7236,7 +7374,7 @@
         "app.js"
       ],
       "keys": [
-        "app_js.322"
+        "app_js.327"
       ],
       "flags": [
         "число"
@@ -7252,7 +7390,7 @@
         "app.js"
       ],
       "keys": [
-        "app_js.323"
+        "app_js.328"
       ],
       "flags": []
     },
@@ -7266,7 +7404,7 @@
         "app.js"
       ],
       "keys": [
-        "app_js.222"
+        "app_js.227"
       ],
       "flags": []
     },
@@ -7280,7 +7418,7 @@
         "app.js"
       ],
       "keys": [
-        "app_js.219"
+        "app_js.224"
       ],
       "flags": []
     },
@@ -7294,7 +7432,7 @@
         "app.js"
       ],
       "keys": [
-        "app_js.282"
+        "app_js.287"
       ],
       "flags": []
     },
@@ -7308,7 +7446,7 @@
         "app.js"
       ],
       "keys": [
-        "app_js.283"
+        "app_js.288"
       ],
       "flags": []
     },
@@ -7322,7 +7460,7 @@
         "app.js"
       ],
       "keys": [
-        "app_js.218"
+        "app_js.223"
       ],
       "flags": []
     },
@@ -7336,7 +7474,7 @@
         "app.js"
       ],
       "keys": [
-        "app_js.333"
+        "app_js.338"
       ],
       "flags": [
         "число"
@@ -7352,7 +7490,7 @@
         "app.js"
       ],
       "keys": [
-        "app_js.267"
+        "app_js.272"
       ],
       "flags": []
     },
@@ -7366,7 +7504,7 @@
         "app.js"
       ],
       "keys": [
-        "app_js.255"
+        "app_js.260"
       ],
       "flags": []
     },
@@ -7380,7 +7518,7 @@
         "app.js"
       ],
       "keys": [
-        "app_js.310"
+        "app_js.315"
       ],
       "flags": []
     },
@@ -7394,7 +7532,7 @@
         "app.js"
       ],
       "keys": [
-        "app_js.311"
+        "app_js.316"
       ],
       "flags": []
     },
@@ -7408,7 +7546,7 @@
         "app.js"
       ],
       "keys": [
-        "app_js.309"
+        "app_js.314"
       ],
       "flags": []
     },
@@ -7422,7 +7560,7 @@
         "app.js"
       ],
       "keys": [
-        "app_js.280"
+        "app_js.285"
       ],
       "flags": []
     },
@@ -7436,7 +7574,7 @@
         "app.js"
       ],
       "keys": [
-        "app_js.460"
+        "app_js.470"
       ],
       "flags": []
     },
@@ -7450,7 +7588,7 @@
         "app.js"
       ],
       "keys": [
-        "app_js.260"
+        "app_js.265"
       ],
       "flags": []
     },
@@ -7464,7 +7602,7 @@
         "app.js"
       ],
       "keys": [
-        "app_js.248"
+        "app_js.253"
       ],
       "flags": []
     },
@@ -7478,7 +7616,7 @@
         "app.js"
       ],
       "keys": [
-        "app_js.281"
+        "app_js.286"
       ],
       "flags": []
     },
@@ -7492,7 +7630,7 @@
         "app.js"
       ],
       "keys": [
-        "app_js.259"
+        "app_js.264"
       ],
       "flags": []
     },
@@ -7506,7 +7644,7 @@
         "app.js"
       ],
       "keys": [
-        "app_js.247"
+        "app_js.252"
       ],
       "flags": []
     },
@@ -7520,7 +7658,7 @@
         "app.js"
       ],
       "keys": [
-        "app_js.467"
+        "app_js.477"
       ],
       "flags": [
         "число"
@@ -7536,7 +7674,7 @@
         "widget.html"
       ],
       "keys": [
-        "widget_html.211"
+        "widget_html.216"
       ],
       "flags": [
         "число"
@@ -7552,7 +7690,7 @@
         "widget.js"
       ],
       "keys": [
-        "widget_js.604"
+        "widget_js.614"
       ],
       "flags": []
     },
@@ -7566,7 +7704,7 @@
         "widget.js"
       ],
       "keys": [
-        "widget_js.600"
+        "widget_js.610"
       ],
       "flags": []
     },
@@ -7580,7 +7718,7 @@
         "widget.html"
       ],
       "keys": [
-        "widget_html.208"
+        "widget_html.213"
       ],
       "flags": []
     },
@@ -7594,7 +7732,7 @@
         "widget.html"
       ],
       "keys": [
-        "widget_html.209"
+        "widget_html.214"
       ],
       "flags": []
     },
@@ -7608,7 +7746,7 @@
         "widget.js"
       ],
       "keys": [
-        "widget_js.607"
+        "widget_js.617"
       ],
       "flags": []
     },
@@ -7622,7 +7760,7 @@
         "widget.js"
       ],
       "keys": [
-        "widget_js.601"
+        "widget_js.611"
       ],
       "flags": []
     },
@@ -7636,7 +7774,7 @@
         "widget.js"
       ],
       "keys": [
-        "widget_js.603"
+        "widget_js.613"
       ],
       "flags": [
         "число"
@@ -7652,7 +7790,7 @@
         "widget.html"
       ],
       "keys": [
-        "widget_html.207"
+        "widget_html.212"
       ],
       "flags": []
     },
@@ -7666,7 +7804,7 @@
         "widget.html"
       ],
       "keys": [
-        "widget_html.204"
+        "widget_html.209"
       ],
       "flags": []
     },
@@ -7680,7 +7818,7 @@
         "widget.js"
       ],
       "keys": [
-        "widget_js.592"
+        "widget_js.602"
       ],
       "flags": []
     },
@@ -7694,7 +7832,7 @@
         "widget.html"
       ],
       "keys": [
-        "widget_html.216"
+        "widget_html.221"
       ],
       "flags": []
     },
@@ -7708,7 +7846,7 @@
         "widget.html"
       ],
       "keys": [
-        "widget_html.205"
+        "widget_html.210"
       ],
       "flags": []
     },
@@ -7722,7 +7860,7 @@
         "widget.html"
       ],
       "keys": [
-        "widget_html.215"
+        "widget_html.220"
       ],
       "flags": [
         "число"
@@ -7738,7 +7876,7 @@
         "widget.html"
       ],
       "keys": [
-        "widget_html.206"
+        "widget_html.211"
       ],
       "flags": []
     },
@@ -7752,7 +7890,7 @@
         "widget.html"
       ],
       "keys": [
-        "widget_html.210"
+        "widget_html.215"
       ],
       "flags": []
     },
@@ -7766,7 +7904,7 @@
         "widget.js"
       ],
       "keys": [
-        "widget_js.599"
+        "widget_js.609"
       ],
       "flags": [
         "число"
@@ -7782,7 +7920,7 @@
         "widget.js"
       ],
       "keys": [
-        "widget_js.605"
+        "widget_js.615"
       ],
       "flags": []
     },
@@ -7796,7 +7934,7 @@
         "widget.html"
       ],
       "keys": [
-        "widget_html.217"
+        "widget_html.222"
       ],
       "flags": []
     },
@@ -7810,7 +7948,7 @@
         "widget.js"
       ],
       "keys": [
-        "widget_js.595"
+        "widget_js.605"
       ],
       "flags": []
     },
@@ -7824,7 +7962,7 @@
         "widget.js"
       ],
       "keys": [
-        "widget_js.596"
+        "widget_js.606"
       ],
       "flags": []
     },
@@ -7838,7 +7976,7 @@
         "widget.js"
       ],
       "keys": [
-        "widget_js.598"
+        "widget_js.608"
       ],
       "flags": []
     },
@@ -7852,7 +7990,7 @@
         "widget.js"
       ],
       "keys": [
-        "widget_js.597"
+        "widget_js.607"
       ],
       "flags": []
     },
@@ -7866,7 +8004,7 @@
         "widget.js"
       ],
       "keys": [
-        "widget_js.602"
+        "widget_js.612"
       ],
       "flags": []
     }

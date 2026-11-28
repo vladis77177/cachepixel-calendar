@@ -1,7 +1,7 @@
 {
   "note": "Карта: ключ i18n → область, русский текст, места в коде (ключи inventory.json), признаки сложного перевода. Нужна, чтобы правка текста находила своё место.",
   "counts": {
-    "ui": 446,
+    "ui": 455,
     "widget": 24,
     "android": 3,
     "manifest": 8,
@@ -10,7 +10,7 @@
     "domain": 18,
     "a11y": 1
   },
-  "emptyEnglish": 517,
+  "emptyEnglish": 526,
   "keys": {
     "ui.003": {
       "area": "ui",
@@ -19,7 +19,7 @@
         "число"
       ],
       "places": [
-        "index_html.193"
+        "index_html.198"
       ],
       "files": [
         "index.html"
@@ -35,8 +35,8 @@
       ],
       "places": [
         "index_html.057",
-        "widget_html.213",
-        "widget_html.214"
+        "widget_html.218",
+        "widget_html.219"
       ],
       "files": [
         "index.html",
@@ -48,7 +48,7 @@
       "ru": "CachePixel можно установить как приложение — он откроется в отдельном окне.",
       "flags": [],
       "places": [
-        "app_js.486"
+        "app_js.496"
       ],
       "files": [
         "app.js"
@@ -59,7 +59,7 @@
       "ru": "CachePixel установлен",
       "flags": [],
       "places": [
-        "app_js.488"
+        "app_js.498"
       ],
       "files": [
         "app.js"
@@ -103,7 +103,7 @@
       "ru": "Google Календарь",
       "flags": [],
       "places": [
-        "index_html.144"
+        "index_html.149"
       ],
       "files": [
         "index.html"
@@ -116,7 +116,7 @@
         "число"
       ],
       "places": [
-        "app_js.349"
+        "app_js.354"
       ],
       "files": [
         "app.js"
@@ -129,7 +129,7 @@
         "число"
       ],
       "places": [
-        "app_js.374"
+        "app_js.379"
       ],
       "files": [
         "app.js"
@@ -142,7 +142,7 @@
         "число"
       ],
       "places": [
-        "app_js.324"
+        "app_js.329"
       ],
       "files": [
         "app.js"
@@ -155,7 +155,7 @@
         "число"
       ],
       "places": [
-        "app_js.360"
+        "app_js.365"
       ],
       "files": [
         "app.js"
@@ -187,6 +187,19 @@
         "index.html"
       ]
     },
+    "ui.308": {
+      "area": "ui",
+      "ru": "{0} Встроенная тема",
+      "flags": [
+        "число"
+      ],
+      "places": [
+        "index_html.144"
+      ],
+      "files": [
+        "index.html"
+      ]
+    },
     "ui.315": {
       "area": "ui",
       "ru": "{0} Добавить",
@@ -202,6 +215,19 @@
         "index.html"
       ]
     },
+    "ui.387": {
+      "area": "ui",
+      "ru": "{0} Загрузить тему",
+      "flags": [
+        "число"
+      ],
+      "places": [
+        "index_html.143"
+      ],
+      "files": [
+        "index.html"
+      ]
+    },
     "ui.316": {
       "area": "ui",
       "ru": "{0} Измерить окна",
@@ -209,7 +235,7 @@
         "число"
       ],
       "places": [
-        "index_html.180"
+        "index_html.185"
       ],
       "files": [
         "index.html"
@@ -222,7 +248,7 @@
         "число"
       ],
       "places": [
-        "index_html.143"
+        "index_html.148"
       ],
       "files": [
         "index.html"
@@ -248,7 +274,7 @@
         "число"
       ],
       "places": [
-        "index_html.147"
+        "index_html.152"
       ],
       "files": [
         "index.html"
@@ -261,7 +287,7 @@
         "число"
       ],
       "places": [
-        "index_html.151"
+        "index_html.156"
       ],
       "files": [
         "index.html"
@@ -274,7 +300,7 @@
         "число"
       ],
       "places": [
-        "index_html.187"
+        "index_html.192"
       ],
       "files": [
         "index.html"
@@ -287,7 +313,7 @@
         "число"
       ],
       "places": [
-        "index_html.167"
+        "index_html.172"
       ],
       "files": [
         "index.html"
@@ -313,7 +339,7 @@
         "число"
       ],
       "places": [
-        "index_html.168"
+        "index_html.173"
       ],
       "files": [
         "index.html"
@@ -326,7 +352,7 @@
         "число"
       ],
       "places": [
-        "index_html.146"
+        "index_html.151"
       ],
       "files": [
         "index.html"
@@ -339,7 +365,7 @@
         "число"
       ],
       "places": [
-        "index_html.181"
+        "index_html.186"
       ],
       "files": [
         "index.html"
@@ -352,7 +378,7 @@
         "число"
       ],
       "places": [
-        "index_html.185"
+        "index_html.190"
       ],
       "files": [
         "index.html"
@@ -365,7 +391,7 @@
         "число"
       ],
       "places": [
-        "index_html.191"
+        "index_html.196"
       ],
       "files": [
         "index.html"
@@ -378,7 +404,7 @@
         "число"
       ],
       "places": [
-        "index_html.190"
+        "index_html.195"
       ],
       "files": [
         "index.html"
@@ -391,7 +417,7 @@
         "число"
       ],
       "places": [
-        "index_html.152"
+        "index_html.157"
       ],
       "files": [
         "index.html"
@@ -404,7 +430,7 @@
         "число"
       ],
       "places": [
-        "index_html.142"
+        "index_html.147"
       ],
       "files": [
         "index.html"
@@ -417,7 +443,7 @@
         "число"
       ],
       "places": [
-        "app_js.331"
+        "app_js.336"
       ],
       "files": [
         "app.js"
@@ -430,7 +456,7 @@
         "число"
       ],
       "places": [
-        "app_js.350"
+        "app_js.355"
       ],
       "files": [
         "app.js"
@@ -443,7 +469,7 @@
         "число"
       ],
       "places": [
-        "app_js.329"
+        "app_js.334"
       ],
       "files": [
         "app.js"
@@ -456,7 +482,7 @@
         "число"
       ],
       "places": [
-        "app_js.341"
+        "app_js.346"
       ],
       "files": [
         "app.js"
@@ -469,7 +495,7 @@
         "число"
       ],
       "places": [
-        "app_js.319"
+        "app_js.324"
       ],
       "files": [
         "app.js"
@@ -482,7 +508,7 @@
         "число"
       ],
       "places": [
-        "app_js.314"
+        "app_js.319"
       ],
       "files": [
         "app.js"
@@ -495,7 +521,7 @@
         "число"
       ],
       "places": [
-        "app_js.313"
+        "app_js.318"
       ],
       "files": [
         "app.js"
@@ -508,7 +534,7 @@
         "число"
       ],
       "places": [
-        "app_js.409"
+        "app_js.414"
       ],
       "files": [
         "app.js"
@@ -519,7 +545,7 @@
       "ru": "· время на устройствах расходится",
       "flags": [],
       "places": [
-        "app_js.471"
+        "app_js.481"
       ],
       "files": [
         "app.js"
@@ -530,7 +556,7 @@
       "ru": "· всего",
       "flags": [],
       "places": [
-        "app_js.422"
+        "app_js.427"
       ],
       "files": [
         "app.js"
@@ -543,7 +569,7 @@
         "число"
       ],
       "places": [
-        "app_js.325"
+        "app_js.330"
       ],
       "files": [
         "app.js"
@@ -554,7 +580,7 @@
       "ru": "· лучший",
       "flags": [],
       "places": [
-        "app_js.421"
+        "app_js.426"
       ],
       "files": [
         "app.js"
@@ -565,7 +591,7 @@
       "ru": "Август",
       "flags": [],
       "places": [
-        "app_js.230"
+        "app_js.235"
       ],
       "files": [
         "app.js"
@@ -611,7 +637,7 @@
         "число"
       ],
       "places": [
-        "app_js.474"
+        "app_js.484"
       ],
       "files": [
         "app.js"
@@ -622,7 +648,7 @@
       "ru": "Адрес сервера",
       "flags": [],
       "places": [
-        "index_html.165"
+        "index_html.170"
       ],
       "files": [
         "index.html"
@@ -646,7 +672,7 @@
         "число"
       ],
       "places": [
-        "app_js.430"
+        "app_js.436"
       ],
       "files": [
         "app.js"
@@ -668,7 +694,7 @@
       "ru": "Апрель",
       "flags": [],
       "places": [
-        "app_js.226"
+        "app_js.231"
       ],
       "files": [
         "app.js"
@@ -679,7 +705,7 @@
       "ru": "Безвозвратное стирание убирает и следы удаления, и копии в этом браузере, а при настроенной синхронизации — и серверную копию. Спрашивает подтверждение дважды.",
       "flags": [],
       "places": [
-        "index_html.192"
+        "index_html.197"
       ],
       "files": [
         "index.html"
@@ -690,7 +716,7 @@
       "ru": "Браузер не разрешил сохранить данные",
       "flags": [],
       "places": [
-        "app_js.315"
+        "app_js.320"
       ],
       "files": [
         "app.js"
@@ -736,7 +762,7 @@
         "число"
       ],
       "places": [
-        "app_js.334"
+        "app_js.339"
       ],
       "files": [
         "app.js"
@@ -750,7 +776,7 @@
       ],
       "places": [
         "index_html.021",
-        "index_html.160"
+        "index_html.165"
       ],
       "files": [
         "index.html"
@@ -763,7 +789,7 @@
         "число"
       ],
       "places": [
-        "index_html.174"
+        "index_html.179"
       ],
       "files": [
         "index.html"
@@ -777,7 +803,7 @@
       ],
       "places": [
         "index_html.091",
-        "app_js.418"
+        "app_js.423"
       ],
       "files": [
         "index.html",
@@ -800,7 +826,7 @@
       "ru": "В файле нет данных календаря",
       "flags": [],
       "places": [
-        "app_js.451"
+        "app_js.461"
       ],
       "files": [
         "app.js"
@@ -822,7 +848,7 @@
       "ru": "Введите код подключения",
       "flags": [],
       "places": [
-        "app_js.475"
+        "app_js.485"
       ],
       "files": [
         "app.js"
@@ -833,7 +859,7 @@
       "ru": "Вернулись к актуальной дате",
       "flags": [],
       "places": [
-        "app_js.344"
+        "app_js.349"
       ],
       "files": [
         "app.js"
@@ -846,7 +872,7 @@
         "число"
       ],
       "places": [
-        "app_js.482"
+        "app_js.492"
       ],
       "files": [
         "app.js"
@@ -885,6 +911,17 @@
         "index.html"
       ]
     },
+    "ui.449": {
+      "area": "ui",
+      "ru": "Включена встроенная тема",
+      "flags": [],
+      "places": [
+        "app_js.460"
+      ],
+      "files": [
+        "app.js"
+      ]
+    },
     "ui.032": {
       "area": "ui",
       "ru": "Воскресенье",
@@ -894,7 +931,7 @@
       ],
       "places": [
         "index_html.121",
-        "app_js.291"
+        "app_js.296"
       ],
       "files": [
         "index.html",
@@ -906,7 +943,7 @@
       "ru": "Восстановить",
       "flags": [],
       "places": [
-        "index_html.195"
+        "index_html.200"
       ],
       "files": [
         "index.html"
@@ -928,7 +965,7 @@
       "ru": "Время включает напоминание в приложении, повтор — превращает дело в серию.",
       "flags": [],
       "places": [
-        "app_js.376"
+        "app_js.381"
       ],
       "files": [
         "app.js"
@@ -939,7 +976,7 @@
       "ru": "Время включит напоминание и поле «Заранее».",
       "flags": [],
       "places": [
-        "app_js.381"
+        "app_js.386"
       ],
       "files": [
         "app.js"
@@ -950,7 +987,7 @@
       "ru": "Время напоминания",
       "flags": [],
       "places": [
-        "app_js.354"
+        "app_js.359"
       ],
       "files": [
         "app.js"
@@ -961,7 +998,7 @@
       "ru": "Время напоминания для серии",
       "flags": [],
       "places": [
-        "app_js.357"
+        "app_js.362"
       ],
       "files": [
         "app.js"
@@ -1016,7 +1053,7 @@
       "ru": "Все дела готовы — красота!",
       "flags": [],
       "places": [
-        "app_js.337"
+        "app_js.342"
       ],
       "files": [
         "app.js"
@@ -1027,7 +1064,7 @@
       "ru": "Все задачи выполнены!",
       "flags": [],
       "places": [
-        "app_js.348"
+        "app_js.353"
       ],
       "files": [
         "app.js"
@@ -1038,7 +1075,7 @@
       "ru": "Все задачи удалены",
       "flags": [],
       "places": [
-        "app_js.456"
+        "app_js.466"
       ],
       "files": [
         "app.js"
@@ -1110,12 +1147,27 @@
         "index.html"
       ]
     },
+    "ui.450": {
+      "area": "ui",
+      "ru": "Встроенная тема",
+      "flags": [
+        "повтор"
+      ],
+      "places": [
+        "index_html.142",
+        "app_js.430"
+      ],
+      "files": [
+        "index.html",
+        "app.js"
+      ]
+    },
     "ui.050": {
       "area": "ui",
       "ru": "Всю серию",
       "flags": [],
       "places": [
-        "app_js.369"
+        "app_js.374"
       ],
       "files": [
         "app.js"
@@ -1129,7 +1181,7 @@
       ],
       "places": [
         "index_html.053",
-        "app_js.510"
+        "app_js.520"
       ],
       "files": [
         "index.html",
@@ -1141,7 +1193,7 @@
       "ru": "Всё сохраняется на устройстве",
       "flags": [],
       "places": [
-        "app_js.509"
+        "app_js.519"
       ],
       "files": [
         "app.js"
@@ -1165,7 +1217,7 @@
         "день недели"
       ],
       "places": [
-        "app_js.286"
+        "app_js.291"
       ],
       "files": [
         "app.js"
@@ -1179,8 +1231,8 @@
         "повтор"
       ],
       "places": [
-        "app_js.380",
-        "app_js.382"
+        "app_js.385",
+        "app_js.387"
       ],
       "files": [
         "app.js"
@@ -1227,7 +1279,7 @@
       "ru": "Выполненное дело убрано",
       "flags": [],
       "places": [
-        "app_js.398"
+        "app_js.403"
       ],
       "files": [
         "app.js"
@@ -1253,7 +1305,7 @@
         "число"
       ],
       "places": [
-        "app_js.335"
+        "app_js.340"
       ],
       "files": [
         "app.js"
@@ -1277,7 +1329,7 @@
         "число"
       ],
       "places": [
-        "app_js.330"
+        "app_js.335"
       ],
       "files": [
         "app.js"
@@ -1288,7 +1340,7 @@
       "ru": "Готово к подключению",
       "flags": [],
       "places": [
-        "app_js.473"
+        "app_js.483"
       ],
       "files": [
         "app.js"
@@ -1299,7 +1351,7 @@
       "ru": "Готово! Ещё одно дело в кармане",
       "flags": [],
       "places": [
-        "app_js.390"
+        "app_js.395"
       ],
       "files": [
         "app.js"
@@ -1310,7 +1362,7 @@
       "ru": "Данные восстановлены",
       "flags": [],
       "places": [
-        "app_js.498"
+        "app_js.508"
       ],
       "files": [
         "app.js"
@@ -1332,7 +1384,7 @@
       "ru": "Данные не прочитались Есть копия предыдущего сохранения.",
       "flags": [],
       "places": [
-        "index_html.194"
+        "index_html.199"
       ],
       "files": [
         "index.html"
@@ -1343,7 +1395,7 @@
       "ru": "Данные не прочитались, повреждённая копия сохранена",
       "flags": [],
       "places": [
-        "app_js.504"
+        "app_js.514"
       ],
       "files": [
         "app.js"
@@ -1356,7 +1408,7 @@
         "число"
       ],
       "places": [
-        "app_js.506"
+        "app_js.516"
       ],
       "files": [
         "app.js"
@@ -1367,7 +1419,7 @@
       "ru": "Данные не прочитались. Повреждённую строку можно скачать и спасти вручную.",
       "flags": [],
       "places": [
-        "app_js.507"
+        "app_js.517"
       ],
       "files": [
         "app.js"
@@ -1378,7 +1430,7 @@
       "ru": "Данные стёрты безвозвратно",
       "flags": [],
       "places": [
-        "app_js.465"
+        "app_js.475"
       ],
       "files": [
         "app.js"
@@ -1400,7 +1452,7 @@
       "ru": "Дата задачи",
       "flags": [],
       "places": [
-        "app_js.353"
+        "app_js.358"
       ],
       "files": [
         "app.js"
@@ -1411,7 +1463,7 @@
       "ru": "Дата окончания не может быть раньше начала серии.",
       "flags": [],
       "places": [
-        "app_js.386"
+        "app_js.391"
       ],
       "files": [
         "app.js"
@@ -1422,7 +1474,7 @@
       "ru": "Декабрь",
       "flags": [],
       "places": [
-        "app_js.234"
+        "app_js.239"
       ],
       "files": [
         "app.js"
@@ -1447,8 +1499,8 @@
         "повтор"
       ],
       "places": [
-        "app_js.373",
-        "app_js.410"
+        "app_js.378",
+        "app_js.415"
       ],
       "files": [
         "app.js"
@@ -1461,8 +1513,8 @@
         "повтор"
       ],
       "places": [
-        "app_js.303",
-        "widget_js.589"
+        "app_js.308",
+        "widget_js.599"
       ],
       "files": [
         "app.js",
@@ -1476,8 +1528,8 @@
         "повтор"
       ],
       "places": [
-        "app_js.304",
-        "widget_js.590"
+        "app_js.309",
+        "widget_js.600"
       ],
       "files": [
         "app.js",
@@ -1491,8 +1543,8 @@
         "повтор"
       ],
       "places": [
-        "app_js.300",
-        "widget_js.586"
+        "app_js.305",
+        "widget_js.596"
       ],
       "files": [
         "app.js",
@@ -1506,8 +1558,8 @@
         "повтор"
       ],
       "places": [
-        "app_js.305",
-        "widget_js.591"
+        "app_js.310",
+        "widget_js.601"
       ],
       "files": [
         "app.js",
@@ -1519,7 +1571,7 @@
       "ru": "День серии возвращён",
       "flags": [],
       "places": [
-        "app_js.404"
+        "app_js.409"
       ],
       "files": [
         "app.js"
@@ -1530,7 +1582,7 @@
       "ru": "Диагностика",
       "flags": [],
       "places": [
-        "index_html.178"
+        "index_html.183"
       ],
       "files": [
         "index.html"
@@ -1574,7 +1626,7 @@
       "ru": "Добавить в Google Календарь",
       "flags": [],
       "places": [
-        "app_js.362"
+        "app_js.367"
       ],
       "files": [
         "app.js"
@@ -1587,7 +1639,7 @@
         "число"
       ],
       "places": [
-        "app_js.363"
+        "app_js.368"
       ],
       "files": [
         "app.js"
@@ -1609,7 +1661,7 @@
       "ru": "Добавлено из CachePixel",
       "flags": [],
       "places": [
-        "app_js.450"
+        "app_js.456"
       ],
       "files": [
         "app.js"
@@ -1620,7 +1672,7 @@
       "ru": "Добавь первое дело — и день сразу станет чуточку интереснее.",
       "flags": [],
       "places": [
-        "index_html.203"
+        "index_html.208"
       ],
       "files": [
         "index.html"
@@ -1633,7 +1685,7 @@
         "число"
       ],
       "places": [
-        "app_js.493"
+        "app_js.503"
       ],
       "files": [
         "app.js"
@@ -1644,7 +1696,7 @@
       "ru": "Доступна новая версия",
       "flags": [],
       "places": [
-        "app_js.489"
+        "app_js.499"
       ],
       "files": [
         "app.js"
@@ -1655,7 +1707,7 @@
       "ru": "Доступна новая версия Обновите приложение, чтобы получить свежие правки.",
       "flags": [],
       "places": [
-        "index_html.198"
+        "index_html.203"
       ],
       "files": [
         "index.html"
@@ -1668,8 +1720,8 @@
         "повтор"
       ],
       "places": [
-        "index_html.153",
-        "app_js.426"
+        "index_html.158",
+        "app_js.432"
       ],
       "files": [
         "index.html",
@@ -1681,7 +1733,7 @@
       "ru": "Если интерфейс подлагивает, измерьте открытие окон. Приложение само снимет длительности кадров и покажет отчёт.",
       "flags": [],
       "places": [
-        "index_html.179"
+        "index_html.184"
       ],
       "files": [
         "index.html"
@@ -1692,7 +1744,7 @@
       "ru": "Если настроена синхронизация, будет очищена и серверная копия. Отменить это нельзя.",
       "flags": [],
       "places": [
-        "app_js.458"
+        "app_js.468"
       ],
       "files": [
         "app.js"
@@ -1716,7 +1768,7 @@
       "ru": "Задача выполнена!",
       "flags": [],
       "places": [
-        "app_js.347"
+        "app_js.352"
       ],
       "files": [
         "app.js"
@@ -1727,7 +1779,7 @@
       "ru": "Задача добавлена в сундук",
       "flags": [],
       "places": [
-        "app_js.389"
+        "app_js.394"
       ],
       "files": [
         "app.js"
@@ -1740,7 +1792,7 @@
         "число"
       ],
       "places": [
-        "app_js.396"
+        "app_js.401"
       ],
       "files": [
         "app.js"
@@ -1751,7 +1803,7 @@
       "ru": "Задача снова в планах",
       "flags": [],
       "places": [
-        "app_js.391"
+        "app_js.396"
       ],
       "files": [
         "app.js"
@@ -1762,7 +1814,7 @@
       "ru": "Задача удалена",
       "flags": [],
       "places": [
-        "app_js.399"
+        "app_js.404"
       ],
       "files": [
         "app.js"
@@ -1775,7 +1827,7 @@
         "число"
       ],
       "places": [
-        "app_js.351"
+        "app_js.356"
       ],
       "files": [
         "app.js"
@@ -1832,7 +1884,7 @@
         "число"
       ],
       "places": [
-        "index_html.170"
+        "index_html.175"
       ],
       "files": [
         "index.html"
@@ -1854,7 +1906,7 @@
       "ru": "Изменится вся серия",
       "flags": [],
       "places": [
-        "app_js.356"
+        "app_js.361"
       ],
       "files": [
         "app.js"
@@ -1867,7 +1919,7 @@
         "число"
       ],
       "places": [
-        "app_js.355"
+        "app_js.360"
       ],
       "files": [
         "app.js"
@@ -1878,7 +1930,7 @@
       "ru": "Измеряю…",
       "flags": [],
       "places": [
-        "app_js.436"
+        "app_js.442"
       ],
       "files": [
         "app.js"
@@ -1889,7 +1941,7 @@
       "ru": "Импорт заменит текущие задачи и серии. Продолжить?",
       "flags": [],
       "places": [
-        "app_js.452"
+        "app_js.462"
       ],
       "files": [
         "app.js"
@@ -1913,7 +1965,7 @@
         "число"
       ],
       "places": [
-        "app_js.424"
+        "app_js.429"
       ],
       "files": [
         "app.js"
@@ -1924,7 +1976,7 @@
       "ru": "Июль",
       "flags": [],
       "places": [
-        "app_js.229"
+        "app_js.234"
       ],
       "files": [
         "app.js"
@@ -1935,7 +1987,7 @@
       "ru": "Июнь",
       "flags": [],
       "places": [
-        "app_js.228"
+        "app_js.233"
       ],
       "files": [
         "app.js"
@@ -2026,7 +2078,7 @@
       "ru": "Как подключить",
       "flags": [],
       "places": [
-        "index_html.171"
+        "index_html.176"
       ],
       "files": [
         "index.html"
@@ -2048,7 +2100,7 @@
       "ru": "Календарь бесплатный: без рекламы, подписок и платных функций. Если что-то сломалось или появилась идея — напишите, приложение развивается по таким письмам.",
       "flags": [],
       "places": [
-        "index_html.184"
+        "index_html.189"
       ],
       "files": [
         "index.html"
@@ -2061,7 +2113,7 @@
         "число"
       ],
       "places": [
-        "app_js.447"
+        "app_js.453"
       ],
       "files": [
         "app.js"
@@ -2085,7 +2137,7 @@
         "число"
       ],
       "places": [
-        "app_js.328"
+        "app_js.333"
       ],
       "files": [
         "app.js"
@@ -2096,7 +2148,7 @@
       "ru": "Код подключения",
       "flags": [],
       "places": [
-        "index_html.166"
+        "index_html.171"
       ],
       "files": [
         "index.html"
@@ -2118,7 +2170,7 @@
       "ru": "Копии остались в хранилище",
       "flags": [],
       "places": [
-        "app_js.508"
+        "app_js.518"
       ],
       "files": [
         "app.js"
@@ -2129,7 +2181,7 @@
       "ru": "Копии удалены",
       "flags": [],
       "places": [
-        "app_js.503"
+        "app_js.513"
       ],
       "files": [
         "app.js"
@@ -2142,7 +2194,7 @@
         "число"
       ],
       "places": [
-        "app_js.444"
+        "app_js.450"
       ],
       "files": [
         "app.js"
@@ -2153,7 +2205,7 @@
       "ru": "Копия тоже не читается",
       "flags": [],
       "places": [
-        "app_js.497"
+        "app_js.507"
       ],
       "files": [
         "app.js"
@@ -2166,7 +2218,7 @@
         "число"
       ],
       "places": [
-        "app_js.463"
+        "app_js.473"
       ],
       "files": [
         "app.js"
@@ -2177,7 +2229,7 @@
       "ru": "Май",
       "flags": [],
       "places": [
-        "app_js.227"
+        "app_js.232"
       ],
       "files": [
         "app.js"
@@ -2188,7 +2240,7 @@
       "ru": "Март",
       "flags": [],
       "places": [
-        "app_js.225"
+        "app_js.230"
       ],
       "files": [
         "app.js"
@@ -2201,8 +2253,8 @@
         "повтор"
       ],
       "places": [
-        "app_js.301",
-        "widget_js.587"
+        "app_js.306",
+        "widget_js.597"
       ],
       "files": [
         "app.js",
@@ -2238,7 +2290,7 @@
         "число"
       ],
       "places": [
-        "app_js.327"
+        "app_js.332"
       ],
       "files": [
         "app.js"
@@ -2295,7 +2347,7 @@
         "число"
       ],
       "places": [
-        "index_html.172"
+        "index_html.177"
       ],
       "files": [
         "index.html"
@@ -2308,7 +2360,7 @@
         "число"
       ],
       "places": [
-        "index_html.175"
+        "index_html.180"
       ],
       "files": [
         "index.html"
@@ -2321,7 +2373,7 @@
         "число"
       ],
       "places": [
-        "index_html.176"
+        "index_html.181"
       ],
       "files": [
         "index.html"
@@ -2354,7 +2406,7 @@
       "ru": "Нажмите «назад» ещё раз, чтобы выйти",
       "flags": [],
       "places": [
-        "app_js.511"
+        "app_js.521"
       ],
       "files": [
         "app.js"
@@ -2365,7 +2417,7 @@
       "ru": "Название задачи не может быть пустым",
       "flags": [],
       "places": [
-        "app_js.392"
+        "app_js.397"
       ],
       "files": [
         "app.js"
@@ -2376,7 +2428,7 @@
       "ru": "Название обновлено",
       "flags": [],
       "places": [
-        "app_js.397"
+        "app_js.402"
       ],
       "files": [
         "app.js"
@@ -2389,7 +2441,7 @@
         "число"
       ],
       "places": [
-        "app_js.411"
+        "app_js.416"
       ],
       "files": [
         "app.js"
@@ -2413,7 +2465,7 @@
         "число"
       ],
       "places": [
-        "app_js.384"
+        "app_js.389"
       ],
       "files": [
         "app.js"
@@ -2426,8 +2478,8 @@
         "повтор"
       ],
       "places": [
-        "app_js.408",
-        "widget_js.606"
+        "app_js.413",
+        "widget_js.616"
       ],
       "files": [
         "app.js",
@@ -2439,7 +2491,7 @@
       "ru": "Напиши, что нужно сделать.",
       "flags": [],
       "places": [
-        "app_js.383"
+        "app_js.388"
       ],
       "files": [
         "app.js"
@@ -2450,7 +2502,7 @@
       "ru": "Напоминания",
       "flags": [],
       "places": [
-        "index_html.156"
+        "index_html.161"
       ],
       "files": [
         "index.html"
@@ -2461,7 +2513,7 @@
       "ru": "Напомню через час",
       "flags": [],
       "places": [
-        "app_js.480"
+        "app_js.490"
       ],
       "files": [
         "app.js"
@@ -2486,7 +2538,7 @@
       ],
       "places": [
         "index_html.098",
-        "app_js.439"
+        "app_js.445"
       ],
       "files": [
         "index.html",
@@ -2522,8 +2574,8 @@
         "повтор"
       ],
       "places": [
-        "index_html.169",
-        "app_js.468"
+        "index_html.174",
+        "app_js.478"
       ],
       "files": [
         "index.html",
@@ -2535,7 +2587,18 @@
       "ru": "Не удалось прочитать JSON-файл",
       "flags": [],
       "places": [
-        "app_js.454"
+        "app_js.464"
+      ],
+      "files": [
+        "app.js"
+      ]
+    },
+    "ui.451": {
+      "area": "ui",
+      "ru": "Не удалось прочитать файл темы",
+      "flags": [],
+      "places": [
+        "app_js.459"
       ],
       "files": [
         "app.js"
@@ -2546,7 +2609,7 @@
       "ru": "Не удалось скопировать — сделайте скриншот",
       "flags": [],
       "places": [
-        "app_js.442"
+        "app_js.448"
       ],
       "files": [
         "app.js"
@@ -2559,8 +2622,8 @@
         "повтор"
       ],
       "places": [
-        "app_js.443",
-        "app_js.500"
+        "app_js.449",
+        "app_js.510"
       ],
       "files": [
         "app.js"
@@ -2571,7 +2634,7 @@
       "ru": "Не удалось сохранить файл. Попробуйте ещё раз.",
       "flags": [],
       "places": [
-        "app_js.446"
+        "app_js.452"
       ],
       "files": [
         "app.js"
@@ -2595,7 +2658,7 @@
         "число"
       ],
       "places": [
-        "app_js.326"
+        "app_js.331"
       ],
       "files": [
         "app.js"
@@ -2617,7 +2680,7 @@
       "ru": "Некорректная дата",
       "flags": [],
       "places": [
-        "app_js.395"
+        "app_js.400"
       ],
       "files": [
         "app.js"
@@ -2628,7 +2691,7 @@
       "ru": "Ничего не найдено",
       "flags": [],
       "places": [
-        "app_js.412"
+        "app_js.417"
       ],
       "files": [
         "app.js"
@@ -2652,18 +2715,18 @@
         "повтор"
       ],
       "places": [
-        "app_js.293",
-        "app_js.294",
-        "app_js.295",
-        "app_js.296",
-        "app_js.297",
+        "app_js.298",
         "app_js.299",
-        "widget_js.579",
-        "widget_js.580",
-        "widget_js.581",
-        "widget_js.582",
-        "widget_js.583",
-        "widget_js.585"
+        "app_js.300",
+        "app_js.301",
+        "app_js.302",
+        "app_js.304",
+        "widget_js.589",
+        "widget_js.590",
+        "widget_js.591",
+        "widget_js.592",
+        "widget_js.593",
+        "widget_js.595"
       ],
       "files": [
         "app.js",
@@ -2697,7 +2760,7 @@
       "ru": "Новое название задачи",
       "flags": [],
       "places": [
-        "app_js.352"
+        "app_js.357"
       ],
       "files": [
         "app.js"
@@ -2710,8 +2773,8 @@
         "повтор"
       ],
       "places": [
-        "app_js.292",
-        "widget_js.578"
+        "app_js.297",
+        "widget_js.588"
       ],
       "files": [
         "app.js",
@@ -2723,7 +2786,7 @@
       "ru": "Ноябрь",
       "flags": [],
       "places": [
-        "app_js.233"
+        "app_js.238"
       ],
       "files": [
         "app.js"
@@ -2749,7 +2812,7 @@
         "число"
       ],
       "places": [
-        "index_html.164"
+        "index_html.169"
       ],
       "files": [
         "index.html"
@@ -2762,8 +2825,8 @@
         "повтор"
       ],
       "places": [
-        "index_html.199",
-        "app_js.491"
+        "index_html.204",
+        "app_js.501"
       ],
       "files": [
         "index.html",
@@ -2775,7 +2838,7 @@
       "ru": "Обновляем…",
       "flags": [],
       "places": [
-        "app_js.492"
+        "app_js.502"
       ],
       "files": [
         "app.js"
@@ -2799,8 +2862,8 @@
         "повтор"
       ],
       "places": [
-        "app_js.361",
-        "app_js.416"
+        "app_js.366",
+        "app_js.421"
       ],
       "files": [
         "app.js"
@@ -2833,7 +2896,7 @@
       "ru": "Окно дня",
       "flags": [],
       "places": [
-        "app_js.437"
+        "app_js.443"
       ],
       "files": [
         "app.js"
@@ -2844,7 +2907,7 @@
       "ru": "Октябрь",
       "flags": [],
       "places": [
-        "app_js.232"
+        "app_js.237"
       ],
       "files": [
         "app.js"
@@ -2857,7 +2920,7 @@
         "число"
       ],
       "places": [
-        "app_js.338"
+        "app_js.343"
       ],
       "files": [
         "app.js"
@@ -2868,7 +2931,7 @@
       "ru": "Открываю Google Календарь",
       "flags": [],
       "places": [
-        "app_js.364"
+        "app_js.369"
       ],
       "files": [
         "app.js"
@@ -2881,7 +2944,7 @@
         "число"
       ],
       "places": [
-        "app_js.345"
+        "app_js.350"
       ],
       "files": [
         "app.js"
@@ -2925,7 +2988,7 @@
       "ru": "Отмена",
       "flags": [],
       "places": [
-        "app_js.370"
+        "app_js.375"
       ],
       "files": [
         "app.js"
@@ -2938,11 +3001,11 @@
         "повтор"
       ],
       "places": [
-        "index_html.201",
-        "app_js.400",
-        "app_js.403",
-        "app_js.406",
-        "app_js.466"
+        "index_html.206",
+        "app_js.405",
+        "app_js.408",
+        "app_js.411",
+        "app_js.476"
       ],
       "files": [
         "index.html",
@@ -2954,7 +3017,7 @@
       "ru": "Отменить редактирование",
       "flags": [],
       "places": [
-        "app_js.359"
+        "app_js.364"
       ],
       "files": [
         "app.js"
@@ -2965,7 +3028,7 @@
       "ru": "Отметь хотя бы один день недели — иначе серии не будет.",
       "flags": [],
       "places": [
-        "app_js.379"
+        "app_js.384"
       ],
       "files": [
         "app.js"
@@ -2976,7 +3039,7 @@
       "ru": "Отметь хотя бы один день недели.",
       "flags": [],
       "places": [
-        "app_js.385"
+        "app_js.390"
       ],
       "files": [
         "app.js"
@@ -2987,7 +3050,7 @@
       "ru": "Отмечено выполненным",
       "flags": [],
       "places": [
-        "app_js.479"
+        "app_js.489"
       ],
       "files": [
         "app.js"
@@ -2998,7 +3061,7 @@
       "ru": "Отчёт скопирован",
       "flags": [],
       "places": [
-        "app_js.441"
+        "app_js.447"
       ],
       "files": [
         "app.js"
@@ -3009,7 +3072,7 @@
       "ru": "Очистить данные",
       "flags": [],
       "places": [
-        "index_html.188"
+        "index_html.193"
       ],
       "files": [
         "index.html"
@@ -3020,7 +3083,7 @@
       "ru": "Ошибка измерения",
       "flags": [],
       "places": [
-        "app_js.440"
+        "app_js.446"
       ],
       "files": [
         "app.js"
@@ -3044,7 +3107,7 @@
         "число"
       ],
       "places": [
-        "app_js.332"
+        "app_js.337"
       ],
       "files": [
         "app.js"
@@ -3090,7 +3153,7 @@
         "число"
       ],
       "places": [
-        "app_js.372"
+        "app_js.377"
       ],
       "files": [
         "app.js"
@@ -3101,7 +3164,7 @@
       "ru": "Перенести незавершённое на завтра",
       "flags": [],
       "places": [
-        "app_js.371"
+        "app_js.376"
       ],
       "files": [
         "app.js"
@@ -3169,7 +3232,7 @@
       "ru": "По одному делу в строке. В окне дня такие дела добавляются одним нажатием — с текущими повтором и временем.",
       "flags": [],
       "places": [
-        "index_html.161"
+        "index_html.166"
       ],
       "files": [
         "index.html"
@@ -3191,7 +3254,7 @@
       "ru": "Повтор делает дело серией: оно видно во всех подходящих днях, а время включит напоминание в каждый такой день. Отметки и удаления хранятся отдельно для каждого дня.",
       "flags": [],
       "places": [
-        "app_js.375"
+        "app_js.380"
       ],
       "files": [
         "app.js"
@@ -3204,7 +3267,7 @@
         "число"
       ],
       "places": [
-        "app_js.449"
+        "app_js.455"
       ],
       "files": [
         "app.js"
@@ -3215,7 +3278,7 @@
       "ru": "Повторяющаяся серия создана",
       "flags": [],
       "places": [
-        "app_js.388"
+        "app_js.393"
       ],
       "files": [
         "app.js"
@@ -3226,7 +3289,7 @@
       "ru": "Повторяющаяся серия удалена",
       "flags": [],
       "places": [
-        "app_js.405"
+        "app_js.410"
       ],
       "files": [
         "app.js"
@@ -3237,7 +3300,7 @@
       "ru": "Повторяющееся дело",
       "flags": [],
       "places": [
-        "app_js.415"
+        "app_js.420"
       ],
       "files": [
         "app.js"
@@ -3270,7 +3333,7 @@
       "ru": "Повторяющихся дел пока нет.",
       "flags": [],
       "places": [
-        "app_js.419"
+        "app_js.424"
       ],
       "files": [
         "app.js"
@@ -3281,7 +3344,7 @@
       "ru": "Подключено",
       "flags": [],
       "places": [
-        "app_js.476"
+        "app_js.486"
       ],
       "files": [
         "app.js"
@@ -3292,7 +3355,7 @@
       "ru": "Подряд",
       "flags": [],
       "places": [
-        "app_js.420"
+        "app_js.425"
       ],
       "files": [
         "app.js"
@@ -3303,7 +3366,7 @@
       "ru": "Поиск",
       "flags": [],
       "places": [
-        "app_js.438"
+        "app_js.444"
       ],
       "files": [
         "app.js"
@@ -3350,7 +3413,7 @@
       ],
       "places": [
         "index_html.051",
-        "app_js.336"
+        "app_js.341"
       ],
       "files": [
         "index.html",
@@ -3362,7 +3425,7 @@
       "ru": "Пока пусто",
       "flags": [],
       "places": [
-        "app_js.346"
+        "app_js.351"
       ],
       "files": [
         "app.js"
@@ -3408,7 +3471,7 @@
       "ru": "Помощь и поддержка",
       "flags": [],
       "places": [
-        "index_html.183"
+        "index_html.188"
       ],
       "files": [
         "index.html"
@@ -3424,8 +3487,8 @@
       "places": [
         "index_html.056",
         "index_html.120",
-        "widget_html.212",
-        "app_js.285"
+        "widget_html.217",
+        "app_js.290"
       ],
       "files": [
         "index.html",
@@ -3438,7 +3501,7 @@
       "ru": "Попробуй другой запрос или сними фильтры.",
       "flags": [],
       "places": [
-        "app_js.414"
+        "app_js.419"
       ],
       "files": [
         "app.js"
@@ -3451,7 +3514,7 @@
         "число"
       ],
       "places": [
-        "index_html.186"
+        "index_html.191"
       ],
       "files": [
         "index.html"
@@ -3464,8 +3527,8 @@
         "повтор"
       ],
       "places": [
-        "app_js.302",
-        "widget_js.588"
+        "app_js.307",
+        "widget_js.598"
       ],
       "files": [
         "app.js",
@@ -3479,7 +3542,7 @@
         "число"
       ],
       "places": [
-        "app_js.312"
+        "app_js.317"
       ],
       "files": [
         "app.js"
@@ -3512,7 +3575,7 @@
       "ru": "При следующей синхронизации записи вернутся с сервера.",
       "flags": [],
       "places": [
-        "app_js.464"
+        "app_js.474"
       ],
       "files": [
         "app.js"
@@ -3523,7 +3586,7 @@
       "ru": "Приложение и виджет",
       "flags": [],
       "places": [
-        "index_html.149"
+        "index_html.154"
       ],
       "files": [
         "index.html"
@@ -3536,8 +3599,8 @@
         "повтор"
       ],
       "places": [
-        "app_js.484",
-        "app_js.487"
+        "app_js.494",
+        "app_js.497"
       ],
       "files": [
         "app.js"
@@ -3548,7 +3611,7 @@
       "ru": "Проверять обновления",
       "flags": [],
       "places": [
-        "index_html.154"
+        "index_html.159"
       ],
       "files": [
         "index.html"
@@ -3572,7 +3635,7 @@
         "число"
       ],
       "places": [
-        "app_js.429"
+        "app_js.435"
       ],
       "files": [
         "app.js"
@@ -3583,7 +3646,7 @@
       "ru": "Прямая двусторонняя синхронизация требует OAuth и сервера, поэтому офлайн-версия работает через импорт и экспорт.",
       "flags": [],
       "places": [
-        "index_html.148"
+        "index_html.153"
       ],
       "files": [
         "index.html"
@@ -3607,7 +3670,7 @@
         "день недели"
       ],
       "places": [
-        "app_js.289"
+        "app_js.294"
       ],
       "files": [
         "app.js"
@@ -3618,7 +3681,7 @@
       "ru": "Раз в полчаса приложение спрашивает у GitHub номер последней версии — уходит только запрос, без задач и настроек. Выключите, и сеть не используется вовсе.",
       "flags": [],
       "places": [
-        "index_html.155"
+        "index_html.160"
       ],
       "files": [
         "index.html"
@@ -3629,7 +3692,7 @@
       "ru": "Разрешите Node.js доступ к частной сети, если спросит брандмауэр Windows.",
       "flags": [],
       "places": [
-        "index_html.173"
+        "index_html.178"
       ],
       "files": [
         "index.html"
@@ -3642,7 +3705,7 @@
         "число"
       ],
       "places": [
-        "app_js.365"
+        "app_js.370"
       ],
       "files": [
         "app.js"
@@ -3653,7 +3716,7 @@
       "ru": "Резервная копия",
       "flags": [],
       "places": [
-        "index_html.140"
+        "index_html.145"
       ],
       "files": [
         "index.html"
@@ -3664,7 +3727,7 @@
       "ru": "Резервная копия загружена",
       "flags": [],
       "places": [
-        "app_js.453"
+        "app_js.463"
       ],
       "files": [
         "app.js"
@@ -3675,7 +3738,7 @@
       "ru": "Резервная копия скачана",
       "flags": [],
       "places": [
-        "app_js.445"
+        "app_js.451"
       ],
       "files": [
         "app.js"
@@ -3699,8 +3762,8 @@
         "повтор"
       ],
       "places": [
-        "app_js.298",
-        "widget_js.584"
+        "app_js.303",
+        "widget_js.594"
       ],
       "files": [
         "app.js",
@@ -3737,8 +3800,8 @@
         "повтор"
       ],
       "places": [
-        "app_js.427",
-        "app_js.432"
+        "app_js.433",
+        "app_js.438"
       ],
       "files": [
         "app.js"
@@ -3749,7 +3812,7 @@
       "ru": "Сборка: локальная",
       "flags": [],
       "places": [
-        "index_html.182"
+        "index_html.187"
       ],
       "files": [
         "index.html"
@@ -3760,7 +3823,7 @@
       "ru": "Свободный день. Самое время для маленького приключения.",
       "flags": [],
       "places": [
-        "app_js.342"
+        "app_js.347"
       ],
       "files": [
         "app.js"
@@ -3771,7 +3834,7 @@
       "ru": "Сентябрь",
       "flags": [],
       "places": [
-        "app_js.231"
+        "app_js.236"
       ],
       "files": [
         "app.js"
@@ -3782,7 +3845,7 @@
       "ru": "Сервер недоступен",
       "flags": [],
       "places": [
-        "app_js.478"
+        "app_js.488"
       ],
       "files": [
         "app.js"
@@ -3795,7 +3858,7 @@
         "число"
       ],
       "places": [
-        "app_js.472"
+        "app_js.482"
       ],
       "files": [
         "app.js"
@@ -3806,7 +3869,7 @@
       "ru": "Серии: подряд и история",
       "flags": [],
       "places": [
-        "index_html.158"
+        "index_html.163"
       ],
       "files": [
         "index.html"
@@ -3817,7 +3880,7 @@
       "ru": "Серия восстановлена",
       "flags": [],
       "places": [
-        "app_js.407"
+        "app_js.412"
       ],
       "files": [
         "app.js"
@@ -3828,7 +3891,7 @@
       "ru": "Серия обновлена",
       "flags": [],
       "places": [
-        "app_js.394"
+        "app_js.399"
       ],
       "files": [
         "app.js"
@@ -3841,7 +3904,7 @@
         "число"
       ],
       "places": [
-        "app_js.393"
+        "app_js.398"
       ],
       "files": [
         "app.js"
@@ -3854,7 +3917,7 @@
         "число"
       ],
       "places": [
-        "app_js.377"
+        "app_js.382"
       ],
       "files": [
         "app.js"
@@ -3867,7 +3930,7 @@
         "число"
       ],
       "places": [
-        "app_js.378"
+        "app_js.383"
       ],
       "files": [
         "app.js"
@@ -3880,7 +3943,7 @@
         "число"
       ],
       "places": [
-        "app_js.387"
+        "app_js.392"
       ],
       "files": [
         "app.js"
@@ -3891,7 +3954,7 @@
       "ru": "Синхронизация",
       "flags": [],
       "places": [
-        "index_html.163"
+        "index_html.168"
       ],
       "files": [
         "index.html"
@@ -3902,7 +3965,7 @@
       "ru": "Синхронизация…",
       "flags": [],
       "places": [
-        "app_js.469"
+        "app_js.479"
       ],
       "files": [
         "app.js"
@@ -3913,7 +3976,7 @@
       "ru": "Синхронизировано",
       "flags": [],
       "places": [
-        "app_js.477"
+        "app_js.487"
       ],
       "files": [
         "app.js"
@@ -3926,7 +3989,7 @@
         "число"
       ],
       "places": [
-        "app_js.470"
+        "app_js.480"
       ],
       "files": [
         "app.js"
@@ -3937,7 +4000,7 @@
       "ru": "Скачай файл .ics и импортируй его в Google Календарь: «Настройки → Импорт и экспорт». Повторяющиеся дела станут сериями событий. Отдельное дело можно отправить в Google кнопкой календаря в списке задач.",
       "flags": [],
       "places": [
-        "index_html.145"
+        "index_html.150"
       ],
       "files": [
         "index.html"
@@ -3948,7 +4011,7 @@
       "ru": "Скачайте APK и установите поверх — дела и настройки сохранятся.",
       "flags": [],
       "places": [
-        "app_js.494"
+        "app_js.504"
       ],
       "files": [
         "app.js"
@@ -3959,7 +4022,7 @@
       "ru": "Скачать",
       "flags": [],
       "places": [
-        "app_js.495"
+        "app_js.505"
       ],
       "files": [
         "app.js"
@@ -3970,7 +4033,7 @@
       "ru": "Скачать копию",
       "flags": [],
       "places": [
-        "index_html.196"
+        "index_html.201"
       ],
       "files": [
         "index.html"
@@ -3981,7 +4044,7 @@
       "ru": "Сколько раз подряд вы отмечали повторяющиеся дела. Клетка — день серии: залитая — сделано, светлая — пропущено, пустая — по расписанию дня не было.",
       "flags": [],
       "places": [
-        "index_html.159"
+        "index_html.164"
       ],
       "files": [
         "index.html"
@@ -4025,7 +4088,7 @@
       "ru": "Слово не совпало — данные не тронуты",
       "flags": [],
       "places": [
-        "app_js.461"
+        "app_js.471"
       ],
       "files": [
         "app.js"
@@ -4036,7 +4099,7 @@
       "ru": "Сохранено",
       "flags": [],
       "places": [
-        "index_html.200"
+        "index_html.205"
       ],
       "files": [
         "index.html"
@@ -4047,7 +4110,7 @@
       "ru": "Сохрани дела в JSON, чтобы перенести их на другое устройство или восстановить после очистки браузера.",
       "flags": [],
       "places": [
-        "index_html.141"
+        "index_html.146"
       ],
       "files": [
         "index.html"
@@ -4058,7 +4121,7 @@
       "ru": "Сохранить задачу",
       "flags": [],
       "places": [
-        "app_js.358"
+        "app_js.363"
       ],
       "files": [
         "app.js"
@@ -4069,7 +4132,7 @@
       "ru": "Сохранять нечего",
       "flags": [],
       "places": [
-        "app_js.499"
+        "app_js.509"
       ],
       "files": [
         "app.js"
@@ -4080,7 +4143,7 @@
       "ru": "Список дел",
       "flags": [],
       "places": [
-        "index_html.162"
+        "index_html.167"
       ],
       "files": [
         "index.html"
@@ -4104,7 +4167,7 @@
         "день недели"
       ],
       "places": [
-        "app_js.287"
+        "app_js.292"
       ],
       "files": [
         "app.js"
@@ -4115,7 +4178,7 @@
       "ru": "Стереть все задачи и серии безвозвратно? Копии в этом браузере тоже удалятся.",
       "flags": [],
       "places": [
-        "app_js.457"
+        "app_js.467"
       ],
       "files": [
         "app.js"
@@ -4126,7 +4189,7 @@
       "ru": "Страница перезагрузится и покажет свежие правки.",
       "flags": [],
       "places": [
-        "app_js.490"
+        "app_js.500"
       ],
       "files": [
         "app.js"
@@ -4139,7 +4202,7 @@
         "день недели"
       ],
       "places": [
-        "app_js.290"
+        "app_js.295"
       ],
       "files": [
         "app.js"
@@ -4150,7 +4213,7 @@
       "ru": "Сундук пока пуст",
       "flags": [],
       "places": [
-        "index_html.202"
+        "index_html.207"
       ],
       "files": [
         "index.html"
@@ -4161,7 +4224,7 @@
       "ru": "Сундук пуст",
       "flags": [],
       "places": [
-        "app_js.413"
+        "app_js.418"
       ],
       "files": [
         "app.js"
@@ -4172,7 +4235,7 @@
       "ru": "Сырая строка сохранена",
       "flags": [],
       "places": [
-        "app_js.502"
+        "app_js.512"
       ],
       "files": [
         "app.js"
@@ -4185,7 +4248,7 @@
         "число"
       ],
       "places": [
-        "app_js.501"
+        "app_js.511"
       ],
       "files": [
         "app.js"
@@ -4198,7 +4261,55 @@
         "число"
       ],
       "places": [
-        "index_html.177"
+        "index_html.182"
+      ],
+      "files": [
+        "index.html"
+      ]
+    },
+    "ui.452": {
+      "area": "ui",
+      "ru": "Тема «{0}» включена",
+      "flags": [
+        "число"
+      ],
+      "places": [
+        "app_js.458"
+      ],
+      "files": [
+        "app.js"
+      ]
+    },
+    "ui.453": {
+      "area": "ui",
+      "ru": "Тема меняет палитру интерфейса, не затрагивая задачи. Загрузи файл темы ({0}) или верни встроенную.",
+      "flags": [
+        "число"
+      ],
+      "places": [
+        "index_html.141"
+      ],
+      "files": [
+        "index.html"
+      ]
+    },
+    "ui.454": {
+      "area": "ui",
+      "ru": "Тема не подошла:",
+      "flags": [],
+      "places": [
+        "app_js.457"
+      ],
+      "files": [
+        "app.js"
+      ]
+    },
+    "ui.455": {
+      "area": "ui",
+      "ru": "Тема оформления",
+      "flags": [],
+      "places": [
+        "index_html.140"
       ],
       "files": [
         "index.html"
@@ -4220,7 +4331,7 @@
       "ru": "Только этот день",
       "flags": [],
       "places": [
-        "app_js.368"
+        "app_js.373"
       ],
       "files": [
         "app.js"
@@ -4231,7 +4342,7 @@
       "ru": "Убрать копии",
       "flags": [],
       "places": [
-        "index_html.197"
+        "index_html.202"
       ],
       "files": [
         "index.html"
@@ -4242,7 +4353,7 @@
       "ru": "Удаление отменено",
       "flags": [],
       "places": [
-        "app_js.401"
+        "app_js.406"
       ],
       "files": [
         "app.js"
@@ -4253,7 +4364,7 @@
       "ru": "Удалить все задачи и повторяющиеся серии? Это действие нельзя отменить.",
       "flags": [],
       "places": [
-        "app_js.455"
+        "app_js.465"
       ],
       "files": [
         "app.js"
@@ -4264,7 +4375,7 @@
       "ru": "Удалить повторяющееся дело?",
       "flags": [],
       "places": [
-        "app_js.367"
+        "app_js.372"
       ],
       "files": [
         "app.js"
@@ -4277,7 +4388,7 @@
         "число"
       ],
       "places": [
-        "app_js.366"
+        "app_js.371"
       ],
       "files": [
         "app.js"
@@ -4288,7 +4399,7 @@
       "ru": "Удаляет все дела и повторяющиеся серии из этого браузера. Отменить это действие нельзя.",
       "flags": [],
       "places": [
-        "index_html.189"
+        "index_html.194"
       ],
       "files": [
         "index.html"
@@ -4299,7 +4410,7 @@
       "ru": "Укажите время у задачи — в APK придёт системное уведомление в этот день. В браузере системных напоминаний нет: они работают только в установленном приложении. У повторяющихся дел время задаётся так же: напоминание придёт в каждый подходящий день.",
       "flags": [],
       "places": [
-        "index_html.157"
+        "index_html.162"
       ],
       "files": [
         "index.html"
@@ -4310,7 +4421,7 @@
       "ru": "Установи календарь как приложение (PWA) или открой компактный мини-виджет «Сегодня». Настоящий виджет на главном экране Android появится в APK-версии.",
       "flags": [],
       "places": [
-        "index_html.150"
+        "index_html.155"
       ],
       "files": [
         "index.html"
@@ -4321,7 +4432,7 @@
       "ru": "Установка PWA доступна при открытии сайта через http:// или https://. Сейчас страница открыта как файл.",
       "flags": [],
       "places": [
-        "app_js.425"
+        "app_js.431"
       ],
       "files": [
         "app.js"
@@ -4332,7 +4443,7 @@
       "ru": "Установку можно продолжить позже через меню браузера.",
       "flags": [],
       "places": [
-        "app_js.485"
+        "app_js.495"
       ],
       "files": [
         "app.js"
@@ -4345,7 +4456,7 @@
         "число"
       ],
       "places": [
-        "app_js.483"
+        "app_js.493"
       ],
       "files": [
         "app.js"
@@ -4356,7 +4467,7 @@
       "ru": "Файл .ics готов для Google Календаря",
       "flags": [],
       "places": [
-        "app_js.448"
+        "app_js.454"
       ],
       "files": [
         "app.js"
@@ -4367,7 +4478,7 @@
       "ru": "Февраль",
       "flags": [],
       "places": [
-        "app_js.224"
+        "app_js.229"
       ],
       "files": [
         "app.js"
@@ -4391,7 +4502,7 @@
         "день недели"
       ],
       "places": [
-        "app_js.288"
+        "app_js.293"
       ],
       "files": [
         "app.js"
@@ -4424,7 +4535,7 @@
       "ru": "Что случилось или что хочется добавить:",
       "flags": [],
       "places": [
-        "app_js.481"
+        "app_js.491"
       ],
       "files": [
         "app.js"
@@ -4435,7 +4546,7 @@
       "ru": "Чтобы подтвердить стирание, введите слово «стереть».",
       "flags": [],
       "places": [
-        "app_js.459"
+        "app_js.469"
       ],
       "files": [
         "app.js"
@@ -4448,7 +4559,7 @@
         "число"
       ],
       "places": [
-        "app_js.431"
+        "app_js.437"
       ],
       "files": [
         "app.js"
@@ -4459,7 +4570,7 @@
       "ru": "Этот день серии удалён",
       "flags": [],
       "places": [
-        "app_js.402"
+        "app_js.407"
       ],
       "files": [
         "app.js"
@@ -4481,7 +4592,7 @@
       "ru": "Январь",
       "flags": [],
       "places": [
-        "app_js.223"
+        "app_js.228"
       ],
       "files": [
         "app.js"
@@ -4492,7 +4603,7 @@
       "ru": "авг",
       "flags": [],
       "places": [
-        "app_js.266"
+        "app_js.271"
       ],
       "files": [
         "app.js"
@@ -4503,7 +4614,7 @@
       "ru": "авг.",
       "flags": [],
       "places": [
-        "app_js.254"
+        "app_js.259"
       ],
       "files": [
         "app.js"
@@ -4514,7 +4625,7 @@
       "ru": "апр",
       "flags": [],
       "places": [
-        "app_js.262"
+        "app_js.267"
       ],
       "files": [
         "app.js"
@@ -4525,7 +4636,7 @@
       "ru": "апр.",
       "flags": [],
       "places": [
-        "app_js.250"
+        "app_js.255"
       ],
       "files": [
         "app.js"
@@ -4536,7 +4647,7 @@
       "ru": "без дел, только настройки",
       "flags": [],
       "places": [
-        "app_js.505"
+        "app_js.515"
       ],
       "files": [
         "app.js"
@@ -4550,8 +4661,8 @@
         "повтор"
       ],
       "places": [
-        "app_js.271",
-        "widget_js.559"
+        "app_js.276",
+        "widget_js.569"
       ],
       "files": [
         "app.js",
@@ -4563,7 +4674,7 @@
       "ru": "вс",
       "flags": [],
       "places": [
-        "app_js.284"
+        "app_js.289"
       ],
       "files": [
         "app.js"
@@ -4574,7 +4685,7 @@
       "ru": "вт",
       "flags": [],
       "places": [
-        "app_js.279"
+        "app_js.284"
       ],
       "files": [
         "app.js"
@@ -4588,8 +4699,8 @@
         "повтор"
       ],
       "places": [
-        "app_js.273",
-        "widget_js.561"
+        "app_js.278",
+        "widget_js.571"
       ],
       "files": [
         "app.js",
@@ -4601,7 +4712,7 @@
       "ru": "дек",
       "flags": [],
       "places": [
-        "app_js.270"
+        "app_js.275"
       ],
       "files": [
         "app.js"
@@ -4612,7 +4723,7 @@
       "ru": "дек.",
       "flags": [],
       "places": [
-        "app_js.258"
+        "app_js.263"
       ],
       "files": [
         "app.js"
@@ -4623,7 +4734,7 @@
       "ru": "день перенесён",
       "flags": [],
       "places": [
-        "app_js.221"
+        "app_js.226"
       ],
       "files": [
         "app.js"
@@ -4634,7 +4745,7 @@
       "ru": "добавить",
       "flags": [],
       "places": [
-        "app_js.343"
+        "app_js.348"
       ],
       "files": [
         "app.js"
@@ -4647,7 +4758,7 @@
         "число"
       ],
       "places": [
-        "app_js.435"
+        "app_js.441"
       ],
       "files": [
         "app.js"
@@ -4658,7 +4769,7 @@
       "ru": "ещё не отмечено",
       "flags": [],
       "places": [
-        "app_js.220"
+        "app_js.225"
       ],
       "files": [
         "app.js"
@@ -4669,7 +4780,7 @@
       "ru": "задач",
       "flags": [],
       "places": [
-        "app_js.308"
+        "app_js.313"
       ],
       "files": [
         "app.js"
@@ -4680,7 +4791,7 @@
       "ru": "задача",
       "flags": [],
       "places": [
-        "app_js.306"
+        "app_js.311"
       ],
       "files": [
         "app.js"
@@ -4691,7 +4802,7 @@
       "ru": "задачи",
       "flags": [],
       "places": [
-        "app_js.307"
+        "app_js.312"
       ],
       "files": [
         "app.js"
@@ -4704,7 +4815,7 @@
         "число"
       ],
       "places": [
-        "app_js.423"
+        "app_js.428"
       ],
       "files": [
         "app.js"
@@ -4715,7 +4826,7 @@
       "ru": "июл",
       "flags": [],
       "places": [
-        "app_js.265"
+        "app_js.270"
       ],
       "files": [
         "app.js"
@@ -4726,7 +4837,7 @@
       "ru": "июл.",
       "flags": [],
       "places": [
-        "app_js.253"
+        "app_js.258"
       ],
       "files": [
         "app.js"
@@ -4737,7 +4848,7 @@
       "ru": "июн",
       "flags": [],
       "places": [
-        "app_js.264"
+        "app_js.269"
       ],
       "files": [
         "app.js"
@@ -4748,7 +4859,7 @@
       "ru": "июн.",
       "flags": [],
       "places": [
-        "app_js.252"
+        "app_js.257"
       ],
       "files": [
         "app.js"
@@ -4762,7 +4873,7 @@
         "день недели"
       ],
       "places": [
-        "app_js.434"
+        "app_js.440"
       ],
       "files": [
         "app.js"
@@ -4775,7 +4886,7 @@
         "число"
       ],
       "places": [
-        "app_js.321"
+        "app_js.326"
       ],
       "files": [
         "app.js"
@@ -4788,7 +4899,7 @@
         "число"
       ],
       "places": [
-        "app_js.318"
+        "app_js.323"
       ],
       "files": [
         "app.js"
@@ -4801,9 +4912,9 @@
         "повтор"
       ],
       "places": [
-        "app_js.316",
-        "app_js.320",
-        "widget_js.593"
+        "app_js.321",
+        "app_js.325",
+        "widget_js.603"
       ],
       "files": [
         "app.js",
@@ -4815,7 +4926,7 @@
       "ru": "локальная",
       "flags": [],
       "places": [
-        "app_js.428"
+        "app_js.434"
       ],
       "files": [
         "app.js"
@@ -4826,7 +4937,7 @@
       "ru": "май",
       "flags": [],
       "places": [
-        "app_js.263"
+        "app_js.268"
       ],
       "files": [
         "app.js"
@@ -4837,7 +4948,7 @@
       "ru": "мар",
       "flags": [],
       "places": [
-        "app_js.261"
+        "app_js.266"
       ],
       "files": [
         "app.js"
@@ -4848,7 +4959,7 @@
       "ru": "мар.",
       "flags": [],
       "places": [
-        "app_js.249"
+        "app_js.254"
       ],
       "files": [
         "app.js"
@@ -4872,7 +4983,7 @@
       "ru": "неизвестное время",
       "flags": [],
       "places": [
-        "app_js.496"
+        "app_js.506"
       ],
       "files": [
         "app.js"
@@ -4883,7 +4994,7 @@
       "ru": "ноя",
       "flags": [],
       "places": [
-        "app_js.269"
+        "app_js.274"
       ],
       "files": [
         "app.js"
@@ -4894,7 +5005,7 @@
       "ru": "нояб.",
       "flags": [],
       "places": [
-        "app_js.257"
+        "app_js.262"
       ],
       "files": [
         "app.js"
@@ -4905,7 +5016,7 @@
       "ru": "окт",
       "flags": [],
       "places": [
-        "app_js.268"
+        "app_js.273"
       ],
       "files": [
         "app.js"
@@ -4916,7 +5027,7 @@
       "ru": "окт.",
       "flags": [],
       "places": [
-        "app_js.256"
+        "app_js.261"
       ],
       "files": [
         "app.js"
@@ -4929,7 +5040,7 @@
         "число"
       ],
       "places": [
-        "app_js.433"
+        "app_js.439"
       ],
       "files": [
         "app.js"
@@ -4940,7 +5051,7 @@
       "ru": "ошибка сети",
       "flags": [],
       "places": [
-        "app_js.462"
+        "app_js.472"
       ],
       "files": [
         "app.js"
@@ -4951,7 +5062,7 @@
       "ru": "пн",
       "flags": [],
       "places": [
-        "app_js.278"
+        "app_js.283"
       ],
       "files": [
         "app.js"
@@ -4964,7 +5075,7 @@
         "число"
       ],
       "places": [
-        "app_js.322"
+        "app_js.327"
       ],
       "files": [
         "app.js"
@@ -4978,8 +5089,8 @@
         "повтор"
       ],
       "places": [
-        "app_js.317",
-        "widget_js.594"
+        "app_js.322",
+        "widget_js.604"
       ],
       "files": [
         "app.js",
@@ -4991,7 +5102,7 @@
       "ru": "по выбранным дням",
       "flags": [],
       "places": [
-        "app_js.323"
+        "app_js.328"
       ],
       "files": [
         "app.js"
@@ -5002,7 +5113,7 @@
       "ru": "по расписанию дня нет",
       "flags": [],
       "places": [
-        "app_js.222"
+        "app_js.227"
       ],
       "files": [
         "app.js"
@@ -5016,8 +5127,8 @@
         "повтор"
       ],
       "places": [
-        "app_js.272",
-        "widget_js.560"
+        "app_js.277",
+        "widget_js.570"
       ],
       "files": [
         "app.js",
@@ -5029,7 +5140,7 @@
       "ru": "пропущено",
       "flags": [],
       "places": [
-        "app_js.219"
+        "app_js.224"
       ],
       "files": [
         "app.js"
@@ -5040,7 +5151,7 @@
       "ru": "пт",
       "flags": [],
       "places": [
-        "app_js.282"
+        "app_js.287"
       ],
       "files": [
         "app.js"
@@ -5054,8 +5165,8 @@
         "повтор"
       ],
       "places": [
-        "app_js.276",
-        "widget_js.564"
+        "app_js.281",
+        "widget_js.574"
       ],
       "files": [
         "app.js",
@@ -5067,7 +5178,7 @@
       "ru": "сб",
       "flags": [],
       "places": [
-        "app_js.283"
+        "app_js.288"
       ],
       "files": [
         "app.js"
@@ -5078,7 +5189,7 @@
       "ru": "сделано",
       "flags": [],
       "places": [
-        "app_js.218"
+        "app_js.223"
       ],
       "files": [
         "app.js"
@@ -5091,8 +5202,8 @@
         "повтор"
       ],
       "places": [
-        "app_js.339",
-        "app_js.340"
+        "app_js.344",
+        "app_js.345"
       ],
       "files": [
         "app.js"
@@ -5105,7 +5216,7 @@
         "число"
       ],
       "places": [
-        "app_js.333"
+        "app_js.338"
       ],
       "files": [
         "app.js"
@@ -5116,7 +5227,7 @@
       "ru": "сен",
       "flags": [],
       "places": [
-        "app_js.267"
+        "app_js.272"
       ],
       "files": [
         "app.js"
@@ -5127,7 +5238,7 @@
       "ru": "сент.",
       "flags": [],
       "places": [
-        "app_js.255"
+        "app_js.260"
       ],
       "files": [
         "app.js"
@@ -5138,7 +5249,7 @@
       "ru": "серии",
       "flags": [],
       "places": [
-        "app_js.310"
+        "app_js.315"
       ],
       "files": [
         "app.js"
@@ -5149,7 +5260,7 @@
       "ru": "серий",
       "flags": [],
       "places": [
-        "app_js.311"
+        "app_js.316"
       ],
       "files": [
         "app.js"
@@ -5160,7 +5271,7 @@
       "ru": "серия",
       "flags": [],
       "places": [
-        "app_js.309"
+        "app_js.314"
       ],
       "files": [
         "app.js"
@@ -5171,7 +5282,7 @@
       "ru": "ср",
       "flags": [],
       "places": [
-        "app_js.280"
+        "app_js.285"
       ],
       "files": [
         "app.js"
@@ -5185,8 +5296,8 @@
         "повтор"
       ],
       "places": [
-        "app_js.274",
-        "widget_js.562"
+        "app_js.279",
+        "widget_js.572"
       ],
       "files": [
         "app.js",
@@ -5198,7 +5309,7 @@
       "ru": "стереть",
       "flags": [],
       "places": [
-        "app_js.460"
+        "app_js.470"
       ],
       "files": [
         "app.js"
@@ -5212,8 +5323,8 @@
         "повтор"
       ],
       "places": [
-        "app_js.277",
-        "widget_js.565"
+        "app_js.282",
+        "widget_js.575"
       ],
       "files": [
         "app.js",
@@ -5225,7 +5336,7 @@
       "ru": "фев",
       "flags": [],
       "places": [
-        "app_js.260"
+        "app_js.265"
       ],
       "files": [
         "app.js"
@@ -5236,7 +5347,7 @@
       "ru": "февр.",
       "flags": [],
       "places": [
-        "app_js.248"
+        "app_js.253"
       ],
       "files": [
         "app.js"
@@ -5250,8 +5361,8 @@
         "повтор"
       ],
       "places": [
-        "app_js.275",
-        "widget_js.563"
+        "app_js.280",
+        "widget_js.573"
       ],
       "files": [
         "app.js",
@@ -5263,7 +5374,7 @@
       "ru": "чт",
       "flags": [],
       "places": [
-        "app_js.281"
+        "app_js.286"
       ],
       "files": [
         "app.js"
@@ -5274,7 +5385,7 @@
       "ru": "янв",
       "flags": [],
       "places": [
-        "app_js.259"
+        "app_js.264"
       ],
       "files": [
         "app.js"
@@ -5285,7 +5396,7 @@
       "ru": "янв.",
       "flags": [],
       "places": [
-        "app_js.247"
+        "app_js.252"
       ],
       "files": [
         "app.js"
@@ -5298,7 +5409,7 @@
         "число"
       ],
       "places": [
-        "app_js.467"
+        "app_js.477"
       ],
       "files": [
         "app.js"
@@ -5311,7 +5422,7 @@
         "число"
       ],
       "places": [
-        "widget_html.211"
+        "widget_html.216"
       ],
       "files": [
         "widget.html"
@@ -5322,7 +5433,7 @@
       "ru": "Готово!",
       "flags": [],
       "places": [
-        "widget_js.604"
+        "widget_js.614"
       ],
       "files": [
         "widget.js"
@@ -5333,7 +5444,7 @@
       "ru": "День свободен",
       "flags": [],
       "places": [
-        "widget_js.600"
+        "widget_js.610"
       ],
       "files": [
         "widget.js"
@@ -5344,7 +5455,7 @@
       "ru": "Добавить дело на сегодня...",
       "flags": [],
       "places": [
-        "widget_html.208"
+        "widget_html.213"
       ],
       "files": [
         "widget.html"
@@ -5355,7 +5466,7 @@
       "ru": "Добавить задачу на сегодня",
       "flags": [],
       "places": [
-        "widget_html.209"
+        "widget_html.214"
       ],
       "files": [
         "widget.html"
@@ -5366,7 +5477,7 @@
       "ru": "Добавлено на сегодня",
       "flags": [],
       "places": [
-        "widget_js.607"
+        "widget_js.617"
       ],
       "files": [
         "widget.js"
@@ -5377,7 +5488,7 @@
       "ru": "Добавь первое дело — и день сразу станет интереснее.",
       "flags": [],
       "places": [
-        "widget_js.601"
+        "widget_js.611"
       ],
       "files": [
         "widget.js"
@@ -5390,7 +5501,7 @@
         "число"
       ],
       "places": [
-        "widget_js.603"
+        "widget_js.613"
       ],
       "files": [
         "widget.js"
@@ -5401,7 +5512,7 @@
       "ru": "Задачи на сегодня",
       "flags": [],
       "places": [
-        "widget_html.207"
+        "widget_html.212"
       ],
       "files": [
         "widget.html"
@@ -5412,7 +5523,7 @@
       "ru": "Мини-виджет пиксельного календаря: план на сегодня и быстрые дела.",
       "flags": [],
       "places": [
-        "widget_html.204"
+        "widget_html.209"
       ],
       "files": [
         "widget.html"
@@ -5423,7 +5534,7 @@
       "ru": "Не удалось сохранить изменения",
       "flags": [],
       "places": [
-        "widget_js.592"
+        "widget_js.602"
       ],
       "files": [
         "widget.js"
@@ -5434,7 +5545,7 @@
       "ru": "Новая задача на сегодня",
       "flags": [],
       "places": [
-        "widget_html.216"
+        "widget_html.221"
       ],
       "files": [
         "widget.html"
@@ -5445,7 +5556,7 @@
       "ru": "Открыть полный календарь",
       "flags": [],
       "places": [
-        "widget_html.205"
+        "widget_html.210"
       ],
       "files": [
         "widget.html"
@@ -5458,7 +5569,7 @@
         "число"
       ],
       "places": [
-        "widget_html.215"
+        "widget_html.220"
       ],
       "files": [
         "widget.html"
@@ -5469,7 +5580,7 @@
       "ru": "Прогресс на сегодня",
       "flags": [],
       "places": [
-        "widget_html.206"
+        "widget_html.211"
       ],
       "files": [
         "widget.html"
@@ -5480,7 +5591,7 @@
       "ru": "Сегодня · CachePixel",
       "flags": [],
       "places": [
-        "widget_html.210"
+        "widget_html.215"
       ],
       "files": [
         "widget.html"
@@ -5493,7 +5604,7 @@
         "число"
       ],
       "places": [
-        "widget_js.599"
+        "widget_js.609"
       ],
       "files": [
         "widget.js"
@@ -5504,7 +5615,7 @@
       "ru": "Снова в планах",
       "flags": [],
       "places": [
-        "widget_js.605"
+        "widget_js.615"
       ],
       "files": [
         "widget.js"
@@ -5515,7 +5626,7 @@
       "ru": "Сохраняется автоматически Весь календарь →",
       "flags": [],
       "places": [
-        "widget_html.217"
+        "widget_html.222"
       ],
       "files": [
         "widget.html"
@@ -5526,7 +5637,7 @@
       "ru": "каждую неделю",
       "flags": [],
       "places": [
-        "widget_js.595"
+        "widget_js.605"
       ],
       "files": [
         "widget.js"
@@ -5537,7 +5648,7 @@
       "ru": "каждые N дней",
       "flags": [],
       "places": [
-        "widget_js.596"
+        "widget_js.606"
       ],
       "files": [
         "widget.js"
@@ -5548,7 +5659,7 @@
       "ru": "каждый месяц",
       "flags": [],
       "places": [
-        "widget_js.598"
+        "widget_js.608"
       ],
       "files": [
         "widget.js"
@@ -5559,7 +5670,7 @@
       "ru": "по дням недели",
       "flags": [],
       "places": [
-        "widget_js.597"
+        "widget_js.607"
       ],
       "files": [
         "widget.js"
@@ -5570,7 +5681,7 @@
       "ru": "повторяется",
       "flags": [],
       "places": [
-        "widget_js.602"
+        "widget_js.612"
       ],
       "files": [
         "widget.js"
@@ -5585,8 +5696,8 @@
         "повтор"
       ],
       "places": [
-        "calendar_widget_xml.619",
-        "calendar_widget_night_xml.622"
+        "calendar_widget_xml.629",
+        "calendar_widget_night_xml.632"
       ],
       "files": [
         "calendar_widget.xml",
@@ -5601,8 +5712,8 @@
         "повтор"
       ],
       "places": [
-        "calendar_widget_xml.618",
-        "calendar_widget_night_xml.621"
+        "calendar_widget_xml.628",
+        "calendar_widget_night_xml.631"
       ],
       "files": [
         "calendar_widget.xml",
@@ -5616,8 +5727,8 @@
         "повтор"
       ],
       "places": [
-        "calendar_widget_xml.620",
-        "calendar_widget_night_xml.623"
+        "calendar_widget_xml.630",
+        "calendar_widget_night_xml.633"
       ],
       "files": [
         "calendar_widget.xml",
@@ -5629,7 +5740,7 @@
       "ru": "CachePixel — милый пиксельный календарь с задачами по дням, повторами, поиском и мини-виджетом.",
       "flags": [],
       "places": [
-        "manifest_webmanifest.609"
+        "manifest_webmanifest.619"
       ],
       "files": [
         "manifest.webmanifest"
@@ -5640,7 +5751,7 @@
       "ru": "Виджет",
       "flags": [],
       "places": [
-        "manifest_webmanifest.613"
+        "manifest_webmanifest.623"
       ],
       "files": [
         "manifest.webmanifest"
@@ -5651,7 +5762,7 @@
       "ru": "Дело на завтра",
       "flags": [],
       "places": [
-        "manifest_webmanifest.616"
+        "manifest_webmanifest.626"
       ],
       "files": [
         "manifest.webmanifest"
@@ -5662,7 +5773,7 @@
       "ru": "Добавить",
       "flags": [],
       "places": [
-        "manifest_webmanifest.615"
+        "manifest_webmanifest.625"
       ],
       "files": [
         "manifest.webmanifest"
@@ -5673,7 +5784,7 @@
       "ru": "Добавить дело",
       "flags": [],
       "places": [
-        "manifest_webmanifest.614"
+        "manifest_webmanifest.624"
       ],
       "files": [
         "manifest.webmanifest"
@@ -5684,7 +5795,7 @@
       "ru": "Мини-виджет",
       "flags": [],
       "places": [
-        "manifest_webmanifest.612"
+        "manifest_webmanifest.622"
       ],
       "files": [
         "manifest.webmanifest"
@@ -5695,7 +5806,7 @@
       "ru": "На завтра",
       "flags": [],
       "places": [
-        "manifest_webmanifest.617"
+        "manifest_webmanifest.627"
       ],
       "files": [
         "manifest.webmanifest"
@@ -5709,8 +5820,8 @@
       ],
       "places": [
         "index_html.041",
-        "manifest_webmanifest.610",
-        "manifest_webmanifest.611"
+        "manifest_webmanifest.620",
+        "manifest_webmanifest.621"
       ],
       "files": [
         "index.html",
@@ -5722,7 +5833,7 @@
       "ru": "Идёт стирание данных",
       "flags": [],
       "places": [
-        "sync_js.535"
+        "sync_js.545"
       ],
       "files": [
         "sync.js"
@@ -5733,7 +5844,7 @@
       "ru": "Не указан адрес или код подключения",
       "flags": [],
       "places": [
-        "sync_js.536"
+        "sync_js.546"
       ],
       "files": [
         "sync.js"
@@ -5746,8 +5857,8 @@
         "повтор"
       ],
       "places": [
-        "sync_js.539",
-        "sync_js.546"
+        "sync_js.549",
+        "sync_js.556"
       ],
       "files": [
         "sync.js"
@@ -5760,8 +5871,8 @@
         "повтор"
       ],
       "places": [
-        "sync_js.543",
-        "sync_js.549"
+        "sync_js.553",
+        "sync_js.559"
       ],
       "files": [
         "sync.js"
@@ -5772,7 +5883,7 @@
       "ru": "Сервер вернул неожиданный ответ",
       "flags": [],
       "places": [
-        "sync_js.541"
+        "sync_js.551"
       ],
       "files": [
         "sync.js"
@@ -5786,8 +5897,8 @@
         "повтор"
       ],
       "places": [
-        "sync_js.542",
-        "sync_js.548"
+        "sync_js.552",
+        "sync_js.558"
       ],
       "files": [
         "sync.js"
@@ -5801,8 +5912,8 @@
         "повтор"
       ],
       "places": [
-        "sync_js.540",
-        "sync_js.547"
+        "sync_js.550",
+        "sync_js.557"
       ],
       "files": [
         "sync.js"
@@ -5813,7 +5924,7 @@
       "ru": "Синхронизация не настроена",
       "flags": [],
       "places": [
-        "sync_js.544"
+        "sync_js.554"
       ],
       "files": [
         "sync.js"
@@ -5826,9 +5937,9 @@
         "повтор"
       ],
       "places": [
-        "sync_js.537",
-        "sync_js.538",
-        "sync_js.545"
+        "sync_js.547",
+        "sync_js.548",
+        "sync_js.555"
       ],
       "files": [
         "sync.js"
@@ -5842,8 +5953,8 @@
       ],
       "places": [
         "index_html.092",
-        "app_js.417",
-        "notifications_js.550"
+        "app_js.422",
+        "notifications_js.560"
       ],
       "files": [
         "index.html",
@@ -5858,7 +5969,7 @@
         "число"
       ],
       "places": [
-        "notifications_js.556"
+        "notifications_js.566"
       ],
       "files": [
         "notifications.js"
@@ -5871,7 +5982,7 @@
         "число"
       ],
       "places": [
-        "notifications_js.554"
+        "notifications_js.564"
       ],
       "files": [
         "notifications.js"
@@ -5885,7 +5996,7 @@
       ],
       "places": [
         "index_html.085",
-        "notifications_js.552"
+        "notifications_js.562"
       ],
       "files": [
         "index.html",
@@ -5900,7 +6011,7 @@
       ],
       "places": [
         "index_html.084",
-        "notifications_js.553"
+        "notifications_js.563"
       ],
       "files": [
         "index.html",
@@ -5914,7 +6025,7 @@
         "число"
       ],
       "places": [
-        "notifications_js.555"
+        "notifications_js.565"
       ],
       "files": [
         "notifications.js"
@@ -5925,7 +6036,7 @@
       "ru": "Отложить на час",
       "flags": [],
       "places": [
-        "notifications_js.551"
+        "notifications_js.561"
       ],
       "files": [
         "notifications.js"
@@ -5939,7 +6050,7 @@
       ],
       "places": [
         "index_html.136",
-        "notifications_js.558"
+        "notifications_js.568"
       ],
       "files": [
         "index.html",
@@ -5953,7 +6064,7 @@
         "число"
       ],
       "places": [
-        "notifications_js.557"
+        "notifications_js.567"
       ],
       "files": [
         "notifications.js"
@@ -5967,7 +6078,7 @@
       ],
       "places": [
         "index_html.055",
-        "core_js.533"
+        "core_js.543"
       ],
       "files": [
         "index.html",
@@ -5979,7 +6090,7 @@
       "ru": "Порядок в делах — тишина в голове",
       "flags": [],
       "places": [
-        "core_js.534"
+        "core_js.544"
       ],
       "files": [
         "core.js"
@@ -5992,9 +6103,9 @@
         "повтор"
       ],
       "places": [
-        "app_js.242",
-        "core_js.519",
-        "widget_js.573"
+        "app_js.247",
+        "core_js.529",
+        "widget_js.583"
       ],
       "files": [
         "app.js",
@@ -6009,9 +6120,9 @@
         "повтор"
       ],
       "places": [
-        "app_js.238",
-        "core_js.515",
-        "widget_js.569"
+        "app_js.243",
+        "core_js.525",
+        "widget_js.579"
       ],
       "files": [
         "app.js",
@@ -6026,8 +6137,8 @@
         "повтор"
       ],
       "places": [
-        "core_js.527",
-        "core_js.531"
+        "core_js.537",
+        "core_js.541"
       ],
       "files": [
         "core.js"
@@ -6040,9 +6151,9 @@
         "повтор"
       ],
       "places": [
-        "app_js.246",
-        "core_js.523",
-        "widget_js.577"
+        "app_js.251",
+        "core_js.533",
+        "widget_js.587"
       ],
       "files": [
         "app.js",
@@ -6057,9 +6168,9 @@
         "повтор"
       ],
       "places": [
-        "core_js.525",
-        "core_js.526",
-        "core_js.530"
+        "core_js.535",
+        "core_js.536",
+        "core_js.540"
       ],
       "files": [
         "core.js"
@@ -6072,9 +6183,9 @@
         "повтор"
       ],
       "places": [
-        "app_js.241",
-        "core_js.518",
-        "widget_js.572"
+        "app_js.246",
+        "core_js.528",
+        "widget_js.582"
       ],
       "files": [
         "app.js",
@@ -6089,9 +6200,9 @@
         "повтор"
       ],
       "places": [
-        "app_js.240",
-        "core_js.517",
-        "widget_js.571"
+        "app_js.245",
+        "core_js.527",
+        "widget_js.581"
       ],
       "files": [
         "app.js",
@@ -6106,9 +6217,9 @@
         "повтор"
       ],
       "places": [
-        "app_js.237",
-        "core_js.514",
-        "widget_js.568"
+        "app_js.242",
+        "core_js.524",
+        "widget_js.578"
       ],
       "files": [
         "app.js",
@@ -6123,10 +6234,10 @@
         "повтор"
       ],
       "places": [
-        "app_js.239",
-        "app_js.251",
-        "core_js.516",
-        "widget_js.570"
+        "app_js.244",
+        "app_js.256",
+        "core_js.526",
+        "widget_js.580"
       ],
       "files": [
         "app.js",
@@ -6141,8 +6252,8 @@
         "повтор"
       ],
       "places": [
-        "core_js.528",
-        "core_js.532"
+        "core_js.538",
+        "core_js.542"
       ],
       "files": [
         "core.js"
@@ -6155,9 +6266,9 @@
         "повтор"
       ],
       "places": [
-        "app_js.245",
-        "core_js.522",
-        "widget_js.576"
+        "app_js.250",
+        "core_js.532",
+        "widget_js.586"
       ],
       "files": [
         "app.js",
@@ -6172,9 +6283,9 @@
         "повтор"
       ],
       "places": [
-        "app_js.244",
-        "core_js.521",
-        "widget_js.575"
+        "app_js.249",
+        "core_js.531",
+        "widget_js.585"
       ],
       "files": [
         "app.js",
@@ -6189,9 +6300,9 @@
         "повтор"
       ],
       "places": [
-        "app_js.243",
-        "core_js.520",
-        "widget_js.574"
+        "app_js.248",
+        "core_js.530",
+        "widget_js.584"
       ],
       "files": [
         "app.js",
@@ -6206,8 +6317,8 @@
         "повтор"
       ],
       "places": [
-        "core_js.524",
-        "core_js.529"
+        "core_js.534",
+        "core_js.539"
       ],
       "files": [
         "core.js"
@@ -6220,9 +6331,9 @@
         "повтор"
       ],
       "places": [
-        "app_js.236",
-        "core_js.513",
-        "widget_js.567"
+        "app_js.241",
+        "core_js.523",
+        "widget_js.577"
       ],
       "files": [
         "app.js",
@@ -6237,9 +6348,9 @@
         "повтор"
       ],
       "places": [
-        "app_js.235",
-        "core_js.512",
-        "widget_js.566"
+        "app_js.240",
+        "core_js.522",
+        "widget_js.576"
       ],
       "files": [
         "app.js",
@@ -6252,7 +6363,7 @@
       "ru": "CachePixel, день",
       "flags": [],
       "places": [
-        "sign_js.608"
+        "sign_js.618"
       ],
       "files": [
         "sign.js"
