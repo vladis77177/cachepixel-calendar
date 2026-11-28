@@ -1,6 +1,6 @@
 {
   "name": "cachepixel-calendar",
-  "version": "0.13.7",
+  "version": "0.13.8",
   "private": true,
   "description": "CachePixel: веб-версия и Android-приложение на Capacitor.",
   "license": "MIT",

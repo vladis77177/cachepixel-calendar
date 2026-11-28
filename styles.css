@@ -1134,7 +1134,7 @@ html[data-holiday="on"] .island-grass {
   font-family: var(--font-pixel);
   font-size: 10px;
   font-weight: 600;
-  letter-spacing: 0.14em;
+  letter-spacing: 1px;
   text-transform: uppercase;
   color: #3f6d34;
   text-shadow: 0 1px 0 rgba(255, 255, 255, 0.8);
@@ -1145,7 +1145,7 @@ html[data-holiday="on"] .island-grass {
   font-size: 40px;
   font-weight: 700;
   line-height: 0.96;
-  letter-spacing: 0.01em;
+  letter-spacing: 0;
   color: #2f2013;
   text-shadow:
     2px 2px 0 #fff8e7,
@@ -1188,7 +1188,7 @@ html[data-holiday="on"] .island-grass {
 .today-label {
   font-family: var(--font-pixel);
   font-size: 10px;
-  letter-spacing: 0.1em;
+  letter-spacing: 1px;
   text-transform: uppercase;
   color: #577a43;
 }
@@ -1430,7 +1430,7 @@ html[data-holiday="on"] .island-grass {
   font-family: var(--font-pixel);
   font-size: 10px;
   font-weight: 600;
-  letter-spacing: 0.13em;
+  letter-spacing: 1px;
   text-transform: uppercase;
   color: #6b5432;
 }
@@ -1468,7 +1468,7 @@ html[data-holiday="on"] .island-grass {
   font-family: var(--font-num);
   font-size: 10px;
   font-weight: 800;
-  letter-spacing: 0.08em;
+  letter-spacing: 1px;
   text-transform: uppercase;
   color: #77603e;
 }
@@ -1732,7 +1732,7 @@ html[data-holiday="on"] .island-grass {
   font-family: var(--font-pixel);
   font-size: 10px;
   font-weight: 600;
-  letter-spacing: 0.06em;
+  letter-spacing: 1px;
   text-transform: uppercase;
   text-align: center;
   color: #6b5432;
@@ -1843,7 +1843,7 @@ html[data-holiday="on"] .island-grass {
   font-weight: 800;
   font-variant-numeric: tabular-nums;
   line-height: 1;
-  letter-spacing: 0.01em;
+  letter-spacing: 0;
   white-space: nowrap;
 }
 
@@ -1993,7 +1993,7 @@ html[data-holiday="on"] .island-grass {
   font-family: var(--font-pixel);
   font-size: 10px;
   font-weight: 600;
-  letter-spacing: 0.1em;
+  letter-spacing: 1px;
   text-transform: uppercase;
   color: #6b5432;
 }
@@ -2156,7 +2156,7 @@ html[data-holiday="on"] .island-grass {
   font-family: var(--font-pixel);
   font-size: 10px;
   font-weight: 600;
-  letter-spacing: 0.04em;
+  letter-spacing: 0;
   text-transform: uppercase;
   text-align: center;
   color: #74603e;
@@ -2257,7 +2257,7 @@ html[data-holiday="on"] .island-grass {
 .pixel-signature {
   font-family: var(--font-pixel);
   font-size: 10px;
-  letter-spacing: 0.04em;
+  letter-spacing: 0;
   color: #745f3e;
 }
 
@@ -2396,7 +2396,7 @@ html[data-profile="full"] .day-dialog::backdrop {
   font-family: var(--font-pixel);
   font-size: 10px;
   font-weight: 600;
-  letter-spacing: 0.12em;
+  letter-spacing: 1px;
   text-transform: uppercase;
   /* На зелёной полосе заголовка тёмный подзаголовок давал 4.2:1 — дожимаем. */
   color: #1c3d12;
@@ -2498,7 +2498,7 @@ html[data-profile="full"] .day-dialog::backdrop {
 .summary-label {
   font-family: var(--font-pixel);
   font-size: 10px;
-  letter-spacing: 0.07em;
+  letter-spacing: 1px;
   text-transform: uppercase;
   color: #816947;
 }
@@ -2562,7 +2562,7 @@ html[data-profile="full"] .day-dialog::backdrop {
   font-size: 10px;
   font-weight: 700;
   line-height: 1.25;
-  letter-spacing: 0.01em;
+  letter-spacing: 0;
   text-align: center;
   cursor: pointer;
   touch-action: manipulation;
@@ -2942,7 +2942,7 @@ html[data-profile="full"] .day-dialog::backdrop {
   font-size: 10px;
   font-weight: 700;
   line-height: 1;
-  letter-spacing: 0.02em;
+  letter-spacing: 0;
   cursor: pointer;
   pointer-events: auto;
   touch-action: manipulation;
@@ -3039,7 +3039,7 @@ html[data-profile="full"] .day-dialog::backdrop {
   font-family: var(--font-pixel);
   font-size: 10px;
   font-weight: 700;
-  letter-spacing: 0.02em;
+  letter-spacing: 0;
 }
 
 .update-copy span {
@@ -3472,7 +3472,7 @@ html[data-daytime="night"] .update-badge-warn {
 
   .weekday-name {
     font-size: 10px;
-    letter-spacing: 0.07em;
+    letter-spacing: 1px;
   }
 
   .day-cell {
@@ -3670,7 +3670,7 @@ html[data-daytime="night"] .update-badge-warn {
   font-family: var(--font-pixel);
   font-size: 10px;
   font-weight: 600;
-  letter-spacing: 0.02em;
+  letter-spacing: 0;
   color: #45652f;
   white-space: nowrap;
 }
@@ -3969,7 +3969,7 @@ html[data-daytime="night"] .update-badge-warn {
   font-family: var(--font-pixel);
   font-size: 10px;
   font-weight: 600;
-  letter-spacing: 0.05em;
+  letter-spacing: 1px;
   text-transform: uppercase;
 }
 
@@ -4317,7 +4317,7 @@ html[data-profile="full"] .tool-dialog::backdrop {
   font-family: var(--font-pixel);
   font-size: 10px;
   font-weight: 600;
-  letter-spacing: 0.05em;
+  letter-spacing: 1px;
   text-transform: uppercase;
 }
 
@@ -4590,7 +4590,7 @@ html[data-profile="full"] .tool-dialog::backdrop {
   cursor: pointer;
   font-family: var(--font-pixel);
   font-size: 10px;
-  letter-spacing: 0.04em;
+  letter-spacing: 0;
   color: #4d3a24;
 }
 
@@ -4770,7 +4770,7 @@ html[data-profile="full"] .tool-dialog::backdrop {
   margin-top: 9px;
   font-family: var(--font-pixel);
   font-size: 10px;
-  letter-spacing: 0.04em;
+  letter-spacing: 0;
   color: #7b6442;
 }
 
@@ -5008,7 +5008,7 @@ html[data-profile="full"] .tool-dialog::backdrop {
 
   .brand-eyebrow {
     font-size: 10px;
-    letter-spacing: 0.08em;
+    letter-spacing: 1px;
   }
 
   .brand-title {
@@ -5089,7 +5089,7 @@ html[data-profile="full"] .tool-dialog::backdrop {
 
   .weekday-name {
     font-size: 10px;
-    letter-spacing: 0.03em;
+    letter-spacing: 0;
   }
 
   .day-cell {
