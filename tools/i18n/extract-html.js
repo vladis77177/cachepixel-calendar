@@ -76,6 +76,22 @@ function hasBlockChild(node) {
   return node.children.some((c) => typeof c !== "string" && BLOCK.has(c.tag));
 }
 
+// Ближайший потомок без дочерних элементов, чей текст равен подписи.
+function findTextOnlyChild(node, flat, norm) {
+  let hit = null;
+  (function walk(n) {
+    if (hit) return;
+    const kids = (n.children || []).filter((c) => typeof c !== "string");
+    if (!kids.length) {
+      const text = norm((n.children || []).filter((c) => typeof c === "string").join(""));
+      if (text && text === flat) hit = n;
+      return;
+    }
+    for (const c of kids) walk(c);
+  })(node);
+  return hit;
+}
+
 function renderRaw(node) {
   let out = "";
   for (const c of node.children) {
@@ -176,10 +192,29 @@ function main() {
     if (!cands.length) { refused.push(`${entry.key}: текст не найден (${JSON.stringify(entry.ru.slice(0, 40))})`); continue; }
     const pick = cands[0];
     pick.used = true;
-    textPlans.push({ node: pick.node, key: dictKey });
+    const elementChildren = (pick.node.children || []).filter((c) => typeof c !== "string");
+    if (!wantMarkup) {
+      // «Простое» место можно пометить, только если весь текст лежит в одном
+      // текстовом узле (элемент-лист). Если текст собран из прозрачных детей
+      // (<strong>, <span>), замена одного узла продублировала бы строку — оставляем
+      // русский фолбэк разметки, как было до выноса.
+      if (elementChildren.length === 0) { textPlans.push({ node: pick.node, key: dictKey }); continue; }
+      refused.push(`${entry.key}: текст собран из вложенных узлов — оставлен русским`);
+      continue;
+    }
+    // Составное место (иконка внутри кнопки): помечаем дочерний элемент-подпись,
+    // а не контейнер — иначе текст размазался бы по кнопке и затёр иконку. Подпись
+    // берём без подстановок; applyDom уберёт {N} из значения.
+    const flat = norm(entry.ru.replace(/\{\d+\}/g, " "));
+    const inner = findTextOnlyChild(pick.node, flat, norm);
+    if (inner) { textPlans.push({ node: inner, key: dictKey }); continue; }
+    refused.push(`${entry.key}: подпись внутри разметки не выделена — оставлена русской`);
   }
   textPlans.sort((a, b) => b.node.startTagEnd - a.node.startTagEnd);
-  for (const p of textPlans) html = insertI18nAttr(html, p.node, `data-i18n="${p.key}"`);
+  for (const p of textPlans) {
+    if (/\bdata-i18n=/.test(p.node.attrs)) continue; // уже помечено — повторный прогон не дублирует
+    html = insertI18nAttr(html, p.node, `data-i18n="${p.key}"`);
+  }
 
   const done = attrPlans.length + textPlans.length;
   console.log(`Файл:      ${file}`);

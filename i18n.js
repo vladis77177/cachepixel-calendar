@@ -166,26 +166,28 @@
   }
 
   // Разметка из словаря применяется к DOM по атрибутам:
-  //   data-i18n="ключ"                — текст элемента целиком,
+  //   data-i18n="ключ"                — текст элемента,
   //   data-i18n-attr="attr:ключ,attr2:ключ2" — значения атрибутов.
-  // Элемент с вложенной разметкой (иконка внутри кнопки) не переписывается: текст
-  // ставится только текстовым узлом, а дочерние элементы остаются на месте — иначе
-  // <svg> иконки потерялись бы. Незаданный ключ оставляет исходный русский текст.
+  // Если внутри элемента есть дочерние элементы (иконка в кнопке), перевод содержит
+  // подстановки {0}…{N} — их в тексте быть не должно: ставим текст без плейсхолдеров,
+  // а иконки остаются на месте. Иначе в кнопке оказалось бы «{0} Search».
+  // Незаданный ключ оставляет исходный русский текст (фолбэк разметки).
   function applyDom(doc) {
     if (!doc || typeof doc.querySelectorAll !== "function") return;
     doc.querySelectorAll("[data-i18n]").forEach((node) => {
-      const value = t(node.getAttribute("data-i18n"));
-      if (typeof value !== "string") return;
-      if (node.children && node.children.length) {
-        // Замена только прямого текста: элементы-иконки сохраняются.
-        let replaced = false;
+      const raw = t(node.getAttribute("data-i18n"));
+      if (typeof raw !== "string") return;
+      // В разметке {N} — всегда слот под структуру (иконка, вложенный элемент),
+      // а не текст: в DOM его быть не должно. Убираем из значения всегда.
+      const value = raw.replace(/\{\d+\}/g, " ").replace(/\s+/g, " ").trim();
+      const hasElements = node.children && node.children.length > 0;
+      if (hasElements) {
+        // Заменяем только прямые текстовые узлы: элементы-иконки остаются. Если
+        // прямого текста нет (подпись разбита вложенными узлами), не трогаем ничего —
+        // лучше русский фолбэк разметки, чем дописанный в конец кусок.
         for (const child of Array.from(node.childNodes)) {
-          if (child.nodeType === 3 && child.textContent.trim()) {
-            if (!replaced) { child.textContent = value; replaced = true; }
-            else child.textContent = "";
-          }
+          if (child.nodeType === 3 && child.textContent.trim()) child.textContent = value;
         }
-        if (!replaced) node.appendChild(doc.createTextNode(value));
       } else {
         node.textContent = value;
       }
@@ -235,6 +237,7 @@
     plural,
     pluralCategory,
     apply,
+    applyDom,
     onChange,
     hasKey,
     keys,

@@ -3704,6 +3704,7 @@ const TOAST_ACTION_MS = 6000;
         : "auto";
       if (window.PixelI18n && typeof window.PixelI18n.setLanguage === "function") {
         window.PixelI18n.setLanguage(state.settings.language);
+        if (typeof window.PixelI18n.applyDom === "function") window.PixelI18n.applyDom(document);
       }
       saveStore();
     });
@@ -4471,6 +4472,11 @@ const TOAST_ACTION_MS = 6000;
     setupAndroidBack();
     renderBrandSign();
     updateFooterPhrase();
+    // Разметка переведена по data-i18n: boot.js применяет язык в <head>, когда тела
+    // ещё нет, поэтому повторяем применение к DOM здесь, после его построения.
+    if (window.PixelI18n && typeof window.PixelI18n.applyDom === "function") {
+      window.PixelI18n.applyDom(document);
+    }
     // День меняется и при открытом приложении: возвращаемся к экрану — знак догоняет дату.
     document.addEventListener("visibilitychange", () => {
       if (document.visibilityState === "visible") {

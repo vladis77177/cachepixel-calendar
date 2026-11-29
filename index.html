@@ -167,7 +167,7 @@
         </span>
       </a>
 
-      <div class="today-chip" id="todayChip" data-i18n="ui.313">
+      <div class="today-chip" id="todayChip">
         <span class="today-icon" aria-hidden="true"><svg class="icon"><use href="#i-sun"></use></svg></span>
         <span class="today-copy">
           <span class="today-label">Актуальная дата</span>
@@ -267,31 +267,31 @@
         </div>
 
         <div class="utility-tools" role="group" aria-label="Инструменты календаря" data-i18n-attr="aria-label:ui.098">
-          <button class="pixel-btn tool-btn" id="searchBtn" type="button" aria-label="Открыть поиск и фильтры" title="Поиск и фильтры" data-i18n-attr="title:ui.183" data-i18n-attr="aria-label:ui.157" data-i18n="ui.323">
+          <button class="pixel-btn tool-btn" id="searchBtn" type="button" aria-label="Открыть поиск и фильтры" title="Поиск и фильтры" data-i18n-attr="title:ui.183" data-i18n-attr="aria-label:ui.157">
             <svg class="icon"><use href="#i-search"></use></svg>
-            <span>Поиск</span>
+            <span data-i18n="ui.323">Поиск</span>
           </button>
-          <a class="pixel-btn tool-btn" href="widget.html" aria-label="Открыть мини-виджет на сегодня" title="Мини-виджет на сегодня" data-i18n-attr="title:ui.116" data-i18n-attr="aria-label:ui.155" data-i18n="ui.314">
+          <a class="pixel-btn tool-btn" href="widget.html" aria-label="Открыть мини-виджет на сегодня" title="Мини-виджет на сегодня" data-i18n-attr="title:ui.116" data-i18n-attr="aria-label:ui.155">
             <svg class="icon"><use href="#i-widget"></use></svg>
-            <span>Виджет</span>
+            <span data-i18n="ui.314">Виджет</span>
           </a>
-          <button class="pixel-btn tool-btn" id="settingsBtn" type="button" aria-label="Открыть настройки, резервные копии и Google Календарь" title="Настройки и данные" data-i18n-attr="title:ui.131" data-i18n-attr="aria-label:ui.156" data-i18n="ui.318">
+          <button class="pixel-btn tool-btn" id="settingsBtn" type="button" aria-label="Открыть настройки, резервные копии и Google Календарь" title="Настройки и данные" data-i18n-attr="title:ui.131" data-i18n-attr="aria-label:ui.156">
             <svg class="icon"><use href="#i-settings"></use></svg>
-            <span>Настройки</span>
+            <span data-i18n="ui.318">Настройки</span>
           </button>
         </div>
       </div>
 
       <form class="quick-add" id="quickAddForm" novalidate>
-        <span class="quick-add-label" data-i18n="ui.345">
+        <span class="quick-add-label">
           <span class="quick-cube" aria-hidden="true"></span>
           Быстро на <strong id="quickAddDate">сегодня</strong>
         </span>
         <label class="sr-only" for="quickAddInput" data-i18n="ui.344">Быстро добавить задачу на выбранный день</label>
         <input class="quick-add-input" id="quickAddInput" name="quickTask" type="text" maxlength="140" autocomplete="off" placeholder="Что нужно сделать?" required data-i18n-attr="placeholder:ui.253">
-        <button class="pixel-btn quick-add-btn" type="submit" aria-label="Добавить быстрое дело на выбранный день" data-i18n-attr="aria-label:ui.079" data-i18n="ui.315">
+        <button class="pixel-btn quick-add-btn" type="submit" aria-label="Добавить быстрое дело на выбранный день" data-i18n-attr="aria-label:ui.079">
           <svg class="icon"><use href="#i-plus"></use></svg>
-          <span>Добавить</span>
+          <span data-i18n="ui.315">Добавить</span>
         </button>
       </form>
 
@@ -303,7 +303,7 @@
           </div>
 
           <div class="progress-card" id="progressCard" aria-live="polite">
-            <div class="progress-top" data-i18n="ui.354">
+            <div class="progress-top">
               <span class="progress-label">Выполнено</span>
               <span class="progress-value" id="progressValue">0 / 0</span>
             </div>
@@ -312,7 +312,7 @@
           </div>
         </div>
 
-        <div class="calendar-tip" data-i18n="ui.386">
+        <div class="calendar-tip">
           <span class="tip-cube" aria-hidden="true"></span>
           <span>Нажми на день, чтобы открыть сундук с задачами.<span class="tip-drag"> Дела можно перетаскивать между днями.</span></span>
         </div>
@@ -321,7 +321,7 @@
       </section>
 
       <footer class="panel-footer">
-        <p class="save-note" data-i18n="ui.051"><span class="save-dot" aria-hidden="true"></span> <span id="saveNoteText">Всё сохраняется автоматически в этом браузере</span></p>
+        <p class="save-note"><span class="save-dot" aria-hidden="true"></span> <span id="saveNoteText">Всё сохраняется автоматически в этом браузере</span></p>
         <p class="pixel-signature" data-i18n="ui.068">Данные, праздники и Google Календарь — в настройках</p>
       </footer>
     </main>
@@ -349,7 +349,7 @@
 
       <div class="dialog-body">
         <div class="day-summary">
-          <div class="day-summary-info" data-i18n="ui.400">
+          <div class="day-summary-info">
             <span class="summary-label">План на день</span>
             <strong id="daySummaryText">Пока пусто</strong>
           </div>
@@ -370,9 +370,9 @@
           <div class="add-row">
             <label class="sr-only" for="taskInput" data-i18n="ui.391">Новая задача</label>
             <input class="task-input" id="taskInput" name="task" type="text" maxlength="140" autocomplete="off" placeholder="Новое дело для этого дня..." required data-i18n-attr="placeholder:ui.141">
-            <button class="pixel-btn add-btn" type="submit" aria-label="Добавить задачу" data-i18n-attr="aria-label:ui.081" data-i18n="ui.315">
+            <button class="pixel-btn add-btn" type="submit" aria-label="Добавить задачу" data-i18n-attr="aria-label:ui.081">
               <svg class="icon"><use href="#i-plus"></use></svg>
-              <span>Добавить</span>
+              <span data-i18n="ui.315">Добавить</span>
             </button>
           </div>
           <div class="add-options">
@@ -389,7 +389,7 @@
                 <option value="custom-weekdays" data-i18n="ui.353">Выбранные дни недели</option>
               </select>
             </label>
-            <label class="repeat-field task-interval" id="taskIntervalWrap" for="taskInterval" hidden data-i18n="ui.374">
+            <label class="repeat-field task-interval" id="taskIntervalWrap" for="taskInterval" hidden>
               <span>Каждые</span>
               <input class="task-number" id="taskInterval" name="interval" type="number" min="2" max="99" step="1" inputmode="numeric" value="2">
               <span>дней</span>
@@ -403,11 +403,11 @@
               <button class="chip-btn weekday-chip" type="button" data-weekday="6" aria-pressed="false" data-i18n="ui.208">Сб</button>
               <button class="chip-btn weekday-chip" type="button" data-weekday="0" aria-pressed="false" data-i18n="ui.038">Вс</button>
             </div>
-            <label class="repeat-field repeat-end" id="repeatEndWrap" for="taskRepeatEnd" hidden data-i18n="ui.360">
+            <label class="repeat-field repeat-end" id="repeatEndWrap" for="taskRepeatEnd" hidden>
               <span>До</span>
               <input class="task-date" id="taskRepeatEnd" name="repeatEnd" type="date">
             </label>
-            <label class="repeat-field" id="taskTimeWrap" for="taskTime" data-i18n="ui.351">
+            <label class="repeat-field" id="taskTimeWrap" for="taskTime">
               <span>Время</span>
               <input class="task-time" id="taskTime" name="time" type="time">
             </label>
@@ -486,7 +486,7 @@
       <div class="dialog-body tool-body settings-body">
         <section class="settings-section">
           <h4 class="settings-title" data-i18n="ui.103">Календарь</h4>
-          <label class="toggle-row" data-i18n="ui.406">
+          <label class="toggle-row">
             <input type="checkbox" id="holidaysToggle" checked>
             <span class="toggle-mark" aria-hidden="true"></span>
             <span>Показывать государственные праздники</span>
@@ -552,7 +552,7 @@
               <option value="en">English</option>
             </select>
           </div>
-          <label class="toggle-row" data-i18n="ui.358">
+          <label class="toggle-row">
             <input type="checkbox" id="decorToggle" checked>
             <span class="toggle-mark" aria-hidden="true"></span>
             <span>Декор: солнце, облака, острова</span>
@@ -566,7 +566,7 @@
             </select>
           </div>
           <div id="digestRow" hidden>
-            <label class="toggle-row" data-i18n="notify.005">
+            <label class="toggle-row">
               <input type="checkbox" id="digestToggle">
               <span class="toggle-mark" aria-hidden="true"></span>
               <span>Утренняя сводка</span>
@@ -582,18 +582,18 @@
 
         <section class="settings-section">
           <h4 class="settings-title" data-i18n="ui.455">Тема оформления</h4>
-          <p class="settings-note" data-i18n="ui.453">Тема меняет палитру интерфейса, не затрагивая задачи. Загрузи файл темы (<code>.json</code>) или верни встроенную.</p>
-          <div class="settings-field settings-field-stack" data-i18n="ui.450">
+          <p class="settings-note">Тема меняет палитру интерфейса, не затрагивая задачи. Загрузи файл темы (<code>.json</code>) или верни встроенную.</p>
+          <div class="settings-field settings-field-stack">
             <span class="settings-current" id="themeCurrent">Встроенная тема</span>
           </div>
           <div class="settings-actions">
-            <button class="pixel-btn settings-btn" id="themeImportBtn" type="button" data-i18n="ui.387">
+            <button class="pixel-btn settings-btn" id="themeImportBtn" type="button">
               <svg class="icon"><use href="#i-upload"></use></svg>
-              <span>Загрузить тему</span>
+              <span data-i18n="ui.387">Загрузить тему</span>
             </button>
-            <button class="pixel-btn settings-btn" id="themeResetBtn" type="button" hidden data-i18n="ui.308">
+            <button class="pixel-btn settings-btn" id="themeResetBtn" type="button" hidden>
               <svg class="icon"><use href="#i-download"></use></svg>
-              <span>Встроенная тема</span>
+              <span data-i18n="ui.308">Встроенная тема</span>
             </button>
             <input type="file" id="themeFile" accept=".json,application/json" hidden>
           </div>
@@ -603,13 +603,13 @@
           <h4 class="settings-title" data-i18n="ui.203">Резервная копия</h4>
           <p class="settings-note" data-i18n="ui.228">Сохрани дела в JSON, чтобы перенести их на другое устройство или восстановить после очистки браузера.</p>
           <div class="settings-actions">
-            <button class="pixel-btn settings-btn" id="exportJsonBtn" type="button" data-i18n="ui.331">
+            <button class="pixel-btn settings-btn" id="exportJsonBtn" type="button">
               <svg class="icon"><use href="#i-download"></use></svg>
-              <span>Экспорт JSON</span>
+              <span data-i18n="ui.331">Экспорт JSON</span>
             </button>
-            <button class="pixel-btn settings-btn" id="importJsonBtn" type="button" data-i18n="ui.317">
+            <button class="pixel-btn settings-btn" id="importJsonBtn" type="button">
               <svg class="icon"><use href="#i-upload"></use></svg>
-              <span>Импорт JSON</span>
+              <span data-i18n="ui.317">Импорт JSON</span>
             </button>
             <input type="file" id="importFile" accept=".json,application/json" hidden>
           </div>
@@ -619,13 +619,13 @@
           <h4 class="settings-title" data-i18n="ui.011">Google Календарь</h4>
           <p class="settings-note" data-i18n="ui.219">Скачай файл .ics и импортируй его в Google Календарь: «Настройки → Импорт и экспорт». Повторяющиеся дела станут сериями событий. Отдельное дело можно отправить в Google кнопкой календаря в списке задач.</p>
           <div class="settings-actions">
-            <button class="pixel-btn settings-btn" id="exportIcsBtn" type="button" data-i18n="ui.325">
+            <button class="pixel-btn settings-btn" id="exportIcsBtn" type="button">
               <svg class="icon"><use href="#i-download"></use></svg>
-              <span>Скачать .ics</span>
+              <span data-i18n="ui.325">Скачать .ics</span>
             </button>
-            <a class="pixel-btn settings-btn link-btn" href="https://calendar.google.com/calendar/r" target="_blank" rel="noopener" data-i18n="ui.319">
+            <a class="pixel-btn settings-btn link-btn" href="https://calendar.google.com/calendar/r" target="_blank" rel="noopener">
               <svg class="icon"><use href="#i-external"></use></svg>
-              <span>Открыть Google</span>
+              <span data-i18n="ui.319">Открыть Google</span>
             </a>
           </div>
           <p class="settings-note settings-warning" data-i18n="ui.198">Прямая двусторонняя синхронизация требует OAuth и сервера, поэтому офлайн-версия работает через импорт и экспорт.</p>
@@ -635,17 +635,17 @@
           <h4 class="settings-title" data-i18n="ui.196">Приложение и виджет</h4>
           <p class="settings-note" data-i18n="ui.245">Установи календарь как приложение (PWA) или открой компактный мини-виджет «Сегодня». Настоящий виджет на главном экране Android появится в APK-версии.</p>
           <div class="settings-actions">
-            <a class="pixel-btn settings-btn link-btn" href="widget.html" data-i18n="ui.320">
+            <a class="pixel-btn settings-btn link-btn" href="widget.html">
               <svg class="icon"><use href="#i-widget"></use></svg>
-              <span>Открыть виджет</span>
+              <span data-i18n="ui.320">Открыть виджет</span>
             </a>
-            <button class="pixel-btn settings-btn" id="installBtn" type="button" hidden data-i18n="ui.330">
+            <button class="pixel-btn settings-btn" id="installBtn" type="button" hidden>
               <svg class="icon"><use href="#i-download"></use></svg>
-              <span>Установить приложение</span>
+              <span data-i18n="ui.330">Установить приложение</span>
             </button>
           </div>
           <p class="settings-note" id="installNote" data-i18n="ui.084">Если браузер поддерживает установку, кнопка появится автоматически.</p>
-          <label class="toggle-row" id="updateCheckRow" hidden data-i18n="ui.409">
+          <label class="toggle-row" id="updateCheckRow" hidden>
             <input type="checkbox" id="updateCheckToggle" checked>
             <span class="toggle-mark" aria-hidden="true"></span>
             <span>Проверять обновления</span>
@@ -675,7 +675,7 @@
 
         <section class="settings-section">
           <h4 class="settings-title" data-i18n="ui.216">Синхронизация</h4>
-          <p class="settings-note" data-i18n="ui.393">Обмен с компьютером по домашней сети. На ПК запустите <code>npm run sync</code> — сервер покажет адрес и код подключения.</p>
+          <p class="settings-note">Обмен с компьютером по домашней сети. На ПК запустите <code>npm run sync</code> — сервер покажет адрес и код подключения.</p>
           <div class="settings-field settings-field-stack">
             <label for="syncUrl" data-i18n="ui.340">Адрес сервера</label>
             <input type="url" id="syncUrl" inputmode="url" autocomplete="off" spellcheck="false" placeholder="http://192.168.1.5:8787">
@@ -685,27 +685,27 @@
             <input type="text" id="syncToken" autocomplete="off" spellcheck="false" placeholder="например, 4f2a9c1e" data-i18n-attr="placeholder:ui.278">
           </div>
           <div class="settings-actions">
-            <button class="pixel-btn settings-btn" id="syncConnectBtn" type="button" data-i18n="ui.322">
+            <button class="pixel-btn settings-btn" id="syncConnectBtn" type="button">
               <svg class="icon"><use href="#i-check"></use></svg>
-              <span>Подключить</span>
+              <span data-i18n="ui.322">Подключить</span>
             </button>
-            <button class="pixel-btn settings-btn" id="syncNowBtn" type="button" data-i18n="ui.324">
+            <button class="pixel-btn settings-btn" id="syncNowBtn" type="button">
               <svg class="icon"><use href="#i-repeat"></use></svg>
-              <span>Синхронизировать сейчас</span>
+              <span data-i18n="ui.324">Синхронизировать сейчас</span>
             </button>
           </div>
           <p class="settings-note sync-status" id="syncStatus" data-state="idle" data-i18n="ui.132">Не подключено</p>
-          <p class="settings-note sync-size" data-i18n="ui.368">Занято в синхронизации: <span id="syncSize">≈ 0 КБ</span></p>
+          <p class="settings-note sync-size">Занято в синхронизации: <span id="syncSize">≈ 0 КБ</span></p>
           <details class="sync-help">
             <summary data-i18n="ui.102">Как подключить</summary>
             <ol>
-              <li data-i18n="ui.002">На компьютере откройте терминал в папке проекта (там, где <code>package.json</code>) и выполните <code>npm run sync</code>. Он сам соберёт <code>www/</code> и поднимет сервер на порту 8787; окно терминала держите открытым. Другие серверы вроде <code>npx serve</code> не подходят — у них нет <code>/api/state</code>.</li>
+              <li>На компьютере откройте терминал в папке проекта (там, где <code>package.json</code>) и выполните <code>npm run sync</code>. Он сам соберёт <code>www/</code> и поднимет сервер на порту 8787; окно терминала держите открытым. Другие серверы вроде <code>npx serve</code> не подходят — у них нет <code>/api/state</code>.</li>
               <li data-i18n="ui.202">Разрешите Node.js доступ к частной сети, если спросит брандмауэр Windows.</li>
-              <li data-i18n="ui.347">В консоли появятся адреса и <code>Код подключения</code> (32 знака; он же в файле <code>data/token.txt</code>).</li>
-              <li data-i18n="ui.384">На компьютере приложение открывайте по <code>http://localhost:8787</code>: только по этому адресу работает установка приложения и service worker. Адрес из строки «В сети» — для телефона.</li>
-              <li data-i18n="ui.385">На телефоне введите адрес из строки «В сети» (<code>http://192.168.x.x:8787</code>) и код, нажмите «Подключить».</li>
+              <li>В консоли появятся адреса и <code>Код подключения</code> (32 знака; он же в файле <code>data/token.txt</code>).</li>
+              <li>На компьютере приложение открывайте по <code>http://localhost:8787</code>: только по этому адресу работает установка приложения и service worker. Адрес из строки «В сети» — для телефона.</li>
+              <li>На телефоне введите адрес из строки «В сети» (<code>http://192.168.x.x:8787</code>) и код, нажмите «Подключить».</li>
             </ol>
-            <p class="settings-note" data-i18n="ui.423">Телефон и компьютер должны быть в одной Wi-Fi-сети, VPN выключен. Если порт 8787 занят, запустите с другим: <code>$env:PORT=8788; npm run sync</code> и укажите новый порт в адресах. HTTP и смешанный контент разрешены в APK обеих сборок; браузерная версия по HTTPS (демо на GitHub Pages) запрос к <code>http://192.168.x.x</code> заблокирует.</p>
+            <p class="settings-note">Телефон и компьютер должны быть в одной Wi-Fi-сети, VPN выключен. Если порт 8787 занят, запустите с другим: <code>$env:PORT=8788; npm run sync</code> и укажите новый порт в адресах. HTTP и смешанный контент разрешены в APK обеих сборок; браузерная версия по HTTPS (демо на GitHub Pages) запрос к <code>http://192.168.x.x</code> заблокирует.</p>
           </details>
         </section>
 
@@ -713,13 +713,13 @@
           <h4 class="settings-title" data-i18n="ui.077">Диагностика</h4>
           <p class="settings-note" data-i18n="ui.085">Если интерфейс подлагивает, измерьте открытие окон. Приложение само снимет длительности кадров и покажет отчёт.</p>
           <div class="settings-actions">
-            <button class="pixel-btn settings-btn" id="perfBtn" type="button" data-i18n="ui.316">
+            <button class="pixel-btn settings-btn" id="perfBtn" type="button">
               <svg class="icon"><use href="#i-check"></use></svg>
-              <span>Измерить окна</span>
+              <span data-i18n="ui.316">Измерить окна</span>
             </button>
-            <button class="pixel-btn settings-btn" id="perfCopyBtn" type="button" data-i18n="ui.326">
+            <button class="pixel-btn settings-btn" id="perfCopyBtn" type="button">
               <svg class="icon"><use href="#i-upload"></use></svg>
-              <span>Скопировать отчёт</span>
+              <span data-i18n="ui.326">Скопировать отчёт</span>
             </button>
           </div>
           <pre class="perf-report" id="perfReport" hidden></pre>
@@ -729,7 +729,7 @@
         <section class="settings-section" id="supportSection">
           <h4 class="settings-title" data-i18n="ui.189">Помощь и поддержка</h4>
           <p class="settings-note" data-i18n="ui.104">Календарь бесплатный: без рекламы, подписок и платных функций. Если что-то сломалось или появилась идея — напишите, приложение развивается по таким письмам.</p>
-          <div class="settings-actions" data-i18n="ui.327">
+          <div class="settings-actions">
             <a class="pixel-btn settings-btn link-btn" id="reportBugBtn" href="https://github.com/vladis77177/cachepixel-calendar/issues/new?template=bug_report.yml" target="_blank" rel="noopener">
               <svg class="icon"><use href="#i-flag"></use></svg>
               <span>Сообщить о проблеме</span>
@@ -743,11 +743,11 @@
               <span>Написать на почту</span>
             </a>
           </div>
-          <p class="settings-note" data-i18n="ui.407">Почта для тех, у кого нет аккаунта GitHub: <span class="support-email">vlad-02_2014@mail.ru</span>. В письме будет версия приложения — так проще найти причину.</p>
-          <div class="settings-actions" data-i18n="ui.321">
+          <p class="settings-note">Почта для тех, у кого нет аккаунта GitHub: <span class="support-email">vlad-02_2014@mail.ru</span>. В письме будет версия приложения — так проще найти причину.</p>
+          <div class="settings-actions">
             <a class="pixel-btn settings-btn link-btn" id="supportDonateBtn" href="https://boosty.to/genleg77177/donate" target="_blank" rel="noopener">
               <svg class="icon"><use href="#i-heart"></use></svg>
-              <span>Поддержать проект</span>
+              <span data-i18n="ui.321">Поддержать проект</span>
             </a>
           </div>
         </section>
@@ -756,13 +756,13 @@
           <h4 class="settings-title" data-i18n="ui.165">Очистить данные</h4>
           <p class="settings-note" data-i18n="ui.243">Удаляет все дела и повторяющиеся серии из этого браузера. Отменить это действие нельзя.</p>
           <div class="settings-actions">
-            <button class="pixel-btn danger-btn" id="clearDataBtn" type="button" data-i18n="ui.329">
+            <button class="pixel-btn danger-btn" id="clearDataBtn" type="button">
               <svg class="icon"><use href="#i-trash"></use></svg>
-              <span>Удалить все задачи</span>
+              <span data-i18n="ui.329">Удалить все задачи</span>
             </button>
-            <button class="pixel-btn danger-btn" id="wipeDataBtn" type="button" data-i18n="ui.328">
+            <button class="pixel-btn danger-btn" id="wipeDataBtn" type="button">
               <svg class="icon"><use href="#i-trash"></use></svg>
-              <span>Стереть безвозвратно</span>
+              <span data-i18n="ui.328">Стереть безвозвратно</span>
             </button>
           </div>
           <p class="settings-note" data-i18n="ui.021">Безвозвратное стирание убирает и следы удаления, и копии в этом браузере, а при настроенной синхронизации — и серверную копию. Спрашивает подтверждение дважды.</p>
@@ -775,7 +775,7 @@
 
   <div class="update-bar" id="recoverBar" role="alert" aria-live="assertive" hidden>
     <span class="update-badge update-badge-warn" aria-hidden="true">!</span>
-    <div class="update-copy" data-i18n="ui.356">
+    <div class="update-copy">
       <strong id="recoverTitle">Данные не прочитались</strong>
       <span id="recoverText">Есть копия предыдущего сохранения.</span>
     </div>
@@ -787,7 +787,7 @@
 
   <div class="update-bar" id="updateBar" role="status" aria-live="polite" hidden>
     <span class="update-badge" aria-hidden="true">↻</span>
-    <div class="update-copy" data-i18n="ui.364">
+    <div class="update-copy">
       <strong id="updateTitle">Доступна новая версия</strong>
       <span id="updateText">Обновите приложение, чтобы получить свежие правки.</span>
     </div>
