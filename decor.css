@@ -1,12 +1,538 @@
 /* Декор-наборы: рисунок, который включает тема по имени (pack.decor → data-decor-set).
    Палитру (цвета поверхностей) задаёт тема; здесь только графика — луна, дымка,
-   светлячки, мшистая кромка. Подключается после styles.css. Набор без своего
-   `[data-decor-set]` ничего не меняет, поэтому встроенная тема выглядит как раньше.
+   светлячки, хвойная кромка, мшистая земля. Подключается после styles.css.
+   Без [data-decor-set] встроенная тема не меняется. */
 
-   Скоуп набора «Лесная ночь» — html[data-decor-set="forest"]. Наполнение —
-   preview/theme-lab/forest-decor.css (лаборатория дизайнера) станет содержимым
-   этого файла. */
+/* ============================================================================
+   Декор-набор «Лесная ночь» — рисунок под именем forest.
+   Скоуп: html[data-decor-set="forest"]; фазы — [data-daytime="day"|"night"].
 
-html[data-decor-set="forest"] {
-  /* Пока пусто: набор включается, но рисунок добавляет дизайнер. */
+   Что здесь есть и чего нет:
+   — здесь только ФИГУРЫ: луна, звёзды, дымка, хвойная кромка, мшистая земля,
+     обрамляющие ёлки, полог и светлячки. Всё — CSS-графика (градиенты +
+     clip-path), без картинок, шрифтов и приоритетных объявлений.
+   — ЦВЕТА поверхностей (текст, бумага, карточки) задаёт ПАЛИТРА темы: тут их нет.
+     Из цветов — только сами декоративные фигуры (луна, светлячок, дымка, хвоя).
+   — декор не ловит мышь: pointer-events: none.
+   — движение (светлячки, дымка) только при html[data-motion="on"] и вне
+     prefers-reduced-motion: reduce.
+
+   Геометрия кадра (замерено на 1280×900 и 390×844): панель приложения накрывает
+   почти весь фон, поэтому рисунок живёт в том, что видно:
+     • верхняя полоса неба над панелью — луна, звёзды, дымка, полог, светлячки;
+     • боковые поля (на ПК 50px) — ёлки-обрамление;
+     • нижняя кромка (на ПК ~44px) — мшистая земля и хвойная гряда.
+
+   Подключается после styles.css. Без [data-decor-set] встроенная тема не меняется.
+   ============================================================================ */
+
+/* ============================================================================
+   СВЕТИЛО. Солнца в лесу нет — светит луна.
+   Днём бледный диск-след, ночью полная луна с ореолом.
+   ============================================================================ */
+
+html[data-decor-set="forest"] .sun {
+  display: none;
+}
+
+html[data-decor-set="forest"] .moon {
+  position: absolute;
+  top: 4.5%;
+  right: auto;
+  left: 38%;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: #eef3df;
+  box-shadow:
+    0 0 0 8px rgba(190, 214, 184, 0.1),
+    0 0 38px 12px rgba(160, 195, 165, 0.16);
+  clip-path: none;
+  opacity: 0.24;
+  transition:
+    opacity 1.2s ease,
+    background-color 1.2s ease,
+    box-shadow 1.2s ease;
+  pointer-events: none;
+}
+
+/* Кратеры: днём приглушены, ночью читаются. */
+html[data-decor-set="forest"] .moon::before,
+html[data-decor-set="forest"] .moon::after {
+  border-radius: 50%;
+  background: rgba(150, 170, 140, 0.45);
+}
+
+html[data-decor-set="forest"][data-daytime="night"] .moon {
+  background: #f2f6e6;
+  box-shadow:
+    0 0 0 10px rgba(170, 200, 175, 0.12),
+    0 0 52px 16px rgba(150, 195, 165, 0.3),
+    0 0 132px 46px rgba(120, 170, 150, 0.16);
+  opacity: 1;
+}
+
+html[data-decor-set="forest"][data-daytime="night"] .moon::before,
+html[data-decor-set="forest"][data-daytime="night"] .moon::after {
+  background: #c6d2b6;
+}
+
+@media (max-width: 760px) {
+  html[data-decor-set="forest"] .moon {
+    top: 2.5%;
+    left: 41%;
+    width: 34px;
+    height: 34px;
+    box-shadow:
+      0 0 0 6px rgba(190, 214, 184, 0.1),
+      0 0 26px 8px rgba(160, 195, 165, 0.18);
+  }
+
+  html[data-decor-set="forest"][data-daytime="night"] .moon {
+    box-shadow:
+      0 0 0 7px rgba(170, 200, 175, 0.12),
+      0 0 32px 10px rgba(150, 195, 165, 0.28);
+  }
+}
+
+/* ============================================================================
+   НЕБО. Днём — свет сквозь листву и тень крон по углам; ночью — глубокая вышина
+   с ореолом луны. Основа — токены палитры (--sky-*), сверху только дымка света.
+   ============================================================================ */
+
+html[data-decor-set="forest"] body {
+  background:
+    radial-gradient(120% 60% at 42% -10%, rgba(255, 247, 205, 0.5) 0 5%, transparent 60%),
+    radial-gradient(40% 26% at 4% -4%, rgba(84, 132, 62, 0.4) 0 22%, transparent 74%),
+    radial-gradient(44% 28% at 97% -5%, rgba(66, 116, 54, 0.46) 0 22%, transparent 74%),
+    radial-gradient(150% 44% at 50% 108%, rgba(40, 70, 34, 0.32) 0 32%, transparent 74%),
+    linear-gradient(180deg, var(--sky-top) 0%, var(--sky-mid) 44%, var(--sky-bottom) 100%);
+}
+
+html[data-decor-set="forest"][data-daytime="night"] body {
+  background:
+    radial-gradient(56% 30% at 40% 2%, rgba(206, 228, 196, 0.16) 0 6%, transparent 66%),
+    radial-gradient(42% 28% at 3% -4%, rgba(5, 14, 10, 0.75) 0 24%, transparent 76%),
+    radial-gradient(46% 30% at 98% -4%, rgba(4, 11, 8, 0.8) 0 24%, transparent 76%),
+    radial-gradient(160% 44% at 50% 110%, rgba(0, 0, 0, 0.62) 0 34%, transparent 74%),
+    linear-gradient(180deg, var(--sky-top) 0%, var(--sky-mid) 46%, var(--sky-bottom) 100%);
+}
+
+/* Звёзды: днём их нет, ночью редкие и глухие — сквозь листву видно мало неба. */
+html[data-decor-set="forest"] .stars {
+  opacity: 0;
+  background-image:
+    radial-gradient(circle, rgba(233, 239, 219, 0.85) 0 1.1px, transparent 1.6px),
+    radial-gradient(circle, rgba(180, 205, 180, 0.62) 0 1px, transparent 1.5px),
+    radial-gradient(circle, rgba(214, 230, 255, 0.5) 0 1.3px, transparent 1.8px);
+  background-size: 214px 186px, 288px 254px, 340px 300px;
+  background-position: 42px 58px, 128px 146px, 190px 40px;
+}
+
+html[data-decor-set="forest"][data-daytime="night"] .stars {
+  opacity: 0.7;
+}
+
+html[data-decor-set="forest"][data-daytime="dawn"] .stars,
+html[data-decor-set="forest"][data-daytime="dusk"] .stars {
+  opacity: 0.2;
+}
+
+/* ============================================================================
+   ОБЛАКА → ДЫМКА. Ниже, шире, глуше, ползут медленно.
+   ============================================================================ */
+
+html[data-decor-set="forest"] .cloud,
+html[data-decor-set="forest"] .cloud i {
+  background: rgba(226, 236, 214, 0.4);
+  animation-duration: 170s;
+  animation-timing-function: ease-in-out;
+}
+
+html[data-decor-set="forest"] .cloud {
+  height: 15px;
+  filter: blur(0.5px);
+}
+
+html[data-decor-set="forest"] .cloud-a {
+  top: 27%;
+  transform: scale(1.15);
+}
+
+html[data-decor-set="forest"] .cloud-b {
+  top: 44%;
+  opacity: 0.44;
+}
+
+html[data-decor-set="forest"] .cloud-c {
+  top: 9%;
+  opacity: 0.38;
+  transform: scale(0.6);
+}
+
+html[data-decor-set="forest"][data-daytime="night"] .cloud,
+html[data-decor-set="forest"][data-daytime="night"] .cloud i {
+  background: rgba(146, 176, 156, 0.24);
+}
+
+html[data-decor-set="forest"]:not([data-motion="on"]) .cloud {
+  animation: none;
+}
+
+/* ============================================================================
+   ПОЛОГ НАД ГОЛОВОЙ. Частая хвоя свешивается с верхней кромки, гуще по углам
+   и тает к середине. Держим её в полосе неба над панелью: висеть над карточкой
+   приложения декор не должен.
+   ============================================================================ */
+
+html[data-decor-set="forest"] body::before,
+html[data-decor-set="forest"] body::after {
+  content: "";
+  position: fixed;
+  top: 0;
+  width: clamp(120px, 26vw, 320px);
+  height: clamp(30px, 5.4vh, 52px);
+  z-index: 0;
+  opacity: 0.85;
+  pointer-events: none;
+}
+
+html[data-decor-set="forest"] body::before {
+  left: 0;
+  background:
+    conic-gradient(at 50% 0, transparent 0 141deg, #2f5726 141deg 219deg, transparent 219deg) -7px 0 / 28px 100% repeat-x,
+    conic-gradient(at 50% 0, transparent 0 139deg, #4d7f38 139deg 221deg, transparent 221deg) 9px 0 / 21px 74% repeat-x;
+  mask-image: linear-gradient(90deg, #000 0 55%, transparent 100%);
+}
+
+html[data-decor-set="forest"] body::after {
+  right: 0;
+  background:
+    conic-gradient(at 50% 0, transparent 0 141deg, #2f5726 141deg 219deg, transparent 219deg) 6px 0 / 30px 100% repeat-x,
+    conic-gradient(at 50% 0, transparent 0 139deg, #4d7f38 139deg 221deg, transparent 221deg) -8px 0 / 23px 70% repeat-x;
+  mask-image: linear-gradient(270deg, #000 0 55%, transparent 100%);
+}
+
+html[data-decor-set="forest"][data-daytime="night"] body::before,
+html[data-decor-set="forest"][data-daytime="night"] body::after {
+  background:
+    conic-gradient(at 50% 0, transparent 0 141deg, #091810 141deg 219deg, transparent 219deg) -7px 0 / 28px 100% repeat-x,
+    conic-gradient(at 50% 0, transparent 0 139deg, #12291b 139deg 221deg, transparent 221deg) 9px 0 / 21px 74% repeat-x;
+  opacity: 0.95;
+}
+
+html[data-decor-set="forest"][data-daytime="night"] body::after {
+  background:
+    conic-gradient(at 50% 0, transparent 0 141deg, #091810 141deg 219deg, transparent 219deg) 6px 0 / 30px 100% repeat-x,
+    conic-gradient(at 50% 0, transparent 0 139deg, #12291b 139deg 221deg, transparent 221deg) -8px 0 / 23px 70% repeat-x;
+}
+
+@media (max-width: 760px) {
+  html[data-decor-set="forest"] body::before,
+  html[data-decor-set="forest"] body::after {
+    width: clamp(92px, 34vw, 150px);
+    height: clamp(24px, 4vh, 38px);
+  }
+}
+
+/* ============================================================================
+   ЁЛКИ-ОБРАМЛЕНИЕ ПО БОКОВЫМ ПОЛЯМ (на ПК). Крупные силуэты у левой и правой
+   кромки — рамка кадра. Ёлка — ступенчатый конус, в тон фазы.
+   ============================================================================ */
+
+html[data-decor-set="forest"] .world::before,
+html[data-decor-set="forest"] .world::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  width: clamp(96px, 12vw, 172px);
+  height: clamp(190px, 42vh, 360px);
+  background: linear-gradient(180deg, #4e7f3a 0%, #2f5a26 70%, #264a1e 100%);
+  clip-path: polygon(
+    50% 0, 60% 18%, 53% 18%, 69% 42%, 58% 42%, 79% 70%, 63% 70%, 63% 100%,
+    37% 100%, 37% 70%, 21% 70%, 42% 42%, 31% 42%, 40% 18%, 47% 18%
+  );
+  opacity: 0.92;
+  z-index: 2;
+  pointer-events: none;
+}
+
+html[data-decor-set="forest"] .world::before {
+  left: -10px;
+}
+
+html[data-decor-set="forest"] .world::after {
+  right: -12px;
+  height: clamp(160px, 34vh, 300px);
+  transform: scaleX(-1);
+}
+
+html[data-decor-set="forest"][data-daytime="night"] .world::before,
+html[data-decor-set="forest"][data-daytime="night"] .world::after {
+  background: linear-gradient(180deg, #122a19 0%, #08170f 70%, #050f09 100%);
+  opacity: 0.97;
+}
+
+/* ============================================================================
+   ЗЕМЛЯ. Мшистая кромка вместо плоской травы, хвойная подстилка вместо земли,
+   и хвойная гряда силуэтом в видимой нижней кромке. Две гряды дают глубину.
+   ============================================================================ */
+
+html[data-decor-set="forest"] .terrain-grass {
+  position: relative;
+  height: 20px;
+  background:
+    radial-gradient(9px 7px at 8px 1px, #7fae54 0 58%, transparent 62%) 0 0 / 19px 100% repeat-x,
+    radial-gradient(7px 6px at 3px 2px, #6a9a46 0 58%, transparent 62%) 0 0 / 27px 100% repeat-x,
+    repeating-linear-gradient(90deg, #54802f 0 14px, #486f28 14px 28px, #5d8a37 28px 42px, #3f6326 42px 56px);
+  border-top: 3px solid #9cc46d;
+  box-shadow: inset 0 -5px 0 #33511f;
+}
+
+html[data-decor-set="forest"] .terrain-dirt {
+  height: 72px;
+  background-color: #46351f;
+  background-image:
+    radial-gradient(9px 6px at 26px 1px, #4b7530 0 60%, transparent 64%) 0 0 / 46px 100% repeat-x,
+    radial-gradient(7px 5px at 9px 2px, #3d6326 0 60%, transparent 64%) 0 0 / 68px 100% repeat-x,
+    radial-gradient(14px 9px at 22px 16px, rgba(122, 94, 54, 0.42) 0 60%, transparent 64%) 0 0 / 96px 46px,
+    radial-gradient(11px 7px at 60px 34px, rgba(58, 42, 24, 0.5) 0 60%, transparent 64%) 0 0 / 128px 58px,
+    linear-gradient(90deg, transparent 0 20px, rgba(19, 12, 6, 0.28) 20px 23px, transparent 23px 48px) 0 0 / 48px 100%,
+    linear-gradient(rgba(168, 126, 74, 0.1) 0 3px, transparent 3px 24px) 0 0 / 100% 24px;
+  border-top: 3px solid #3f6326;
+}
+
+/* Дальняя хвойная гряда: светлее, дымкой, со сдвигом. */
+html[data-decor-set="forest"] .terrain::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 34px;
+  background: conic-gradient(at 50% 0, transparent 0 132deg, #5d8a4a 132deg 228deg, transparent 228deg) 0 0 / 42px 100% repeat-x;
+  opacity: 0.75;
+  pointer-events: none;
+}
+
+/* Ближняя хвойная гряда: темнее, крупнее, вразбежку. */
+html[data-decor-set="forest"] .terrain::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 44px;
+  background: conic-gradient(at 50% 0, transparent 0 130deg, #2c5522 130deg 230deg, transparent 230deg) 17px 0 / 56px 100% repeat-x;
+  opacity: 0.96;
+  pointer-events: none;
+}
+
+/* Лесные цветы и грибы: папоротник и рыжик вместо садовых бутонов. */
+html[data-decor-set="forest"] .pixel-flower {
+  background: #46712e;
+}
+
+html[data-decor-set="forest"] .pixel-flower::before {
+  background: #cfe0a0;
+  box-shadow:
+    -5px 0 0 #7fa74f,
+    5px 0 0 #7fa74f,
+    0 -5px 0 #7fa74f,
+    0 5px 0 #a8c077;
+}
+
+html[data-decor-set="forest"] .pixel-mushroom {
+  background: #e7ddc0;
+}
+
+html[data-decor-set="forest"] .pixel-mushroom::before {
+  background: #a8442f;
+  box-shadow:
+    inset 3px 0 0 #c96a52,
+    inset -4px -3px 0 #7d2f20;
+}
+
+/* Ночью лес глухой: гасим и подкрашиваем в холодное. */
+html[data-decor-set="forest"][data-daytime="night"] .terrain,
+html[data-decor-set="forest"][data-daytime="night"] .float-island {
+  filter: brightness(0.62) saturate(0.72) hue-rotate(-6deg);
+}
+
+/* ============================================================================
+   ПЛАВАЮЩИЕ ОСТРОВА → лесные острова: на каждом стоит ёлка.
+   ============================================================================ */
+
+html[data-decor-set="forest"] .island-grass {
+  background:
+    linear-gradient(90deg, transparent 0 7px, #5f8a3a 7px 33px, #6f9a45 33px 58px, #527d33 58px 76px, transparent 76px),
+    #5f8a3a;
+  box-shadow: inset 0 5px 0 #94bd63;
+}
+
+html[data-decor-set="forest"] .island-dirt {
+  background:
+    linear-gradient(45deg, transparent 0 9px, #352716 9px 15px, transparent 15px) 0 0 / 22px 22px,
+    #46351f;
+}
+
+html[data-decor-set="forest"] .float-island::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 30px;
+  width: 32px;
+  height: 46px;
+  transform: translateX(-50%);
+  background: linear-gradient(180deg, #4e7f3a 0%, #33602a 100%);
+  clip-path: polygon(
+    50% 0, 60% 18%, 53% 18%, 69% 42%, 58% 42%, 79% 70%, 63% 70%, 63% 100%,
+    37% 100%, 37% 70%, 21% 70%, 42% 42%, 31% 42%, 40% 18%, 47% 18%
+  );
+  pointer-events: none;
+}
+
+html[data-decor-set="forest"][data-daytime="night"] .float-island::before {
+  background: linear-gradient(180deg, #14301d 0%, #08170f 100%);
+}
+
+/* ============================================================================
+   СВЕТЛЯЧКИ. Ночью несколько точек с мерцанием — только в видимых полосах:
+   полоса неба над панелью (обе платформы) и нижняя кромка (ПК).
+   ============================================================================ */
+
+html[data-decor-set="forest"] .stars::before,
+html[data-decor-set="forest"] .stars::after {
+  content: "";
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: #f6ec9e;
+  opacity: 0;
+  z-index: 4;
+  pointer-events: none;
+}
+
+html[data-decor-set="forest"] .stars::before {
+  left: 9%;
+  top: 3.4%;
+  box-shadow:
+    0 0 6px 2px rgba(246, 236, 158, 0.6),
+    96px 22px 0 0 #f6ec9e,
+    96px 22px 6px 2px rgba(246, 236, 158, 0.45),
+    214px 8px 0 1px #eef0a8,
+    214px 8px 7px 2px rgba(238, 240, 168, 0.4),
+    330px 30px 0 0 #f6ec9e,
+    330px 30px 6px 2px rgba(246, 236, 158, 0.4);
+}
+
+html[data-decor-set="forest"] .stars::after {
+  left: 52%;
+  top: 2.6%;
+  box-shadow:
+    0 0 6px 2px rgba(246, 236, 158, 0.6),
+    104px 26px 0 1px #f6ec9e,
+    104px 26px 6px 2px rgba(246, 236, 158, 0.45),
+    222px 6px 0 0 #eef0a8,
+    222px 6px 7px 2px rgba(238, 240, 168, 0.4),
+    344px 24px 0 1px #f6ec9e,
+    344px 24px 6px 2px rgba(246, 236, 158, 0.4);
+}
+
+/* Нижняя кромка (на ПК видна): пара светлячков у самой земли. */
+html[data-decor-set="forest"] .terrain-dirt::after {
+  content: "";
+  position: absolute;
+  left: 22%;
+  bottom: 8px;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: #f6ec9e;
+  box-shadow:
+    0 0 7px 2px rgba(246, 236, 158, 0.55),
+    118px 6px 0 0 #f6ec9e,
+    118px 6px 6px 2px rgba(246, 236, 158, 0.4),
+    246px -4px 0 0 #eef0a8,
+    246px -4px 6px 2px rgba(238, 240, 168, 0.4);
+  opacity: 0;
+  pointer-events: none;
+}
+
+html[data-decor-set="forest"][data-daytime="night"] .stars::before,
+html[data-decor-set="forest"][data-daytime="night"] .stars::after,
+html[data-decor-set="forest"][data-daytime="night"] .terrain-dirt::after {
+  opacity: 1;
+}
+
+@keyframes fd-flicker {
+  0%,
+  100% {
+    opacity: 0.45;
+    translate: 0 0;
+  }
+  30% {
+    opacity: 1;
+    translate: 4px -7px;
+  }
+  62% {
+    opacity: 0.7;
+    translate: -3px -3px;
+  }
+}
+
+/* Мерцание — только ночью и только при включённом движении. */
+html[data-decor-set="forest"][data-daytime="night"][data-motion="on"] .stars::before {
+  animation: fd-flicker 6.5s ease-in-out infinite;
+}
+
+html[data-decor-set="forest"][data-daytime="night"][data-motion="on"] .stars::after {
+  animation: fd-flicker 8.6s ease-in-out infinite;
+  animation-delay: -3.1s;
+}
+
+html[data-decor-set="forest"][data-daytime="night"][data-motion="on"] .terrain-dirt::after {
+  animation: fd-flicker 7.4s ease-in-out infinite;
+  animation-delay: -1.4s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-decor-set="forest"] .stars::before,
+  html[data-decor-set="forest"] .stars::after,
+  html[data-decor-set="forest"] .terrain-dirt::after,
+  html[data-decor-set="forest"] .cloud {
+    animation: none;
+  }
+
+  html[data-decor-set="forest"][data-daytime="night"] .stars::before,
+  html[data-decor-set="forest"][data-daytime="night"] .stars::after,
+  html[data-decor-set="forest"][data-daytime="night"] .terrain-dirt::after {
+    opacity: 0.85;
+    translate: 0 0;
+  }
+}
+
+/* На телефоне панель занимает почти весь экран: обрамляющие ёлки убираем,
+   светлячкам оставляем полосу неба над панелью. */
+@media (max-width: 760px) {
+  html[data-decor-set="forest"] .world::before,
+  html[data-decor-set="forest"] .world::after {
+    display: none;
+  }
+
+  html[data-decor-set="forest"] .stars::after {
+    display: none;
+  }
+
+  html[data-decor-set="forest"] .stars::before {
+    left: 44%;
+    top: 2%;
+    box-shadow:
+      0 0 5px 1px rgba(246, 236, 158, 0.6),
+      74px 14px 0 0 #f6ec9e,
+      74px 14px 5px 1px rgba(246, 236, 158, 0.4),
+      -132px 18px 0 0 #eef0a8,
+      -132px 18px 5px 1px rgba(238, 240, 168, 0.4);
+  }
 }
