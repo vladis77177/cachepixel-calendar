@@ -142,3 +142,22 @@ test("apply с паком veil:false гасит множительный сло�
   Theme.apply({ documentElement: el2 }, { id: "forest-night", day: { "--paper": "#fff" } }, {});
   assert.equal(el2.dataset.veil, undefined);
 });
+
+test("пак называет встроенный набор декора; незнакомый игнорируется", () => {
+  const ok = Theme.validate({ id: "forest-night", name: "Лес", decor: "forest", day: { "--paper": "#f4f6e2" } });
+  assert.equal(ok.ok, true, ok.errors.join("; "));
+  assert.equal(ok.pack.decor, "forest");
+  const bad = Theme.validate({ id: "x", name: "X", decor: "no-such-set", day: { "--paper": "#fff" } });
+  assert.equal(bad.ok, true, "незнакомый набор не должен ронять пак");
+  assert.equal(bad.pack.decor, null);
+});
+
+test("apply выставляет data-decor-set для набора и снимает для default", () => {
+  const el = { dataset: {}, style: { setProperty() {}, removeProperty() {} } };
+  Theme.apply({ documentElement: el }, { id: "forest-night", decor: "forest", day: { "--paper": "#fff" } }, {});
+  assert.equal(el.dataset.decorSet, "forest");
+  const el2 = { dataset: {}, style: { setProperty() {}, removeProperty() {} } };
+  Theme.apply({ documentElement: el2 }, { id: "default" }, {});
+  assert.equal(el2.dataset.decorSet, undefined);
+});
+

@@ -9,6 +9,7 @@ const OUT = path.join(ROOT, "www");
 const FILES = [
   "index.html",
   "styles.css",
+  "decor.css",
   "app.mobile.css",
   "core.js",
   "sign.js",

@@ -506,6 +506,10 @@
   const ID_PATTERN = /^[a-z0-9-]{1,32}$/;
   const NAME_MAX = 40;
   const AUTHOR_MAX = 40;
+  // Встроенные наборы декора (рисунок: луна, дымка, светлячки, мшистая кромка).
+  // Тема называет набор по id, само изображение живёт в приложении (decor.css) —
+  // так рисунок остаётся графикой проекта, а сообществу доступны палитры.
+  const DECOR_SETS = ["forest"];
   // В палитру не должно попасть ничего, кроме цвета: ни URL, ни функций, ни
   // управляющих символов, ни выхода за скобку.
   const COLOR_PATTERN = /^#[0-9a-f]{3}$|^#[0-9a-f]{6}$|^#[0-9a-f]{8}$|^rgba?\(\s*[0-9.,\s%]+\)$/i;
@@ -561,10 +565,13 @@
     const day = sanitizePalette(raw.day, errors, "day");
     const night = sanitizePalette(raw.night, errors, "night");
     if (!Object.keys(day).length && !Object.keys(night).length) errors.push("палитра пуста: нет ни одного цвета");
+    // Набор декора — необязательное поле; незнакомый набор игнорируем (совместимость
+    // вперёд: тема с новым рисунком на старом приложении просто останется палитрой).
+    const decor = typeof raw.decor === "string" && DECOR_SETS.includes(raw.decor) ? raw.decor : null;
     const json = JSON.stringify(raw);
     if (byteLength(json) > MAX_BYTES) errors.push(`размер ${byteLength(json)} Б больше ${MAX_BYTES} Б`);
     if (errors.length) return { ok: false, errors, pack: null };
-    const pack = { format: FORMAT, id, name, author, day, night };
+    const pack = { format: FORMAT, id, name, author, decor, day, night, veil: raw.veil === false ? false : undefined };
     return { ok: true, errors: [], pack };
   }
 
@@ -603,6 +610,9 @@
     // Скин со сменной подложкой сам решает, нужен ли множительный слой ночи.
     if (pack && pack.veil === false) el.dataset.veil = "off";
     else delete el.dataset.veil;
+    // Набор декора: рисунок живёт в приложении (decor.css), тема только называет id.
+    if (pack && pack.decor && DECOR_SETS.includes(pack.decor)) el.dataset.decorSet = pack.decor;
+    else delete el.dataset.decorSet;
     return true;
   }
 
@@ -616,6 +626,7 @@
     MAX_BYTES,
     DEFAULT_ID,
     ID_PATTERN,
+    DECOR_SETS,
     WHITELIST,
     BUILTIN,
     isColor,

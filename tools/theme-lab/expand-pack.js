@@ -201,7 +201,7 @@ function ensureContrast(fg, bg, need) {
   return contrast(bestDark, bg) >= contrast(bestLight, bg) ? bestDark : bestLight;
 }
 
-const pack = { format: 1, id: "forest-night", name: "Лесная ночь", author: "vladis", veil: false, day: {}, night: {} };
+const pack = { format: 1, id: "forest-night", name: "Лесная ночь", author: "vladis", veil: false, decor: "forest", day: {}, night: {} };
 const stats = { vote: 0, name: 0, nearest: 0, missing: 0, repaired: 0 };
 const classes = {};
 for (const phase of ["day", "night"]) {
