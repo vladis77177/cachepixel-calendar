@@ -511,12 +511,25 @@ const SHORTCUT_LABELS_EN = {
 
 // Русский (значения по умолчанию) дописываем в сгенерированный Capacitor файл,
 // английский пишем целиком в values-en — там только наши строки.
+//
+// Экранирование обязательно: незаэкранированный апостроф («Today's plan») валит
+// aapt2 при сборке APK — локальная проверка наличия строк это не ловит, падает
+// только Gradle. В Android-строках апостроф и кавычку пишут с обратным слэшем.
+function androidEscape(value) {
+  return String(value)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/'/g, "\\'")
+    .replace(/"/g, '\\"');
+}
+
 function appendMissing(file, entries) {
   let text = fs.readFileSync(file, "utf8");
   let changed = false;
   for (const [name, value] of entries) {
     if (text.includes(`name="${name}"`)) continue;
-    text = text.replace("</resources>", `    <string name="${name}">${value}</string>\n</resources>`);
+    text = text.replace("</resources>", `    <string name="${name}">${androidEscape(value)}</string>\n</resources>`);
     changed = true;
   }
   if (changed) fs.writeFileSync(file, text);
@@ -541,7 +554,7 @@ if (fs.existsSync(stringsFile)) {
     enEntries.push([`shortcut_add_${mode}_long`, long]);
   }
   const enXml = '<?xml version="1.0" encoding="utf-8"?>\n<resources>\n'
-    + enEntries.map(([name, value]) => `    <string name="${name}">${value}</string>`).join("\n")
+    + enEntries.map(([name, value]) => `    <string name="${name}">${androidEscape(value)}</string>`).join("\n")
     + "\n</resources>\n";
   fs.writeFileSync(path.join(enDir, "strings.xml"), enXml);
   console.log("Strings: ru (default) + values-en");

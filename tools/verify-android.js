@@ -264,6 +264,25 @@ if (enStrings) {
   check(!/[А-Яа-яЁё]/.test(enStrings), "values-en: в английских строках осталась кириллица");
 }
 
+// Годность строк для aapt2. Незаэкранированный апостроф («Today's plan») валит
+// сборку APK: aapt2 пишет «Invalid unicode escape sequence», и Gradle падает —
+// при этом проверка наличия строк этого не видит. Ловим здесь, а не в CI.
+for (const file of ["res/values/strings.xml", "res/values-en/strings.xml"]) {
+  let body = null;
+  try { body = read(file); } catch (error) { body = null; }
+  if (body === null) continue;
+  const bad = [];
+  for (const m of body.matchAll(/<string name="([^"]+)">([\s\S]*?)<\/string>/g)) {
+    const name = m[1];
+    const value = m[2];
+    // Апостроф и кавычку в Android-строке пишут с обратным слэшем.
+    if (/(^|[^\\])'/.test(value)) bad.push(`${name}: неэкранированный апостроф`);
+    if (/(^|[^\\])"/.test(value)) bad.push(`${name}: неэкранированная кавычка`);
+    if (/&(?!(amp|lt|gt|quot|apos|#\d+|#x[0-9a-fA-F]+);)/.test(value)) bad.push(`${name}: сырой &`);
+  }
+  check(bad.length === 0, `${file}: строки не соберутся в aapt2 — ${bad.join("; ")}`);
+}
+
 // Дата и дела виджета приходят из payload и следуют языку приложения, а язык
 // системных ресурсов берёт Android по локали; жёсткого "ru" в Java быть не должно.
 const provider = read(`java/${PACKAGE.split(".").join("/")}/CalendarWidgetProvider.java`);
