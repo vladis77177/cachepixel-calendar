@@ -95,6 +95,43 @@
       + label + '">' + rectsToSvg(rects) + "</svg>";
   }
 
+  // Знак шапки, вариант B: страница календаря с травяной полосой сверху и закладкой.
+  // Он статичный — число дня в шапке не показываем. Один источник для index.html
+  // (tools/build-sign.js) и мини-виджета (widget.html), чтобы знак не разъезжался.
+  const HEADER_RECTS = [
+    '<rect x="5" y="0" width="1" height="1" fill="#6ec44c"/>',
+    '<rect x="6" y="0" width="1" height="1" fill="#8ee06e"/>',
+    '<rect x="9" y="0" width="1" height="1" fill="#6ec44c"/>',
+    '<rect x="11" y="0" width="1" height="1" fill="#5fb947"/>',
+    '<rect x="3" y="1" width="10" height="2" fill="#5fb947"/>',
+    '<rect x="4" y="1" width="7" height="1" fill="#8ee06e"/>',
+    '<rect x="3" y="2" width="10" height="1" fill="#342416"/>',
+    '<rect x="3" y="3" width="1" height="11" fill="#342416"/>',
+    '<rect x="12" y="3" width="1" height="11" fill="#342416"/>',
+    '<rect x="3" y="14" width="8" height="1" fill="#342416"/>',
+    '<rect x="4" y="3" width="8" height="11" fill="#fffdf7"/>',
+    '<rect x="11" y="14" width="1" height="1" fill="#dfc99a"/>',
+    '<rect x="4" y="5" width="2" height="2" fill="#dfc99a"/>',
+    '<rect x="7" y="5" width="2" height="2" fill="#6ec44c"/>',
+    '<rect x="10" y="5" width="2" height="2" fill="#dfc99a"/>',
+    '<rect x="4" y="8" width="2" height="2" fill="#dfc99a"/>',
+    '<rect x="7" y="8" width="2" height="2" fill="#dfc99a"/>',
+    '<rect x="10" y="8" width="2" height="2" fill="#dfc99a"/>',
+    '<rect x="4" y="11" width="2" height="2" fill="#dfc99a"/>',
+    '<rect x="7" y="11" width="2" height="2" fill="#dfc99a"/>',
+    '<rect x="10" y="11" width="2" height="2" fill="#dfc99a"/>',
+    '<rect x="8" y="13" width="2" height="3" fill="#bb4b3d"/>'
+  ];
+
+  // SVG знака шапки без обёртки: его подставляют и build-sign.js, и widget.html.
+  function headerRects() {
+    return HEADER_RECTS.join("");
+  }
+
+  function headerSvg(attrs) {
+    return '<svg viewBox="0 0 16 16" shape-rendering="crispEdges" ' + (attrs || 'aria-hidden="true"') + '>' + headerRects() + "</svg>";
+  }
+
   // Разметка знака для HTML: основа плюс пустая группа числа, которую app.js
   // заполняет числом текущего дня (спрайт не нужен: 31 символ в разметке — лишний вес).
   function useMarkup(day) {
@@ -130,7 +167,9 @@
     rectsToSvg: rectsToSvg,
     signSvg: signSvg,
     useMarkup: useMarkup,
-    numberMarkup: numberMarkup
+    numberMarkup: numberMarkup,
+    headerRects: headerRects,
+    headerSvg: headerSvg
   };
 
   root.PixelSign = PixelSign;

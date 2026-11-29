@@ -16,3 +16,4 @@ preview/
 # Артефакты стендов лабораторий (снимки и дампы): пересоздаются инструментами
 /tools/theme-lab/pixdiff/
 /tools/theme-lab/theme-shots/
+/tools/theme-lab/terrain-probe/

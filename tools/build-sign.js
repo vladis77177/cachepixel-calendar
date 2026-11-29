@@ -11,36 +11,12 @@ const ROOT = path.join(__dirname, "..");
 const START = "<!-- SIGN_LOGO_START -->";
 const END = "<!-- SIGN_LOGO_END -->";
 
-// Знак шапки, вариант B: страница календаря с травяной полосой сверху и закладкой.
-// Он статичный — число дня в шапке не показываем.
-const HEADER_RECTS = [
-  '<rect x="5" y="0" width="1" height="1" fill="#6ec44c"/>',
-  '<rect x="6" y="0" width="1" height="1" fill="#8ee06e"/>',
-  '<rect x="9" y="0" width="1" height="1" fill="#6ec44c"/>',
-  '<rect x="11" y="0" width="1" height="1" fill="#5fb947"/>',
-  '<rect x="3" y="1" width="10" height="2" fill="#5fb947"/>',
-  '<rect x="4" y="1" width="7" height="1" fill="#8ee06e"/>',
-  '<rect x="3" y="2" width="10" height="1" fill="#342416"/>',
-  '<rect x="3" y="3" width="1" height="11" fill="#342416"/>',
-  '<rect x="12" y="3" width="1" height="11" fill="#342416"/>',
-  '<rect x="3" y="14" width="8" height="1" fill="#342416"/>',
-  '<rect x="4" y="3" width="8" height="11" fill="#fffdf7"/>',
-  '<rect x="11" y="14" width="1" height="1" fill="#dfc99a"/>',
-  '<rect x="4" y="5" width="2" height="2" fill="#dfc99a"/>',
-  '<rect x="7" y="5" width="2" height="2" fill="#6ec44c"/>',
-  '<rect x="10" y="5" width="2" height="2" fill="#dfc99a"/>',
-  '<rect x="4" y="8" width="2" height="2" fill="#dfc99a"/>',
-  '<rect x="7" y="8" width="2" height="2" fill="#dfc99a"/>',
-  '<rect x="10" y="8" width="2" height="2" fill="#dfc99a"/>',
-  '<rect x="4" y="11" width="2" height="2" fill="#dfc99a"/>',
-  '<rect x="7" y="11" width="2" height="2" fill="#dfc99a"/>',
-  '<rect x="10" y="11" width="2" height="2" fill="#dfc99a"/>',
-  '<rect x="8" y="13" width="2" height="3" fill="#bb4b3d"/>'
-];
+// Знак шапки, вариант B, живёт в sign.js (один источник для index.html и виджета).
+const HEADER_RECTS = PixelSign.headerRects();
 
-function logoMarkup() {
-  const svg = '<svg viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true">' + HEADER_RECTS.join("") + "</svg>";
-  return `${START}\n          ${svg}\n          ${END}`;
+function logoMarkup(indent) {
+  const pad = indent === undefined ? " " : indent;
+  return `${START}\n${pad}${PixelSign.headerSvg()}\n${pad}${END}`;
 }
 
 function writeFavicon(check) {
@@ -55,13 +31,25 @@ function writeFavicon(check) {
 
 function writeIndexMarkup(check) {
   const file = path.join(ROOT, "index.html");
+  return writeMarkupFile(file, check, "index.html");
+}
+
+// Виджет несёт тот же знак: если не синхронизировать, он отстанет от index.html.
+function writeWidgetMarkup(check) {
+  const file = path.join(ROOT, "widget.html");
+  return writeMarkupFile(file, check, "widget.html");
+}
+
+function writeMarkupFile(file, check, label) {
   const html = fs.readFileSync(file, "utf8");
   const start = html.indexOf(START);
   const end = html.indexOf(END);
   if (start === -1 || end === -1 || end < start) {
-    throw new Error("В index.html нет маркеров SIGN_LOGO_START/SIGN_LOGO_END");
+    throw new Error(`В ${label} нет маркеров SIGN_LOGO_START/SIGN_LOGO_END`);
   }
-  const next = html.slice(0, start) + logoMarkup() + html.slice(end + END.length);
+  // Отступ берём из самого файла, чтобы отформатированная разметка не «поплыла».
+  const indent = (html.slice(0, start).match(/(^|\n)([ \t]*)$/) || ["", "", ""])[2];
+  const next = html.slice(0, start) + logoMarkup(indent) + html.slice(end + END.length);
   if (next === html) return false;
   if (!check) fs.writeFileSync(file, next, "utf8");
   return true;
@@ -71,16 +59,17 @@ function main() {
   const check = process.argv.includes("--check");
   const faviconChanged = writeFavicon(check);
   const indexChanged = writeIndexMarkup(check);
+  const widgetChanged = writeWidgetMarkup(check);
   if (check) {
-    if (faviconChanged || indexChanged) {
+    if (faviconChanged || indexChanged || widgetChanged) {
       console.error("Знак в статике отстал от sign.js — запустите node tools/build-sign.js");
       process.exit(1);
     }
-    console.log("Знак в статике совпадает с sign.js (favicon и логотип).");
+    console.log("Знак в статике совпадает с sign.js (favicon, логотип, виджет).");
     return;
   }
   console.log(
-    `Знак обновлён: favicon ${faviconChanged ? "переписан" : "уже актуален"}, логотип ${indexChanged ? "переписан" : "уже актуален"}`
+    `Знак обновлён: favicon ${faviconChanged ? "переписан" : "уже актуален"}, логотип ${indexChanged ? "переписан" : "уже актуален"}, виджет ${widgetChanged ? "переписан" : "уже актуален"}`
   );
 }
 

@@ -50,6 +50,9 @@
 }
 
 :root {
+  --sky-top: #82d4fb;
+  --sky-mid: #bcecff;
+  --sky-bottom: #e9ffd6;
   --ink: #342416;
   --ink-soft: #70573b;
   --line: #3a291b;
@@ -86,9 +89,10 @@ body {
   place-items: center;
   padding: max(16px, env(safe-area-inset-top)) 12px max(16px, env(safe-area-inset-bottom));
   overflow-x: hidden;
+  /* Небо — из палитры темы (--sky-*), чтобы скин действовал и на виджет. */
   background:
     radial-gradient(circle at 50% 4%, rgba(255, 255, 255, 0.9) 0 5%, transparent 40%),
-    linear-gradient(180deg, #82d4fb 0%, #bcecff 48%, #e9ffd6 100%);
+    linear-gradient(180deg, var(--sky-top) 0%, var(--sky-mid) 48%, var(--sky-bottom) 100%);
   color: var(--ink);
   font-family: var(--font-body);
   font-size: 16px;
