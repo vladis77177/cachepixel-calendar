@@ -484,34 +484,67 @@ if (!/networkSecurityConfig/.test(manifest)) {
 
 // 6. Widget strings
 const stringsFile = path.join(APP, "res", "values", "strings.xml");
+// Нативные подписи на двух языках. Язык ресурсов выбирает Android по локали
+// системы (values — русский по умолчанию, values-en — английский), а дата и дела
+// виджета приходят из JS-payload и следуют языку приложения.
 const SHORTCUT_LABELS = {
   now: ["Сейчас", "Добавить дело на сейчас"],
   today: ["Сегодня", "Добавить дело на сегодня"],
   tomorrow: ["Завтра", "Добавить дело на завтра"]
 };
+const WIDGET_STRINGS = {
+  widget_label: ["Календарь на сегодня", "Calendar for today"],
+  widget_description: ["План на сегодня из CachePixel", "Today's plan from CachePixel"],
+  widget_empty: ["День свободен. Добавь первое дело в приложении.",
+    "The day is free. Add your first task in the app."],
+  widget_more: ["ещё %1$d", "and %1$d more"],
+  // Заглушки для превью виджета в списке выбора: на экране их заменяет payload,
+  // но в галерее Android рисует layout как есть — поэтому они тоже переводимы.
+  widget_weekday_sample: ["ВОСКРЕСЕНЬЕ", "SUNDAY"],
+  widget_date_sample: ["10 ноября 2026", "10 November 2026"]
+};
+const SHORTCUT_LABELS_EN = {
+  now: ["Now", "Add a task for now"],
+  today: ["Today", "Add a task for today"],
+  tomorrow: ["Tomorrow", "Add a task for tomorrow"]
+};
+
+// Русский (значения по умолчанию) дописываем в сгенерированный Capacitor файл,
+// английский пишем целиком в values-en — там только наши строки.
+function appendMissing(file, entries) {
+  let text = fs.readFileSync(file, "utf8");
+  let changed = false;
+  for (const [name, value] of entries) {
+    if (text.includes(`name="${name}"`)) continue;
+    text = text.replace("</resources>", `    <string name="${name}">${value}</string>\n</resources>`);
+    changed = true;
+  }
+  if (changed) fs.writeFileSync(file, text);
+  return changed;
+}
+
 if (fs.existsSync(stringsFile)) {
-  let strings = fs.readFileSync(stringsFile, "utf8");
-  let stringsChanged = false;
-  if (!strings.includes("widget_label")) {
-    strings = strings.replace(
-      "</resources>",
-      '    <string name="widget_label">Календарь на сегодня</string>\n'
-      + '    <string name="widget_description">План на сегодня из CachePixel</string>\n'
-      + "</resources>"
-    );
-    stringsChanged = true;
-  }
+  const ruEntries = [];
+  for (const [name, [ru]] of Object.entries(WIDGET_STRINGS)) ruEntries.push([name, ru]);
   for (const [mode, [short, long]] of Object.entries(SHORTCUT_LABELS)) {
-    if (strings.includes(`shortcut_add_${mode}`)) continue;
-    strings = strings.replace(
-      "</resources>",
-      `    <string name="shortcut_add_${mode}">${short}</string>\n`
-      + `    <string name="shortcut_add_${mode}_long">${long}</string>\n`
-      + "</resources>"
-    );
-    stringsChanged = true;
+    ruEntries.push([`shortcut_add_${mode}`, short]);
+    ruEntries.push([`shortcut_add_${mode}_long`, long]);
   }
-  if (stringsChanged) fs.writeFileSync(stringsFile, strings);
+  appendMissing(stringsFile, ruEntries);
+
+  const enDir = path.join(APP, "res", "values-en");
+  fs.mkdirSync(enDir, { recursive: true });
+  const enEntries = [];
+  for (const [name, [, en]] of Object.entries(WIDGET_STRINGS)) enEntries.push([name, en]);
+  for (const [mode, [short, long]] of Object.entries(SHORTCUT_LABELS_EN)) {
+    enEntries.push([`shortcut_add_${mode}`, short]);
+    enEntries.push([`shortcut_add_${mode}_long`, long]);
+  }
+  const enXml = '<?xml version="1.0" encoding="utf-8"?>\n<resources>\n'
+    + enEntries.map(([name, value]) => `    <string name="${name}">${value}</string>`).join("\n")
+    + "\n</resources>\n";
+  fs.writeFileSync(path.join(enDir, "strings.xml"), enXml);
+  console.log("Strings: ru (default) + values-en");
 }
 
 // Ярлыки долгого нажатия на иконку: сразу открыть добавление дела на нужный день.

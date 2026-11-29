@@ -246,6 +246,29 @@ for (const layout of ["calendar_widget.xml", "calendar_widget_night.xml"]) {
 const strings = read("res/values/strings.xml");
 check(strings.includes("widget_label"), "widget_label string is missing");
 check(strings.includes("widget_description"), "widget_description string is missing");
+check(strings.includes('name="widget_empty"'), "widget_empty string is missing (виджет возьмёт пустое значение)");
+check(strings.includes('name="widget_more"'), "widget_more string is missing («ещё N» не соберётся)");
+
+// Английские строки Android: без values-en название виджета и ярлыки останутся
+// русскими на английской системе. Формат-строка widget_more обязана сохранять %1$d.
+let enStrings = null;
+try { enStrings = read("res/values-en/strings.xml"); } catch (error) { enStrings = null; }
+check(enStrings !== null, "res/values-en/strings.xml отсутствует — английские строки Android потеряны");
+if (enStrings) {
+  for (const name of ["widget_label", "widget_description", "widget_empty", "widget_more",
+    "widget_weekday_sample", "widget_date_sample",
+    "shortcut_add_now", "shortcut_add_today", "shortcut_add_tomorrow"]) {
+    check(enStrings.includes(`name="${name}"`), `values-en: нет строки ${name}`);
+  }
+  check(enStrings.includes("%1$d"), "values-en: widget_more потерял подстановку %1$d");
+  check(!/[А-Яа-яЁё]/.test(enStrings), "values-en: в английских строках осталась кириллица");
+}
+
+// Дата и дела виджета приходят из payload и следуют языку приложения, а язык
+// системных ресурсов берёт Android по локали; жёсткого "ru" в Java быть не должно.
+const provider = read(`java/${PACKAGE.split(".").join("/")}/CalendarWidgetProvider.java`);
+check(!provider.includes('new Locale("ru")'), "CalendarWidgetProvider всё ещё навязывает локаль ru для дней недели");
+check(provider.includes("R.string.widget_more"), "CalendarWidgetProvider должен брать «ещё N» из ресурсов, а не хардкодить");
 
 for (const density of ["mdpi", "hdpi", "xhdpi", "xxhdpi", "xxxhdpi"]) {
   for (const icon of ["ic_launcher.png", "ic_launcher_round.png", "ic_launcher_foreground.png"]) {

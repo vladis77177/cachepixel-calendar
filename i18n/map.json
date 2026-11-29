@@ -4779,50 +4779,23 @@
     "android.001": {
       "area": "android",
       "ru": "10 ноября 2026",
-      "flags": [
-        "число",
-        "дата словом",
-        "повтор"
-      ],
-      "places": [
-        "calendar_widget_xml.276",
-        "calendar_widget_night_xml.279"
-      ],
-      "files": [
-        "calendar_widget.xml",
-        "calendar_widget_night.xml"
-      ]
+      "flags": [],
+      "places": [],
+      "files": []
     },
     "android.002": {
       "area": "android",
       "ru": "ВОСКРЕСЕНЬЕ",
-      "flags": [
-        "день недели",
-        "повтор"
-      ],
-      "places": [
-        "calendar_widget_xml.275",
-        "calendar_widget_night_xml.278"
-      ],
-      "files": [
-        "calendar_widget.xml",
-        "calendar_widget_night.xml"
-      ]
+      "flags": [],
+      "places": [],
+      "files": []
     },
     "android.003": {
       "area": "android",
       "ru": "День свободен. Добавь первое дело в приложении.",
-      "flags": [
-        "повтор"
-      ],
-      "places": [
-        "calendar_widget_xml.277",
-        "calendar_widget_night_xml.280"
-      ],
-      "files": [
-        "calendar_widget.xml",
-        "calendar_widget_night.xml"
-      ]
+      "flags": [],
+      "places": [],
+      "files": []
     },
     "manifest.001": {
       "area": "manifest",

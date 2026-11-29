@@ -1,19 +1,18 @@
 {
   "note": "Уникальные строки CachePixel для перевода. `keys` — места в коде из inventory.json. `flags` отмечает то, что нельзя перевести заменой слова: числа, подстановки, даты словом, дни недели.",
-  "total": 259,
+  "total": 256,
   "byArea": {
     "смешанная": 5,
-    "android": 3,
     "ui": 231,
     "a11y": 1,
     "manifest": 5,
     "widget": 14
   },
   "flags": {
-    "повтор": 15,
-    "число": 41,
-    "дата словом": 2,
-    "день недели": 4
+    "повтор": 12,
+    "число": 40,
+    "дата словом": 1,
+    "день недели": 3
   },
   "strings": [
     {
@@ -100,63 +99,6 @@
       ],
       "flags": [
         "день недели",
-        "повтор"
-      ]
-    },
-    {
-      "ru": "10 ноября 2026",
-      "area": "android",
-      "areas": [
-        "android"
-      ],
-      "files": [
-        "calendar_widget.xml",
-        "calendar_widget_night.xml"
-      ],
-      "keys": [
-        "calendar_widget_xml.276",
-        "calendar_widget_night_xml.279"
-      ],
-      "flags": [
-        "число",
-        "дата словом",
-        "повтор"
-      ]
-    },
-    {
-      "ru": "ВОСКРЕСЕНЬЕ",
-      "area": "android",
-      "areas": [
-        "android"
-      ],
-      "files": [
-        "calendar_widget.xml",
-        "calendar_widget_night.xml"
-      ],
-      "keys": [
-        "calendar_widget_xml.275",
-        "calendar_widget_night_xml.278"
-      ],
-      "flags": [
-        "день недели",
-        "повтор"
-      ]
-    },
-    {
-      "ru": "День свободен. Добавь первое дело в приложении.",
-      "area": "android",
-      "areas": [
-        "android"
-      ],
-      "files": [
-        "calendar_widget.xml",
-        "calendar_widget_night.xml"
-      ],
-      "keys": [
-        "calendar_widget_xml.277",
-        "calendar_widget_night_xml.280"
-      ],
-      "flags": [
         "повтор"
       ]
     },

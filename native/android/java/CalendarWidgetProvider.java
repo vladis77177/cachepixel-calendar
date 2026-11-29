@@ -93,7 +93,7 @@ public class CalendarWidgetProvider extends AppWidgetProvider {
         RemoteViews views = new RemoteViews(packageName,
                 night ? R.layout.calendar_widget_night : R.layout.calendar_widget);
 
-        views.setTextViewText(R.id.widget_weekday, weekday.toUpperCase(new Locale("ru")));
+        views.setTextViewText(R.id.widget_weekday, weekday.toUpperCase(Locale.getDefault()));
         views.setTextViewText(R.id.widget_date, label);
         views.setTextViewText(R.id.widget_progress, done + " / " + total);
 
@@ -148,7 +148,9 @@ public class CalendarWidgetProvider extends AppWidgetProvider {
         views.setViewVisibility(R.id.widget_empty, shown == 0 ? View.VISIBLE : View.GONE);
         if (tasks.length() > shown) {
             views.setViewVisibility(R.id.widget_more, View.VISIBLE);
-            views.setTextViewText(R.id.widget_more, "ещё " + (tasks.length() - shown));
+            // Строка из ресурсов: «ещё N» на русском, «and N more» на английском.
+            views.setTextViewText(R.id.widget_more,
+                    context.getString(R.string.widget_more, tasks.length() - shown));
         } else {
             views.setViewVisibility(R.id.widget_more, View.GONE);
         }

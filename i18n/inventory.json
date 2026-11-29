@@ -1,14 +1,12 @@
 {
   "note": "Инвентарь текста CachePixel. Ключ <файл>.<номер> возвращает строку к месту в коде; подстановки нормализованы в {0}, {1}, поэтому одинаковые сообщения с разными именами переменных сливаются. `markup` у html-text — вставленные элементы (например <code>www</code>), которые не переводятся.",
   "counts": {
-    "total": 280,
+    "total": 274,
     "bySource": {
       "index.html": 246,
       "widget.html": 18,
       "sign.js": 1,
-      "manifest.webmanifest": 9,
-      "native/android/res/layout/calendar_widget.xml": 3,
-      "native/android/res/layout/calendar_widget_night.xml": 3
+      "manifest.webmanifest": 9
     }
   },
   "usage": {
@@ -1850,42 +1848,6 @@
       "kind": "manifest-shortcut",
       "ru": "На завтра",
       "field": "short_name"
-    },
-    {
-      "key": "calendar_widget_xml.275",
-      "source": "native/android/res/layout/calendar_widget.xml",
-      "kind": "android-attribute",
-      "ru": "ВОСКРЕСЕНЬЕ"
-    },
-    {
-      "key": "calendar_widget_xml.276",
-      "source": "native/android/res/layout/calendar_widget.xml",
-      "kind": "android-attribute",
-      "ru": "10 ноября 2026"
-    },
-    {
-      "key": "calendar_widget_xml.277",
-      "source": "native/android/res/layout/calendar_widget.xml",
-      "kind": "android-attribute",
-      "ru": "День свободен. Добавь первое дело в приложении."
-    },
-    {
-      "key": "calendar_widget_night_xml.278",
-      "source": "native/android/res/layout/calendar_widget_night.xml",
-      "kind": "android-attribute",
-      "ru": "ВОСКРЕСЕНЬЕ"
-    },
-    {
-      "key": "calendar_widget_night_xml.279",
-      "source": "native/android/res/layout/calendar_widget_night.xml",
-      "kind": "android-attribute",
-      "ru": "10 ноября 2026"
-    },
-    {
-      "key": "calendar_widget_night_xml.280",
-      "source": "native/android/res/layout/calendar_widget_night.xml",
-      "kind": "android-attribute",
-      "ru": "День свободен. Добавь первое дело в приложении."
     }
   ]
 }
