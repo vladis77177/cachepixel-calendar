@@ -1041,6 +1041,55 @@ function isoToday() {
       langSwitch.ok === true && langSwitch.back.lang === "ru" && langSwitch.back.title === langSwitch.before.title,
       JSON.stringify(langSwitch.back || {}));
 
+    // Строки, которые app.js ставит сам через t() и рисует только по требованию:
+    // карточки серий (#seriesStats) и состояние синхронизации (#syncStatus). При
+    // смене языка они должны перерисовываться, а не оставаться на прежнем языке.
+    // Пустой список серий даёт ровную строку ui.179 — по ней и сверяем.
+    await cdp.eval(`(() => {
+      const store = JSON.parse(localStorage.getItem(${JSON.stringify(STORE_KEY)}) || "{}");
+      store.series = [];
+      localStorage.setItem(${JSON.stringify(STORE_KEY)}, JSON.stringify(store));
+      return true;
+    })()`);
+    await cdp.send("Page.navigate", { url: `http://127.0.0.1:${serverPort}/index.html` });
+    await cdp.waitFor(`!!document.querySelector("#calendarView")`, "перезагрузка перед проверкой языка");
+    const langDynamic = await cdp.eval(`(() => {
+      const dialog = document.getElementById("settingsDialog");
+      const select = document.getElementById("languageSelect");
+      document.getElementById("settingsBtn").click();
+      const hasCyrillic = (text) => /[\\u0400-\\u04FF]/.test(text || "");
+      const seriesText = () => (document.getElementById("seriesStats") || {}).textContent || "";
+      const syncText = () => (document.getElementById("syncStatus") || {}).textContent || "";
+      const details = document.querySelector(".sync-help");
+      if (details) details.open = true;
+      select.value = "en";
+      select.dispatchEvent(new Event("change", { bubbles: true }));
+      const en = { series: seriesText(), sync: syncText(), detailsOpen: Boolean(details && details.open) };
+      const russian = ((dialog || {}).innerText || "").split("\\n")
+        .map((line) => line.trim())
+        .filter((line) => line && hasCyrillic(line));
+      select.value = "ru";
+      select.dispatchEvent(new Event("change", { bubbles: true }));
+      const ru = { series: seriesText(), sync: syncText() };
+      if (dialog && dialog.open) dialog.close();
+      return {
+        en, ru, russian,
+        enSeriesCyrillic: hasCyrillic(en.series), ruSeriesCyrillic: hasCyrillic(ru.series),
+        enSyncCyrillic: hasCyrillic(en.sync), ruSyncCyrillic: hasCyrillic(ru.sync)
+      };
+    })()`);
+    check("язык: пустой список серий в настройках становится английским",
+      langDynamic.en.series.trim() === "No repeating tasks yet.",
+      JSON.stringify(langDynamic.en.series));
+    check("язык: возврат на русский даёт русскую строку в карточках серий",
+      langDynamic.ruSeriesCyrillic === true, JSON.stringify(langDynamic.ru.series));
+    check("язык: статус синхронизации при English — «Not connected»",
+      langDynamic.en.sync.trim() === "Not connected" && langDynamic.enSyncCyrillic === false,
+      JSON.stringify(langDynamic.en.sync));
+    check("язык: возврат на русский даёт русский статус синхронизации",
+      langDynamic.ruSyncCyrillic === true, JSON.stringify(langDynamic.ru.sync));
+    console.log(`Русский внутри #settingsDialog при English: ${JSON.stringify(langDynamic.russian)}`);
+
     check("ошибок в консоли нет", consoleErrors.length === 0, consoleErrors.join(" | "));
     check("падений JS нет", exceptions.length === 0, exceptions.join(" | "));
   } catch (error) {

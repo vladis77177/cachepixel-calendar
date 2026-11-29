@@ -582,7 +582,7 @@
 
         <section class="settings-section">
           <h4 class="settings-title" data-i18n="ui.455">Тема оформления</h4>
-          <p class="settings-note">Тема меняет палитру интерфейса, не затрагивая задачи. Загрузи файл темы (<code>.json</code>) или верни встроенную.</p>
+          <p class="settings-note" data-i18n="ui.453">Тема меняет палитру интерфейса, не затрагивая задачи. Загрузи файл темы (<code>.json</code>) или верни встроенную.</p>
           <div class="settings-field settings-field-stack">
             <span class="settings-current" id="themeCurrent">Встроенная тема</span>
           </div>
@@ -675,7 +675,7 @@
 
         <section class="settings-section">
           <h4 class="settings-title" data-i18n="ui.216">Синхронизация</h4>
-          <p class="settings-note">Обмен с компьютером по домашней сети. На ПК запустите <code>npm run sync</code> — сервер покажет адрес и код подключения.</p>
+          <p class="settings-note" data-i18n="ui.393">Обмен с компьютером по домашней сети. На ПК запустите <code>npm run sync</code> — сервер покажет адрес и код подключения.</p>
           <div class="settings-field settings-field-stack">
             <label for="syncUrl" data-i18n="ui.340">Адрес сервера</label>
             <input type="url" id="syncUrl" inputmode="url" autocomplete="off" spellcheck="false" placeholder="http://192.168.1.5:8787">
@@ -695,17 +695,17 @@
             </button>
           </div>
           <p class="settings-note sync-status" id="syncStatus" data-state="idle">Не подключено</p>
-          <p class="settings-note sync-size">Занято в синхронизации: <span id="syncSize">≈ 0 КБ</span></p>
+          <p class="settings-note sync-size"><span data-i18n="ui.492">Занято в синхронизации:</span> <span id="syncSize">≈ 0 КБ</span></p>
           <details class="sync-help">
             <summary data-i18n="ui.102">Как подключить</summary>
             <ol>
-              <li>На компьютере откройте терминал в папке проекта (там, где <code>package.json</code>) и выполните <code>npm run sync</code>. Он сам соберёт <code>www/</code> и поднимет сервер на порту 8787; окно терминала держите открытым. Другие серверы вроде <code>npx serve</code> не подходят — у них нет <code>/api/state</code>.</li>
+              <li data-i18n="ui.002">На компьютере откройте терминал в папке проекта (там, где <code>package.json</code>) и выполните <code>npm run sync</code>. Он сам соберёт <code>www/</code> и поднимет сервер на порту 8787; окно терминала держите открытым. Другие серверы вроде <code>npx serve</code> не подходят — у них нет <code>/api/state</code>.</li>
               <li data-i18n="ui.202">Разрешите Node.js доступ к частной сети, если спросит брандмауэр Windows.</li>
-              <li>В консоли появятся адреса и <code data-i18n="ui.380">Код подключения</code> (32 знака; он же в файле <code>data/token.txt</code>).</li>
-              <li>На компьютере приложение открывайте по <code>http://localhost:8787</code>: только по этому адресу работает установка приложения и service worker. Адрес из строки «В сети» — для телефона.</li>
-              <li>На телефоне введите адрес из строки «В сети» (<code>http://192.168.x.x:8787</code>) и код, нажмите «Подключить».</li>
+              <li data-i18n="ui.347">В консоли появятся адреса и <code data-i18n="ui.380">Код подключения</code> (32 знака; он же в файле <code>data/token.txt</code>).</li>
+              <li data-i18n="ui.384">На компьютере приложение открывайте по <code>http://localhost:8787</code>: только по этому адресу работает установка приложения и service worker. Адрес из строки «В сети» — для телефона.</li>
+              <li data-i18n="ui.385">На телефоне введите адрес из строки «В сети» (<code>http://192.168.x.x:8787</code>) и код, нажмите «Подключить».</li>
             </ol>
-            <p class="settings-note">Телефон и компьютер должны быть в одной Wi-Fi-сети, VPN выключен. Если порт 8787 занят, запустите с другим: <code>$env:PORT=8788; npm run sync</code> и укажите новый порт в адресах. HTTP и смешанный контент разрешены в APK обеих сборок; браузерная версия по HTTPS (демо на GitHub Pages) запрос к <code>http://192.168.x.x</code> заблокирует.</p>
+            <p class="settings-note" data-i18n="ui.423">Телефон и компьютер должны быть в одной Wi-Fi-сети, VPN выключен. Если порт 8787 занят, запустите с другим: <code>$env:PORT=8788; npm run sync</code> и укажите новый порт в адресах. HTTP и смешанный контент разрешены в APK обеих сборок; браузерная версия по HTTPS (демо на GitHub Pages) запрос к <code>http://192.168.x.x</code> заблокирует.</p>
           </details>
         </section>
 
@@ -743,7 +743,7 @@
               <span data-i18n="ui.460">Написать на почту</span>
             </a>
           </div>
-          <p class="settings-note">Почта для тех, у кого нет аккаунта GitHub: <span class="support-email">vlad-02_2014@mail.ru</span>. В письме будет версия приложения — так проще найти причину.</p>
+          <p class="settings-note" data-i18n="ui.493">Почта для тех, у кого нет аккаунта GitHub: <code class="support-email">vlad-02_2014@mail.ru</code>. В письме будет версия приложения — так проще найти причину.</p>
           <div class="settings-actions">
             <a class="pixel-btn settings-btn link-btn" id="supportDonateBtn" href="https://boosty.to/genleg77177/donate" target="_blank" rel="noopener">
               <svg class="icon"><use href="#i-heart"></use></svg>

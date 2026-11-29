@@ -294,6 +294,15 @@ function main() {
     // Составное место (иконка внутри кнопки): помечаем дочерний элемент-подпись,
     // а не контейнер — иначе текст размазался бы по кнопке и затёр иконку. Подпись
     // берём без подстановок; applyDom уберёт {N} из значения.
+    // Но если контейнер состоит ровно из «ценных» элементов (<code> в абзаце или
+    // пункте списка) и их столько же, сколько подстановок, — помечаем сам контейнер:
+    // applyDom разложит перевод обратно по слотам {N}, не тронув их содержимое.
+    const valueSlots = elementChildren.filter((c) => VALUE_TAGS.has(c.tag));
+    if (valueSlots.length > 0 && valueSlots.length === elementChildren.length
+      && valueSlots.length === wantCount) {
+      textPlans.push({ node: pick.node, key: dictKey });
+      continue;
+    }
     const flat = norm(entry.ru.replace(/\{\d+\}/g, " "));
     const inner = findTextOnlyChild(pick.node, flat, norm);
     if (inner) { textPlans.push({ node: inner, key: dictKey }); continue; }

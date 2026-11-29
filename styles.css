@@ -4876,6 +4876,15 @@ html[data-profile="full"] .tool-dialog::backdrop {
   margin-top: 9px;
 }
 
+/* Кнопка настроек рисует жёсткую тень 4px вниз (box-shadow 0 4px 0 var(--line)).
+   Заметка сразу под блоком кнопок начиналась вплотную к его нижней границе
+   (у .settings-note margin: 0), и первая строка ложилась прямо на тень кнопки.
+   На английском это видно на каждой такой секции: текст длиннее и переносится
+   в больше строк. Даём такой же зазор, как у .settings-actions сверху. */
+.settings-actions + .settings-note {
+  margin-top: 9px;
+}
+
 .settings-btn {
   min-height: 38px;
   min-width: 0;

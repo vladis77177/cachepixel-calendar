@@ -3795,6 +3795,13 @@ const TOAST_ACTION_MS = 6000;
       updateFooterPhrase();
       syncSettingsControls();
       updateSettingsMeta();
+      // Строки, которые рисуются только по требованию и не входят в renderAll:
+      // карточки серий, размер и состояние синхронизации.
+      renderSeriesStats();
+      updateSyncSize();
+      if (window.PixelSync && typeof renderSyncStatus === "function") {
+        renderSyncStatus(window.PixelSync.getSyncStatus());
+      }
       if (els.searchDialog && els.searchDialog.open && typeof renderSearch === "function") renderSearch();
       // Подпись «об установке» в настройках зависит от языка и состояния установки.
       updateInstallNote();

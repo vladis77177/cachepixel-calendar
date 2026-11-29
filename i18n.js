@@ -185,24 +185,63 @@
   // подстановки {0}…{N} — их в тексте быть не должно: ставим текст без плейсхолдеров,
   // а иконки остаются на месте. Иначе в кнопке оказалось бы «{0} Search».
   // Незаданный ключ оставляет исходный русский текст (фолбэк разметки).
+  // Элементы-значения: их содержимое — код, файл или иконка, а не текст для перевода.
+  // Зеркало VALUE_TAGS в tools/i18n/scan.py: такие вложенные элементы становятся
+  // подстановкой {N} и обязаны остаться в DOM нетронутыми по содержимому.
+  const VALUE_TAGS = new Set(["code", "kbd", "samp", "var", "tt", "time", "img", "svg", "use"]);
+  function isValueElement(child) {
+    return child.nodeType === 1 && VALUE_TAGS.has(String(child.tagName).toLowerCase());
+  }
+
+  // Раскладка перевода с подстановками {0}…{N} по дочерним элементам: текст до
+  // первого слота, сам слот, текст между слотами и так далее. Слоты — только
+  // «ценные» элементы; их содержимое не трогаем (у вложенного элемента может быть
+  // собственный data-i18n, и он переведётся своей веткой). Возвращает false, если
+  // разметка не раскладывается по слотам один в один, — тогда узел обрабатывается
+  // старым способом.
+  function placeTranslation(node, raw) {
+    const numbers = (raw.match(/\{\d+\}/g) || []).map((token) => Number(token.slice(1, -1)));
+    if (!numbers.length) return false;
+    const elements = Array.from(node.children).filter((child) => child.nodeType === 1);
+    const slots = elements.filter(isValueElement);
+    // Раскладываем, только если все дочерние элементы — слоты и их столько же,
+    // сколько подстановок: иначе часть разметки потеряется при пересборке.
+    if (slots.length !== numbers.length || elements.length !== slots.length) return false;
+    if (!numbers.every((number, index) => number === index)) return false;
+    const texts = [];
+    let last = 0;
+    const re = /\{\d+\}/g;
+    let match;
+    while ((match = re.exec(raw))) { texts.push(raw.slice(last, match.index)); last = re.lastIndex; }
+    texts.push(raw.slice(last));
+    const rebuilt = [];
+    for (let index = 0; index < texts.length; index += 1) {
+      if (texts[index]) rebuilt.push(texts[index]);
+      if (index < slots.length) rebuilt.push(slots[index]);
+    }
+    node.replaceChildren(...rebuilt);
+    return true;
+  }
+
   function applyDom(doc) {
     if (!doc || typeof doc.querySelectorAll !== "function") return;
     doc.querySelectorAll("[data-i18n]").forEach((node) => {
       const raw = t(node.getAttribute("data-i18n"));
       if (typeof raw !== "string") return;
-      // В разметке {N} — всегда слот под структуру (иконка, вложенный элемент),
-      // а не текст: в DOM его быть не должно. Убираем из значения всегда.
-      const value = raw.replace(/\{\d+\}/g, " ").replace(/\s+/g, " ").trim();
       const hasElements = node.children && node.children.length > 0;
       if (hasElements) {
+        if (placeTranslation(node, raw)) return;
         // Заменяем только прямые текстовые узлы: элементы-иконки остаются. Если
         // прямого текста нет (подпись разбита вложенными узлами), не трогаем ничего —
         // лучше русский фолбэк разметки, чем дописанный в конец кусок.
+        const value = raw.replace(/\{\d+\}/g, " ").replace(/\s+/g, " ").trim();
         for (const child of Array.from(node.childNodes)) {
           if (child.nodeType === 3 && child.textContent.trim()) child.textContent = value;
         }
       } else {
-        node.textContent = value;
+        // В разметке {N} — всегда слот под структуру (иконка, вложенный элемент),
+        // а не текст: в DOM его быть не должно. Убираем из значения всегда.
+        node.textContent = raw.replace(/\{\d+\}/g, " ").replace(/\s+/g, " ").trim();
       }
     });
     doc.querySelectorAll("[data-i18n-attr]").forEach((node) => {
