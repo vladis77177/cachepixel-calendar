@@ -170,8 +170,8 @@
       <div class="today-chip" id="todayChip">
         <span class="today-icon" aria-hidden="true"><svg class="icon"><use href="#i-sun"></use></svg></span>
         <span class="today-copy">
-          <span class="today-label">Актуальная дата</span>
-          <strong id="todayLabel">Сегодня</strong>
+          <span class="today-label" data-i18n="ui.484">Актуальная дата</span>
+          <strong id="todayLabel" data-i18n="manifest.008">Сегодня</strong>
         </span>
       </div>
     </header>
@@ -267,15 +267,15 @@
         </div>
 
         <div class="utility-tools" role="group" aria-label="Инструменты календаря" data-i18n-attr="aria-label:ui.098">
-          <button class="pixel-btn tool-btn" id="searchBtn" type="button" aria-label="Открыть поиск и фильтры" title="Поиск и фильтры" data-i18n-attr="title:ui.183" data-i18n-attr="aria-label:ui.157">
+          <button class="pixel-btn tool-btn" id="searchBtn" type="button" aria-label="Открыть поиск и фильтры" title="Поиск и фильтры" data-i18n-attr="title:ui.183,aria-label:ui.157">
             <svg class="icon"><use href="#i-search"></use></svg>
             <span data-i18n="ui.323">Поиск</span>
           </button>
-          <a class="pixel-btn tool-btn" href="widget.html" aria-label="Открыть мини-виджет на сегодня" title="Мини-виджет на сегодня" data-i18n-attr="title:ui.116" data-i18n-attr="aria-label:ui.155">
+          <a class="pixel-btn tool-btn" href="widget.html" aria-label="Открыть мини-виджет на сегодня" title="Мини-виджет на сегодня" data-i18n-attr="title:ui.116,aria-label:ui.155">
             <svg class="icon"><use href="#i-widget"></use></svg>
             <span data-i18n="ui.314">Виджет</span>
           </a>
-          <button class="pixel-btn tool-btn" id="settingsBtn" type="button" aria-label="Открыть настройки, резервные копии и Google Календарь" title="Настройки и данные" data-i18n-attr="title:ui.131" data-i18n-attr="aria-label:ui.156">
+          <button class="pixel-btn tool-btn" id="settingsBtn" type="button" aria-label="Открыть настройки, резервные копии и Google Календарь" title="Настройки и данные" data-i18n-attr="title:ui.131,aria-label:ui.156">
             <svg class="icon"><use href="#i-settings"></use></svg>
             <span data-i18n="ui.318">Настройки</span>
           </button>
@@ -285,7 +285,7 @@
       <form class="quick-add" id="quickAddForm" novalidate>
         <span class="quick-add-label">
           <span class="quick-cube" aria-hidden="true"></span>
-          Быстро на <strong id="quickAddDate">сегодня</strong>
+          Быстро на <strong id="quickAddDate" data-i18n="ui.293">сегодня</strong>
         </span>
         <label class="sr-only" for="quickAddInput" data-i18n="ui.344">Быстро добавить задачу на выбранный день</label>
         <input class="quick-add-input" id="quickAddInput" name="quickTask" type="text" maxlength="140" autocomplete="off" placeholder="Что нужно сделать?" required data-i18n-attr="placeholder:ui.253">
@@ -304,17 +304,17 @@
 
           <div class="progress-card" id="progressCard" aria-live="polite">
             <div class="progress-top">
-              <span class="progress-label">Выполнено</span>
+              <span class="progress-label" data-i18n="ui.464">Выполнено</span>
               <span class="progress-value" id="progressValue">0 / 0</span>
             </div>
             <div class="progress-track" aria-hidden="true"><span id="progressBar"></span></div>
-            <p class="progress-note" id="progressNote" data-i18n="ui.185">Пока нет задач</p>
+            <p class="progress-note" id="progressNote">Пока нет задач</p>
           </div>
         </div>
 
         <div class="calendar-tip">
           <span class="tip-cube" aria-hidden="true"></span>
-          <span>Нажми на день, чтобы открыть сундук с задачами.<span class="tip-drag"> Дела можно перетаскивать между днями.</span></span>
+          <span>Нажми на день, чтобы открыть сундук с задачами.<span class="tip-drag" data-i18n="ui.485"> Дела можно перетаскивать между днями.</span></span>
         </div>
 
         <div class="calendar-view" id="calendarView"></div>
@@ -331,7 +331,7 @@
       <div class="footer-flowers" aria-hidden="true">
         <span></span><span></span><span></span>
       </div>
-      <p class="footer-phrase" id="footerPhrase" data-i18n="domain.001">Один добрый поступок вдохновляет на новые</p>
+      <p class="footer-phrase" id="footerPhrase">Один добрый поступок вдохновляет на новые</p>
     </footer>
   </div>
 
@@ -339,7 +339,7 @@
     <div class="dialog-card">
       <header class="dialog-head">
         <div class="dialog-heading">
-          <p class="dialog-eyebrow" id="dialogEyebrow" data-i18n="ui.190">Понедельник</p>
+          <p class="dialog-eyebrow" id="dialogEyebrow">Понедельник</p>
           <h3 id="dialogTitle" data-i18n="ui.004">9 ноября 2026</h3>
         </div>
         <button class="dialog-close" id="dialogCloseBtn" type="button" aria-label="Закрыть окно дня" data-i18n-attr="aria-label:ui.093">
@@ -350,7 +350,7 @@
       <div class="dialog-body">
         <div class="day-summary">
           <div class="day-summary-info">
-            <span class="summary-label">План на день</span>
+            <span class="summary-label" data-i18n="ui.474">План на день</span>
             <strong id="daySummaryText">Пока пусто</strong>
           </div>
           <div class="day-progress" aria-hidden="true">
@@ -360,7 +360,7 @@
 
         <ul class="task-list" id="taskList" aria-label="Задачи на день" data-i18n-attr="aria-label:ui.091"></ul>
 
-        <button class="pixel-btn move-tomorrow-btn" id="moveTomorrowBtn" type="button" hidden data-i18n="ui.168">
+        <button class="pixel-btn move-tomorrow-btn" id="moveTomorrowBtn" type="button" hidden>
           Перенести на завтра
         </button>
 
@@ -390,9 +390,9 @@
               </select>
             </label>
             <label class="repeat-field task-interval" id="taskIntervalWrap" for="taskInterval" hidden>
-              <span>Каждые</span>
+              <span data-i18n="ui.470">Каждые</span>
               <input class="task-number" id="taskInterval" name="interval" type="number" min="2" max="99" step="1" inputmode="numeric" value="2">
-              <span>дней</span>
+              <span data-i18n="ui.458">дней</span>
             </label>
             <div class="repeat-field task-weekdays" id="taskWeekdays" role="group" aria-label="Дни недели" hidden data-i18n-attr="aria-label:ui.078">
               <button class="chip-btn weekday-chip" type="button" data-weekday="1" aria-pressed="false" data-i18n="ui.170">Пн</button>
@@ -404,11 +404,11 @@
               <button class="chip-btn weekday-chip" type="button" data-weekday="0" aria-pressed="false" data-i18n="ui.038">Вс</button>
             </div>
             <label class="repeat-field repeat-end" id="repeatEndWrap" for="taskRepeatEnd" hidden>
-              <span>До</span>
+              <span data-i18n="ui.360">До</span>
               <input class="task-date" id="taskRepeatEnd" name="repeatEnd" type="date">
             </label>
             <label class="repeat-field" id="taskTimeWrap" for="taskTime">
-              <span>Время</span>
+              <span data-i18n="ui.351">Время</span>
               <input class="task-time" id="taskTime" name="time" type="time">
             </label>
             <div class="quick-times" id="quickTimes" role="group" aria-label="Быстрое время" data-i18n-attr="aria-label:ui.023">
@@ -425,7 +425,7 @@
                 <option value="1440" data-i18n="notify.002">За день</option>
               </select>
             </label>
-            <p class="repeat-hint" id="repeatHint" data-i18n="ui.178">Повторяющиеся дела видны во всех подходящих днях.</p>
+            <p class="repeat-hint" id="repeatHint">Повторяющиеся дела видны во всех подходящих днях.</p>
           </div>
         </form>
         <p class="form-error" id="formError" role="alert"></p>
@@ -464,7 +464,7 @@
             <option value="task" data-i18n="ui.150">Обычные</option>
             <option value="series" data-i18n="ui.177">Повторяющиеся</option>
           </select>
-          <span class="search-count" id="searchCount" data-i18n="ui.349">Введи запрос</span>
+          <span class="search-count" id="searchCount">Введи запрос</span>
         </div>
 
         <ul class="search-results" id="searchResults" aria-label="Результаты поиска" data-i18n-attr="aria-label:ui.206"></ul>
@@ -484,12 +484,12 @@
         </button>
       </header>
       <div class="dialog-body tool-body settings-body">
-        <section class="settings-section">
+        <section class="settings-section" hidden>
           <h4 class="settings-title" data-i18n="ui.103">Календарь</h4>
           <label class="toggle-row">
             <input type="checkbox" id="holidaysToggle" checked>
             <span class="toggle-mark" aria-hidden="true"></span>
-            <span>Показывать государственные праздники</span>
+            <span data-i18n="ui.406">Показывать государственные праздники</span>
           </label>
           <p class="settings-note" data-i18n="ui.193">Праздники отмечаются звёздочкой в календаре и подписью в окне дня.</p>
         </section>
@@ -544,7 +544,7 @@
               <option value="night" data-i18n="ui.048">Всегда ночь</option>
             </select>
           </div>
-          <div class="settings-field" hidden>
+          <div class="settings-field">
             <label for="languageSelect" data-i18n="ui.427">Язык интерфейса</label>
             <select id="languageSelect">
               <option value="auto" data-i18n="ui.101">Как в системе</option>
@@ -555,7 +555,7 @@
           <label class="toggle-row">
             <input type="checkbox" id="decorToggle" checked>
             <span class="toggle-mark" aria-hidden="true"></span>
-            <span>Декор: солнце, облака, острова</span>
+            <span data-i18n="ui.358">Декор: солнце, облака, острова</span>
           </label>
           <div class="settings-field">
             <label for="holidaySelect" data-i18n="ui.392">Новогодняя тема</label>
@@ -569,7 +569,7 @@
             <label class="toggle-row">
               <input type="checkbox" id="digestToggle">
               <span class="toggle-mark" aria-hidden="true"></span>
-              <span>Утренняя сводка</span>
+              <span data-i18n="notify.005">Утренняя сводка</span>
             </label>
             <div class="settings-field">
               <label for="digestTime" data-i18n="ui.352">Время сводки</label>
@@ -644,11 +644,11 @@
               <span data-i18n="ui.330">Установить приложение</span>
             </button>
           </div>
-          <p class="settings-note" id="installNote" data-i18n="ui.084">Если браузер поддерживает установку, кнопка появится автоматически.</p>
+          <p class="settings-note" id="installNote">Если браузер поддерживает установку, кнопка появится автоматически.</p>
           <label class="toggle-row" id="updateCheckRow" hidden>
             <input type="checkbox" id="updateCheckToggle" checked>
             <span class="toggle-mark" aria-hidden="true"></span>
-            <span>Проверять обновления</span>
+            <span data-i18n="ui.409">Проверять обновления</span>
           </label>
           <p class="settings-note" id="updateCheckNote" hidden data-i18n="ui.201">Раз в полчаса приложение спрашивает у GitHub номер последней версии — уходит только запрос, без задач и настроек. Выключите, и сеть не используется вовсе.</p>
         </section>
@@ -694,14 +694,14 @@
               <span data-i18n="ui.324">Синхронизировать сейчас</span>
             </button>
           </div>
-          <p class="settings-note sync-status" id="syncStatus" data-state="idle" data-i18n="ui.132">Не подключено</p>
+          <p class="settings-note sync-status" id="syncStatus" data-state="idle">Не подключено</p>
           <p class="settings-note sync-size">Занято в синхронизации: <span id="syncSize">≈ 0 КБ</span></p>
           <details class="sync-help">
             <summary data-i18n="ui.102">Как подключить</summary>
             <ol>
               <li>На компьютере откройте терминал в папке проекта (там, где <code>package.json</code>) и выполните <code>npm run sync</code>. Он сам соберёт <code>www/</code> и поднимет сервер на порту 8787; окно терминала держите открытым. Другие серверы вроде <code>npx serve</code> не подходят — у них нет <code>/api/state</code>.</li>
               <li data-i18n="ui.202">Разрешите Node.js доступ к частной сети, если спросит брандмауэр Windows.</li>
-              <li>В консоли появятся адреса и <code>Код подключения</code> (32 знака; он же в файле <code>data/token.txt</code>).</li>
+              <li>В консоли появятся адреса и <code data-i18n="ui.380">Код подключения</code> (32 знака; он же в файле <code>data/token.txt</code>).</li>
               <li>На компьютере приложение открывайте по <code>http://localhost:8787</code>: только по этому адресу работает установка приложения и service worker. Адрес из строки «В сети» — для телефона.</li>
               <li>На телефоне введите адрес из строки «В сети» (<code>http://192.168.x.x:8787</code>) и код, нажмите «Подключить».</li>
             </ol>
@@ -723,7 +723,7 @@
             </button>
           </div>
           <pre class="perf-report" id="perfReport" hidden></pre>
-          <p class="settings-note settings-build" id="settingsBuild" data-i18n="ui.209">Сборка: локальная</p>
+          <p class="settings-note settings-build" id="settingsBuild">Сборка: локальная</p>
         </section>
 
         <section class="settings-section" id="supportSection">
@@ -732,15 +732,15 @@
           <div class="settings-actions">
             <a class="pixel-btn settings-btn link-btn" id="reportBugBtn" href="https://github.com/vladis77177/cachepixel-calendar/issues/new?template=bug_report.yml" target="_blank" rel="noopener">
               <svg class="icon"><use href="#i-flag"></use></svg>
-              <span>Сообщить о проблеме</span>
+              <span data-i18n="ui.462">Сообщить о проблеме</span>
             </a>
             <a class="pixel-btn settings-btn link-btn" id="suggestIdeaBtn" href="https://github.com/vladis77177/cachepixel-calendar/issues/new?template=feature_request.yml" target="_blank" rel="noopener">
               <svg class="icon"><use href="#i-sparkle"></use></svg>
-              <span>Предложить идею</span>
+              <span data-i18n="ui.461">Предложить идею</span>
             </a>
             <a class="pixel-btn settings-btn link-btn" id="mailAuthorBtn" href="mailto:vlad-02_2014@mail.ru">
               <svg class="icon"><use href="#i-external"></use></svg>
-              <span>Написать на почту</span>
+              <span data-i18n="ui.460">Написать на почту</span>
             </a>
           </div>
           <p class="settings-note">Почта для тех, у кого нет аккаунта GitHub: <span class="support-email">vlad-02_2014@mail.ru</span>. В письме будет версия приложения — так проще найти причину.</p>
@@ -768,7 +768,7 @@
           <p class="settings-note" data-i18n="ui.021">Безвозвратное стирание убирает и следы удаления, и копии в этом браузере, а при настроенной синхронизации — и серверную копию. Спрашивает подтверждение дважды.</p>
         </section>
 
-        <p class="settings-meta" id="settingsMeta" data-i18n="ui.003">0 задач · 0 серий</p>
+        <p class="settings-meta" id="settingsMeta">0 задач · 0 серий</p>
       </div>
     </div>
   </dialog>
@@ -776,7 +776,7 @@
   <div class="update-bar" id="recoverBar" role="alert" aria-live="assertive" hidden>
     <span class="update-badge update-badge-warn" aria-hidden="true">!</span>
     <div class="update-copy">
-      <strong id="recoverTitle">Данные не прочитались</strong>
+      <strong id="recoverTitle" data-i18n="ui.465">Данные не прочитались</strong>
       <span id="recoverText">Есть копия предыдущего сохранения.</span>
     </div>
     <button class="pixel-btn update-action" id="recoverRestore" type="button" data-i18n="ui.033">Восстановить</button>
@@ -791,14 +791,14 @@
       <strong id="updateTitle">Доступна новая версия</strong>
       <span id="updateText">Обновите приложение, чтобы получить свежие правки.</span>
     </div>
-    <button class="pixel-btn update-action" id="updateAction" type="button" data-i18n="ui.146">Обновить</button>
+    <button class="pixel-btn update-action" id="updateAction" type="button">Обновить</button>
     <button class="update-close" id="updateDismiss" type="button" aria-label="Скрыть сообщение об обновлении" data-i18n-attr="aria-label:ui.225">×</button>
   </div>
 
   <div class="toast" id="toast" role="status" aria-live="polite">
     <span class="toast-cube" aria-hidden="true"></span>
-    <span id="toastText" data-i18n="ui.419">Сохранено</span>
-    <button class="toast-action" id="toastAction" type="button" hidden data-i18n="ui.159">Отменить</button>
+    <span id="toastText">Сохранено</span>
+    <button class="toast-action" id="toastAction" type="button" hidden>Отменить</button>
   </div>
 
   <div class="snow" aria-hidden="true"></div>

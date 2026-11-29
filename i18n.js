@@ -145,6 +145,19 @@
     return substitute(value, [count]);
   }
 
+  // Массив форм [one, few, many] — русская запись, которую использует app.js.
+  // Для не-русского языка категорий меньше (в английском one/other), поэтому
+  // «21 day» должно стать «21 days»: выбираем слот по категории активного языка.
+  // Русское правило (11–14 → many и т.п.) живёт в core.plural и здесь не дублируется.
+  const PLURAL_INDEX = { one: 0, few: 1, many: 2, other: 2 };
+  function pluralArray(count, forms) {
+    if (!forms || !forms.length) return "";
+    const category = pluralCategory(count);
+    const index = PLURAL_INDEX[category] === undefined ? forms.length - 1 : PLURAL_INDEX[category];
+    const value = forms[index] !== undefined && forms[index] !== "" ? forms[index] : forms[forms.length - 1];
+    return substitute(value, [count]);
+  }
+
   // Применение языка к документу. Вызывается из boot.js до первой отрисовки,
   // иначе видно вспышку не того языка.
   function apply(requestedLanguage) {
@@ -235,6 +248,7 @@
     storedLanguage,
     t,
     plural,
+    pluralArray,
     pluralCategory,
     apply,
     applyDom,

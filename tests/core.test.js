@@ -226,7 +226,7 @@ test("skyPhaseFor: фиксированная тема сильнее време
 });
 
 test("phraseForDay: фраза постоянна в течение дня и меняется в полночь", () => {
-  const phrases = core.FOOTER_PHRASES;
+  const phrases = core.footerPhrases();
   assert.ok(phrases.length >= 2);
   assert.equal(core.phraseForDay("2027-05-04"), core.phraseForDay("2027-05-04"));
   assert.ok(phrases.includes(core.phraseForDay("2027-05-04")));

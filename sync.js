@@ -21,7 +21,7 @@
   const ISO_PATTERN = /^\d{4}-\d{2}-\d{2}$/;
   // Дублируем значения из app.js: sync.js должен работать без DOM.
   const DEFAULT_SETTINGS = {
-    showHolidays: true,
+    showHolidays: false,
     profile: "auto",
     density: "comfortable",
     motion: "auto",

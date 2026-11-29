@@ -88,6 +88,27 @@ test("английские формы числа не подтягивают р�
   assert.equal(I18n.plural(11, forms), "11 tasks");
 });
 
+test("pluralArray: массив форм [one, few, many] для русского и английского", () => {
+  const forms = ["задача", "задачи", "задач"];
+  I18n.setLanguage("ru");
+  assert.equal(I18n.pluralArray(1, forms), "задача");
+  assert.equal(I18n.pluralArray(2, forms), "задачи");
+  assert.equal(I18n.pluralArray(5, forms), "задач");
+  assert.equal(I18n.pluralArray(11, forms), "задач");
+  assert.equal(I18n.pluralArray(21, forms), "задача");
+  // Английскому третий слот «задач» не подходит: категория other берёт последний,
+  // но и «21» не должно давать единственное число.
+  I18n.setLanguage("en");
+  assert.equal(I18n.pluralArray(1, ["task", "tasks", "tasks"]), "task");
+  assert.equal(I18n.pluralArray(2, ["task", "tasks", "tasks"]), "tasks");
+  assert.equal(I18n.pluralArray(21, ["task", "tasks", "tasks"]), "tasks");
+  assert.equal(I18n.pluralArray(111, ["task", "tasks", "tasks"]), "tasks");
+  // Пустой массив и мусор не роняют.
+  assert.equal(I18n.pluralArray(3, []), "");
+  assert.equal(I18n.pluralArray(3, null), "");
+  I18n.setLanguage("ru");
+});
+
 test("«авто» берёт язык системы только у полного словаря", () => {
   assert.equal(I18n.resolve("auto"), "ru", "неполный английский не должен включаться сам");
   assert.equal(I18n.resolve("ru"), "ru");

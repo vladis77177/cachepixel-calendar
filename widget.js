@@ -17,6 +17,12 @@
     t("domain.018"), t("domain.017"), t("domain.010"), t("domain.004"), t("domain.011"), t("domain.009"),
     t("domain.008"), t("domain.003"), t("domain.015"), t("domain.014"), t("domain.013"), t("domain.006")
   ];
+  // Именительный падеж нужен английскому порядку даты («November 9»). Русский берёт
+  // родительный (MONTHS_GENITIVE) — как было.
+  const MONTHS_NOMINATIVE = [
+    t("ui.257"), t("ui.249"), t("ui.111"), t("ui.020"), t("ui.110"), t("ui.100"),
+    t("ui.099"), t("ui.015"), t("ui.211"), t("ui.153"), t("ui.144"), t("ui.071")
+  ];
   const HOLIDAYS = {
     "01-01": t("ui.143"),
     "01-02": t("ui.140"),
@@ -34,6 +40,9 @@
     "11-04": t("ui.075")
   };
   const MAX_VISIBLE = 6;
+  // Российские праздники убраны из показа (решение владельца 29.11.2026);
+  // код и таблица HOLIDAYS остаются — вернуть одной правкой флага, см. app.js.
+  const HOLIDAYS_ENABLED = false;
 
   const els = {
     weekday: document.getElementById("widgetWeekday"),
@@ -98,7 +107,7 @@
       view: "month",
       tasks: {},
       series: [],
-      settings: { showHolidays: true, sky: "auto" }
+      settings: { showHolidays: false, sky: "auto" }
     };
     if (!parsed || typeof parsed !== "object") return result;
 
@@ -259,7 +268,7 @@
   }
 
   function holidayFor(iso) {
-    if (!data.settings.showHolidays) return null;
+    if (!HOLIDAYS_ENABLED || !data.settings.showHolidays) return null;
     const date = fromISO(iso);
     return HOLIDAYS[`${pad2(date.getMonth() + 1)}-${pad2(date.getDate())}`] || null;
   }
@@ -273,8 +282,17 @@
     return t("widget.015");
   }
 
+  function isEnglish() {
+    const i18n = (typeof window !== "undefined" && window.PixelI18n)
+      || (typeof require === "function" ? require("./i18n.js") : null);
+    return Boolean(i18n && typeof i18n.language === "function" && i18n.language() === "en");
+  }
+
   function formatLongDate(date) {
-    return `${date.getDate()} ${MONTHS_GENITIVE[date.getMonth()]} ${date.getFullYear()}`;
+    // Порядок зависит от языка: «9 ноября 2026» или «November 9, 2026».
+    return isEnglish()
+      ? `${MONTHS_NOMINATIVE[date.getMonth()]} ${date.getDate()}, ${date.getFullYear()}`
+      : `${date.getDate()} ${MONTHS_GENITIVE[date.getMonth()]} ${date.getFullYear()}`;
   }
 
   function renderDate() {
@@ -286,13 +304,15 @@
 
     els.weekday.textContent = WEEKDAYS_FULL[date.getDay()];
     els.day.textContent = String(date.getDate());
-    els.month.textContent = MONTHS_GENITIVE[date.getMonth()];
+    els.month.textContent = isEnglish() ? MONTHS_NOMINATIVE[date.getMonth()] : MONTHS_GENITIVE[date.getMonth()];
     els.year.textContent = String(date.getFullYear());
     els.dateLabel.textContent = formatLongDate(date);
     els.clock.textContent = `${pad2(now.getHours())}:${pad2(now.getMinutes())}`;
     els.holiday.hidden = !holiday;
     els.holiday.textContent = holiday ? `★ ${holiday}` : "";
-    document.title = t("widget.023", [date.getDate(), MONTHS_GENITIVE[date.getMonth()]]);
+    document.title = isEnglish()
+      ? t("widget.023", [`${MONTHS_NOMINATIVE[date.getMonth()]} ${date.getDate()}`, date.getFullYear()])
+      : t("widget.023", [date.getDate(), MONTHS_GENITIVE[date.getMonth()]]);
   }
 
   function renderTasks() {

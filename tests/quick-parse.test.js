@@ -162,3 +162,84 @@ test("регистр и ё не мешают", () => {
   assert.strictEqual(parse("ЗАВТРА В 9 УТРА зал").date, "2026-11-17");
   assert.strictEqual(parse("ЗАВТРА В 9 УТРА зал").time, "09:00");
 });
+
+// Английский парсер: включается третьим аргументом «en» (язык интерфейса).
+const parseEn = (input) => core.parseQuickInput(input, TODAY, "en");
+
+test("en: дата и время вместе", () => {
+  assert.deepStrictEqual(parseEn("tomorrow 15:00 call mom"), {
+    date: "2026-11-17", time: "15:00", text: "call mom"
+  });
+});
+
+test("en: только время — дата не выдумывается", () => {
+  const result = parseEn("at 15:00 call mom");
+  assert.strictEqual(result.date, null);
+  assert.strictEqual(result.time, "15:00");
+  assert.strictEqual(result.text, "call mom");
+});
+
+test("en: относительные дни", () => {
+  assert.strictEqual(parseEn("today gym").date, "2026-11-16");
+  assert.strictEqual(parseEn("tomorrow gym").date, "2026-11-17");
+  assert.strictEqual(parseEn("yesterday report").date, "2026-11-15");
+  assert.strictEqual(parseEn("day after tomorrow gym").date, "2026-11-18");
+});
+
+test("en: in N days / weeks", () => {
+  assert.strictEqual(parseEn("in 3 days report").date, "2026-11-19");
+  assert.strictEqual(parseEn("in 2 weeks trip").date, "2026-11-30");
+  assert.strictEqual(parseEn("in a week report").date, "2026-11-23");
+});
+
+test("en: день недели — ближайший в будущем", () => {
+  assert.strictEqual(parseEn("friday gym").date, "2026-11-20");
+  assert.strictEqual(parseEn("next friday gym").date, "2026-11-20");
+  assert.strictEqual(parseEn("on monday standup").date, "2026-11-23");
+  assert.strictEqual(parseEn("sat cleaning").date, "2026-11-21");
+});
+
+test("en: am/pm и noon/midnight", () => {
+  assert.strictEqual(parseEn("3pm call").time, "15:00");
+  assert.strictEqual(parseEn("9 am call").time, "09:00");
+  assert.strictEqual(parseEn("12 am call").time, "00:00");
+  assert.strictEqual(parseEn("12 pm call").time, "12:00");
+  assert.strictEqual(parseEn("3:30 pm call").time, "15:30");
+  assert.strictEqual(parseEn("noon lunch").time, "12:00");
+  assert.strictEqual(parseEn("midnight sleep").time, "00:00");
+});
+
+test("en: at N — утренняя трактовка", () => {
+  assert.strictEqual(parseEn("at 9 call").time, "09:00");
+});
+
+test("en: дата словом в обоих порядках", () => {
+  assert.strictEqual(parseEn("12 december party").date, "2026-12-12");
+  assert.strictEqual(parseEn("december 12 party").date, "2026-12-12");
+  assert.strictEqual(parseEn("dec 12 2027 party").date, "2027-12-12");
+  assert.strictEqual(parseEn("12th of may party").date, "2027-05-12");
+});
+
+test("en: числа в тексте не трогаем", () => {
+  const result = parseEn("buy 2 apples");
+  assert.deepStrictEqual(result, { date: null, time: null, text: "buy 2 apples" });
+});
+
+test("en: пустая строка", () => {
+  assert.deepStrictEqual(core.parseQuickInput("", TODAY, "en"), { date: null, time: null, text: "" });
+  assert.deepStrictEqual(core.parseQuickInput(null, TODAY, "en"), { date: null, time: null, text: "" });
+});
+
+test("en: голый час без at не ловится", () => {
+  const result = parseEn("meeting at 3 rooms");
+  assert.strictEqual(result.time, "03:00");
+  const noAt = parseEn("3 rooms");
+  assert.strictEqual(noAt.time, null);
+});
+
+test("русский парсер работает без аргумента языка", () => {
+  assert.deepStrictEqual(parse("завтра в 15:00 позвонить маме"), {
+    date: "2026-11-17", time: "15:00", text: "позвонить маме"
+  });
+});
+

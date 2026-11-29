@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#8bd8ff">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
   <meta name="description" content="Мини-виджет пиксельного календаря: план на сегодня и быстрые дела." data-i18n-attr="content:widget.008">
-  <title>Сегодня · CachePixel</title>
+  <title data-i18n="widget.022">Сегодня · CachePixel</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
   <link rel="manifest" href="manifest.webmanifest">
@@ -40,7 +40,7 @@
         </span>
         <span>
           <span class="widget-eyebrow">CachePixel</span>
-          <span class="widget-title">Сегодня</span>
+          <span class="widget-title" data-i18n="manifest.008">Сегодня</span>
         </span>
       </div>
       <a class="widget-home" href="index.html" aria-label="Открыть полный календарь" data-i18n-attr="aria-label:widget.010">
@@ -49,7 +49,7 @@
     </header>
 
     <section class="widget-date-card" aria-labelledby="widgetDateLabel">
-      <p class="widget-weekday" id="widgetWeekday" data-i18n="ui.190">Понедельник</p>
+      <p class="widget-weekday" id="widgetWeekday">Понедельник</p>
       <div class="widget-date-line">
         <strong class="widget-day" id="widgetDay">9</strong>
         <span class="widget-month" id="widgetMonth">ноября</span>
@@ -57,12 +57,12 @@
       </div>
       <p class="widget-holiday" id="widgetHoliday" hidden></p>
       <p class="widget-clock" id="widgetClock">--:--</p>
-      <span class="widget-date-label" id="widgetDateLabel" data-i18n="ui.004">9 ноября 2026</span>
+      <span class="widget-date-label" id="widgetDateLabel">9 ноября 2026</span>
     </section>
 
     <section class="widget-plan" aria-label="Прогресс на сегодня" data-i18n-attr="aria-label:widget.011">
       <div class="widget-plan-head">
-        <span>План на сегодня</span>
+        <span data-i18n="widget.027">План на сегодня</span>
         <strong id="widgetProgress">0 / 0</strong>
       </div>
       <div class="widget-bar" aria-hidden="true"><span id="widgetBar"></span></div>
@@ -78,7 +78,7 @@
 
     <footer class="widget-footer">
       <span class="widget-save"><span aria-hidden="true"></span> Сохраняется автоматически</span>
-      <a href="index.html">Весь календарь →</a>
+      <a href="index.html" data-i18n="widget.026">Весь календарь →</a>
     </footer>
   </main>
 

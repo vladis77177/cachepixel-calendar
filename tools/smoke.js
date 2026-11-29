@@ -763,6 +763,38 @@ function isoToday() {
       new Date(parsedTask.remindAt).getTime() === new Date(`${tomorrow}T15:00:00`).getTime()
     ), JSON.stringify(parsedTask));
 
+    // 17б. Российские праздники убраны из показа: переключатель скрыт, по умолчанию
+    // выключено, в разметке нет ни одной звезды праздника. Вернуть — флаг в коде.
+    const holidays = await cdp.eval(`(() => {
+      const store = JSON.parse(localStorage.getItem("cachepixel-v1") || "{}");
+      const toggle = document.getElementById("holidaysToggle");
+      const section = toggle ? toggle.closest(".settings-section") : null;
+      return {
+        setting: (store.settings || {}).showHolidays,
+        sectionHidden: section ? section.hidden : null,
+        stars: document.querySelectorAll(".holiday-star, .day-holiday, .week-holiday").length
+      };
+    })()`);
+    check("праздники: по умолчанию выключены и переключатель скрыт",
+      holidays.setting === false && holidays.sectionHidden === true, JSON.stringify(holidays));
+    check("праздники: в календаре нет ни одной звезды", holidays.stars === 0, String(holidays.stars));
+
+    // 17в. Английский парсер — «рядом» с русским: та же функция, третий аргумент «en».
+    const enParse = await cdp.eval(`(() => {
+      const core = window.PixelCore;
+      if (!core || typeof core.parseQuickInputEn !== "function") return { ok: false, why: "нет parseQuickInputEn" };
+      const today = new Date(2026, 10, 16);
+      const a = core.parseQuickInput("tomorrow 15:00 call mom", today, "en");
+      const b = core.parseQuickInput("next friday 9am gym", today, "en");
+      const c = core.parseQuickInput("завтра в 15:00 позвонить маме", today, "ru");
+      return { ok: true, a, b, c };
+    })()`);
+    check("английский парсер: дата, время и текст", enParse.ok === true
+      && enParse.a.date === "2026-11-17" && enParse.a.time === "15:00" && enParse.a.text === "call mom"
+      && enParse.b.date === "2026-11-20" && enParse.b.time === "09:00", JSON.stringify(enParse));
+    check("русский парсер не сломан английским", enParse.ok === true
+      && enParse.c.date === "2026-11-17" && enParse.c.time === "15:00", JSON.stringify(enParse.c || {}));
+
     // 18. Жесты в окне дня: свайп листает дни, потягивание шапки закрывает окно.
     // События синтетические и с pointerType: "touch" — мышь жест не запускает.
     // Пороги детерминированные: 20px мало, 100px хватает, 30px по шапке мало,
@@ -962,6 +994,52 @@ function isoToday() {
       return { ok: text === expected, text, expected };
     })()`);
     check("подпись внизу: фраза дня совпадает с core.js", footerPhrase.ok === true, JSON.stringify(footerPhrase));
+
+    // Переключение языка на живой странице: английский включается настройкой,
+    // английские строки и порядок даты встают, переключатель обратно на русский
+    // возвращает прежний вид. Проверяем то, что видит пользователь, а не описание.
+    const langSwitch = await cdp.eval(`(() => {
+      const select = document.getElementById("languageSelect");
+      if (!select) return { ok: false, why: "нет #languageSelect" };
+      const settingsField = select.closest(".settings-field");
+      if (settingsField && settingsField.hidden) return { ok: false, why: "настройка языка скрыта" };
+      const i18n = window.PixelI18n;
+      const dialog = document.getElementById("settingsDialog");
+      if (dialog && !dialog.open) dialog.showModal();
+      const before = {
+        lang: i18n ? i18n.language() : null,
+        title: (document.getElementById("periodTitle") || {}).textContent || ""
+      };
+      select.value = "en";
+      select.dispatchEvent(new Event("change", { bubbles: true }));
+      const afterEn = {
+        lang: i18n ? i18n.language() : null,
+        title: (document.getElementById("periodTitle") || {}).textContent || "",
+        quickAdd: (document.querySelector(".quick-add-label") || {}).textContent || "",
+        today: (document.getElementById("todayBtn") || {}).textContent || ""
+      };
+      select.value = "ru";
+      select.dispatchEvent(new Event("change", { bubbles: true }));
+      const back = {
+        lang: i18n ? i18n.language() : null,
+        title: (document.getElementById("periodTitle") || {}).textContent || ""
+      };
+      if (dialog && dialog.open) dialog.close();
+      return { ok: true, before, afterEn, back };
+    })()`);
+    const year = new Date().getFullYear();
+    const enMonths = ["January", "February", "March", "April", "May", "June",
+      "July", "August", "September", "October", "November", "December"];
+    check("язык: настройка видна (не hidden)", langSwitch.ok === true, JSON.stringify(langSwitch));
+    check("язык: переключение на English включает английский",
+      langSwitch.ok === true && langSwitch.afterEn.lang === "en",
+      JSON.stringify(langSwitch.afterEn || {}));
+    check("язык: заголовок периода по-английски (месяц словом)",
+      langSwitch.ok === true && enMonths.some((m) => langSwitch.afterEn.title.includes(m)),
+      (langSwitch.afterEn || {}).title);
+    check("язык: возврат на русский возвращает прежний заголовок",
+      langSwitch.ok === true && langSwitch.back.lang === "ru" && langSwitch.back.title === langSwitch.before.title,
+      JSON.stringify(langSwitch.back || {}));
 
     check("ошибок в консоли нет", consoleErrors.length === 0, consoleErrors.join(" | "));
     check("падений JS нет", exceptions.length === 0, exceptions.join(" | "));

@@ -58,7 +58,7 @@
   };
   const DIGEST_TIME_DEFAULT = "08:00";
   const DEFAULT_SETTINGS = {
-    showHolidays: true,
+    showHolidays: false,
     profile: "auto",
     density: "comfortable",
     motion: "auto",
@@ -90,31 +90,50 @@
   // За сколько напоминать: варианты селекта и допустимые значения схемы.
   const LEAD_OPTIONS = [10, 60, 1440];
   const MAX_SEARCH_RESULTS = 100;
-  const MONTHS_NOMINATIVE = [
-    t("ui.257"), t("ui.249"), t("ui.111"), t("ui.020"), t("ui.110"), t("ui.100"),
-    t("ui.099"), t("ui.015"), t("ui.211"), t("ui.153"), t("ui.144"), t("ui.071")
-  ];
-  const MONTHS_GENITIVE = [
-    t("domain.018"), t("domain.017"), t("domain.010"), t("domain.004"), t("domain.011"), t("domain.009"),
-    t("domain.008"), t("domain.003"), t("domain.015"), t("domain.014"), t("domain.013"), t("domain.006")
-  ];
-  const MONTHS_SHORT = [
-    t("ui.448"), t("ui.447"), t("ui.443"), t("ui.439"), t("domain.011"), t("ui.442"),
-    t("ui.441"), t("ui.438"), t("ui.446"), t("ui.445"), t("ui.444"), t("ui.440")
-  ];
-  const MONTHS_SHORT_WEEK = [
-    t("ui.305"), t("ui.302"), t("ui.277"), t("ui.259"), t("ui.276"), t("ui.273"),
-    t("ui.272"), t("ui.258"), t("ui.294"), t("ui.281"), t("ui.280"), t("ui.265")
-  ];
-  const WEEKDAYS_FULL = [
-    t("ui.261"), t("ui.287"), t("ui.264"), t("ui.299"),
-    t("ui.303"), t("ui.290"), t("ui.301")
-  ];
-  const WEEKDAYS_MONDAY_FIRST = [t("ui.283"), t("ui.263"), t("ui.298"), t("ui.304"), t("ui.289"), t("ui.291"), t("ui.262")];
-  const WEEKDAYS_LONG_MONDAY_FIRST = [
-    t("ui.190"), t("ui.054"), t("ui.232"), t("ui.251"), t("ui.200"), t("ui.235"), t("ui.032")
-  ];
+  // Названия месяцев и дней недели зависят от языка, а язык можно сменить в
+  // настройках без перезагрузки. Поэтому это не константы, а пересобираемые списки:
+  // refreshLocaleNames() зовётся при старте и при смене языка (иначе после
+  // переключения на английский месяц остался бы русским).
+  let MONTHS_NOMINATIVE = [];
+  let MONTHS_GENITIVE = [];
+  let MONTHS_SHORT = [];
+  let MONTHS_SHORT_WEEK = [];
+  let WEEKDAYS_FULL = [];
+  let WEEKDAYS_MONDAY_FIRST = [];
+  let WEEKDAYS_LONG_MONDAY_FIRST = [];
+
+  function refreshLocaleNames() {
+    MONTHS_NOMINATIVE = [
+      t("ui.257"), t("ui.249"), t("ui.111"), t("ui.020"), t("ui.110"), t("ui.100"),
+      t("ui.099"), t("ui.015"), t("ui.211"), t("ui.153"), t("ui.144"), t("ui.071")
+    ];
+    MONTHS_GENITIVE = [
+      t("domain.018"), t("domain.017"), t("domain.010"), t("domain.004"), t("domain.011"), t("domain.009"),
+      t("domain.008"), t("domain.003"), t("domain.015"), t("domain.014"), t("domain.013"), t("domain.006")
+    ];
+    MONTHS_SHORT = [
+      t("ui.448"), t("ui.447"), t("ui.443"), t("ui.439"), t("domain.011"), t("ui.442"),
+      t("ui.441"), t("ui.438"), t("ui.446"), t("ui.445"), t("ui.444"), t("ui.440")
+    ];
+    MONTHS_SHORT_WEEK = [
+      t("ui.305"), t("ui.302"), t("ui.277"), t("ui.259"), t("ui.276"), t("ui.273"),
+      t("ui.272"), t("ui.258"), t("ui.294"), t("ui.281"), t("ui.280"), t("ui.265")
+    ];
+    WEEKDAYS_FULL = [
+      t("ui.261"), t("ui.287"), t("ui.264"), t("ui.299"),
+      t("ui.303"), t("ui.290"), t("ui.301")
+    ];
+    WEEKDAYS_MONDAY_FIRST = [t("ui.283"), t("ui.263"), t("ui.298"), t("ui.304"), t("ui.289"), t("ui.291"), t("ui.262")];
+    WEEKDAYS_LONG_MONDAY_FIRST = [
+      t("ui.190"), t("ui.054"), t("ui.232"), t("ui.251"), t("ui.200"), t("ui.235"), t("ui.032")
+    ];
+  }
+  refreshLocaleNames();
   const ROMAN_QUARTERS = ["I", "II", "III", "IV"];
+  // Российские праздники временно убраны из показа (решение владельца 29.11.2026),
+  // но код и таблица остаются: вернуть — поставить true и снова показать переключатель
+  // в настройках (index.html, #holidaysToggle). Пока false, праздник не отдаётся нигде.
+  const HOLIDAYS_ENABLED = false;
   const HOLIDAYS = {
     "01-01": t("ui.143"),
     "01-02": t("ui.140"),
@@ -413,6 +432,11 @@ const TOAST_ACTION_MS = 6000;
   }
 
   function plural(number, forms) {
+    // Живой язык важнее: для английского «21 day» должно стать «21 days», а русское
+    // правило core.plural дало бы «day». Оставлено как запас, если i18n ещё не поднят.
+    if (window.PixelI18n && typeof window.PixelI18n.pluralArray === "function") {
+      return window.PixelI18n.pluralArray(number, forms);
+    }
     return window.PixelCore.plural(number, forms);
   }
 
@@ -432,8 +456,25 @@ const TOAST_ACTION_MS = 6000;
     return Math.ceil((((temp - yearStart) / 86400000) + 1) / 7);
   }
 
+  // Порядок даты зависит от языка: русское «9 ноября 2026» против английского
+  // «November 9, 2026». Русская ветка не менялась — сверяется тестами и smoke.
+  function isEnglish() {
+    return Boolean(window.PixelI18n && typeof window.PixelI18n.language === "function"
+      && window.PixelI18n.language() === "en");
+  }
+
+  // «9 ноября» / «November 9» — день с месяцем без года.
+  function formatDayMonth(date) {
+    const month = date.getMonth();
+    return isEnglish()
+      ? `${MONTHS_NOMINATIVE[month]} ${date.getDate()}`
+      : `${date.getDate()} ${MONTHS_GENITIVE[month]}`;
+  }
+
   function formatLongDate(date) {
-    return `${date.getDate()} ${MONTHS_GENITIVE[date.getMonth()]} ${date.getFullYear()}`;
+    return isEnglish()
+      ? `${MONTHS_NOMINATIVE[date.getMonth()]} ${date.getDate()}, ${date.getFullYear()}`
+      : `${date.getDate()} ${MONTHS_GENITIVE[date.getMonth()]} ${date.getFullYear()}`;
   }
 
   function capitalize(text) {
@@ -448,7 +489,7 @@ const TOAST_ACTION_MS = 6000;
   }
 
   function holidayForISO(iso) {
-    if (!state.settings.showHolidays || !isValidISO(iso)) return null;
+    if (!HOLIDAYS_ENABLED || !state.settings.showHolidays || !isValidISO(iso)) return null;
     const date = fromISO(iso);
     return HOLIDAYS[`${pad2(date.getMonth() + 1)}-${pad2(date.getDate())}`] || null;
   }
@@ -553,7 +594,7 @@ const TOAST_ACTION_MS = 6000;
       tasks,
       series,
       settings: {
-        showHolidays: rawSettings.showHolidays !== false,
+        showHolidays: rawSettings.showHolidays === true,
         profile: PROFILES.includes(rawSettings.profile) ? rawSettings.profile : DEFAULT_SETTINGS.profile,
         density: DENSITIES.includes(rawSettings.density) ? rawSettings.density : DEFAULT_SETTINGS.density,
         motion: MOTION_MODES.includes(rawSettings.motion) ? rawSettings.motion : DEFAULT_SETTINGS.motion,
@@ -908,7 +949,7 @@ const TOAST_ACTION_MS = 6000;
       label = t("ui.336", [start.getDate()]);
     } else if (series.freq === "custom-days") {
       const step = Math.max(1, Math.floor(Number(series.interval) || 1));
-      label = step === 1 ? t("ui.274") : t("ui.431", [step, plural(step, ["день", "дня", "дней"])]);
+      label = step === 1 ? t("ui.274") : t("ui.431", [step, plural(step, [t("ui.457"), t("domain.007"), t("ui.458")])]);
     } else if (series.freq === "custom-weekdays") {
       const names = normalizeWeekdaysValue(series.days)
         .map((day) => WEEKDAYS_MONDAY_FIRST[(day + 6) % 7]);
@@ -957,11 +998,26 @@ const TOAST_ACTION_MS = 6000;
   }
 
   function monthTitle(year, month) {
+    // В английском месяц идёт первым и так же: «November 2026».
     return `${MONTHS_NOMINATIVE[month]} ${year}`;
   }
 
   function weekTitle(start) {
     const end = addDays(start, 6);
+    // Английский: месяц перед числом и запятая перед годом — «November 9 — 15, 2026»,
+    // «November 30 — December 6, 2026», «December 28, 2026 — January 3, 2027».
+    if (isEnglish()) {
+      if (start.getFullYear() === end.getFullYear()) {
+        const sameMonth = start.getMonth() === end.getMonth();
+        const left = `${MONTHS_NOMINATIVE[start.getMonth()]} ${start.getDate()}`;
+        const right = sameMonth
+          ? `${end.getDate()}`
+          : `${MONTHS_NOMINATIVE[end.getMonth()]} ${end.getDate()}`;
+        return `${left} — ${right}, ${start.getFullYear()}`;
+      }
+      return `${MONTHS_NOMINATIVE[start.getMonth()]} ${start.getDate()}, ${start.getFullYear()}`
+        + ` — ${MONTHS_NOMINATIVE[end.getMonth()]} ${end.getDate()}, ${end.getFullYear()}`;
+    }
     if (start.getMonth() === end.getMonth()) {
       return `${start.getDate()} — ${end.getDate()} ${MONTHS_GENITIVE[start.getMonth()]} ${start.getFullYear()}`;
     }
@@ -1067,7 +1123,7 @@ const TOAST_ACTION_MS = 6000;
     if (!state.selectedDate) return;
     const date = fromISO(state.selectedDate);
     const today = isSameDay(date, new Date());
-    const short = `${date.getDate()} ${MONTHS_GENITIVE[date.getMonth()]}`;
+    const short = formatDayMonth(date);
     numberize(els.quickAddDate, today ? t("ui.435", [short]) : `${short} ${date.getFullYear()}`);
     els.quickAddDate.title = t("ui.346", [formatLongDate(date)]);
   }
@@ -1086,7 +1142,7 @@ const TOAST_ACTION_MS = 6000;
     } else if (stats.remaining === 0) {
       els.progressNote.textContent = t("ui.041");
     } else {
-      els.progressNote.textContent = t("ui.394", [stats.remaining, plural(stats.remaining, ["дело", "дела", "дел"])]);
+      els.progressNote.textContent = t("ui.394", [stats.remaining, plural(stats.remaining, [t("notify.012"), t("notify.011"), t("notify.010")])]);
     }
   }
 
@@ -1490,6 +1546,9 @@ const TOAST_ACTION_MS = 6000;
     renderPeriod();
     renderProgress();
     renderQuickAddDate();
+    // Подпись и title плашки «Сегодня» зависят от языка (день недели, дата):
+    // без этого после смены языка title оставался прежним.
+    updateTodayLabel();
     renderCalendar(Boolean(animate));
   }
 
@@ -1858,7 +1917,7 @@ const TOAST_ACTION_MS = 6000;
     updateMainAfterTaskChange();
     showToast(moving.length === 1
       ? t("ui.359", [formatLongDate(fromISO(to))])
-      : t("ui.310", [moving.length, plural(moving.length, ["дело", "дела", "дел"]), formatLongDate(fromISO(to))]));
+      : t("ui.310", [moving.length, plural(moving.length, [t("notify.012"), t("notify.011"), t("notify.010")]), formatLongDate(fromISO(to))]));
   }
 
   function updateMainAfterTaskChange() {
@@ -1911,7 +1970,7 @@ const TOAST_ACTION_MS = 6000;
     }
     if (repeat === "custom-days") {
       const step = normalizeIntervalValue(els.taskInterval.value) || 2;
-      els.repeatHint.textContent = t("ui.416", [step, plural(step, ["день", "дня", "дней"])]);
+      els.repeatHint.textContent = t("ui.416", [step, plural(step, [t("ui.457"), t("domain.007"), t("ui.458")])]);
     } else if (repeat === "custom-weekdays") {
       const days = readWeekdaySelection();
       els.repeatHint.textContent = days.length
@@ -2226,7 +2285,11 @@ const TOAST_ACTION_MS = 6000;
 
   function addQuickTask(text) {
     // Дата и время разбираются офлайн-парсером: «завтра в 15:00 позвонить маме».
-    const parsed = window.PixelCore.parseQuickInput(text, new Date());
+    // Язык интерфейса выбирает парсер: при английском — английские фразы.
+    const lang = window.PixelI18n && typeof window.PixelI18n.language === "function"
+      ? window.PixelI18n.language()
+      : "ru";
+    const parsed = window.PixelCore.parseQuickInput(text, new Date(), lang);
     const clean = parsed.text.trim().replace(/\s+/g, " ");
     if (!clean) {
       showToast(t("ui.125"));
@@ -2330,7 +2393,7 @@ const TOAST_ACTION_MS = 6000;
     els.searchResults.replaceChildren();
 
     els.searchCount.textContent = results.length
-      ? t("ui.005", [results.length, results.length > MAX_SEARCH_RESULTS ? ` · показаны первые ${MAX_SEARCH_RESULTS}` : ""])
+      ? t("ui.005", [results.length, results.length > MAX_SEARCH_RESULTS ? t("ui.456", [MAX_SEARCH_RESULTS]) : ""])
       : t("ui.139");
 
     els.searchStatusButtons.forEach((button) => {
@@ -2355,7 +2418,7 @@ const TOAST_ACTION_MS = 6000;
       button.dataset.date = result.date;
       if (result.kind === "task") button.dataset.taskKey = result.key;
       else button.dataset.seriesId = result.seriesId;
-      button.setAttribute("aria-label", `${formatLongDate(date)}. ${result.text}. ${result.done ? "Выполнено" : "В планах"}.`);
+      button.setAttribute("aria-label", `${formatLongDate(date)}. ${result.text}. ${result.done ? t("notify.001") : t("ui.025")}.`);
 
       const dateBox = el("span", "search-date");
       dateBox.append(
@@ -3706,7 +3769,18 @@ const TOAST_ACTION_MS = 6000;
         window.PixelI18n.setLanguage(state.settings.language);
         if (typeof window.PixelI18n.applyDom === "function") window.PixelI18n.applyDom(document);
       }
+      // Имена месяцев и дней недели собраны из словаря при загрузке: после смены языка
+      // их надо пересобрать и перерисовать интерфейс, иначе месяц остался бы прежним.
+      refreshLocaleNames();
       saveStore();
+      if (typeof renderAll === "function") renderAll(false);
+      // Подписи, которые ставятся один раз при старте, тоже зависят от языка:
+      // «всё сохраняется…» в подвале, фраза дня, содержимое окна настроек и поиска.
+      applyProfile();
+      updateFooterPhrase();
+      syncSettingsControls();
+      updateSettingsMeta();
+      if (els.searchDialog && els.searchDialog.open && typeof renderSearch === "function") renderSearch();
     });
 
     els.holidaySelect.addEventListener("change", () => {
@@ -3770,7 +3844,7 @@ const TOAST_ACTION_MS = 6000;
           "",
           "",
           "— — —",
-          t("ui.350", [version || "неизвестна"]),
+          t("ui.350", [version || t("ui.459")]),
           t("ui.426", [navigator.userAgent]),
         ].join("\n");
         mailBtn.href = `mailto:vlad-02_2014@mail.ru?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;

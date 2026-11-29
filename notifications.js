@@ -294,6 +294,13 @@
   }
 
   function plural(n, one, few, many) {
+    // Живой язык важнее: для английского «21 deed» должно стать «21 tasks».
+    // Русское правило остаётся запасом, пока i18n ещё не поднят.
+    const i18n = (typeof window !== "undefined" && window.PixelI18n)
+      || (typeof require === "function" ? require("./i18n.js") : null);
+    if (i18n && typeof i18n.pluralArray === "function") {
+      return i18n.pluralArray(n, [one, few, many]);
+    }
     return core.plural(n, one, few, many);
   }
 
@@ -311,7 +318,7 @@
     });
     if (!names.length) return "";
     const count = names.length;
-    const head = t("notify.006", [count, plural(count, "дело", "дела", "дел")]);
+    const head = t("notify.006", [count, plural(count, t("notify.012"), t("notify.011"), t("notify.010"))]);
     const short = names.slice(0, 3).join(", ");
     const tail = count > 3 ? t("notify.009", [count - 3]) : "";
     return `${head} · ${short}${tail}`;

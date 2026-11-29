@@ -48,6 +48,32 @@ XML_SOURCES = ["native/android/res/values/strings.xml",
                "native/android/res/layout/calendar_widget_night.xml",
                "native/android/res/layout/widget_task_row.xml"]
 
+# Область, которую не переводим: грамматика разбора естественного ввода. Русские
+# названия месяцев и слов «утра/дня/вечера/ночи» — это правила парсера, а не подписи
+# (решение владельца, план §39.3). Помечаем строками-комментариями, чтобы соседние
+# по файлу подписи (например фразы внизу страницы) переводились как обычно.
+SKIP_START = "i18n:skip-start"
+SKIP_END = "i18n:skip-end"
+
+
+def skip_lines(text):
+    """Номера строк между i18n:skip-start и i18n:skip-end — их литералы не выносим."""
+    skipped = set()
+    inside = False
+    for number, line in enumerate(text.split("\n"), start=1):
+        if SKIP_START in line:
+            inside = True
+            skipped.add(number)
+            continue
+        if SKIP_END in line:
+            inside = False
+            skipped.add(number)
+            continue
+        if inside:
+            skipped.add(number)
+    return skipped
+
+
 # Строка — это код, а не текст: селекторы, обработчики, служебные пути.
 CODE_MARKERS = ("=>", "querySelector", "classList", "addEventListener", "localStorage",
                 "document.", "window.", "new ", "return ", "if (", "case ", "function",
@@ -191,16 +217,42 @@ def clean_text(text):
     return text
 
 
-def collect_blocks(node, blocks):
+def leaf_texts(node):
+    """Все листья-подписи внутри узла: элементы без дочерних элементов с кириллицей."""
+    found = []
+    for child in node.children:
+        if not isinstance(child, Node) or child.tag in VOID_TAGS:
+            continue
+        if any(isinstance(g, Node) for g in child.children):
+            found.extend(leaf_texts(child))
+            continue
+        child_markup = []
+        text = clean_text(render(child, child_markup))
+        if text and CY.search(text):
+            found.append((text, child_markup, child))
+    return found
+
+
+def collect_blocks(node, blocks, seen=None):
+    if seen is None:
+        seen = set()
     if node.tag not in ("#root",) and not has_block_child(node):
         markup = []
         text = clean_text(render(node, markup))
-        if text and CY.search(text):
+        if text and CY.search(text) and id(node) not in seen:
+            seen.add(id(node))
             blocks.append((text, markup))
+        # Подписи внутри обёрток (<span><span>Метка</span><strong>Значение</strong></span>)
+        # лежат глубже одного уровня. Собираем все листья, иначе такие строки сливаются
+        # в одну и ни одну из них нельзя пометить — они оставались русскими.
+        for child_text, child_markup, child in leaf_texts(node):
+            if child_text != text and id(child) not in seen:
+                seen.add(id(child))
+                blocks.append((child_text, child_markup))
         return
     for child in node.children:
         if isinstance(child, Node):
-            collect_blocks(child, blocks)
+            collect_blocks(child, blocks, seen)
 
 
 def scan_html(source):
@@ -366,7 +418,10 @@ def add(source, kind, raw, extra=None):
 
 def scan_js(source):
     text = io.open(os.path.join(ROOT, source), encoding="utf-8").read()
+    skipped = skip_lines(text)
     for literal in js_literals(text):
+        if literal.line in skipped:
+            continue
         add(source, "js-" + literal.kind, literal.value, {"line": literal.line})
 
 

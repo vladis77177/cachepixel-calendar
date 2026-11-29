@@ -19,6 +19,27 @@ const ROOT = path.join(__dirname, "..", "..");
 const INVENTORY = path.join(ROOT, "i18n", "inventory.json");
 const MAP = path.join(ROOT, "i18n", "map.json");
 const HTML_TARGETS = ["index.html", "widget.html"];
+const JS_OWNERS = ["app.js", "widget.js"];
+
+// id, которые JS заполняет сам (textContent/innerHTML). Помечать их data-i18n
+// нельзя: i18n.applyDom() при старте затирает значение перевода, а следом JS
+// кладёт своё — и промежуточный текст мелькает или остаётся (так сломался
+// #recoverText: плашка показывала «Есть копия» вместо «Копия от …»).
+function managedIds() {
+  const js = JS_OWNERS
+    .map((f) => { try { return fs.readFileSync(path.join(ROOT, f), "utf8"); } catch (e) { return ""; } })
+    .join("\n");
+  const idToName = {};
+  for (const m of js.matchAll(/([A-Za-z0-9_$]+):\s*document\.getElementById\("([A-Za-z0-9_-]+)"\)/g)) {
+    idToName[m[2]] = m[1];
+  }
+  const ids = new Set();
+  for (const [id, name] of Object.entries(idToName)) {
+    const re = new RegExp(`(?:els\\.)?${name.replace(/\$/g, "\\$")}\\.(?:textContent|innerHTML|replaceChildren)\\s*=`);
+    if (re.test(js)) ids.add(id);
+  }
+  return ids;
+}
 
 const BLOCK = new Set(["address", "article", "aside", "blockquote", "body", "button", "caption", "dd",
   "details", "dialog", "div", "dl", "dt", "fieldset", "figcaption", "figure", "footer", "form",
@@ -119,28 +140,73 @@ function cleanText(text) {
     .replace(/^[.,;:)\]}»]+/, "").trim();
 }
 
-// Собираем «блоки» с их узлами — зеркало collect_blocks.
-function collectBlocks(node, out) {
+// Все листья-подписи внутри узла — зеркало scan.py::leaf_texts.
+function leafTexts(node) {
+  const found = [];
+  for (const c of node.children) {
+    if (typeof c === "string") continue;
+    if (VOID.has(c.tag)) continue;
+    const kids = (c.children || []).filter((g) => typeof g !== "string");
+    if (kids.length) { found.push(...leafTexts(c)); continue; }
+    const markup = [];
+    const text = cleanText(render(c, markup));
+    if (text && /[А-Яа-яЁё]/.test(text)) found.push({ node: c, text, markup });
+  }
+  return found;
+}
+
+// Собираем «блоки» с их узлами — зеркало collect_blocks (с листьями в обёртках).
+function collectBlocks(node, out, seen) {
+  if (!seen) seen = new Set();
   if (node.tag !== "#root" && !hasBlockChild(node)) {
     const markup = [];
     const text = cleanText(render(node, markup));
-    if (text && /[А-Яа-яЁё]/.test(text)) out.push({ node, text, markup });
+    if (text && /[А-Яа-яЁё]/.test(text) && !seen.has(node)) {
+      seen.add(node);
+      out.push({ node, text, markup });
+    }
+    for (const leaf of leafTexts(node)) {
+      if (leaf.text !== text && !seen.has(leaf.node)) {
+        seen.add(leaf.node);
+        out.push(leaf);
+      }
+    }
     return;
   }
-  for (const c of node.children) if (typeof c !== "string") collectBlocks(c, out);
+  for (const c of node.children) if (typeof c !== "string") collectBlocks(c, out, seen);
 }
 
 function insertI18nAttr(html, node, attr) {
   return html.slice(0, node.startTagEnd - 1) + ` ${attr}` + html.slice(node.startTagEnd - 1);
 }
-function mergeI18nAttr(html, node, attrKey) {
-  const existing = attrValue(node, "data-i18n-attr");
-  if (existing) {
-    if (existing.split(",").some((p) => p.trim() === attrKey)) return html;
-    const at = html.indexOf(`data-i18n-attr="${existing}"`, node.startTagStart);
-    return html.slice(0, at) + `data-i18n-attr="${existing},${attrKey}"` + html.slice(at + `data-i18n-attr="${existing}"`.length);
+
+// Все значения data-i18n-attr у узла: в разметке их могло оказаться несколько
+// (прежний кодмод добавлял второй вместо слияния — браузер берёт только первый,
+// и часть подписей молча оставалась русской).
+function allI18nAttr(node) {
+  const values = [];
+  const re = /data-i18n-attr="([^"]*)"/g;
+  let m;
+  while ((m = re.exec(node.attrs))) {
+    for (const pair of m[1].split(",")) if (pair.trim()) values.push(pair.trim());
   }
-  return insertI18nAttr(html, node, `data-i18n-attr="${attrKey}"`);
+  return values;
+}
+
+// Сводит все атрибутные ключи узла в одну data-i18n-attr. Старые копии атрибута
+// удаляются из тега целиком, поэтому повторный прогон не размножает их.
+function setI18nAttr(html, node, pairs) {
+  const unique = [];
+  for (const pair of pairs) if (pair && unique.indexOf(pair) === -1) unique.push(pair);
+  let tag = html.slice(node.startTagStart, node.startTagEnd);
+  tag = tag.replace(/\s+data-i18n-attr="[^"]*"/g, "");
+  const at = tag.lastIndexOf(">");
+  const merged = tag.slice(0, at) + ` data-i18n-attr="${unique.join(",")}"` + tag.slice(at);
+  return html.slice(0, node.startTagStart) + merged + html.slice(node.startTagEnd);
+}
+
+function mergeI18nAttr(html, node, attrKey) {
+  return setI18nAttr(html, node, allI18nAttr(node).concat([attrKey]));
 }
 
 function main() {
@@ -172,11 +238,26 @@ function main() {
     attrPlans.push({ node: hit, key: `${entry.attr}:${dictKey}` });
   }
   attrPlans.sort((a, b) => b.node.startTagEnd - a.node.startTagEnd);
-  for (const p of attrPlans) html = mergeI18nAttr(html, p.node, p.key);
+  // Ключи одного тега сводим в одну запись: иначе второй вызов перезаписал бы первый
+  // (позиции узла берутся из снимка, а не из уже изменённого файла).
+  const attrGroups = new Map();
+  for (const p of attrPlans) {
+    const id = p.node.startTagStart;
+    if (!attrGroups.has(id)) attrGroups.set(id, { node: p.node, keys: [] });
+    attrGroups.get(id).keys.push(p.key);
+  }
+  for (const group of [...attrGroups.values()].sort((a, b) => b.node.startTagEnd - a.node.startTagEnd)) {
+    html = setI18nAttr(html, group.node, allI18nAttr(group.node).concat(group.keys));
+  }
 
   // 2. Текст: блоки пересобираем после правок атрибутов (позиции сдвинулись).
   const blocks = [];
   collectBlocks(buildTree(html), blocks);
+  const managed = managedIds();
+  const nodeId = (node) => {
+    const m = /(?:^|\s)id="([^"]*)"/.exec(node.attrs || "");
+    return m ? m[1] : null;
+  };
   const textPlans = [];
   for (const entry of entries.filter((e) => e.kind === "html-text")) {
     const dictKey = dictByPlace[entry.key];
@@ -192,13 +273,21 @@ function main() {
     if (!cands.length) { refused.push(`${entry.key}: текст не найден (${JSON.stringify(entry.ru.slice(0, 40))})`); continue; }
     const pick = cands[0];
     pick.used = true;
+    // Узел, который заполняет JS, не помечаем: applyDom затрёт его значение.
+    if (managed.has(nodeId(pick.node))) {
+      refused.push(`${entry.key}: узел #${nodeId(pick.node)} заполняет JS — оставлен как есть`);
+      continue;
+    }
     const elementChildren = (pick.node.children || []).filter((c) => typeof c !== "string");
     if (!wantMarkup) {
       // «Простое» место можно пометить, только если весь текст лежит в одном
-      // текстовом узле (элемент-лист). Если текст собран из прозрачных детей
-      // (<strong>, <span>), замена одного узла продублировала бы строку — оставляем
-      // русский фолбэк разметки, как было до выноса.
+      // текстовом узле (элемент-лист). Если нет — пробуем найти внутренний лист,
+      // чей текст совпадает со всей строкой блока: так ловятся подписи в обёртках
+      // (<label><span class="mark"></span><span>Текст</span></label>), которые
+      // иначе оставались русскими.
       if (elementChildren.length === 0) { textPlans.push({ node: pick.node, key: dictKey }); continue; }
+      const inner = findTextOnlyChild(pick.node, norm(entry.ru), norm);
+      if (inner && !managed.has(nodeId(inner))) { textPlans.push({ node: inner, key: dictKey }); continue; }
       refused.push(`${entry.key}: текст собран из вложенных узлов — оставлен русским`);
       continue;
     }

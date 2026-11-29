@@ -161,8 +161,12 @@ def build():
         for item in grouped[area]:
             text = item["ru"]
             key = item.get("_fixed_key") or issued.get(text)
-            # Ключ прежнего запуска годится, только если строка осталась в той же области.
-            if not key or not key.startswith(area + ".") or key in assigned:
+            # Уже выданный ключ не меняем даже при смене области: строка может уехать
+            # из своей области после выноса (в исходнике остался только её HTML-фолбэк),
+            # и пере-выдача ключа оборвала бы уже записанные вызовы t("ключ") — именно
+            # так терялись notify.001…005. Номер берём из ранее выданного, область —
+            # только для новых строк.
+            if not key or key in assigned:
                 while True:
                     candidate = "%s.%03d" % (area, next_number)
                     next_number += 1

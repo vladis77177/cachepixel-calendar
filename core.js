@@ -3,6 +3,12 @@
 // код работает в app.js, notifications.js, widget.js и в тестах node --test.
 (function (root) {
   "use strict";
+// i18n:extract:t
+  const t = (key, params) => {
+    const i18n = (typeof window !== "undefined" && window.PixelI18n)
+      || (typeof require === "function" ? require("./i18n.js") : null);
+    return i18n && typeof i18n.t === "function" ? i18n.t(key, params) : key;
+  };
 
   function pad2(value) {
     return String(value).padStart(2, "0");
@@ -96,6 +102,8 @@
   // Естественный ввод: «завтра в 15:00 позвонить маме» → дата, время и остаток текста.
   // Функция чистая: текущий день приходит аргументом, новые Date создаются только из
   // разобранных чисел, поэтому тесты не зависят от дня запуска.
+  // i18n:skip-start — грамматика разбора, а не подписи: месяцы и части суток ниже
+  // не выносятся в словарь (план §39.3). Английские правила живут в parseQuickInputEn.
   const MONTH_NAMES = [
     "января", "февраля", "марта", "апреля", "мая", "июня",
     "июля", "августа", "сентября", "октября", "ноября", "декабря"
@@ -123,6 +131,7 @@
     if (period === "ночи") return h === 12 ? 0 : h;
     return h;
   }
+  // i18n:skip-end
 
   function sameDayOrNext(year, month, day, base) {
     const candidate = new Date(year, month, day);
@@ -131,7 +140,7 @@
     return toISO(candidate);
   }
 
-  function parseQuickInput(input, today) {
+  function parseQuickInputRu(input, today) {
     const source = String(input == null ? "" : input);
     const base = today instanceof Date && !Number.isNaN(today.getTime()) ? startOfDay(today) : startOfDay(new Date());
     let rest = source;
@@ -243,6 +252,164 @@
     return { date: dateIso, time, text };
   }
 
+  // Английский парсер — «рядом» с русским, та же форма ответа {date, time, text}.
+  // Правила английские, а не перевод: «tomorrow 15:00 call mom», «next friday 9am».
+  // Включается, когда язык интерфейса английский (app.js выбирает по PixelI18n).
+  const MONTH_NAMES_EN = [
+    "january", "february", "march", "april", "may", "june",
+    "july", "august", "september", "october", "november", "december"
+  ];
+  const MONTH_ABBR_EN = {
+    jan: 0, feb: 1, mar: 2, apr: 3, may: 4, jun: 5,
+    jul: 6, aug: 7, sep: 8, sept: 8, oct: 9, nov: 10, dec: 11
+  };
+  const WEEKDAY_INDEX_EN = {
+    sunday: 0, sun: 0, monday: 1, mon: 1, tuesday: 2, tue: 2, tues: 2,
+    wednesday: 3, wed: 3, thursday: 4, thu: 4, thur: 4, thurs: 4,
+    friday: 5, fri: 5, saturday: 6, sat: 6
+  };
+  const MONTH_TOKEN_EN = `(?:${MONTH_NAMES_EN.join("|")}|${Object.keys(MONTH_ABBR_EN).join("|")})`;
+
+  function monthIndexEn(word) {
+    const lower = String(word || "").toLowerCase();
+    if (MONTH_ABBR_EN[lower] != null) return MONTH_ABBR_EN[lower];
+    const index = MONTH_NAMES_EN.indexOf(lower);
+    return index >= 0 ? index : null;
+  }
+
+  // «3pm» → 15:00; маркер am/pm переводит час в 24-часовой вид.
+  function applyMeridiem(hour, marker) {
+    const h = Number(hour);
+    if (!(h >= 0 && h <= 23)) return null;
+    const lower = String(marker || "").toLowerCase().replace(/\./g, "");
+    if (lower === "am") return h === 12 ? 0 : h;
+    if (lower === "pm") return h < 12 ? h + 12 : h;
+    return h;
+  }
+
+  function parseQuickInputEn(input, today) {
+    const source = String(input == null ? "" : input);
+    const base = today instanceof Date && !Number.isNaN(today.getTime()) ? startOfDay(today) : startOfDay(new Date());
+    let rest = source;
+    let dateIso = null;
+    let time = null;
+
+    const cut = (regex) => {
+      const match = regex.exec(rest);
+      if (!match) return null;
+      rest = `${rest.slice(0, match.index)} ${rest.slice(match.index + match[0].length)}`;
+      return match;
+    };
+
+    // 1. Дата словом: «12 december», «december 12», «dec 12 2027», «12th of may».
+    const monthPattern = new RegExp(
+      `(?:^|\\s)(?:(\\d{1,2})(?:st|nd|rd|th)?\\s+(?:of\\s+)?(${MONTH_TOKEN_EN})(?:\\s+(\\d{4}))?|(${MONTH_TOKEN_EN})\\s+(\\d{1,2})(?:st|nd|rd|th)?(?:,?\\s+(\\d{4}))?)(?=\\s|$|,)`,
+      "i"
+    );
+    const monthMatch = cut(monthPattern);
+    if (monthMatch) {
+      const day = Number(monthMatch[1] != null ? monthMatch[1] : monthMatch[5]);
+      const monthWord = monthMatch[2] != null ? monthMatch[2] : monthMatch[4];
+      const yearRaw = monthMatch[3] != null ? monthMatch[3] : monthMatch[6];
+      const month = monthIndexEn(monthWord);
+      const year = yearRaw ? Number(yearRaw) : base.getFullYear();
+      const iso = month == null ? null : sameDayOrNext(year, month, day, base);
+      if (iso) dateIso = iso;
+      else rest = `${rest} ${monthMatch[0]}`.trim();
+    }
+
+    // 2. Дата числами: «12/12», «12.12», «12/12/2027».
+    if (!dateIso) {
+      const numeric = cut(/(?:^|\s)(\d{1,2})[./](\d{1,2})(?:[./](\d{4}))?(?=\s|$|,)/);
+      if (numeric) {
+        const iso = sameDayOrNext(
+          numeric[3] ? Number(numeric[3]) : base.getFullYear(),
+          Number(numeric[2]) - 1,
+          Number(numeric[1]),
+          base
+        );
+        if (iso) dateIso = iso;
+        else rest = `${rest} ${numeric[0]}`.trim();
+      }
+    }
+
+    // 3. Относительные дни и «in N days / in a week».
+    if (!dateIso) {
+      const relative = cut(/(?:^|\s)(day after tomorrow|tonight|today|tomorrow|yesterday)(?=\s|$|,)/i);
+      if (relative) {
+        const offsets = { today: 0, tonight: 0, tomorrow: 1, yesterday: -1, "day after tomorrow": 2 };
+        dateIso = addDaysIso(toISO(base), offsets[relative[1].toLowerCase()]);
+      } else {
+        const inWeeks = cut(/(?:^|\s)in\s+(?:a|one)\s+week(?=\s|$|,)/i);
+        if (inWeeks) dateIso = addDaysIso(toISO(base), 7);
+        else if (cut(/(?:^|\s)next\s+week(?=\s|$|,)/i)) dateIso = addDaysIso(toISO(base), 7);
+        else {
+          const inDays = cut(/(?:^|\s)in\s+(\d+)\s+days?(?=\s|$|,)/i);
+          if (inDays) dateIso = addDaysIso(toISO(base), Math.max(1, Number(inDays[1])));
+          else {
+            const inWeeksN = cut(/(?:^|\s)in\s+(\d+)\s+weeks?(?=\s|$|,)/i);
+            if (inWeeksN) dateIso = addDaysIso(toISO(base), Math.max(1, Number(inWeeksN[1])) * 7);
+          }
+        }
+      }
+    }
+
+    // 4. День недели: «friday», «next friday», «on friday» — строго в будущем.
+    if (!dateIso) {
+      const weekday = cut(/(?:^|\s)(?:next|this|on|coming)?\s*(sunday|monday|tuesday|wednesday|thursday|friday|saturday|sun|mon|tue|tues|wed|thu|thur|thurs|fri|sat)(?=\s|$|,)/i);
+      if (weekday) {
+        const target = WEEKDAY_INDEX_EN[weekday[1].toLowerCase()];
+        if (target != null) {
+          const delta = (target - base.getDay() + 7) % 7 || 7;
+          dateIso = addDaysIso(toISO(base), delta);
+        }
+      }
+    }
+
+    // 5. Время с двоеточием: «15:00», «at 15:00». Не путаем с «3:30 pm» (шаг 6).
+    const clock = cut(/(?:^|\s)(?:at\s+)?(\d{1,2}):(\d{2})(?!\s*(?:a\.?m\.?|p\.?m\.?))(?=\s|$|,)/i);
+    if (clock) time = parseClock(clock[1], clock[2]);
+
+    // 6. Время с am/pm: «3pm», «9 am», «3:30 pm».
+    if (!time) {
+      const meridian = cut(/(?:^|\s)(?:at\s+)?(\d{1,2})(?::(\d{2}))?\s*(a\.?m\.?|p\.?m\.?)(?=\s|$|,)/i);
+      if (meridian) {
+        const hour = applyMeridiem(meridian[1], meridian[3]);
+        time = hour == null ? null : parseClock(hour, meridian[2] == null ? 0 : meridian[2]);
+      }
+    }
+
+    // 7. noon / midnight.
+    if (!time) {
+      if (cut(/(?:^|\s)noon(?=\s|$|,)/i)) time = "12:00";
+      else if (cut(/(?:^|\s)midnight(?=\s|$|,)/i)) time = "00:00";
+    }
+
+    // 8. «at 9» — утренняя трактовка; голый час без «at» не трогаем («buy 2 apples»).
+    if (!time) {
+      const bare = cut(/(?:^|\s)at\s+(\d{1,2})(?=\s|$|,)/i);
+      if (bare) time = parseClock(bare[1], 0);
+    }
+
+    let text = rest
+      .replace(/\s+,/g, ",")
+      .replace(/\s+/g, " ")
+      .replace(/^[\s,.;:–—-]+/, "")
+      .replace(/[\s,.;:–—-]+$/, "")
+      .trim();
+    if (/^(at|in|on|by|to|from|the|a)$/i.test(text)) text = "";
+
+    return { date: dateIso, time, text };
+  }
+
+  // Язык приходит третьим аргументом: app.js отдаёт текущий язык интерфейса,
+  // поэтому английские фразы работают тогда, когда включён английский.
+  function parseQuickInput(input, today, lang) {
+    return String(lang || "ru").toLowerCase().startsWith("en")
+      ? parseQuickInputEn(input, today)
+      : parseQuickInputRu(input, today);
+  }
+
   // Фаза неба одна для приложения, виджета и раннего бутстрапа (boot.js):  // 5–8 рассвет, 8–17 день, 17–21 закат, иначе ночь.
   const SKY_PHASES = ["dawn", "day", "dusk", "night"];
 
@@ -257,20 +424,24 @@
 
   // Фразы внизу страницы: одна на день, меняется в полночь. Список короткий и
   // задан владельцем, поэтому подпись — данные, а не генератор.
-  const FOOTER_PHRASES = [
-    "Один добрый поступок вдохновляет на новые",
-    "Порядок в делах — тишина в голове"
-  ];
+  // Ключи, а не готовые строки: core.js подключается раньше i18n.js, поэтому на
+  // загрузке t() ещё не знает словаря и вернул бы ключ. Переводим при обращении.
+  const FOOTER_PHRASE_KEYS = ["domain.001", "domain.002"];
+
+  function footerPhrases() {
+    return FOOTER_PHRASE_KEYS.map((key) => t(key));
+  }
 
   // Номер дня из ISO без часового пояса: соседние даты дают соседние индексы,
   // поэтому фразы чередуются, а в течение дня выбор не меняется.
   function phraseForDay(iso) {
+    const phrases = footerPhrases();
     const parts = String(iso || "").split("-").map(Number);
     if (parts.length !== 3 || parts.some((part) => !Number.isFinite(part))) {
-      return FOOTER_PHRASES[0];
+      return phrases[0];
     }
-    const index = (parts[0] * 372 + parts[1] * 31 + parts[2]) % FOOTER_PHRASES.length;
-    return FOOTER_PHRASES[index];
+    const index = (parts[0] * 372 + parts[1] * 31 + parts[2]) % phrases.length;
+    return phrases[index];
   }
 
   root.PixelCore = {
@@ -284,8 +455,11 @@
     isSeriesActiveOn,
     skyPhaseFor,
     parseQuickInput,
+    parseQuickInputRu,
+    parseQuickInputEn,
     phraseForDay,
-    FOOTER_PHRASES,
+    footerPhrases,
+    FOOTER_PHRASE_KEYS,
     SKY_PHASES
   };
   if (typeof module !== "undefined" && module.exports) module.exports = root.PixelCore;
