@@ -1,11 +1,11 @@
 <!doctype html>
 <html lang="ru">
-<head>
+<head data-i18n="widget.022">
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#8bd8ff">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
-  <meta name="description" content="Мини-виджет пиксельного календаря: план на сегодня и быстрые дела.">
+  <meta name="description" content="Мини-виджет пиксельного календаря: план на сегодня и быстрые дела." data-i18n-attr="content:widget.008">
   <title>Сегодня · CachePixel</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
@@ -32,7 +32,7 @@
 
   <main class="widget-shell">
     <header class="widget-top">
-      <div class="widget-brand">
+      <div class="widget-brand" data-i18n="widget.018">
         <span class="widget-logo" aria-hidden="true">
           <!-- SIGN_LOGO_START -->
           <svg viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><rect x="5" y="0" width="1" height="1" fill="#6ec44c"/><rect x="6" y="0" width="1" height="1" fill="#8ee06e"/><rect x="9" y="0" width="1" height="1" fill="#6ec44c"/><rect x="11" y="0" width="1" height="1" fill="#5fb947"/><rect x="3" y="1" width="10" height="2" fill="#5fb947"/><rect x="4" y="1" width="7" height="1" fill="#8ee06e"/><rect x="3" y="2" width="10" height="1" fill="#342416"/><rect x="3" y="3" width="1" height="11" fill="#342416"/><rect x="12" y="3" width="1" height="11" fill="#342416"/><rect x="3" y="14" width="8" height="1" fill="#342416"/><rect x="4" y="3" width="8" height="11" fill="#fffdf7"/><rect x="11" y="14" width="1" height="1" fill="#dfc99a"/><rect x="4" y="5" width="2" height="2" fill="#dfc99a"/><rect x="7" y="5" width="2" height="2" fill="#6ec44c"/><rect x="10" y="5" width="2" height="2" fill="#dfc99a"/><rect x="4" y="8" width="2" height="2" fill="#dfc99a"/><rect x="7" y="8" width="2" height="2" fill="#dfc99a"/><rect x="10" y="8" width="2" height="2" fill="#dfc99a"/><rect x="4" y="11" width="2" height="2" fill="#dfc99a"/><rect x="7" y="11" width="2" height="2" fill="#dfc99a"/><rect x="10" y="11" width="2" height="2" fill="#dfc99a"/><rect x="8" y="13" width="2" height="3" fill="#bb4b3d"/></svg>
@@ -43,40 +43,40 @@
           <span class="widget-title">Сегодня</span>
         </span>
       </div>
-      <a class="widget-home" href="index.html" aria-label="Открыть полный календарь">
+      <a class="widget-home" href="index.html" aria-label="Открыть полный календарь" data-i18n-attr="aria-label:widget.010">
         <span aria-hidden="true">↗</span>
       </a>
     </header>
 
     <section class="widget-date-card" aria-labelledby="widgetDateLabel">
-      <p class="widget-weekday" id="widgetWeekday">Понедельник</p>
-      <div class="widget-date-line">
+      <p class="widget-weekday" id="widgetWeekday" data-i18n="ui.190">Понедельник</p>
+      <div class="widget-date-line" data-i18n="ui.004">
         <strong class="widget-day" id="widgetDay">9</strong>
         <span class="widget-month" id="widgetMonth">ноября</span>
         <span class="widget-year" id="widgetYear">2026</span>
       </div>
       <p class="widget-holiday" id="widgetHoliday" hidden></p>
       <p class="widget-clock" id="widgetClock">--:--</p>
-      <span class="widget-date-label" id="widgetDateLabel">9 ноября 2026</span>
+      <span class="widget-date-label" id="widgetDateLabel" data-i18n="ui.004">9 ноября 2026</span>
     </section>
 
-    <section class="widget-plan" aria-label="Прогресс на сегодня">
-      <div class="widget-plan-head">
+    <section class="widget-plan" aria-label="Прогресс на сегодня" data-i18n-attr="aria-label:widget.011">
+      <div class="widget-plan-head" data-i18n="widget.021">
         <span>План на сегодня</span>
         <strong id="widgetProgress">0 / 0</strong>
       </div>
       <div class="widget-bar" aria-hidden="true"><span id="widgetBar"></span></div>
     </section>
 
-    <ul class="widget-tasks" id="widgetTasks" aria-label="Задачи на сегодня"></ul>
+    <ul class="widget-tasks" id="widgetTasks" aria-label="Задачи на сегодня" data-i18n-attr="aria-label:widget.007"></ul>
 
     <form class="widget-add" id="widgetForm" novalidate>
-      <label class="sr-only" for="widgetInput">Новая задача на сегодня</label>
-      <input id="widgetInput" type="text" maxlength="140" autocomplete="off" placeholder="Добавить дело на сегодня...">
-      <button type="submit" aria-label="Добавить задачу на сегодня">+</button>
+      <label class="sr-only" for="widgetInput" data-i18n="widget.020">Новая задача на сегодня</label>
+      <input id="widgetInput" type="text" maxlength="140" autocomplete="off" placeholder="Добавить дело на сегодня..." data-i18n-attr="placeholder:widget.003">
+      <button type="submit" aria-label="Добавить задачу на сегодня" data-i18n-attr="aria-label:widget.004">+</button>
     </form>
 
-    <footer class="widget-footer">
+    <footer class="widget-footer" data-i18n="widget.024">
       <span class="widget-save"><span aria-hidden="true"></span> Сохраняется автоматически</span>
       <a href="index.html">Весь календарь →</a>
     </footer>

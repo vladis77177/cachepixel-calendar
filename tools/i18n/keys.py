@@ -59,6 +59,35 @@ def previous_keys():
     return found
 
 
+def previous_en():
+    """Английские значения прошлого выпуска: нужны, чтобы пересборка не стирала перевод."""
+    path = os.path.join(OUT_DIR, "en.js")
+    if not os.path.exists(path):
+        return {}
+    found = {}
+    for line in io.open(path, encoding="utf-8"):
+        match = EXISTING_KEY.match(line)
+        if not match:
+            continue
+        try:
+            value = json.loads(match.group(2))
+        except ValueError:
+            continue
+        if value:
+            found[match.group(1)] = value
+    return found
+
+
+def previous_ru():
+    """Полный словарь прошлого выпуска: ключ → текст.
+
+    Нужен, потому что вынесенная строка уходит из кода (в t("ключ")) и пропадает
+    из каталога. Без переноса прошлых ключей пересборка стирала бы вынесенное —
+    словарь терял бы строки, а вызовы t("ключ") отдавали бы ключ вместо текста.
+    """
+    return {key: text for text, key in previous_keys().items()}
+
+
 def area_of(item):
     area = item.get("area") or "ui"
     if area == "смешанная":
@@ -79,10 +108,25 @@ def build():
     # ключ и ссылка в коде поехала. Новым строкам номер выдаётся после занятых.
     issued = previous_keys()
     taken = set(issued.values())
+    english_prev = previous_en()
+    # Вынесенные строки ушли из кода — их ключи надо сохранить и дописать в словарь,
+    # иначе вызовы t("ключ") останутся без текста. Область берём из самого ключа.
+    # Вынесенные строки ушли из кода — их ключи надо сохранить и дописать в словарь,
+    # иначе вызовы t("ключ") останутся без текста. Подмешиваем их к каталогу как
+    # готовые записи с зафиксированным ключом (область берём из префикса ключа).
+    prior = previous_ru()
+    present_keys = {issued.get(item["ru"]) for item in strings}
+    carried = sorted(
+        ((key, text) for key, text in prior.items() if key not in present_keys),
+        key=lambda pair: pair[0],
+    )
 
     grouped = collections.defaultdict(list)
     for item in strings:
         grouped[area_of(item)].append(item)
+    for key, text in carried:
+        area = key.split(".")[0]
+        grouped[area].append({"ru": text, "_fixed_key": key, "keys": [], "files": [], "flags": []})
     for items in grouped.values():
         items.sort(key=lambda item: item["ru"])
 
@@ -116,7 +160,7 @@ def build():
         next_number = 1
         for item in grouped[area]:
             text = item["ru"]
-            key = issued.get(text)
+            key = item.get("_fixed_key") or issued.get(text)
             # Ключ прежнего запуска годится, только если строка осталась в той же области.
             if not key or not key.startswith(area + ".") or key in assigned:
                 while True:
@@ -129,10 +173,9 @@ def build():
             taken.add(key)
             counters[area] += 1
             ru_lines.append("    %s: %s," % (js_string(key), js_string(text)))
-            english = text if text in SAME_IN_BOTH else ""
+            english = english_prev.get(key) or (text if text in SAME_IN_BOTH else "")
             if english:
-                en_lines.append(
-                    "    %s: %s, // без перевода: совпадает в языках" % (js_string(key), js_string(english)))
+                en_lines.append("    %s: %s," % (js_string(key), js_string(english)))
             else:
                 empty += 1
                 en_lines.append("    %s: %s," % (js_string(key), js_string(english)))

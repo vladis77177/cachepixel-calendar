@@ -125,12 +125,16 @@ test("объём волны зафиксирован: прогресс счит�
   const allowed = new Set(["sign.js", "native/android/res/values/strings.xml"]);
   const unique = new Set(inventory.entries.filter((entry) => !allowed.has(entry.source)).map((entry) => entry.ru));
   assert.ok(baseline.places > 500, `подозрительно малая база: ${baseline.places}`);
+  // Волна выносит строки из кода: мест и уникальных строк в скане становится МЕНЬШЕ.
+  // Больше базы быть не может — это значило бы новую строку вне словаря.
   assert.ok(
     inventory.entries.length <= baseline.places,
-    "мест стало больше, чем до волны: строка либо не вынесена, либо появилась новая"
+    "мест стало больше, чем до волны: появилась новая строка вне словаря"
   );
-  assert.equal(unique.size, baseline.unique,
-    "число уникальных строк разошлось с базой: скан и базу надо пересобрать вместе");
+  assert.ok(
+    unique.size <= baseline.unique,
+    "уникальных строк больше, чем в базе: скан и базу надо пересобрать вместе"
+  );
   // Ключей не меньше, чем строк: одна и та же подпись в разных областях получает
   // два ключа (ui.* и widget.*), поэтому равенства тут быть не может.
   assert.ok(Object.keys(RU).length >= unique.size, "ключей меньше, чем строк — часть строк без ключа");

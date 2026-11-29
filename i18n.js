@@ -153,6 +153,7 @@
     if (typeof document !== "undefined" && document.documentElement) {
       document.documentElement.lang = current;
       document.documentElement.dataset.lang = current;
+      applyDom(document);
     }
     if (listener) {
       try {
@@ -162,6 +163,45 @@
       }
     }
     return current;
+  }
+
+  // Разметка из словаря применяется к DOM по атрибутам:
+  //   data-i18n="ключ"                — текст элемента целиком,
+  //   data-i18n-attr="attr:ключ,attr2:ключ2" — значения атрибутов.
+  // Элемент с вложенной разметкой (иконка внутри кнопки) не переписывается: текст
+  // ставится только текстовым узлом, а дочерние элементы остаются на месте — иначе
+  // <svg> иконки потерялись бы. Незаданный ключ оставляет исходный русский текст.
+  function applyDom(doc) {
+    if (!doc || typeof doc.querySelectorAll !== "function") return;
+    doc.querySelectorAll("[data-i18n]").forEach((node) => {
+      const value = t(node.getAttribute("data-i18n"));
+      if (typeof value !== "string") return;
+      if (node.children && node.children.length) {
+        // Замена только прямого текста: элементы-иконки сохраняются.
+        let replaced = false;
+        for (const child of Array.from(node.childNodes)) {
+          if (child.nodeType === 3 && child.textContent.trim()) {
+            if (!replaced) { child.textContent = value; replaced = true; }
+            else child.textContent = "";
+          }
+        }
+        if (!replaced) node.appendChild(doc.createTextNode(value));
+      } else {
+        node.textContent = value;
+      }
+    });
+    doc.querySelectorAll("[data-i18n-attr]").forEach((node) => {
+      const spec = node.getAttribute("data-i18n-attr");
+      String(spec).split(",").forEach((pair) => {
+        const at = pair.indexOf(":");
+        if (at < 0) return;
+        const attr = pair.slice(0, at).trim();
+        const key = pair.slice(at + 1).trim();
+        if (!attr || !key) return;
+        const value = t(key);
+        if (typeof value === "string") node.setAttribute(attr, value);
+      });
+    });
   }
 
   function onChange(fn) {
