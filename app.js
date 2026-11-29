@@ -1744,6 +1744,11 @@ const TOAST_ACTION_MS = 6000;
       const tpl = document.getElementById("emptyChestTemplate");
       if (tpl) empty.appendChild(tpl.content.cloneNode(true));
       els.taskList.appendChild(empty);
+      // Содержимое <template> после клонирования — новые узлы: applyDom при старте
+      // их не видел (template.content вне дерева документа), поэтому переводим здесь.
+      if (window.PixelI18n && typeof window.PixelI18n.applyDom === "function") {
+        window.PixelI18n.applyDom(empty);
+      }
       return;
     }
 
@@ -1757,7 +1762,7 @@ const TOAST_ACTION_MS = 6000;
       checkbox.checked = entry.done;
       checkbox.dataset.action = "toggle";
       checkbox.dataset.taskKey = entry.key;
-      checkbox.setAttribute("aria-label", `${entry.done ? "Снять отметку" : "Отметить выполненной"}: ${entry.text}`);
+      checkbox.setAttribute("aria-label", `${entry.done ? t("ui.490") : t("ui.491")}: ${entry.text}`);
       const mark = el("span", "task-checkmark");
       mark.setAttribute("aria-hidden", "true");
       checkWrap.append(checkbox, mark);
@@ -2538,17 +2543,27 @@ const TOAST_ACTION_MS = 6000;
     }
   }
 
+  // Подпись под кнопкой установки: зависит от языка и состояния (файл, можно
+  // установить, уже установлено). Вынесена из openSettings, чтобы обновляться
+  // и при смене языка без переоткрытия окна настроек.
+  function updateInstallNote() {
+    if (!els.installNote) return;
+    if (!/^https?:$/.test(window.location.protocol)) {
+      els.installNote.textContent = t("ui.246");
+    } else if (els.installBtn.hidden) {
+      els.installNote.textContent = t("ui.084");
+    } else {
+      els.installNote.textContent = t("ui.006");
+    }
+  }
+
   function openSettings() {
     syncSettingsControls();
     updateSettingsMeta();
     updateSyncSize();
     refreshSyncFields();
     renderSeriesStats();
-    if (!/^https?:$/.test(window.location.protocol)) {
-      els.installNote.textContent = t("ui.246");
-    } else if (els.installBtn.hidden) {
-      els.installNote.textContent = t("ui.084");
-    }
+    updateInstallNote();
     showDialog(els.settingsDialog);
   }
 
@@ -3781,6 +3796,8 @@ const TOAST_ACTION_MS = 6000;
       syncSettingsControls();
       updateSettingsMeta();
       if (els.searchDialog && els.searchDialog.open && typeof renderSearch === "function") renderSearch();
+      // Подпись «об установке» в настройках зависит от языка и состояния установки.
+      updateInstallNote();
     });
 
     els.holidaySelect.addEventListener("change", () => {

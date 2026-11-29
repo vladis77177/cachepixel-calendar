@@ -350,7 +350,7 @@
       checkbox.className = "widget-check";
       checkbox.checked = entry.done;
       checkbox.dataset.key = entry.key;
-      checkbox.setAttribute("aria-label", `${entry.done ? "Снять отметку" : "Отметить выполненной"}: ${entry.text}`);
+      checkbox.setAttribute("aria-label", `${entry.done ? t("ui.490") : t("ui.491")}: ${entry.text}`);
       const mark = document.createElement("span");
       mark.className = "widget-checkmark";
       mark.setAttribute("aria-hidden", "true");
@@ -492,6 +492,11 @@
   }, 15000);
 
   registerServiceWorker();
+  // Разметка переведена по data-i18n: boot.js применяет язык в <head>, когда тела
+  // ещё нет, поэтому повторяем применение к DOM здесь, после его построения.
+  if (window.PixelI18n && typeof window.PixelI18n.applyDom === "function") {
+    window.PixelI18n.applyDom(document);
+  }
   renderAll();
   syncNativeWidget();
 })();
