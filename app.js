@@ -1,5 +1,11 @@
 (() => {
   "use strict";
+// i18n:extract:t
+  const t = (key, params) => {
+    const i18n = (typeof window !== "undefined" && window.PixelI18n)
+      || (typeof require === "function" ? require("./i18n.js") : null);
+    return i18n && typeof i18n.t === "function" ? i18n.t(key, params) : key;
+  };
 
   const STORAGE_KEY = "cachepixel-v1";
   // Аварийные копии: BACKUP — последний рабочий снимок, CORRUPT — сырая строка, которую
@@ -75,55 +81,55 @@
   const TEMPLATE_MAX_LENGTH = 60;
   // Подписи клеток истории серии (подсказка при наведении).
   const HEAT_STATE_LABELS = {
-    done: "сделано",
-    missed: "пропущено",
-    pending: "ещё не отмечено",
-    skipped: "день перенесён",
-    none: "по расписанию дня нет"
+    done: t("ui.292"),
+    missed: t("ui.288"),
+    pending: t("ui.268"),
+    skipped: t("ui.266"),
+    none: t("ui.286")
   };
   // За сколько напоминать: варианты селекта и допустимые значения схемы.
   const LEAD_OPTIONS = [10, 60, 1440];
   const MAX_SEARCH_RESULTS = 100;
   const MONTHS_NOMINATIVE = [
-    "Январь", "Февраль", "Март", "Апрель", "Май", "Июнь",
-    "Июль", "Август", "Сентябрь", "Октябрь", "Ноябрь", "Декабрь"
+    t("ui.257"), t("ui.249"), t("ui.111"), t("ui.020"), t("ui.110"), t("ui.100"),
+    t("ui.099"), t("ui.015"), t("ui.211"), t("ui.153"), t("ui.144"), t("ui.071")
   ];
   const MONTHS_GENITIVE = [
-    "января", "февраля", "марта", "апреля", "мая", "июня",
-    "июля", "августа", "сентября", "октября", "ноября", "декабря"
+    t("domain.018"), t("domain.017"), t("domain.010"), t("domain.004"), t("domain.011"), t("domain.009"),
+    t("domain.008"), t("domain.003"), t("domain.015"), t("domain.014"), t("domain.013"), t("domain.006")
   ];
   const MONTHS_SHORT = [
-    "янв.", "февр.", "мар.", "апр.", "мая", "июн.",
-    "июл.", "авг.", "сент.", "окт.", "нояб.", "дек."
+    t("ui.448"), t("ui.447"), t("ui.443"), t("ui.439"), t("domain.011"), t("ui.442"),
+    t("ui.441"), t("ui.438"), t("ui.446"), t("ui.445"), t("ui.444"), t("ui.440")
   ];
   const MONTHS_SHORT_WEEK = [
-    "янв", "фев", "мар", "апр", "май", "июн",
-    "июл", "авг", "сен", "окт", "ноя", "дек"
+    t("ui.305"), t("ui.302"), t("ui.277"), t("ui.259"), t("ui.276"), t("ui.273"),
+    t("ui.272"), t("ui.258"), t("ui.294"), t("ui.281"), t("ui.280"), t("ui.265")
   ];
   const WEEKDAYS_FULL = [
-    "воскресенье", "понедельник", "вторник", "среда",
-    "четверг", "пятница", "суббота"
+    t("ui.261"), t("ui.287"), t("ui.264"), t("ui.299"),
+    t("ui.303"), t("ui.290"), t("ui.301")
   ];
-  const WEEKDAYS_MONDAY_FIRST = ["пн", "вт", "ср", "чт", "пт", "сб", "вс"];
+  const WEEKDAYS_MONDAY_FIRST = [t("ui.283"), t("ui.263"), t("ui.298"), t("ui.304"), t("ui.289"), t("ui.291"), t("ui.262")];
   const WEEKDAYS_LONG_MONDAY_FIRST = [
-    "Понедельник", "Вторник", "Среда", "Четверг", "Пятница", "Суббота", "Воскресенье"
+    t("ui.190"), t("ui.054"), t("ui.232"), t("ui.251"), t("ui.200"), t("ui.235"), t("ui.032")
   ];
   const ROMAN_QUARTERS = ["I", "II", "III", "IV"];
   const HOLIDAYS = {
-    "01-01": "Новый год",
-    "01-02": "Новогодние каникулы",
-    "01-03": "Новогодние каникулы",
-    "01-04": "Новогодние каникулы",
-    "01-05": "Новогодние каникулы",
-    "01-06": "Новогодние каникулы",
-    "01-07": "Рождество Христово",
-    "01-08": "Новогодние каникулы",
-    "02-23": "День защитника Отечества",
-    "03-08": "Международный женский день",
-    "05-01": "Праздник Весны и Труда",
-    "05-09": "День Победы",
-    "06-12": "День России",
-    "11-04": "День народного единства"
+    "01-01": t("ui.143"),
+    "01-02": t("ui.140"),
+    "01-03": t("ui.140"),
+    "01-04": t("ui.140"),
+    "01-05": t("ui.140"),
+    "01-06": t("ui.140"),
+    "01-07": t("ui.207"),
+    "01-08": t("ui.140"),
+    "02-23": t("ui.074"),
+    "03-08": t("ui.112"),
+    "05-01": t("ui.192"),
+    "05-09": t("ui.072"),
+    "06-12": t("ui.073"),
+    "11-04": t("ui.075")
   };
 
   const els = {
@@ -411,11 +417,11 @@ const TOAST_ACTION_MS = 6000;
   }
 
   function tasksWord(number) {
-    return plural(number, ["задача", "задачи", "задач"]);
+    return plural(number, [t("ui.270"), t("ui.271"), t("ui.269")]);
   }
 
   function seriesWord(number) {
-    return plural(number, ["серия", "серии", "серий"]);
+    return plural(number, [t("ui.297"), t("ui.295"), t("ui.296")]);
   }
 
   function getISOWeek(date) {
@@ -451,9 +457,9 @@ const TOAST_ACTION_MS = 6000;
     const iso = toISO(date);
     const holiday = holidayForISO(iso);
     const base = `${WEEKDAYS_FULL[date.getDay()]}, ${formatLongDate(date)}`;
-    const holidayPart = holiday ? ` Праздник: ${holiday}.` : "";
-    if (!count) return `${base}.${holidayPart} Задач нет. Открыть список дел.`;
-    return `${base}.${holidayPart} ${count} ${tasksWord(count)}. Открыть список дел.`;
+    const holidayPart = holiday ? t("ui.408", [holiday]) : "";
+    if (!count) return t("ui.338", [base, holidayPart]);
+    return t("ui.337", [base, holidayPart, count, tasksWord(count)]);
   }
 
   function fingerprintSettings(settings) {
@@ -683,7 +689,7 @@ const TOAST_ACTION_MS = 6000;
     } catch (error) {
       if (!storageWarned) {
         storageWarned = true;
-        showToast("Браузер не разрешил сохранить данные");
+        showToast(t("ui.022"));
       }
       return false;
     }
@@ -892,25 +898,25 @@ const TOAST_ACTION_MS = 6000;
     const start = fromISO(series.start);
     let label;
     if (series.freq === "daily") {
-      label = "каждый день";
+      label = t("ui.274");
     } else if (series.freq === "weekdays") {
-      label = "по будням";
+      label = t("ui.284");
     } else if (series.freq === "weekly") {
       const weekday = WEEKDAYS_LONG_MONDAY_FIRST[(start.getDay() + 6) % 7].toLowerCase();
-      label = `каждый ${weekday}`;
+      label = t("ui.432", [weekday]);
     } else if (series.freq === "monthly") {
-      label = `${start.getDate()}-го числа каждого месяца`;
+      label = t("ui.336", [start.getDate()]);
     } else if (series.freq === "custom-days") {
       const step = Math.max(1, Math.floor(Number(series.interval) || 1));
-      label = step === 1 ? "каждый день" : `каждые ${step} ${plural(step, ["день", "дня", "дней"])}`;
+      label = step === 1 ? t("ui.274") : t("ui.431", [step, plural(step, ["день", "дня", "дней"])]);
     } else if (series.freq === "custom-weekdays") {
       const names = normalizeWeekdaysValue(series.days)
         .map((day) => WEEKDAYS_MONDAY_FIRST[(day + 6) % 7]);
-      label = names.length ? `по ${names.join(", ")}` : "по выбранным дням";
+      label = names.length ? t("ui.434", [names.join(", ")]) : t("ui.285");
     } else {
-      label = `${start.getDate()} ${MONTHS_GENITIVE[start.getMonth()]} — каждый год`;
+      label = t("ui.311", [start.getDate(), MONTHS_GENITIVE[start.getMonth()]]);
     }
-    if (series.end) label += ` · до ${formatLongDate(fromISO(series.end))}`;
+    if (series.end) label += t("ui.339", [formatLongDate(fromISO(series.end))]);
     return label;
   }
 
@@ -972,26 +978,26 @@ const TOAST_ACTION_MS = 6000;
     if (state.view === "week") {
       const start = startOfWeek(state.cursor);
       return {
-        kicker: `Недельный вид · ${getISOWeek(state.cursor)}-я неделя`,
+        kicker: t("ui.390", [getISOWeek(state.cursor)]),
         title: weekTitle(start)
       };
     }
     if (state.view === "month") {
       return {
-        kicker: `Месячный вид · ${getISOWeek(state.cursor)}-я неделя года`,
+        kicker: t("ui.383", [getISOWeek(state.cursor)]),
         title: monthTitle(year, month)
       };
     }
     if (state.view === "quarter") {
       const quarterStart = Math.floor(month / 3) * 3;
       return {
-        kicker: `Квартальный вид · ${MONTHS_NOMINATIVE[quarterStart].toLowerCase()} — ${MONTHS_NOMINATIVE[quarterStart + 2].toLowerCase()}`,
-        title: `${ROMAN_QUARTERS[Math.floor(month / 3)]} квартал ${year}`
+        kicker: t("ui.379", [MONTHS_NOMINATIVE[quarterStart].toLowerCase(), MONTHS_NOMINATIVE[quarterStart + 2].toLowerCase()]),
+        title: t("ui.334", [ROMAN_QUARTERS[Math.floor(month / 3)], year])
       };
     }
     return {
-      kicker: "Годовой вид · 12 месяцев",
-      title: `${year} год`
+      kicker: t("ui.060"),
+      title: t("ui.332", [year])
     };
   }
 
@@ -1053,7 +1059,7 @@ const TOAST_ACTION_MS = 6000;
     // кнопка не должна врать ни 1 января, ни после него.
     if (els.yearJumpLabel && els.yearJumpLabel.textContent !== String(year)) {
       els.yearJumpLabel.textContent = String(year);
-      els.yearJumpBtn.setAttribute("aria-label", `Перейти к ${year} году`);
+      els.yearJumpBtn.setAttribute("aria-label", t("ui.397", [year]));
     }
   }
 
@@ -1062,8 +1068,8 @@ const TOAST_ACTION_MS = 6000;
     const date = fromISO(state.selectedDate);
     const today = isSameDay(date, new Date());
     const short = `${date.getDate()} ${MONTHS_GENITIVE[date.getMonth()]}`;
-    numberize(els.quickAddDate, today ? `сегодня, ${short}` : `${short} ${date.getFullYear()}`);
-    els.quickAddDate.title = `Быстрое добавление на ${formatLongDate(date)}`;
+    numberize(els.quickAddDate, today ? t("ui.435", [short]) : `${short} ${date.getFullYear()}`);
+    els.quickAddDate.title = t("ui.346", [formatLongDate(date)]);
   }
 
   function renderProgress() {
@@ -1073,14 +1079,14 @@ const TOAST_ACTION_MS = 6000;
 
     els.progressValue.textContent = `${stats.done} / ${stats.total}`;
     els.progressBar.style.width = `${percent}%`;
-    els.progressCard.setAttribute("aria-label", `Выполнено ${stats.done} из ${stats.total} задач`);
+    els.progressCard.setAttribute("aria-label", t("ui.355", [stats.done, stats.total]));
 
     if (stats.total === 0) {
-      els.progressNote.textContent = "Пока нет задач";
+      els.progressNote.textContent = t("ui.185");
     } else if (stats.remaining === 0) {
-      els.progressNote.textContent = "Все дела готовы — красота!";
+      els.progressNote.textContent = t("ui.041");
     } else {
-      els.progressNote.textContent = `Осталось ${stats.remaining} ${plural(stats.remaining, ["дело", "дела", "дел"])}`;
+      els.progressNote.textContent = t("ui.394", [stats.remaining, plural(stats.remaining, ["дело", "дела", "дел"])]);
     }
   }
 
@@ -1093,7 +1099,7 @@ const TOAST_ACTION_MS = 6000;
       badges.appendChild(star);
     }
     if (today) {
-      const pin = el("span", "today-pin", "сегодня");
+      const pin = el("span", "today-pin", t("ui.293"));
       pin.setAttribute("aria-hidden", "true");
       badges.appendChild(pin);
     }
@@ -1242,7 +1248,7 @@ const TOAST_ACTION_MS = 6000;
       );
       dateLine.appendChild(dateBox);
       if (today) {
-        const pin = el("span", "today-pin", "сегодня");
+        const pin = el("span", "today-pin", t("ui.293"));
         pin.setAttribute("aria-hidden", "true");
         dateLine.appendChild(pin);
       }
@@ -1265,7 +1271,7 @@ const TOAST_ACTION_MS = 6000;
             row.draggable = true;
             row.dataset.dragTask = entry.key;
             row.dataset.dragFrom = iso;
-            row.title = `${entry.text} — перетащите на другой день`;
+            row.title = t("ui.335", [entry.text]);
           } else {
             row.title = `${entry.text} · ${seriesSchedule(entry.series)}`;
           }
@@ -1281,13 +1287,13 @@ const TOAST_ACTION_MS = 6000;
           taskBox.appendChild(row);
         });
       } else {
-        taskBox.appendChild(el("span", "week-empty", "Свободный день. Самое время для маленького приключения."));
+        taskBox.appendChild(el("span", "week-empty", t("ui.210")));
       }
       card.appendChild(taskBox);
 
       const add = el("span", "week-add");
       add.appendChild(icon("plus"));
-      add.appendChild(document.createTextNode("добавить"));
+      add.appendChild(document.createTextNode(t("ui.267")));
       add.setAttribute("aria-hidden", "true");
       card.appendChild(add);
 
@@ -1512,7 +1518,7 @@ const TOAST_ACTION_MS = 6000;
     state.cursor = new Date(today);
     state.selectedDate = toISO(today);
     renderAll(true);
-    showToast("Вернулись к актуальной дате");
+    showToast(t("ui.028"));
   }
 
   // Кнопка года не привязана к 2027: 1 января 2028 она должна вести в новый год,
@@ -1538,7 +1544,7 @@ const TOAST_ACTION_MS = 6000;
     state.cursor = new Date(year, 0, 1);
     state.selectedDate = `${year}-01-01`;
     renderAll(true);
-    showToast(`Открыт ${year} год`);
+    showToast(t("ui.395", [year]));
   }
 
   function showDialog(dialog) {
@@ -1625,15 +1631,15 @@ const TOAST_ACTION_MS = 6000;
   function summarizeTasks(entries) {
     const total = entries.length;
     const done = entries.filter((entry) => entry.done).length;
-    if (total === 0) return { total, done, text: "Пока пусто" };
+    if (total === 0) return { total, done, text: t("ui.186") };
     if (done === total) {
-      if (total === 1) return { total, done, text: "Задача выполнена!" };
-      return { total, done, text: "Все задачи выполнены!" };
+      if (total === 1) return { total, done, text: t("ui.087") };
+      return { total, done, text: t("ui.042") };
     }
     if (done === 0) {
-      return { total, done, text: `${total} ${tasksWord(total)} в плане` };
+      return { total, done, text: t("ui.309", [total, tasksWord(total)]) };
     }
-    return { total, done, text: `${done} из ${total} выполнено` };
+    return { total, done, text: t("ui.333", [done, total]) };
   }
 
   function populateDialog() {
@@ -1650,7 +1656,7 @@ const TOAST_ACTION_MS = 6000;
     numberize(els.dialogTitle, formatLongDate(date));
     els.daySummaryText.textContent = summary.text;
     els.dayProgressBar.style.width = `${percent}%`;
-    els.taskList.setAttribute("aria-label", `Задачи на ${formatLongDate(date)}`);
+    els.taskList.setAttribute("aria-label", t("ui.367", [formatLongDate(date)]));
     renderTaskList();
   }
 
@@ -1706,42 +1712,42 @@ const TOAST_ACTION_MS = 6000;
         input.maxLength = 140;
         input.required = true;
         input.value = entry.text;
-        input.setAttribute("aria-label", "Новое название задачи");
+        input.setAttribute("aria-label", t("ui.142"));
 
         if (!entry.isSeries) {
           const dateInput = el("input", "task-edit-date");
           dateInput.type = "date";
           dateInput.value = iso;
-          dateInput.setAttribute("aria-label", "Дата задачи");
+          dateInput.setAttribute("aria-label", t("ui.069"));
           const timeInput = el("input", "task-edit-time");
           timeInput.type = "time";
           timeInput.value = entry.time || "";
-          timeInput.setAttribute("aria-label", "Время напоминания");
+          timeInput.setAttribute("aria-label", t("ui.036"));
           form.append(input, dateInput, timeInput);
         } else {
           const streak = seriesStatsFor(entry.series);
           const noteText = streak && streak.current > 0
-            ? `Изменится вся серия · подряд ${streak.current}`
-            : "Изменится вся серия";
+            ? t("ui.370", [streak.current])
+            : t("ui.095");
           const note = el("span", "series-edit-note", noteText);
           note.title = seriesSchedule(entry.series);
           const timeInput = el("input", "task-edit-time");
           timeInput.type = "time";
           timeInput.value = entry.time || "";
-          timeInput.setAttribute("aria-label", "Время напоминания для серии");
+          timeInput.setAttribute("aria-label", t("ui.037"));
           form.append(input, timeInput, note);
         }
 
         const save = el("button", "task-edit-save");
         save.type = "submit";
-        save.setAttribute("aria-label", "Сохранить задачу");
+        save.setAttribute("aria-label", t("ui.229"));
         save.appendChild(icon("check"));
 
         const cancel = el("button", "task-edit-cancel");
         cancel.type = "button";
         cancel.dataset.action = "cancel-edit";
         cancel.dataset.taskKey = entry.key;
-        cancel.setAttribute("aria-label", "Отменить редактирование");
+        cancel.setAttribute("aria-label", t("ui.160"));
         cancel.appendChild(icon("close"));
 
         form.append(save, cancel);
@@ -1751,7 +1757,7 @@ const TOAST_ACTION_MS = 6000;
         textWrap.appendChild(el("span", "task-text", entry.text));
         textWrap.appendChild(el("span", "task-meta", entry.isSeries
           ? `↻ ${seriesSchedule(entry.series)}${entry.time ? ` · ${entry.time}` : ""}`
-          : entry.time ? `${entry.time} · напоминание` : "Обычное дело"));
+          : entry.time ? t("ui.312", [entry.time]) : t("ui.149")));
         item.appendChild(textWrap);
 
         const actions = el("div", "task-actions");
@@ -1759,23 +1765,23 @@ const TOAST_ACTION_MS = 6000;
         google.href = googleCalendarUrl(entry, iso);
         google.target = "_blank";
         google.rel = "noopener";
-        google.title = "Добавить в Google Календарь";
-        google.setAttribute("aria-label", `Добавить в Google Календарь: ${entry.text}`);
+        google.title = t("ui.080");
+        google.setAttribute("aria-label", t("ui.361", [entry.text]));
         google.appendChild(icon("calendar"));
-        google.addEventListener("click", () => showToast("Открываю Google Календарь"));
+        google.addEventListener("click", () => showToast(t("ui.154")));
 
         const edit = el("button", "task-action");
         edit.type = "button";
         edit.dataset.action = "edit";
         edit.dataset.taskKey = entry.key;
-        edit.setAttribute("aria-label", `Редактировать: ${entry.text}`);
+        edit.setAttribute("aria-label", t("ui.412", [entry.text]));
         edit.appendChild(icon("edit"));
 
         const remove = el("button", "task-action delete");
         remove.type = "button";
         remove.dataset.action = "delete";
         remove.dataset.taskKey = entry.key;
-        remove.setAttribute("aria-label", `Удалить: ${entry.text}`);
+        remove.setAttribute("aria-label", t("ui.425", [entry.text]));
         remove.appendChild(icon("trash"));
 
         actions.append(google, edit, remove);
@@ -1784,16 +1790,16 @@ const TOAST_ACTION_MS = 6000;
 
       if (state.deleteConfirmKey === entry.key && entry.isSeries) {
         const confirm = el("div", "delete-confirm");
-        confirm.appendChild(el("span", "delete-confirm-text", "Удалить повторяющееся дело?"));
-        const dayBtn = el("button", "delete-confirm-btn", "Только этот день");
+        confirm.appendChild(el("span", "delete-confirm-text", t("ui.242")));
+        const dayBtn = el("button", "delete-confirm-btn", t("ui.238"));
         dayBtn.type = "button";
         dayBtn.dataset.action = "delete-occurrence";
         dayBtn.dataset.taskKey = entry.key;
-        const seriesBtn = el("button", "delete-confirm-btn is-danger", "Всю серию");
+        const seriesBtn = el("button", "delete-confirm-btn is-danger", t("ui.050"));
         seriesBtn.type = "button";
         seriesBtn.dataset.action = "delete-series";
         seriesBtn.dataset.taskKey = entry.key;
-        const cancelBtn = el("button", "delete-confirm-btn", "Отмена");
+        const cancelBtn = el("button", "delete-confirm-btn", t("ui.158"));
         cancelBtn.type = "button";
         cancelBtn.dataset.action = "cancel-delete";
         cancelBtn.dataset.taskKey = entry.key;
@@ -1817,8 +1823,8 @@ const TOAST_ACTION_MS = 6000;
     const target = addDaysIso(state.dialogDate, 1);
     els.moveTomorrowBtn.hidden = movable === 0;
     els.moveTomorrowBtn.textContent = target === toISO(addDays(new Date(), 1))
-      ? "Перенести незавершённое на завтра"
-      : `Перенести незавершённое на ${formatLongDate(fromISO(target))}`;
+      ? t("ui.169")
+      : t("ui.399", [formatLongDate(fromISO(target))]);
   }
 
   // Незавершённые дела переезжают на следующий день. Могилы не нужны: запись
@@ -1851,8 +1857,8 @@ const TOAST_ACTION_MS = 6000;
     refreshDialogSummary();
     updateMainAfterTaskChange();
     showToast(moving.length === 1
-      ? `Дело перенесено на ${formatLongDate(fromISO(to))}`
-      : `${moving.length} ${plural(moving.length, ["дело", "дела", "дел"])} перенесено на ${formatLongDate(fromISO(to))}`);
+      ? t("ui.359", [formatLongDate(fromISO(to))])
+      : t("ui.310", [moving.length, plural(moving.length, ["дело", "дела", "дел"]), formatLongDate(fromISO(to))]));
   }
 
   function updateMainAfterTaskChange() {
@@ -1898,31 +1904,31 @@ const TOAST_ACTION_MS = 6000;
     if (!hasTime) els.taskLead.value = "";
     if (active) {
       els.taskRepeatEnd.min = state.dialogDate || "";
-      els.repeatHint.textContent = "Повтор делает дело серией: оно видно во всех подходящих днях, а время включит напоминание в каждый такой день. Отметки и удаления хранятся отдельно для каждого дня.";
+      els.repeatHint.textContent = t("ui.173");
     } else {
       els.taskRepeatEnd.value = "";
-      els.repeatHint.textContent = "Время включает напоминание в приложении, повтор — превращает дело в серию.";
+      els.repeatHint.textContent = t("ui.034");
     }
     if (repeat === "custom-days") {
       const step = normalizeIntervalValue(els.taskInterval.value) || 2;
-      els.repeatHint.textContent = `Серия повторится через ${step} ${plural(step, ["день", "дня", "дней"])}, считая от дня начала.`;
+      els.repeatHint.textContent = t("ui.416", [step, plural(step, ["день", "дня", "дней"])]);
     } else if (repeat === "custom-weekdays") {
       const days = readWeekdaySelection();
       els.repeatHint.textContent = days.length
-        ? `Серия появится по ${days.map((day) => WEEKDAYS_MONDAY_FIRST[(day + 6) % 7]).join(", ")}.`
-        : "Отметь хотя бы один день недели — иначе серии не будет.";
+        ? t("ui.306", [days.map((day) => WEEKDAYS_MONDAY_FIRST[(day + 6) % 7]).join(", ")])
+        : t("ui.161");
     }
     // Поле «Заранее» скрыто, пока нет времени, и это главная причина, по которой
     // «напомнить заранее» не находили. Подсказка говорит, что поле появится.
     if (!hasTime && repeat !== "custom-days" && repeat !== "custom-weekdays") {
-      els.repeatHint.textContent = "Выберите время — включится напоминание и появится поле «Заранее» (за 10 минут, за час, за день).";
+      els.repeatHint.textContent = t("ui.055");
     } else if (!hasTime) {
-      els.repeatHint.textContent += " Время включит напоминание и поле «Заранее».";
+      els.repeatHint.textContent += t("ui.035");
     }
     // Поле «Заранее» скрыто, пока нет времени, и это главная причина, по которой
     // «напомнить заранее» не находили. Подсказка говорит, что поле появится.
     if (!hasTime) {
-      els.repeatHint.textContent = "Выберите время — включится напоминание и появится поле «Заранее» (за 10 минут, за час, за день).";
+      els.repeatHint.textContent = t("ui.055");
     }
   }
 
@@ -1930,7 +1936,7 @@ const TOAST_ACTION_MS = 6000;
     if (!state.dialogDate) return;
     const clean = text.trim().replace(/\s+/g, " ");
     if (!clean) {
-      els.formError.textContent = "Напиши, что нужно сделать.";
+      els.formError.textContent = t("ui.126");
       els.taskInput.focus();
       return;
     }
@@ -1942,19 +1948,19 @@ const TOAST_ACTION_MS = 6000;
     const interval = repeat === "custom-days" ? normalizeIntervalValue(els.taskInterval.value) : null;
     const days = repeat === "custom-weekdays" ? readWeekdaySelection() : [];
     if (repeat === "custom-days" && !interval) {
-      els.formError.textContent = "Напиши, через сколько дней повторять: от 2 до 99.";
+      els.formError.textContent = t("ui.124");
       els.taskInterval.focus();
       return;
     }
     if (repeat === "custom-weekdays" && !days.length) {
-      els.formError.textContent = "Отметь хотя бы один день недели.";
+      els.formError.textContent = t("ui.162");
       els.taskWeekdays.focus();
       return;
     }
     if (repeat !== "none") {
       const end = els.taskRepeatEnd.value;
       if (end && (!isValidISO(end) || end < state.dialogDate)) {
-        els.formError.textContent = "Дата окончания не может быть раньше начала серии.";
+        els.formError.textContent = t("ui.070");
         els.taskRepeatEnd.focus();
         return;
       }
@@ -1973,7 +1979,7 @@ const TOAST_ACTION_MS = 6000;
         deletedAt: null,
         exceptions: {}
       });
-      showToast(time ? `Серия создана · напоминание в ${time}` : "Повторяющаяся серия создана");
+      showToast(time ? t("ui.417", [time]) : t("ui.174"));
     } else {
       const task = {
         id: makeId(),
@@ -1988,7 +1994,7 @@ const TOAST_ACTION_MS = 6000;
       };
       if (!state.tasks[state.dialogDate]) state.tasks[state.dialogDate] = [];
       state.tasks[state.dialogDate].push(task);
-      showToast("Задача добавлена в сундук");
+      showToast(t("ui.088"));
     }
 
     saveStore();
@@ -2033,7 +2039,7 @@ const TOAST_ACTION_MS = 6000;
     renderTaskList();
     refreshDialogSummary();
     updateMainAfterTaskChange();
-    showToast(checked ? "Готово! Ещё одно дело в кармане" : "Задача снова в планах");
+    showToast(checked ? t("ui.062") : t("ui.089"));
   }
 
   function startEditingTask(key) {
@@ -2057,7 +2063,7 @@ const TOAST_ACTION_MS = 6000;
     if (!input) return;
     const clean = input.value.trim().replace(/\s+/g, " ");
     if (!clean) {
-      showToast("Название задачи не может быть пустым");
+      showToast(t("ui.121"));
       input.focus();
       return;
     }
@@ -2074,7 +2080,7 @@ const TOAST_ACTION_MS = 6000;
       renderTaskList();
       refreshDialogSummary();
       updateMainAfterTaskChange();
-      showToast(series.time ? `Серия обновлена · напоминание в ${series.time}` : "Серия обновлена");
+      showToast(series.time ? t("ui.415", [series.time]) : t("ui.215"));
       return;
     }
 
@@ -2084,7 +2090,7 @@ const TOAST_ACTION_MS = 6000;
     const timeInput = form.querySelector(".task-edit-time");
     const newISO = dateInput && dateInput.value ? dateInput.value : state.dialogDate;
     if (!isValidISO(newISO)) {
-      showToast("Некорректная дата");
+      showToast(t("ui.138"));
       return;
     }
 
@@ -2112,7 +2118,7 @@ const TOAST_ACTION_MS = 6000;
       refreshDialogSummary();
     }
     updateMainAfterTaskChange();
-    showToast(moved ? `Задача перенесена на ${formatLongDate(fromISO(newISO))}` : "Название обновлено");
+    showToast(moved ? t("ui.366", [formatLongDate(fromISO(newISO))]) : t("ui.122"));
   }
 
   function deleteTask(key) {
@@ -2144,8 +2150,8 @@ const TOAST_ACTION_MS = 6000;
     renderTaskList();
     refreshDialogSummary();
     updateMainAfterTaskChange();
-    showToast(removed.done ? "Выполненное дело убрано" : "Задача удалена", {
-      label: "Отменить",
+    showToast(removed.done ? t("ui.058") : t("ui.090"), {
+      label: t("ui.159"),
       run() {
         // Если за это время запись удалили заново, старую могилу не трогаем.
         if (removed.deletedAt !== tombstone) return;
@@ -2155,7 +2161,7 @@ const TOAST_ACTION_MS = 6000;
         renderTaskList();
         refreshDialogSummary();
         updateMainAfterTaskChange();
-        showToast("Удаление отменено");
+        showToast(t("ui.240"));
       }
     });
   }
@@ -2176,8 +2182,8 @@ const TOAST_ACTION_MS = 6000;
     saveStore();
     populateDialog();
     updateMainAfterTaskChange();
-    showToast("Этот день серии удалён", {
-      label: "Отменить",
+    showToast(t("ui.256"), {
+      label: t("ui.159"),
       run() {
         const current = series.exceptions[iso];
         if (!current || !current.deleted) return;
@@ -2187,7 +2193,7 @@ const TOAST_ACTION_MS = 6000;
         saveStore();
         populateDialog();
         updateMainAfterTaskChange();
-        showToast("День серии возвращён");
+        showToast(t("ui.076"));
       }
     });
   }
@@ -2204,8 +2210,8 @@ const TOAST_ACTION_MS = 6000;
     saveStore();
     populateDialog();
     updateMainAfterTaskChange();
-    showToast("Повторяющаяся серия удалена", {
-      label: "Отменить",
+    showToast(t("ui.175"), {
+      label: t("ui.159"),
       run() {
         if (series.deletedAt !== tombstone) return;
         series.deletedAt = null;
@@ -2213,7 +2219,7 @@ const TOAST_ACTION_MS = 6000;
         saveStore();
         populateDialog();
         updateMainAfterTaskChange();
-        showToast("Серия восстановлена");
+        showToast(t("ui.214"));
       }
     });
   }
@@ -2223,7 +2229,7 @@ const TOAST_ACTION_MS = 6000;
     const parsed = window.PixelCore.parseQuickInput(text, new Date());
     const clean = parsed.text.trim().replace(/\s+/g, " ");
     if (!clean) {
-      showToast("Напиши, что нужно сделать");
+      showToast(t("ui.125"));
       els.quickAddInput.focus();
       return;
     }
@@ -2245,7 +2251,7 @@ const TOAST_ACTION_MS = 6000;
     renderProgress();
     renderCalendar(false);
     renderQuickAddDate();
-    showToast(`${time ? `${time} · ` : ""}Добавлено на ${formatLongDate(fromISO(iso))}`);
+    showToast(t("ui.001", [time ? `${time} · ` : "", formatLongDate(fromISO(iso))]));
     els.quickAddInput.focus();
   }
 
@@ -2263,7 +2269,7 @@ const TOAST_ACTION_MS = 6000;
     saveStore();
     if (state.dialogDate && els.dialog.open) populateDialog();
     renderAll(false);
-    showToast(`Дело перенесено на ${formatLongDate(fromISO(toIso))}`);
+    showToast(t("ui.359", [formatLongDate(fromISO(toIso))]));
   }
 
   function openSearch() {
@@ -2324,8 +2330,8 @@ const TOAST_ACTION_MS = 6000;
     els.searchResults.replaceChildren();
 
     els.searchCount.textContent = results.length
-      ? `Найдено: ${results.length}${results.length > MAX_SEARCH_RESULTS ? ` · показаны первые ${MAX_SEARCH_RESULTS}` : ""}`
-      : "Ничего не найдено";
+      ? t("ui.005", [results.length, results.length > MAX_SEARCH_RESULTS ? ` · показаны первые ${MAX_SEARCH_RESULTS}` : ""])
+      : t("ui.139");
 
     els.searchStatusButtons.forEach((button) => {
       const active = button.dataset.status === state.searchStatus;
@@ -2335,8 +2341,8 @@ const TOAST_ACTION_MS = 6000;
 
     if (!shown.length) {
       const empty = el("li", "search-empty");
-      empty.appendChild(el("p", "search-empty-title", "Сундук пуст"));
-      empty.appendChild(el("p", "search-empty-note", "Попробуй другой запрос или сними фильтры."));
+      empty.appendChild(el("p", "search-empty-title", t("ui.236")));
+      empty.appendChild(el("p", "search-empty-note", t("ui.191")));
       els.searchResults.appendChild(empty);
       return;
     }
@@ -2364,12 +2370,12 @@ const TOAST_ACTION_MS = 6000;
         const series = getSeriesById(result.seriesId);
         body.appendChild(el("span", "search-result-meta", series
           ? `↻ ${seriesSchedule(series)}`
-          : "Повторяющееся дело"));
+          : t("ui.176")));
       } else {
-        body.appendChild(el("span", "search-result-meta", "Обычное дело"));
+        body.appendChild(el("span", "search-result-meta", t("ui.149")));
       }
 
-      const badge = el("span", `search-badge${result.done ? " is-done" : ""}`, result.done ? "Готово" : "В планах");
+      const badge = el("span", `search-badge${result.done ? " is-done" : ""}`, result.done ? t("notify.001") : t("ui.025"));
       button.append(dateBox, body, badge);
       li.appendChild(button);
       els.searchResults.appendChild(li);
@@ -2385,7 +2391,7 @@ const TOAST_ACTION_MS = 6000;
 
     if (!helpers) return;
     if (!series.length) {
-      els.seriesStats.appendChild(el("p", "settings-note", "Повторяющихся дел пока нет."));
+      els.seriesStats.appendChild(el("p", "settings-note", t("ui.179")));
       return;
     }
 
@@ -2402,13 +2408,13 @@ const TOAST_ACTION_MS = 6000;
 
       const nums = el("p", "series-card-nums");
       nums.append(
-        "Подряд ",
+        t("ui.181"),
         el("b", null, String(stats.current)),
-        " · лучший ",
+        t("ui.014"),
         el("b", null, String(stats.best)),
-        " · всего ",
+        t("ui.013"),
         el("b", null, String(stats.done)),
-        ` из ${stats.total}`
+        t("ui.429", [stats.total])
       );
       card.appendChild(nums);
 
@@ -2417,7 +2423,7 @@ const TOAST_ACTION_MS = 6000;
       heat.setAttribute("role", "img");
       heat.setAttribute(
         "aria-label",
-        `История серии «${item.text}»: отмечено ${stats.done} из ${stats.total}`
+        t("ui.371", [item.text, stats.done, stats.total])
       );
       cells.forEach((cell) => {
         const dot = el("span", "heat-cell");
@@ -2464,7 +2470,7 @@ const TOAST_ACTION_MS = 6000;
       els.themeCurrent.textContent = pack.author ? `${pack.name} · ${pack.author}` : pack.name;
       if (els.themeResetBtn) els.themeResetBtn.hidden = false;
     } else {
-      els.themeCurrent.textContent = "Встроенная тема";
+      els.themeCurrent.textContent = t("ui.450");
       if (els.themeResetBtn) els.themeResetBtn.hidden = true;
     }
   }
@@ -2476,9 +2482,9 @@ const TOAST_ACTION_MS = 6000;
     refreshSyncFields();
     renderSeriesStats();
     if (!/^https?:$/.test(window.location.protocol)) {
-      els.installNote.textContent = "Установка PWA доступна при открытии сайта через http:// или https://. Сейчас страница открыта как файл.";
+      els.installNote.textContent = t("ui.246");
     } else if (els.installBtn.hidden) {
-      els.installNote.textContent = "Если браузер поддерживает установку, кнопка появится автоматически.";
+      els.installNote.textContent = t("ui.084");
     }
     showDialog(els.settingsDialog);
   }
@@ -2490,12 +2496,12 @@ const TOAST_ACTION_MS = 6000;
     );
     const totalSeries = state.series.filter((series) => !series.deletedAt).length;
     els.settingsMeta.textContent = `${totalTasks} ${tasksWord(totalTasks)} · ${totalSeries} ${seriesWord(totalSeries)}`;
-    if (els.settingsBuild) els.settingsBuild.textContent = `Сборка: ${buildLabel()}`;
+    if (els.settingsBuild) els.settingsBuild.textContent = t("ui.413", [buildLabel()]);
   }
 
   function buildLabel() {
     const info = window.__BUILD_INFO__;
-    if (!info || !info.commit) return "локальная";
+    if (!info || !info.commit) return t("ui.275");
     const version = info.version ? `v${info.version} · ` : "";
     return info.date ? `${version}${info.commit} · ${info.date}` : `${version}${info.commit}`;
   }
@@ -2551,18 +2557,18 @@ const TOAST_ACTION_MS = 6000;
   function formatProbeReport(results) {
     const root = document.documentElement;
     const lines = [
-      `Профиль: ${root.dataset.profile} · плотность: ${root.dataset.density}`,
-      `Анимации: ${root.dataset.motion} · окна: ${root.dataset.dialogAnim}`,
-      `Экран: ${window.innerWidth}×${window.innerHeight} @${window.devicePixelRatio}x`,
-      `Сборка: ${buildLabel()}`,
+      t("ui.411", [root.dataset.profile, root.dataset.density]),
+      t("ui.342", [root.dataset.motion, root.dataset.dialogAnim]),
+      t("ui.437", [window.innerWidth, window.innerHeight, window.devicePixelRatio]),
+      t("ui.413", [buildLabel()]),
       ""
     ];
     results.forEach((result) => {
       const frames = result.frames;
       lines.push(result.label);
-      lines.push(`  открытие (JS + showModal): ${result.open.toFixed(1)} мс`);
-      lines.push(`  кадры: ${frames.count} · средний ${frames.avg.toFixed(1)} мс · максимум ${frames.max.toFixed(1)} мс`);
-      lines.push(`  дольше 33 мс: ${frames.over33} · дольше 50 мс: ${frames.over50}`);
+      lines.push(t("ui.433", [result.open.toFixed(1)]));
+      lines.push(t("ui.430", [frames.count, frames.avg.toFixed(1), frames.max.toFixed(1)]));
+      lines.push(t("ui.428", [frames.over33, frames.over50]));
       lines.push("");
     });
     return lines.join("\n");
@@ -2573,17 +2579,17 @@ const TOAST_ACTION_MS = 6000;
     probing = true;
     els.perfBtn.disabled = true;
     els.perfReport.hidden = false;
-    els.perfReport.textContent = "Измеряю…";
+    els.perfReport.textContent = t("ui.096");
     hideDialog(els.settingsDialog);
     await nextFrame();
 
     const results = [];
     try {
-      results.push(await measureDialogOpen("Окно дня", () => openDay(state.selectedDate)));
-      results.push(await measureDialogOpen("Поиск", () => openSearch()));
-      results.push(await measureDialogOpen("Настройки", () => openSettings()));
+      results.push(await measureDialogOpen(t("ui.152"), () => openDay(state.selectedDate)));
+      results.push(await measureDialogOpen(t("ui.182"), () => openSearch()));
+      results.push(await measureDialogOpen(t("ui.130"), () => openSettings()));
     } catch (error) {
-      results.push({ label: "Ошибка измерения", open: 0, frames: describeFrames([]) });
+      results.push({ label: t("ui.166"), open: 0, frames: describeFrames([]) });
     }
 
     probing = false;
@@ -2598,9 +2604,9 @@ const TOAST_ACTION_MS = 6000;
     if (!text || els.perfReport.hidden) return;
     try {
       await navigator.clipboard.writeText(text);
-      showToast("Отчёт скопирован");
+      showToast(t("ui.164"));
     } catch (error) {
-      showToast("Не удалось скопировать — сделайте скриншот");
+      showToast(t("ui.134"));
     }
   }
 
@@ -2646,10 +2652,10 @@ const TOAST_ACTION_MS = 6000;
     // Тост показывает путь, иначе «копия скачана» звучит как обещание, которого не видно.
     saveFileOnDevice(name, text, "application/json").then((result) => {
       if (!result.ok) {
-        showToast("Не удалось сохранить копию. Попробуйте ещё раз.");
+        showToast(t("ui.135"));
         return;
       }
-      showToast(result.path ? `Копия сохранена: ${result.path}` : "Резервная копия скачана");
+      showToast(result.path ? t("ui.381", [result.path]) : t("ui.205"));
     });
   }
 
@@ -2766,10 +2772,10 @@ const TOAST_ACTION_MS = 6000;
     const name = `cachepixel-${toISO(new Date())}.ics`;
     saveFileOnDevice(name, buildICS(), "text/calendar;charset=utf-8").then((result) => {
       if (!result.ok) {
-        showToast("Не удалось сохранить файл. Попробуйте ещё раз.");
+        showToast(t("ui.136"));
         return;
       }
-      showToast(result.path ? `Календарь сохранён: ${result.path}` : "Файл .ics готов для Google Календаря");
+      showToast(result.path ? t("ui.378", [result.path]) : t("ui.248"));
     });
   }
 
@@ -2781,8 +2787,8 @@ const TOAST_ACTION_MS = 6000;
       text: entry.text,
       dates: `${start}/${end}`,
       details: entry.isSeries
-        ? `Повтор: ${seriesSchedule(entry.series)} · Добавлено из CachePixel`
-        : "Добавлено из CachePixel"
+        ? t("ui.404", [seriesSchedule(entry.series)])
+        : t("ui.082")
     });
     if (entry.isSeries) params.set("recur", rruleForSeries(entry.series));
     return `https://calendar.google.com/calendar/render?${params.toString()}`;
@@ -2796,7 +2802,7 @@ const TOAST_ACTION_MS = 6000;
     try {
       const result = window.PixelTheme.fromJson(await file.text());
       if (!result.ok) {
-        showToast("Тема не подошла: " + result.errors[0]);
+        showToast(t("ui.454") + result.errors[0]);
         return;
       }
       state.settings.themeId = result.pack.id;
@@ -2804,9 +2810,9 @@ const TOAST_ACTION_MS = 6000;
       saveStore();
       applyTheme();
       renderThemeRow();
-      showToast(`Тема «${result.pack.name}» включена`);
+      showToast(t("ui.452", [result.pack.name]));
     } catch (error) {
-      showToast("Не удалось прочитать файл темы");
+      showToast(t("ui.451"));
     }
   }
 
@@ -2816,7 +2822,7 @@ const TOAST_ACTION_MS = 6000;
     saveStore();
     applyTheme();
     renderThemeRow();
-    showToast("Включена встроенная тема");
+    showToast(t("ui.449"));
   }
 
   async function handleImportFile(event) {
@@ -2826,10 +2832,10 @@ const TOAST_ACTION_MS = 6000;
     try {
       const parsed = JSON.parse(await file.text());
       if (!parsed || (!parsed.tasks && !parsed.series)) {
-        showToast("В файле нет данных календаря");
+        showToast(t("ui.026"));
         return;
       }
-      if (!window.confirm("Импорт заменит текущие задачи и серии. Продолжить?")) return;
+      if (!window.confirm(t("ui.097"))) return;
       const imported = normalizeStore(parsed);
       state.tasks = imported.tasks;
       state.series = imported.series;
@@ -2842,14 +2848,14 @@ const TOAST_ACTION_MS = 6000;
       renderAll(false);
       if (state.dialogDate && els.dialog.open) populateDialog();
       updateSettingsMeta();
-      showToast("Резервная копия загружена");
+      showToast(t("ui.204"));
     } catch (error) {
-      showToast("Не удалось прочитать JSON-файл");
+      showToast(t("ui.133"));
     }
   }
 
   function clearAllData() {
-    if (!window.confirm("Удалить все задачи и повторяющиеся серии? Это действие нельзя отменить.")) return;
+    if (!window.confirm(t("ui.241"))) return;
     // Могилы вместо обнуления: иначе очистка на одном устройстве
     // вернёт данные с другого при следующей синхронизации.
     const now = Date.now();
@@ -2871,19 +2877,19 @@ const TOAST_ACTION_MS = 6000;
     renderAll(false);
     if (state.dialogDate && els.dialog.open) populateDialog();
     updateSettingsMeta();
-    showToast("Все задачи удалены");
+    showToast(t("ui.043"));
   }
 
   // Полное стирание: без могил, с чисткой копий и, если настроено, серверной копии.
   async function eraseAllData() {
     if (!window.confirm(
-      "Стереть все задачи и серии безвозвратно? Копии в этом браузере тоже удалятся. "
-      + "Если настроена синхронизация, будет очищена и серверная копия. Отменить это нельзя."
+      t("ui.233")
+      + t("ui.086")
     )) return;
-    const answer = window.prompt("Чтобы подтвердить стирание, введите слово «стереть».", "");
+    const answer = window.prompt(t("ui.255"), "");
     if (answer === null) return;
-    if (answer.trim().toLowerCase() !== "стереть") {
-      showToast("Слово не совпало — данные не тронуты");
+    if (answer.trim().toLowerCase() !== t("ui.300")) {
+      showToast(t("ui.227"));
       return;
     }
 
@@ -2895,7 +2901,7 @@ const TOAST_ACTION_MS = 6000;
         try {
           await sync.wipeRemote();
         } catch (error) {
-          remoteError = (error && error.message) || "ошибка сети";
+          remoteError = (error && error.message) || t("ui.282");
         }
       }
     }
@@ -2934,11 +2940,11 @@ const TOAST_ACTION_MS = 6000;
     updateSettingsMeta();
     if (remoteError) {
       window.alert(
-        `Локальные данные стёрты. Серверная копия осталась: ${remoteError}. `
-        + "При следующей синхронизации записи вернутся с сервера."
+        t("ui.382", [remoteError])
+        + t("ui.195")
       );
     } else {
-      showToast("Данные стёрты безвозвратно");
+      showToast(t("ui.067"));
     }
   }
 
@@ -2981,7 +2987,7 @@ const TOAST_ACTION_MS = 6000;
     els.toastText.textContent = message;
     toastAction = typeof action?.run === "function" ? action : null;
     els.toastAction.hidden = !toastAction;
-    if (toastAction) els.toastAction.textContent = toastAction.label || "Отменить";
+    if (toastAction) els.toastAction.textContent = toastAction.label || t("ui.159");
     revealToast();
     els.toast.classList.add("is-visible");
     window.clearTimeout(toastTimer);
@@ -3048,25 +3054,25 @@ const TOAST_ACTION_MS = 6000;
   function updateSyncSize(bytes) {
     if (!els.syncSize) return;
     const kb = Math.max(1, Math.round((typeof bytes === "number" ? bytes : syncStateSize()) / 1024));
-    els.syncSize.textContent = `≈ ${kb} КБ`;
+    els.syncSize.textContent = t("ui.436", [kb]);
   }
 
   function renderSyncStatus(status) {
     if (!els.syncStatus || !window.PixelSync) return;
     const info = status || {};
     const config = info.config || window.PixelSync.getSyncConfig();
-    let text = "Не подключено";
+    let text = t("ui.132");
     if (info.state === "syncing") {
-      text = "Синхронизация…";
+      text = t("ui.217");
     } else if (info.state === "ok") {
-      text = `Синхронизировано в ${syncTimeLabel(info.at || config.lastOkAt)}`;
+      text = t("ui.418", [syncTimeLabel(info.at || config.lastOkAt)]);
       if (info.skew && info.skew > window.PixelSync.SKEW_WARNING) {
-        text += " · время на устройствах расходится";
+        text += t("ui.012");
       }
     } else if (info.state === "error" || config.lastError) {
-      text = `Сервер недоступен: ${info.message || config.lastError}`;
+      text = t("ui.414", [info.message || config.lastError]);
     } else if (config.url && config.token) {
-      text = "Готово к подключению";
+      text = t("ui.061");
     }
     els.syncStatus.textContent = text;
     els.syncStatus.dataset.state = info.state || (config.lastError ? "error" : "idle");
@@ -3088,12 +3094,12 @@ const TOAST_ACTION_MS = 6000;
     const url = window.PixelSync.normalizeServerUrl(els.syncUrl.value);
     const token = els.syncToken.value.trim();
     if (!url) {
-      showToast("Адрес вида http://192.168.1.5:8787");
+      showToast(t("ui.019"));
       els.syncUrl.focus();
       return;
     }
     if (!token) {
-      showToast("Введите код подключения");
+      showToast(t("ui.027"));
       els.syncToken.focus();
       return;
     }
@@ -3106,9 +3112,9 @@ const TOAST_ACTION_MS = 6000;
     });
     const result = await window.PixelSync.syncNow();
     if (result.ok) {
-      showToast(mode === "connect" ? "Подключено" : "Синхронизировано");
+      showToast(mode === "connect" ? t("ui.180") : t("ui.218"));
     } else {
-      showToast(result.reason || "Сервер недоступен");
+      showToast(result.reason || t("ui.212"));
     }
   }
 
@@ -3220,10 +3226,10 @@ const TOAST_ACTION_MS = 6000;
     const extra = event.notification && event.notification.extra;
     if (event.actionId === "done") {
       if (!markNotificationDone(extra)) return;
-      showToast("Отмечено выполненным");
+      showToast(t("ui.163"));
     } else if (event.actionId === "snooze") {
       if (!snoozeNotification(extra)) return;
-      showToast("Напомню через час");
+      showToast(t("ui.128"));
     } else {
       return;
     }
@@ -3759,12 +3765,12 @@ const TOAST_ACTION_MS = 6000;
         const version = (window.__BUILD_INFO__ && window.__BUILD_INFO__.version) || "";
         const subject = `CachePixel${version ? ` ${version}` : ""}: `;
         const body = [
-          "Что случилось или что хочется добавить:",
+          t("ui.254"),
           "",
           "",
           "— — —",
-          `Версия: ${version || "неизвестна"}`,
-          `Устройство: ${navigator.userAgent}`,
+          t("ui.350", [version || "неизвестна"]),
+          t("ui.426", [navigator.userAgent]),
         ].join("\n");
         mailBtn.href = `mailto:vlad-02_2014@mail.ru?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
       }
@@ -3777,8 +3783,8 @@ const TOAST_ACTION_MS = 6000;
       deferredInstallPrompt = null;
       els.installBtn.hidden = true;
       els.installNote.textContent = choice.outcome === "accepted"
-        ? "Приложение установлено. Ищи иконку на главном экране."
-        : "Установку можно продолжить позже через меню браузера.";
+        ? t("ui.197")
+        : t("ui.247");
     });
 
     document.addEventListener("keydown", (event) => {
@@ -3857,13 +3863,13 @@ const TOAST_ACTION_MS = 6000;
       event.preventDefault();
       deferredInstallPrompt = event;
       els.installBtn.hidden = false;
-      els.installNote.textContent = "CachePixel можно установить как приложение — он откроется в отдельном окне.";
+      els.installNote.textContent = t("ui.006");
     });
     window.addEventListener("appinstalled", () => {
       deferredInstallPrompt = null;
       els.installBtn.hidden = true;
-      els.installNote.textContent = "Приложение установлено. Ищи иконку на главном экране.";
-      showToast("CachePixel установлен");
+      els.installNote.textContent = t("ui.197");
+      showToast(t("ui.007"));
     });
   }
 
@@ -3944,13 +3950,13 @@ const TOAST_ACTION_MS = 6000;
     if (dismissedUpdate("web")) return;
     showUpdateBar(
       "web",
-      "Доступна новая версия",
-      "Страница перезагрузится и покажет свежие правки.",
-      "Обновить",
+      t("ui.083"),
+      t("ui.234"),
+      t("ui.146"),
       () => {
         reloadForUpdate = true;
         if (els.updateAction) {
-          els.updateAction.textContent = "Обновляем…";
+          els.updateAction.textContent = t("ui.147");
           els.updateAction.disabled = true;
         }
         worker.postMessage({ type: "SKIP_WAITING" });
@@ -3964,9 +3970,9 @@ const TOAST_ACTION_MS = 6000;
     updateVersion = version;
     showUpdateBar(
       "apk",
-      `Доступна версия ${version}`,
-      "Скачайте APK и установите поверх — дела и настройки сохранятся.",
-      "Скачать",
+      t("ui.363", [version]),
+      t("ui.220"),
+      t("ui.221"),
       () => {
         // В WebView APK ссылка уходит в системный браузер через ACTION_VIEW.
         const link = document.createElement("a");
@@ -4038,7 +4044,7 @@ const TOAST_ACTION_MS = 6000;
   }
 
   function backupStamp(at) {
-    if (!at) return "неизвестное время";
+    if (!at) return t("ui.279");
     try {
       return new Date(at).toLocaleString("ru-RU", {
         day: "numeric",
@@ -4069,7 +4075,7 @@ const TOAST_ACTION_MS = 6000;
       }
     }
     if (!restored) {
-      showToast("Копия тоже не читается");
+      showToast(t("ui.109"));
       return;
     }
     state.view = restored.view;
@@ -4081,7 +4087,7 @@ const TOAST_ACTION_MS = 6000;
     renderAll(false);
     updateSettingsMeta();
     hideRecoverBar();
-    showToast("Данные восстановлены");
+    showToast(t("ui.063"));
   }
 
   function downloadRawStore() {
@@ -4089,16 +4095,16 @@ const TOAST_ACTION_MS = 6000;
     const backup = readWrappedStore(BACKUP_KEY);
     const source = raw || (backup && backup.raw);
     if (!source) {
-      showToast("Сохранять нечего");
+      showToast(t("ui.230"));
       return;
     }
     const name = `cachepixel-raw-${new Date().toISOString().slice(0, 10)}.json`;
     saveFileOnDevice(name, source, "application/json").then((result) => {
       if (!result.ok) {
-        showToast("Не удалось сохранить копию. Попробуйте ещё раз.");
+        showToast(t("ui.135"));
         return;
       }
-      showToast(result.path ? `Сырая строка сохранена: ${result.path}` : "Сырая строка сохранена");
+      showToast(result.path ? t("ui.422", [result.path]) : t("ui.237"));
     });
   }
 
@@ -4111,7 +4117,7 @@ const TOAST_ACTION_MS = 6000;
       /* хранилище недоступно — чистить нечего */
     }
     hideRecoverBar();
-    showToast("Копии удалены");
+    showToast(t("ui.108"));
   }
 
   function setupRecovery() {
@@ -4119,14 +4125,14 @@ const TOAST_ACTION_MS = 6000;
     if (!storeWasCorrupt) return;
     const backup = readWrappedStore(BACKUP_KEY);
     if (!backup && !localStorage.getItem(CORRUPT_KEY)) {
-      showToast("Данные не прочитались, повреждённая копия сохранена");
+      showToast(t("ui.065"));
       return;
     }
     const count = backup ? countBackupTasks(backup.raw) : 0;
-    const countText = count ? `${count} ${plural(count, ["дело", "дела", "дел"])}` : "без дел, только настройки";
+    const countText = count ? `${count} ${plural(count, ["дело", "дела", "дел"])}` : t("ui.260");
     els.recoverText.textContent = backup
-      ? `Данные не прочитались. Копия от ${backupStamp(backup.at)}: ${countText}.`
-      : "Данные не прочитались. Повреждённую строку можно скачать и спасти вручную.";
+      ? t("ui.357", [backupStamp(backup.at), countText])
+      : t("ui.066");
     els.recoverRestore.hidden = !backup;
     els.recoverBar.hidden = false;
     document.body.classList.add("has-recover-bar");
@@ -4136,7 +4142,7 @@ const TOAST_ACTION_MS = 6000;
     els.recoverDismiss.addEventListener("click", () => {
       // Крестик только скрывает плашку: копии остаются, пока их не уберут явно.
       hideRecoverBar();
-      showToast("Копии остались в хранилище");
+      showToast(t("ui.107"));
     });
   }
 
@@ -4359,8 +4365,8 @@ const TOAST_ACTION_MS = 6000;
     root.dataset.dialogAnim = resolveDialogAnimation(profile) ? "on" : "off";
     if (els.saveNoteText) {
       els.saveNoteText.textContent = native
-        ? "Всё сохраняется на устройстве"
-        : "Всё сохраняется автоматически в этом браузере";
+        ? t("ui.052")
+        : t("ui.051");
     }
     renderSnow();
   }
@@ -4444,7 +4450,7 @@ const TOAST_ACTION_MS = 6000;
       }
       // Первое нажатие на главном — предупреждаем, второе (в пределах двух секунд) выходит.
       lastBackAt = now;
-      showToast("Нажмите «назад» ещё раз, чтобы выйти");
+      showToast(t("ui.120"));
     });
   }
 

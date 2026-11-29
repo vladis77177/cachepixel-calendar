@@ -2,6 +2,12 @@
 // В браузере модуль молчит — уведомление вне вкладки браузер не гарантирует.
 (function (root) {
   "use strict";
+// i18n:extract:t
+  const t = (key, params) => {
+    const i18n = (typeof window !== "undefined" && window.PixelI18n)
+      || (typeof require === "function" ? require("./i18n.js") : null);
+    return i18n && typeof i18n.t === "function" ? i18n.t(key, params) : key;
+  };
 
   // В Node.js (тесты) window нет, поэтому корнем может быть globalThis.
   const scope = root || (typeof globalThis !== "undefined" ? globalThis : null);
@@ -44,8 +50,8 @@
           types: [{
             id: ACTION_TYPE_ID,
             actions: [
-              { id: ACTION_DONE, title: "Готово" },
-              { id: ACTION_SNOOZE, title: "Отложить на час" }
+              { id: ACTION_DONE, title: t("notify.001") },
+              { id: ACTION_SNOOZE, title: t("notify.004") }
             ]
           }]
         })).then(() => true).catch(() => false);
@@ -144,9 +150,9 @@
   }
 
   function leadLabel(minutes) {
-    if (minutes >= 1440) return "За день";
-    if (minutes >= 60) return "За час";
-    return `За ${minutes} мин`;
+    if (minutes >= 1440) return t("notify.002");
+    if (minutes >= 60) return t("notify.003");
+    return t("notify.007", [minutes]);
   }
 
   // Сдвиг на «заранее». Если момент уже прошёл, напоминаем в срок.
@@ -158,7 +164,7 @@
   }
 
   function reminderBody(text, time, lead, snoozed) {
-    if (snoozed) return `Отложено · ${time} ${text}`;
+    if (snoozed) return t("notify.008", [time, text]);
     if (Number(lead) > 0) return `${leadLabel(Number(lead))} · ${time} ${text}`;
     return text;
   }
@@ -305,9 +311,9 @@
     });
     if (!names.length) return "";
     const count = names.length;
-    const head = `Дел: ${count} ${plural(count, "дело", "дела", "дел")}`;
+    const head = t("notify.006", [count, plural(count, "дело", "дела", "дел")]);
     const short = names.slice(0, 3).join(", ");
-    const tail = count > 3 ? ` и ещё ${count - 3}` : "";
+    const tail = count > 3 ? t("notify.009", [count - 3]) : "";
     return `${head} · ${short}${tail}`;
   }
 
@@ -333,7 +339,7 @@
       result.set(digestKey(iso), {
         at,
         text,
-        title: "Утренняя сводка",
+        title: t("notify.005"),
         digest: true,
         taskId: null,
         seriesId: null,

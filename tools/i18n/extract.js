@@ -134,13 +134,11 @@ function placeToDictKey(map) {
 
 function tInjection(file) {
   const line = `${T_MARKER}`;
-  if (file === "core.js") {
-    return `${line}\n  const t = (key, params) => {\n` +
-      `    const i18n = root.PixelI18n || (typeof require === "function" ? require("./i18n.js") : null);\n` +
-      `    return i18n && typeof i18n.t === "function" ? i18n.t(key, params) : key;\n  };`;
-  }
+  // И в браузере, и в Node: i18n.js берём из window, а если его нет (тесты) — require.
+  // Сам i18n.js лениво подгружает словари в Node, поэтому t() тут даёт настоящие строки.
   return `${line}\n  const t = (key, params) => {\n` +
-    `    const i18n = typeof window !== "undefined" ? window.PixelI18n : null;\n` +
+    `    const i18n = (typeof window !== "undefined" && window.PixelI18n)\n` +
+    `      || (typeof require === "function" ? require("./i18n.js") : null);\n` +
     `    return i18n && typeof i18n.t === "function" ? i18n.t(key, params) : key;\n  };`;
 }
 

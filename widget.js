@@ -1,31 +1,37 @@
 (() => {
   "use strict";
+// i18n:extract:t
+  const t = (key, params) => {
+    const i18n = (typeof window !== "undefined" && window.PixelI18n)
+      || (typeof require === "function" ? require("./i18n.js") : null);
+    return i18n && typeof i18n.t === "function" ? i18n.t(key, params) : key;
+  };
 
   const STORAGE_KEY = "cachepixel-v1";
   const LEGACY_STORAGE_KEY = "pixel-calendar-2027-v1";
   const WEEKDAYS_FULL = [
-    "воскресенье", "понедельник", "вторник", "среда",
-    "четверг", "пятница", "суббота"
+    t("ui.261"), t("ui.287"), t("ui.264"), t("ui.299"),
+    t("ui.303"), t("ui.290"), t("ui.301")
   ];
   const MONTHS_GENITIVE = [
-    "января", "февраля", "марта", "апреля", "мая", "июня",
-    "июля", "августа", "сентября", "октября", "ноября", "декабря"
+    t("domain.018"), t("domain.017"), t("domain.010"), t("domain.004"), t("domain.011"), t("domain.009"),
+    t("domain.008"), t("domain.003"), t("domain.015"), t("domain.014"), t("domain.013"), t("domain.006")
   ];
   const HOLIDAYS = {
-    "01-01": "Новый год",
-    "01-02": "Новогодние каникулы",
-    "01-03": "Новогодние каникулы",
-    "01-04": "Новогодние каникулы",
-    "01-05": "Новогодние каникулы",
-    "01-06": "Новогодние каникулы",
-    "01-07": "Рождество Христово",
-    "01-08": "Новогодние каникулы",
-    "02-23": "День защитника Отечества",
-    "03-08": "Международный женский день",
-    "05-01": "Праздник Весны и Труда",
-    "05-09": "День Победы",
-    "06-12": "День России",
-    "11-04": "День народного единства"
+    "01-01": t("ui.143"),
+    "01-02": t("ui.140"),
+    "01-03": t("ui.140"),
+    "01-04": t("ui.140"),
+    "01-05": t("ui.140"),
+    "01-06": t("ui.140"),
+    "01-07": t("ui.207"),
+    "01-08": t("ui.140"),
+    "02-23": t("ui.074"),
+    "03-08": t("ui.112"),
+    "05-01": t("ui.192"),
+    "05-09": t("ui.072"),
+    "06-12": t("ui.073"),
+    "11-04": t("ui.075")
   };
   const MAX_VISIBLE = 6;
 
@@ -166,7 +172,7 @@
       syncNativeWidget();
       return true;
     } catch (error) {
-      showToast("Не удалось сохранить изменения");
+      showToast(t("widget.009"));
       return false;
     }
   }
@@ -259,12 +265,12 @@
   }
 
   function seriesShort(series) {
-    if (series.freq === "daily") return "каждый день";
-    if (series.freq === "weekdays") return "по будням";
-    if (series.freq === "weekly") return "каждую неделю";
-    if (series.freq === "custom-days") return "каждые N дней";
-    if (series.freq === "custom-weekdays") return "по дням недели";
-    return "каждый месяц";
+    if (series.freq === "daily") return t("ui.274");
+    if (series.freq === "weekdays") return t("ui.284");
+    if (series.freq === "weekly") return t("widget.013");
+    if (series.freq === "custom-days") return t("widget.014");
+    if (series.freq === "custom-weekdays") return t("widget.016");
+    return t("widget.015");
   }
 
   function formatLongDate(date) {
@@ -286,7 +292,7 @@
     els.clock.textContent = `${pad2(now.getHours())}:${pad2(now.getMinutes())}`;
     els.holiday.hidden = !holiday;
     els.holiday.textContent = holiday ? `★ ${holiday}` : "";
-    document.title = `Сегодня, ${date.getDate()} ${MONTHS_GENITIVE[date.getMonth()]} · CachePixel`;
+    document.title = t("widget.023", [date.getDate(), MONTHS_GENITIVE[date.getMonth()]]);
   }
 
   function renderTasks() {
@@ -304,10 +310,10 @@
       empty.className = "widget-empty";
       const title = document.createElement("p");
       title.className = "widget-empty-title";
-      title.textContent = "День свободен";
+      title.textContent = t("widget.002");
       const note = document.createElement("p");
       note.className = "widget-empty-note";
-      note.textContent = "Добавь первое дело — и день сразу станет интереснее.";
+      note.textContent = t("widget.006");
       empty.append(title, note);
       els.tasks.appendChild(empty);
       return;
@@ -344,7 +350,7 @@
         repeat.className = "widget-repeat";
         repeat.textContent = "↻";
         repeat.setAttribute("aria-hidden", "true");
-        meta.append(repeat, document.createTextNode(series ? seriesShort(series) : "повторяется"));
+        meta.append(repeat, document.createTextNode(series ? seriesShort(series) : t("widget.017")));
         body.appendChild(meta);
       }
 
@@ -355,7 +361,7 @@
     if (entries.length > MAX_VISIBLE) {
       const more = document.createElement("li");
       more.className = "widget-more";
-      more.textContent = `Ещё ${entries.length - MAX_VISIBLE} — открой календарь`;
+      more.textContent = t("widget.019", [entries.length - MAX_VISIBLE]);
       els.tasks.appendChild(more);
     }
   }
@@ -407,13 +413,13 @@
 
     save();
     renderTasks();
-    showToast(checked ? "Готово!" : "Снова в планах");
+    showToast(checked ? t("widget.001") : t("widget.012"));
   }
 
   function addTask(text) {
     const clean = text.trim().replace(/\s+/g, " ");
     if (!clean) {
-      showToast("Напиши, что нужно сделать");
+      showToast(t("ui.125"));
       els.input.focus();
       return;
     }
@@ -428,7 +434,7 @@
     save();
     els.input.value = "";
     renderTasks();
-    showToast("Добавлено на сегодня");
+    showToast(t("widget.005"));
     els.input.focus();
   }
 

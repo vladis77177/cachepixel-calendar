@@ -2,6 +2,12 @@
 // Модуль не зависит от DOM: его же использует localStorage-клиент и тесты (node --test).
 (function (root) {
   "use strict";
+// i18n:extract:t
+  const t = (key, params) => {
+    const i18n = (typeof window !== "undefined" && window.PixelI18n)
+      || (typeof require === "function" ? require("./i18n.js") : null);
+    return i18n && typeof i18n.t === "function" ? i18n.t(key, params) : key;
+  };
 
   const SCHEMA_VERSION = 4;
   // За сколько до срока напоминать. null — ровно в срок.
@@ -472,16 +478,16 @@
   // Один цикл: отправляем своё состояние, получаем слитое сервером.
   // Полный обмен вместо инкрементов: для личного объёма это дешевле и надёжнее.
   function syncNow() {
-    if (suspended) return Promise.resolve({ ok: false, reason: "Идёт стирание данных" });
+    if (suspended) return Promise.resolve({ ok: false, reason: t("sync.001") });
     if (syncPromise) return syncPromise;
     const config = readSyncConfig();
     if (!config.url || !config.token) {
       emitStatus({ state: "off" });
-      return Promise.resolve({ ok: false, reason: "Не указан адрес или код подключения" });
+      return Promise.resolve({ ok: false, reason: t("sync.002") });
     }
     if (!syncProvider || typeof fetch === "undefined") {
-      emitStatus({ state: "error", message: "Синхронизация недоступна" });
-      return Promise.resolve({ ok: false, reason: "Синхронизация недоступна" });
+      emitStatus({ state: "error", message: t("sync.008") });
+      return Promise.resolve({ ok: false, reason: t("sync.008") });
     }
 
     const controller = typeof AbortController !== "undefined" ? new AbortController() : null;
@@ -497,13 +503,13 @@
         signal: controller ? controller.signal : undefined
       }))
       .then((response) => {
-        if (response.status === 401) throw new Error("Неверный код подключения");
-        if (!response.ok) throw new Error(`Сервер ответил ${response.status}`);
+        if (response.status === 401) throw new Error(t("sync.003"));
+        if (!response.ok) throw new Error(t("sync.009", [response.status]));
         return response.json();
       })
       .then((remote) => {
         if (!remote || typeof remote.serverTime !== "number") {
-          throw new Error("Сервер вернул неожиданный ответ");
+          throw new Error(t("sync.005"));
         }
         const clock = remote.serverTime;
         const merged = mergeStates(
@@ -524,8 +530,8 @@
       })
       .catch((error) => {
         const message = error && error.name === "AbortError"
-          ? "Сервер не ответил за 8 секунд"
-          : (error && error.message) || "Ошибка сети";
+          ? t("sync.006")
+          : (error && error.message) || t("sync.004");
         writeSyncConfig({ ...readSyncConfig(), lastError: message });
         emitStatus({ state: "error", message });
         return { ok: false, reason: message };
@@ -543,10 +549,10 @@
   function wipeRemote() {
     const config = readSyncConfig();
     if (!config.url || !config.token) {
-      return Promise.reject(new Error("Синхронизация не настроена"));
+      return Promise.reject(new Error(t("sync.007")));
     }
     if (typeof fetch === "undefined") {
-      return Promise.reject(new Error("Синхронизация недоступна"));
+      return Promise.reject(new Error(t("sync.008")));
     }
     const controller = typeof AbortController !== "undefined" ? new AbortController() : null;
     const timeout = controller ? setTimeout(() => controller.abort(), SYNC_TIMEOUT) : 0;
@@ -564,8 +570,8 @@
         signal: controller ? controller.signal : undefined
       }))
       .then((response) => {
-        if (response.status === 401) throw new Error("Неверный код подключения");
-        if (!response.ok) throw new Error(`Сервер ответил ${response.status}`);
+        if (response.status === 401) throw new Error(t("sync.003"));
+        if (!response.ok) throw new Error(t("sync.009", [response.status]));
         return response.json();
       })
       .then((remote) => {
@@ -581,8 +587,8 @@
       })
       .catch((error) => {
         const message = error && error.name === "AbortError"
-          ? "Сервер не ответил за 8 секунд"
-          : (error && error.message) || "Ошибка сети";
+          ? t("sync.006")
+          : (error && error.message) || t("sync.004");
         writeSyncConfig({ ...readSyncConfig(), lastError: message });
         emitStatus({ state: "error", message });
         throw error instanceof Error ? error : new Error(message);

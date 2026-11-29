@@ -88,6 +88,22 @@
     return typeof value === "string" && value ? value : undefined;
   }
 
+  // В браузере словари подключаются тегами <script> до boot.js. В Node (тесты,
+  // tools) тегов нет, поэтому при первом обращении подгружаем их сами: модули
+  // вызывают t() и должны получать настоящие строки, а не ключи.
+  let autoLoaded = false;
+  function ensureLocales() {
+    if (autoLoaded || locales[DEFAULT_LANGUAGE]) return;
+    autoLoaded = true;
+    if (typeof require !== "function") return;
+    try {
+      addLocale("ru", require("./i18n/ru.js"), { complete: true });
+      addLocale("en", require("./i18n/en.js"), { complete: true });
+    } catch (error) {
+      // Словарей рядом нет — работаем на ключах, как раньше.
+    }
+  }
+
   // Подстановка {0}, {1} по порядку. Лишние значения игнорируем, недостающие
   // оставляем как есть: лучше видимый {1} в строке, чем «undefined» или падение.
   function substitute(template, params) {
@@ -100,6 +116,7 @@
   }
 
   function t(key, params) {
+    ensureLocales();
     const active = locales[current] && locales[current].strings;
     const fallback = locales[DEFAULT_LANGUAGE] && locales[DEFAULT_LANGUAGE].strings;
     const template = lookup(active, key) !== undefined ? lookup(active, key) : lookup(fallback, key);
