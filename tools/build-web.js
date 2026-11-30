@@ -74,6 +74,19 @@ fs.writeFileSync(builtIndex, html);
 // Отдельный файл вместо inline-скрипта: CSP разрешает только свои скрипты.
 fs.writeFileSync(path.join(OUT, "build-info.js"), `window.__BUILD_INFO__ = ${buildInfo};\n`);
 
-fs.cpSync(path.join(ROOT, "assets"), path.join(OUT, "assets"), { recursive: true });
+// Картинки для README и поста (assets/screenshots, assets/demo.gif) в сборку не
+// кладём: они весят мегабайты и нужны только репозиторию и Pages. Исключение —
+// og.png: на него смотрит og:image в index.html и демо на GitHub Pages.
+const ASSET_SKIP = new Set(["demo.gif"]);
+fs.cpSync(path.join(ROOT, "assets"), path.join(OUT, "assets"), {
+  recursive: true,
+  filter: (source) => {
+    const rel = path.relative(path.join(ROOT, "assets"), source).split(path.sep).join("/");
+    if (rel === "") return true;
+    if (ASSET_SKIP.has(path.basename(source))) return false;
+    if (rel.startsWith("screenshots/") && rel !== "screenshots" && rel !== "screenshots/og.png") return false;
+    return true;
+  }
+});
 
 console.log(`Web build ready: ${OUT}`);
