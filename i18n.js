@@ -223,6 +223,18 @@
     return true;
   }
 
+  // Значения атрибутов в словаре — текст из разметки как есть, поэтому html-сущности
+  // в нём остаются записанными (`&#10;` в placeholder не давал перевода строки).
+  // Декодируем числовые ссылки и основные именованные: setAttribute сущности не разбирает.
+  const ATTR_ENTITIES = { "&amp;": "&", "&lt;": "<", "&gt;": ">", "&quot;": "\"", "&apos;": "'" };
+  function decodeEntities(value) {
+    return String(value).replace(/&#(x[0-9a-f]+|\d+);|&(amp|lt|gt|quot|apos);/gi, (match, number, name) => {
+      if (name) return ATTR_ENTITIES[`&${name.toLowerCase()};`] || match;
+      const point = number[0].toLowerCase() === "x" ? parseInt(number.slice(1), 16) : Number(number);
+      return point >= 0 && point <= 0x10ffff ? String.fromCodePoint(point) : match;
+    });
+  }
+
   function applyDom(doc) {
     if (!doc || typeof doc.querySelectorAll !== "function") return;
     doc.querySelectorAll("[data-i18n]").forEach((node) => {
@@ -253,7 +265,7 @@
         const key = pair.slice(at + 1).trim();
         if (!attr || !key) return;
         const value = t(key);
-        if (typeof value === "string") node.setAttribute(attr, value);
+        if (typeof value === "string") node.setAttribute(attr, decodeEntities(value));
       });
     });
   }

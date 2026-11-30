@@ -132,6 +132,33 @@ test("язык применяется к документу и пережива�
   assert.equal(I18n.apply("ru"), "ru");
 });
 
+test("html-сущности в атрибутах декодируются: placeholder с &#10;", () => {
+  const attrs = {};
+  const node = {
+    getAttribute(name) {
+      return name === "data-i18n-attr" ? "placeholder:ui.187" : null;
+    },
+    setAttribute(name, value) {
+      attrs[name] = value;
+    }
+  };
+  const doc = {
+    documentElement: { dataset: {} },
+    querySelectorAll(selector) {
+      return selector === "[data-i18n-attr]" ? [node] : [];
+    }
+  };
+  global.document = doc;
+  try {
+    I18n.apply("ru");
+  } finally {
+    delete global.document;
+  }
+  assert.equal(attrs.placeholder, RU["ui.187"].replace(/&#10;/g, "\n"));
+  assert.ok(attrs.placeholder.includes("\n"), "переводы строк потерялись");
+  assert.ok(!attrs.placeholder.includes("&#10;"), "сущность осталась в значении");
+});
+
 test("карта ключей покрывает словарь: каждая строка знает своё место", () => {
   const map = JSON.parse(fs.readFileSync(path.join(ROOT, "i18n", "map.json"), "utf8"));
   const mapped = Object.keys(map.keys).sort();

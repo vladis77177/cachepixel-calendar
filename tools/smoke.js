@@ -334,6 +334,23 @@ function isoToday() {
       `[...document.querySelectorAll("#taskList .task-item")].some((node) => node.textContent.includes("Смоук: зарядка"))`
     ));
 
+    // 4в. Регресс выноса строк: подписи и числа в карточке серии склеивались
+    // («Подряд0 · лучший0 · всего0из 5»), а в placeholder попадала сущность &#10;.
+    await cdp.eval(`document.querySelector("#settingsBtn").click(); true`);
+    await cdp.waitFor(`document.querySelector("#settingsDialog").open === true`, "настройки открылись для карточки серии");
+    const seriesCard = await cdp.eval(`(() => {
+      const nums = document.querySelector("#seriesStats .series-card-nums");
+      const placeholder = document.querySelector("#templatesInput").placeholder;
+      return { nums: nums ? nums.textContent : "", placeholder };
+    })()`);
+    check("серия: подписи и числа разделены пробелами",
+      /Подряд \d+ · лучший \d+ · всего \d+ из \d+/.test(seriesCard.nums), JSON.stringify(seriesCard.nums));
+    check("подсказка списка дел: перевод строки, а не &#10;",
+      seriesCard.placeholder.includes("\n") && !seriesCard.placeholder.includes("&#10;"),
+      JSON.stringify(seriesCard.placeholder));
+    await cdp.eval(`(() => { const dialog = document.querySelector("#settingsDialog"); if (dialog.open) dialog.close(); return true; })()`);
+    await cdp.waitFor(`document.querySelector("#settingsDialog").open === false`, "настройки закрылись после карточки серии");
+
     // 4б. Новые частоты: «каждые N дней» и свой набор дней недели.
     const customDaysUi = await cdp.eval(`(() => {
       const repeat = document.querySelector("#taskRepeat");

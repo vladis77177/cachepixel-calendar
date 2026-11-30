@@ -2475,13 +2475,15 @@ const TOAST_ACTION_MS = 6000;
       card.appendChild(head);
 
       const nums = el("p", "series-card-nums");
+      // Пробелы — отдельными узлами: словарь хранит подписи без краевых пробелов
+      // (сканер их срезает), поэтому «Подряд» и число иначе склеиваются.
       nums.append(
-        t("ui.181"),
-        el("b", null, String(stats.current)),
-        t("ui.014"),
-        el("b", null, String(stats.best)),
-        t("ui.013"),
-        el("b", null, String(stats.done)),
+        t("ui.181"), " ",
+        el("b", null, String(stats.current)), " ",
+        t("ui.014"), " ",
+        el("b", null, String(stats.best)), " ",
+        t("ui.013"), " ",
+        el("b", null, String(stats.done)), " ",
         t("ui.429", [stats.total])
       );
       card.appendChild(nums);
