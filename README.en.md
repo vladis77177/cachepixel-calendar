@@ -170,9 +170,9 @@ Releases: https://github.com/vladis77177/cachepixel-calendar/releases
 
 ### Ready-made APK
 
-The repository holds no ready APK (`dist/` and `*.apk` are in `.gitignore`): the file appears in two places. For installation you only need the signed `cachepixel-calendar-release.apk` (~4.5 MB, minSdk 24, target 36) from the latest release page: https://github.com/vladis77177/cachepixel-calendar/releases/latest/download/cachepixel-calendar-release.apk. Next to it is `cachepixel-calendar-debug.apk` — for debugging only (a debuggable WebView); there is no point installing it publicly: the same key lets release be installed over it and vice versa. The second path is an artifact from a recent Actions run (release kept 90 days, debug 7). Then: copy the file to the phone, open it and allow installation from unknown sources. It is signed with the project's permanent key, so later builds install over it without data loss.
+The repository holds no ready APK (`dist/` and `*.apk` are in `.gitignore`): the file appears in two places. For installation you only need the signed `cachepixel-calendar-release.apk` (~4.1 MB, minSdk 24, target 36) from the latest release page: https://github.com/vladis77177/cachepixel-calendar/releases/latest/download/cachepixel-calendar-release.apk. Next to it is `cachepixel-calendar-debug.apk` — for debugging only (a debuggable WebView); there is no point installing it publicly: the same key lets release be installed over it and vice versa. The second path is an artifact from a recent Actions run (release kept 90 days, debug 7). Then: copy the file to the phone, open it and allow installation from unknown sources. It is signed with the project's permanent key, so later builds install over it without data loss.
 
-A release by tag builds itself: pushing tag `v0.13.1` starts CI, which runs the checks, builds both APKs and publishes a GitHub Release with the files, version, sizes, checksums and the signing fingerprint.
+A release by tag builds itself: pushing tag `vX.Y.Z` starts CI, which runs the checks, builds both APKs and publishes a GitHub Release with the files, version, sizes, checksums and the signing fingerprint.
 
 ### Building the APK via GitHub Actions
 
