@@ -1146,6 +1146,84 @@ function isoToday() {
       `(() => { const s = (${readStore})?.settings || {}; return s.themeId === "default" && s.themePack === null; })()`
     ));
 
+    // 15. Свои темы: импорт двух файлов, обе остаются в списке, переключение
+    // между ними переживает перезагрузку, лишняя сверх шести не принимается,
+    // удаление возвращает к встроенной.
+    const themeDir = fs.mkdtempSync(path.join(os.tmpdir(), "pixel-themes-"));
+    const makePack = (id, name, paper) => {
+      const file = path.join(themeDir, `${id}.json`);
+      const base = JSON.parse(fs.readFileSync(path.join(ROOT, "themes", "template.json"), "utf8"));
+      base.id = id;
+      base.name = name;
+      base.names = { ru: name, en: name };
+      base.author = "test";
+      base.version = "1.0";
+      base.day["--paper"] = paper;
+      fs.writeFileSync(file, JSON.stringify(base));
+      return file;
+    };
+    const packA = makePack("smoke-alpha", "Smoke Alpha", "#f2f2f2");
+    const packB = makePack("smoke-beta", "Smoke Beta", "#e8eef2");
+    await cdp.send("DOM.enable");
+    const importTheme = async (file) => {
+      const doc = await cdp.send("DOM.getDocument", { depth: -1 });
+      const node = await cdp.send("DOM.querySelector", { nodeId: doc.root.nodeId, selector: "#themeFile" });
+      await cdp.send("DOM.setFileInputFiles", { files: [file], nodeId: node.nodeId });
+      await sleep(250);
+    };
+    await importTheme(packA);
+    await cdp.waitFor(
+      `(() => { const s = (${readStore})?.settings || {}; return Array.isArray(s.themeSaves) && s.themeSaves.some((p) => p.id === "smoke-alpha"); })()`,
+      "первая своя тема сохранилась"
+    );
+    check("тема: импорт кладёт свою тему в список сохранённых", await cdp.eval(
+      `(() => { const s = (${readStore})?.settings || {}; return s.themeId === "smoke-alpha" && s.themeSaves.length === 1; })()`
+    ));
+    await importTheme(packB);
+    await cdp.waitFor(
+      `(() => { const s = (${readStore})?.settings || {}; return s.themeSaves.length === 2; })()`,
+      "вторая своя тема сохранилась"
+    );
+    check("тема: вторая своя тема добавляется отдельно, карточки две", await cdp.eval(
+      `(() => { const ids = [...document.querySelectorAll("#themeList .theme-card[data-theme-id^='smoke-']")].map((c) => c.dataset.themeId); return ids.length === 2 && ids.includes("smoke-alpha") && ids.includes("smoke-beta"); })()`
+    ));
+    await cdp.send("Page.navigate", { url: `http://127.0.0.1:${serverPort}/index.html` });
+    await cdp.waitFor(`document.querySelectorAll(".day-cell").length >= 28`, "календарь после перезагрузки со своими темами");
+    await cdp.waitFor(`document.documentElement.dataset.theme === "smoke-beta"`, "активная своя тема восстановилась");
+    check("тема: активная своя тема переживает перезагрузку, список цел", await cdp.eval(
+      `(() => { const s = (${readStore})?.settings || {}; return document.documentElement.dataset.theme === "smoke-beta" && s.themeSaves.length === 2; })()`
+    ));
+    await cdp.eval(`document.querySelector("#settingsBtn").click(); true`);
+    await cdp.waitFor(`document.querySelector("#settingsDialog").open === true`, "настройки для переключения своих тем");
+    await cdp.eval(`document.querySelector("#themeList .theme-card[data-theme-id='smoke-alpha']").click(); true`);
+    await cdp.waitFor(`document.documentElement.dataset.theme === "smoke-alpha"`, "переключение на первую свою тему");
+    check("тема: переключение между своими темами меняет палитру, не затирая вторую", await cdp.eval(
+      `(() => { const s = (${readStore})?.settings || {}; return document.documentElement.dataset.theme === "smoke-alpha" && s.themeSaves.length === 2; })()`
+    ));
+    // Шесть сверх предела: седьмая не принимается, а предупреждение показывается.
+    const extra = ["smoke-c", "smoke-d", "smoke-e", "smoke-f"].map((id) => makePack(id, id, "#fafafa"));
+    for (const file of extra) await importTheme(file);
+    await cdp.waitFor(
+      `(() => { const s = (${readStore})?.settings || {}; return s.themeSaves.length === ${6}; })()`,
+      "список дорос до предела"
+    );
+    const overPack = makePack("smoke-over", "Smoke Over", "#fdfdfd");
+    await importTheme(overPack);
+    check("тема: седьмая своя тема не принимается, показывается предупреждение", await cdp.eval(
+      `(() => { const s = (${readStore})?.settings || {}; const toast = document.getElementById("toast") ? document.getElementById("toast").textContent : ""; return s.themeSaves.length === ${6} && !s.themeSaves.some((p) => p.id === "smoke-over") && toast.includes("6"); })()`
+    ));
+    await cdp.eval(`window.confirm = () => true; document.querySelector("#themeList [data-theme-remove='smoke-f']").click(); true`);
+    await cdp.waitFor(
+      `(() => { const s = (${readStore})?.settings || {}; return !s.themeSaves.some((p) => p.id === "smoke-f"); })()`,
+      "своя тема удалилась"
+    );
+    check("тема: удаление активной своей темы чистит список и возвращает встроенную", await cdp.eval(
+      `(() => { const s = (${readStore})?.settings || {}; return s.themeId === "default" && !s.themeSaves.some((p) => p.id === "smoke-f"); })()`
+    ));
+    await cdp.eval(`(() => { const s = (${readStore}); s.settings.themeId = "default"; s.settings.themePack = null; s.settings.themeSaves = []; localStorage.setItem("cachepixel-v1", JSON.stringify(s)); return true; })()`);
+    await cdp.eval(`location.reload(); true`);
+    await cdp.waitFor(`document.querySelectorAll(".day-cell").length >= 28`, "календарь после сброса своих тем");
+
     check("ошибок в консоли нет", consoleErrors.length === 0, consoleErrors.join(" | "));
     check("падений JS нет", exceptions.length === 0, exceptions.join(" | "));
   } catch (error) {

@@ -140,7 +140,7 @@ If the phone opens the calendar at the computer's address, it can be added to th
 - Scene decor (sun, clouds, islands) can be turned off.
 - Sky: "By time of day" (the scene darkens in the evening), "Day" or "Night".
 - New Year theme: "Auto" enables it from December to January; it adds a garland above the calendar, a tree in the sky and snow.
-- Color themes: settings shows cards for built-in themes ("Forest Night" with forest and fireflies) and lets you import your own `.json`; a pack carries only a palette, no CSS or images. Build one: [`docs/theme-prompt.md`](docs/theme-prompt.md), template `themes/template.json`, check with `npm run theme:check -- file.json`.
+- Color themes: settings shows cards for built-in themes ("Forest Night" with forest and fireflies) and your own (up to six, with removal), and lets you import your own `.json`; a pack carries only a palette, no CSS or images. Build one: [`docs/theme-prompt.md`](docs/theme-prompt.md), template `themes/template.json`, check with `npm run theme:check -- file.json`.
 - First day of week: Monday or Sunday.
 - A "Diagnostics" section: the "Measure dialogs" button opens the day dialog, search and settings, records frame timings and shows a report (which can be copied). Below the report is the build hash, so the installed version is unambiguous.
 - Settings live in the same `localStorage` and travel with the JSON backup.
@@ -188,7 +188,7 @@ npm ci
 npm run check            # syntax of all JS files
 npm test                 # merging and server, reminders, series stats, repeat rules, natural input, the sign and localisation
 npm run build:web        # copies the site into www/
-npm run smoke            # 95 live-Chrome checks
+npm run smoke            # 101 live-Chrome checks
 npx cap add android      # creates the Capacitor 8 Android project
 node tools/patch-android.js
 ./gradlew assembleDebug  # builds the debug APK (and release, if keystore.properties exists)
@@ -270,7 +270,7 @@ The calendar is free: no ads, no subscriptions and no paid features — nothing 
 Sketches, not promises: the order and scope change, no dates. Shipped — in [Releases](https://github.com/vladis77177/cachepixel-calendar/releases), the next wave's milestone — in [Milestones](https://github.com/vladis77177/cachepixel-calendar/milestones).
 
 - **Themes.** Done: built-in theme cards, "Forest Night", pack import and contrast checking.
-- **Your own theme.** Done: the `themes/template.json` template, the AI prompt in `docs/theme-prompt.md`, and `npm run theme:check`; official sets with their own decor stay with the project.
+- **Your own theme.** Done: up to six saved in the app plus the template `themes/template.json`, the AI prompt in `docs/theme-prompt.md`, and `npm run theme:check`; official sets with their own decor stay with the project.
 - **1.0 preparation.** A run on real devices, time zones, the 2028 sign, docs reconciled with the code.
 
 ## Licences
@@ -310,7 +310,7 @@ The project is not affiliated with Mojang or Microsoft; "Minecraft" is a tradema
 - `notifications.js` — reminders via Capacitor Local Notifications.
 - `sync-server/server.js` — home sync server and static hosting.
 - `tests/` — tests for merging, the server, reminders, stats, the domain and natural input (`npm test`).
-- `tools/smoke.js` — a 95-check live-Chrome run (`npm run smoke`).
+- `tools/smoke.js` — a 101-check live-Chrome run (`npm run smoke`).
 - `.github/ISSUE_TEMPLATE/` — "Bug" and "Idea" issue forms (opened by the buttons in settings).
 - `PRIVACY.md` — the privacy policy as a separate document (for stores and reviews).
 - `manifest.webmanifest` — PWA parameters.

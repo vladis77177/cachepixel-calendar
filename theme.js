@@ -503,6 +503,9 @@
 
   const FORMAT = 1;
   const MAX_BYTES = 16 * 1024;
+  // Сколько своих тем хранит приложение. Больше — не ошибка, а предел: паки
+  // весят до 16 КБ и уезжают в синхронизацию, поэтому дальше файл держит автор.
+  const MAX_SAVES = 6;
   const ID_PATTERN = /^[a-z0-9-]{1,32}$/;
   const NAME_MAX = 40;
   const AUTHOR_MAX = 40;
@@ -756,6 +759,22 @@
     return registered.slice();
   }
 
+  // Сохранённые свои темы: тот же валидатор, дедупликация по id (поздняя
+  // запись побеждает — так импорт того же пака обновляет его, а не двоит),
+  // отсечение по пределу. Битые записи молча выпадают: список настроек не
+  // должен ломать старт из-за одной испорченной темы.
+  function normalizeSaves(list) {
+    if (!Array.isArray(list)) return [];
+    const byId = new Map();
+    list.forEach((raw) => {
+      const result = validate(raw);
+      if (!result.ok) return;
+      if (byId.has(result.pack.id)) byId.delete(result.pack.id);
+      byId.set(result.pack.id, result.pack);
+    });
+    return [...byId.values()].slice(-MAX_SAVES);
+  }
+
   // Подпись пака на языке интерфейса. Порядок: точный язык → ru → name,
   // чтобы пак без names и старые сохранённые темы показывались как раньше.
   function title(pack, lang) {
@@ -767,6 +786,7 @@
   const PixelTheme = {
     FORMAT,
     MAX_BYTES,
+    MAX_SAVES,
     DEFAULT_ID,
     ID_PATTERN,
     DECOR_SETS,
@@ -786,6 +806,7 @@
     builtin,
     register,
     packs,
+    normalizeSaves,
     title,
     has(name) { return WHITELIST_SET.has(name); }
   };

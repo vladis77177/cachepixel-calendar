@@ -36,6 +36,7 @@
     templates: [],
     themeId: "default",
     themePack: null,
+    themeSaves: [],
     updatedAt: 0
   };
 
@@ -76,6 +77,14 @@
     return result.pack;
   }
 
+  // Сохранённые свои темы синхронизируются вместе с настройками. Без валидатора
+  // список пуст — как и одиночный пак, чужой клиент его не принимает.
+  function normalizeThemeSaves(raw) {
+    const theme = Theme();
+    if (!theme || typeof theme.normalizeSaves !== "function") return [];
+    return theme.normalizeSaves(raw);
+  }
+
   function Theme() {
     return root.PixelTheme;
   }
@@ -96,6 +105,7 @@
       templates: normalizeTemplates(source.templates),
       themeId: normalizeThemeId(source.themeId),
       themePack: normalizeThemePack(source.themeId, source.themePack),
+      themeSaves: normalizeThemeSaves(source.themeSaves),
       updatedAt: timeMs(source.updatedAt)
     };
   }

@@ -59,8 +59,13 @@
       if (!settings) return null;
       if (settings.themePack && settings.themePack.id) return settings.themePack;
       const theme = root.PixelTheme;
-      if (theme && typeof theme.packs === "function" && typeof settings.themeId === "string") {
-        return theme.packs().find((pack) => pack.id === settings.themeId) || null;
+      if (!theme || typeof settings.themeId !== "string") return null;
+      if (typeof theme.packs === "function") {
+        const official = theme.packs().find((pack) => pack.id === settings.themeId);
+        if (official) return official;
+      }
+      if (Array.isArray(settings.themeSaves)) {
+        return settings.themeSaves.find((pack) => pack && pack.id === settings.themeId) || null;
       }
       return null;
     } catch (error) {

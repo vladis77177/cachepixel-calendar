@@ -73,7 +73,8 @@
     updateCheck: true,
     templates: [],
     themeId: "default",
-    themePack: null
+    themePack: null,
+    themeSaves: []
   };
   const REPEATS = ["none", "daily", "weekdays", "weekly", "monthly", "yearly", "custom-days", "custom-weekdays"];
   // Быстрые дела: сколько строк храним и какой длины.
@@ -613,6 +614,7 @@ const TOAST_ACTION_MS = 6000;
         templates: normalizeTemplates(rawSettings.templates),
         themeId: normalizeThemeId(rawSettings.themeId),
         themePack: normalizeThemePack(normalizeThemeId(rawSettings.themeId), rawSettings.themePack),
+        themeSaves: normalizeThemeSaves(rawSettings.themeSaves),
         updatedAt: Number(rawSettings.updatedAt) || 0
       }
     };
@@ -863,15 +865,27 @@ const TOAST_ACTION_MS = 6000;
     return result.pack;
   }
 
-  // Активный пак: сохранённая своя тема важнее id, но официальный пак
-  // подхватывается по id и обновляется вместе с приложением.
+  // Сохранённые свои темы: список целиком отдаём модулю тем, он же валидирует,
+  // дедуплицирует по id и режет по пределу.
+  function normalizeThemeSaves(raw) {
+    const theme = window.PixelTheme;
+    if (!theme || typeof theme.normalizeSaves !== "function") return [];
+    return theme.normalizeSaves(raw);
+  }
+
+  // Активный пак: своя тема из settings.themePack важнее id. Дальше официальные
+  // паки — их id зарезервированы, поэтому пака с тем же id в saves не бывает
+  // (список карточек дедуплицируется). Своя тема по id нужна, когда настройки
+  // приехали синхронизацией без themePack.
   function activeThemePack() {
     if (state.settings.themePack && state.settings.themePack.id) return state.settings.themePack;
+    const id = state.settings.themeId;
     const theme = window.PixelTheme;
     if (theme && typeof theme.packs === "function") {
-      return theme.packs().find((pack) => pack.id === state.settings.themeId) || null;
+      const official = theme.packs().find((pack) => pack.id === id);
+      if (official) return official;
     }
-    return null;
+    return (state.settings.themeSaves || []).find((pack) => pack.id === id) || null;
   }
 
   // Палитра активной темы на <html>. Флаг множительного слоя ставит сам модуль.
@@ -2564,23 +2578,30 @@ const TOAST_ACTION_MS = 6000;
     renderThemeList();
   }
 
-  // Карточки встроенных тем. Отдельных строк не заводим: имя пака уже
-  // переведено полем names, а состояние читается по aria-pressed. Образец —
-  // три полосы палитры пака (бумага/акцент/чернила), снятые в день.
+  // Свои темы — из настроек, официальные — из модуля тем. Встроенная идёт первой.
+  function themeItems() {
+    const theme = window.PixelTheme;
+    const items = [{ id: "default", pack: null, official: true, label: t("ui.450") }];
+    theme.packs().forEach((pack) => {
+      items.push({ id: pack.id, pack, official: true, label: theme.title(pack, isEnglish() ? "en" : "ru") });
+    });
+    (state.settings.themeSaves || []).forEach((pack) => {
+      if (items.some((item) => item.id === pack.id)) return;
+      items.push({ id: pack.id, pack, official: false, label: theme.title(pack, isEnglish() ? "en" : "ru") });
+    });
+    return items;
+  }
+
+  // Карточки тем. Отдельных строк не заводим: имя пака уже переведено полем names,
+  // а состояние читается по aria-pressed. Образец — три полосы палитры пака
+  // (бумага/акцент/чернила), снятые в день. У своих тем есть кнопка удаления.
   function renderThemeList() {
     if (!els.themeList || !window.PixelTheme) return;
     const theme = window.PixelTheme;
     const active = activeThemePack();
     const activeId = active && active.id ? active.id : "default";
-    const items = [{ id: "default", pack: null, label: t("ui.450") }].concat(
-      theme.packs().map((pack) => ({
-        id: pack.id,
-        pack,
-        label: theme.title(pack, isEnglish() ? "en" : "ru")
-      }))
-    );
     els.themeList.textContent = "";
-    items.forEach((item) => {
+    themeItems().forEach((item) => {
       const palette = item.pack ? theme.paletteFor(item.pack, false) : {};
       const color = (token) => palette[token] || theme.builtin(token) || "transparent";
       const card = document.createElement("button");
@@ -2598,22 +2619,63 @@ const TOAST_ACTION_MS = 6000;
       label.className = "theme-card-name";
       label.textContent = item.label;
       card.append(swatch, label);
+      if (!item.official) {
+        const remove = document.createElement("span");
+        remove.className = "theme-card-remove";
+        remove.dataset.themeRemove = item.id;
+        remove.setAttribute("role", "button");
+        remove.setAttribute("tabindex", "0");
+        remove.setAttribute("aria-label", t("ui.425", [item.label]));
+        remove.title = t("ui.425", [item.label]);
+        remove.textContent = "×";
+        card.append(remove);
+      }
       els.themeList.append(card);
     });
   }
 
+  // Список своих тем: свежая запись встаёт в середину. Предел проверяем до
+  // нормализации, иначе slice(-MAX) тихо выбросил бы самую старую тему —
+  // терять чужой выбор нельзя, поэтому отказ и предупреждение.
+  function saveThemePack(pack) {
+    const theme = window.PixelTheme;
+    const saves = state.settings.themeSaves || [];
+    const exists = saves.some((item) => item.id === pack.id);
+    if (!exists && saves.length >= theme.MAX_SAVES) return false;
+    state.settings.themeSaves = theme.normalizeSaves(saves.concat(pack));
+    return true;
+  }
+
   // Один путь включения пака: файл и карточка делают одно и то же. Официальный
   // пак не копируем в настройки — его id достаточно (см. activeThemePack);
-  // импортированный файл хранится целиком, даже если совпал с официальным id.
+  // своя тема живёт в themeSaves, а themePack остаётся для совместимости.
   function activateTheme(pack, options) {
     if (!pack) return;
     const theme = window.PixelTheme;
-    state.settings.themeId = pack.id;
-    state.settings.themePack = options && options.official ? null : pack;
+    const official = Boolean(options && options.official);
+    if (!official && !saveThemePack(pack)) {
+      showToast(t("ui.494", [String(theme.MAX_SAVES)]));
+      return;
+    }    state.settings.themeId = pack.id;
+    state.settings.themePack = official ? null : pack;
     saveStore();
     applyTheme();
     renderThemeRow();
     showToast(t("ui.452", [theme.title(pack, isEnglish() ? "en" : "ru")]));
+  }
+
+  // Удаление своей темы: если она активна, возвращаемся к встроенной.
+  function removeThemePack(id) {
+    const saves = (state.settings.themeSaves || []).filter((pack) => pack.id !== id);
+    state.settings.themeSaves = saves;
+    if (state.settings.themeId === id) {
+      state.settings.themeId = "default";
+      state.settings.themePack = null;
+    }
+    saveStore();
+    applyTheme();
+    renderThemeRow();
+    showToast(t("ui.496"));
   }
 
   // Подпись под кнопкой установки: зависит от языка и состояния (файл, можно
@@ -2962,7 +3024,10 @@ const TOAST_ACTION_MS = 6000;
         showToast(t("ui.454") + `contrast ${first.ratio}:1 < ${first.need}:1 ${first.phase} ${first.fg} / ${first.bg}`);
         return;
       }
-      activateTheme(result.pack);
+      // Пак с id официального — это сам официальный пак: не двоим список, а
+      // берём встроенную версию (она обновится вместе с приложением).
+      const official = window.PixelTheme.packs().some((pack) => pack.id === result.pack.id);
+      activateTheme(result.pack, { official });
     } catch (error) {
       showToast(t("ui.451"));
     }
@@ -3894,12 +3959,24 @@ const TOAST_ACTION_MS = 6000;
     if (els.themeResetBtn) els.themeResetBtn.addEventListener("click", resetTheme);
     if (els.themeList) {
       els.themeList.addEventListener("click", (event) => {
+        const remove = event.target.closest("[data-theme-remove]");
+        if (remove) {
+          event.stopPropagation();
+          if (window.confirm(t("ui.497"))) removeThemePack(remove.dataset.themeRemove);
+          return;
+        }
         const card = event.target.closest(".theme-card");
         if (!card) return;
         const id = card.dataset.themeId;
         if (id === "default") { resetTheme(); return; }
-        const pack = window.PixelTheme && window.PixelTheme.packs().find((item) => item.id === id);
-        if (pack) activateTheme(pack, { official: true });
+        const item = themeItems().find((entry) => entry.id === id);
+        if (item) activateTheme(item.pack, { official: item.official });
+      });
+      els.themeList.addEventListener("keydown", (event) => {
+        const remove = event.target.closest("[data-theme-remove]");
+        if (!remove || (event.key !== "Enter" && event.key !== " ")) return;
+        event.preventDefault();
+        if (window.confirm(t("ui.497"))) removeThemePack(remove.dataset.themeRemove);
       });
     }
 

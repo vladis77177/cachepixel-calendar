@@ -45,6 +45,7 @@ function state(tasks, series, settings) {
       templates: [],
       themeId: "default",
       themePack: null,
+      themeSaves: [],
       updatedAt: 0,
       ...(settings || {})
     }

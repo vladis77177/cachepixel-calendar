@@ -4786,6 +4786,32 @@ html[data-profile="full"] .tool-dialog::backdrop {
   overflow-wrap: anywhere;
 }
 
+.theme-card-remove {
+  flex: none;
+  margin-left: auto;
+  width: 18px;
+  height: 18px;
+  display: grid;
+  place-items: center;
+  border: 2px solid var(--line);
+  border-radius: 3px;
+  background: var(--fn-btn-face);
+  color: var(--fn-btn-ink);
+  font-size: 12px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.theme-card-remove:hover {
+  background: var(--red);
+  color: var(--fn-card);
+}
+
+.theme-card-remove:focus-visible {
+  outline: 2px solid var(--fn-focus-ring);
+  outline-offset: 2px;
+}
+
 .settings-field {
   display: flex;
   align-items: center;

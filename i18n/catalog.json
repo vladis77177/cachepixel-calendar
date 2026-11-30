@@ -1,16 +1,16 @@
 {
   "note": "Уникальные строки CachePixel для перевода. `keys` — места в коде из inventory.json. `flags` отмечает то, что нельзя перевести заменой слова: числа, подстановки, даты словом, дни недели.",
-  "total": 257,
+  "total": 261,
   "byArea": {
     "смешанная": 5,
-    "ui": 232,
+    "ui": 236,
     "a11y": 1,
     "manifest": 5,
     "widget": 14
   },
   "flags": {
-    "повтор": 12,
-    "число": 40,
+    "повтор": 14,
+    "число": 41,
     "дата словом": 1,
     "день недели": 3
   },
@@ -29,11 +29,11 @@
         "manifest.webmanifest"
       ],
       "keys": [
-        "index_html.038",
-        "index_html.043",
-        "widget_html.256",
-        "manifest_webmanifest.268",
-        "manifest_webmanifest.269"
+        "index_html.039",
+        "index_html.044",
+        "widget_html.258",
+        "manifest_webmanifest.274",
+        "manifest_webmanifest.275"
       ],
       "flags": [
         "повтор"
@@ -51,9 +51,9 @@
         "widget.html"
       ],
       "keys": [
-        "index_html.066",
-        "widget_html.258",
-        "widget_html.260"
+        "index_html.067",
+        "widget_html.260",
+        "widget_html.262"
       ],
       "flags": [
         "число",
@@ -73,9 +73,9 @@
         "manifest.webmanifest"
       ],
       "keys": [
-        "index_html.054",
-        "index_html.073",
-        "manifest_webmanifest.273"
+        "index_html.055",
+        "index_html.074",
+        "manifest_webmanifest.279"
       ],
       "flags": [
         "повтор"
@@ -93,9 +93,9 @@
         "widget.html"
       ],
       "keys": [
-        "index_html.065",
-        "index_html.134",
-        "widget_html.257"
+        "index_html.066",
+        "index_html.135",
+        "widget_html.259"
       ],
       "flags": [
         "день недели",
@@ -112,8 +112,8 @@
         "index.html"
       ],
       "keys": [
-        "index_html.053",
-        "index_html.072"
+        "index_html.054",
+        "index_html.073"
       ],
       "flags": [
         "число",
@@ -131,7 +131,7 @@
       ],
       "keys": [
         "index_html.021",
-        "index_html.187"
+        "index_html.189"
       ],
       "flags": [
         "повтор"
@@ -147,8 +147,8 @@
         "index.html"
       ],
       "keys": [
-        "index_html.156",
-        "index_html.160"
+        "index_html.157",
+        "index_html.162"
       ],
       "flags": [
         "повтор"
@@ -164,8 +164,8 @@
         "index.html"
       ],
       "keys": [
-        "index_html.132",
-        "index_html.149"
+        "index_html.133",
+        "index_html.150"
       ],
       "flags": [
         "повтор"
@@ -181,8 +181,8 @@
         "index.html"
       ],
       "keys": [
-        "index_html.126",
-        "index_html.143"
+        "index_html.127",
+        "index_html.144"
       ],
       "flags": [
         "повтор"
@@ -198,8 +198,8 @@
         "index.html"
       ],
       "keys": [
-        "index_html.193",
-        "index_html.206"
+        "index_html.195",
+        "index_html.208"
       ],
       "flags": [
         "повтор"
@@ -215,8 +215,42 @@
         "index.html"
       ],
       "keys": [
-        "index_html.049",
-        "index_html.112"
+        "index_html.050",
+        "index_html.113"
+      ],
+      "flags": [
+        "повтор"
+      ]
+    },
+    {
+      "ru": "Тема оформления",
+      "area": "ui",
+      "areas": [
+        "ui"
+      ],
+      "files": [
+        "index.html"
+      ],
+      "keys": [
+        "index_html.031",
+        "index_html.155"
+      ],
+      "flags": [
+        "повтор"
+      ]
+    },
+    {
+      "ru": "Удалить свою тему? Это действие нельзя отменить.",
+      "area": "ui",
+      "areas": [
+        "ui"
+      ],
+      "files": [
+        "app.js"
+      ],
+      "keys": [
+        "app_js.270",
+        "app_js.271"
       ],
       "flags": [
         "повтор"
@@ -234,8 +268,8 @@
         "manifest.webmanifest"
       ],
       "keys": [
-        "index_html.047",
-        "manifest_webmanifest.271"
+        "index_html.048",
+        "manifest_webmanifest.277"
       ],
       "flags": [
         "повтор"
@@ -251,7 +285,7 @@
         "sign.js"
       ],
       "keys": [
-        "sign_js.266"
+        "sign_js.272"
       ],
       "flags": []
     },
@@ -265,7 +299,7 @@
         "manifest.webmanifest"
       ],
       "keys": [
-        "manifest_webmanifest.267"
+        "manifest_webmanifest.273"
       ],
       "flags": []
     },
@@ -279,7 +313,7 @@
         "manifest.webmanifest"
       ],
       "keys": [
-        "manifest_webmanifest.274"
+        "manifest_webmanifest.280"
       ],
       "flags": []
     },
@@ -293,7 +327,7 @@
         "manifest.webmanifest"
       ],
       "keys": [
-        "manifest_webmanifest.272"
+        "manifest_webmanifest.278"
       ],
       "flags": []
     },
@@ -307,7 +341,7 @@
         "manifest.webmanifest"
       ],
       "keys": [
-        "manifest_webmanifest.270"
+        "manifest_webmanifest.276"
       ],
       "flags": []
     },
@@ -321,7 +355,7 @@
         "manifest.webmanifest"
       ],
       "keys": [
-        "manifest_webmanifest.275"
+        "manifest_webmanifest.281"
       ],
       "flags": []
     },
@@ -335,7 +369,7 @@
         "index.html"
       ],
       "keys": [
-        "index_html.233"
+        "index_html.235"
       ],
       "flags": [
         "число"
@@ -393,7 +427,7 @@
         "index.html"
       ],
       "keys": [
-        "index_html.167"
+        "index_html.169"
       ],
       "flags": []
     },
@@ -407,7 +441,7 @@
         "index.html"
       ],
       "keys": [
-        "index_html.036"
+        "index_html.037"
       ],
       "flags": [
         "число"
@@ -423,7 +457,7 @@
         "index.html"
       ],
       "keys": [
-        "index_html.046"
+        "index_html.047"
       ],
       "flags": [
         "число"
@@ -439,7 +473,7 @@
         "index.html"
       ],
       "keys": [
-        "index_html.159"
+        "index_html.161"
       ],
       "flags": [
         "число"
@@ -455,7 +489,7 @@
         "index.html"
       ],
       "keys": [
-        "index_html.157"
+        "index_html.159"
       ],
       "flags": [
         "число"
@@ -471,7 +505,7 @@
         "index.html"
       ],
       "keys": [
-        "index_html.212"
+        "index_html.214"
       ],
       "flags": [
         "число"
@@ -487,7 +521,7 @@
         "index.html"
       ],
       "keys": [
-        "index_html.165"
+        "index_html.167"
       ],
       "flags": [
         "число"
@@ -503,7 +537,7 @@
         "index.html"
       ],
       "keys": [
-        "index_html.048"
+        "index_html.049"
       ],
       "flags": [
         "число"
@@ -519,7 +553,7 @@
         "index.html"
       ],
       "keys": [
-        "index_html.171"
+        "index_html.173"
       ],
       "flags": [
         "число"
@@ -535,7 +569,7 @@
         "index.html"
       ],
       "keys": [
-        "index_html.176"
+        "index_html.178"
       ],
       "flags": [
         "число"
@@ -551,7 +585,7 @@
         "index.html"
       ],
       "keys": [
-        "index_html.224"
+        "index_html.226"
       ],
       "flags": [
         "число"
@@ -567,7 +601,7 @@
         "index.html"
       ],
       "keys": [
-        "index_html.194"
+        "index_html.196"
       ],
       "flags": [
         "число"
@@ -583,7 +617,7 @@
         "index.html"
       ],
       "keys": [
-        "index_html.044"
+        "index_html.045"
       ],
       "flags": [
         "число"
@@ -599,7 +633,7 @@
         "index.html"
       ],
       "keys": [
-        "index_html.196"
+        "index_html.198"
       ],
       "flags": [
         "число"
@@ -615,7 +649,7 @@
         "index.html"
       ],
       "keys": [
-        "index_html.169"
+        "index_html.171"
       ],
       "flags": [
         "число"
@@ -631,7 +665,7 @@
         "index.html"
       ],
       "keys": [
-        "index_html.214"
+        "index_html.216"
       ],
       "flags": [
         "число"
@@ -647,7 +681,7 @@
         "index.html"
       ],
       "keys": [
-        "index_html.219"
+        "index_html.221"
       ],
       "flags": [
         "число"
@@ -663,7 +697,7 @@
         "index.html"
       ],
       "keys": [
-        "index_html.230"
+        "index_html.232"
       ],
       "flags": [
         "число"
@@ -679,7 +713,7 @@
         "index.html"
       ],
       "keys": [
-        "index_html.228"
+        "index_html.230"
       ],
       "flags": [
         "число"
@@ -695,7 +729,7 @@
         "index.html"
       ],
       "keys": [
-        "index_html.178"
+        "index_html.180"
       ],
       "flags": [
         "число"
@@ -711,7 +745,7 @@
         "index.html"
       ],
       "keys": [
-        "index_html.163"
+        "index_html.165"
       ],
       "flags": [
         "число"
@@ -727,7 +761,7 @@
         "index.html"
       ],
       "keys": [
-        "index_html.119"
+        "index_html.120"
       ],
       "flags": []
     },
@@ -741,7 +775,7 @@
         "index.html"
       ],
       "keys": [
-        "index_html.147"
+        "index_html.148"
       ],
       "flags": []
     },
@@ -755,7 +789,7 @@
         "index.html"
       ],
       "keys": [
-        "index_html.130"
+        "index_html.131"
       ],
       "flags": []
     },
@@ -769,7 +803,7 @@
         "index.html"
       ],
       "keys": [
-        "index_html.192"
+        "index_html.194"
       ],
       "flags": []
     },
@@ -783,7 +817,7 @@
         "index.html"
       ],
       "keys": [
-        "index_html.037"
+        "index_html.038"
       ],
       "flags": []
     },
@@ -797,7 +831,7 @@
         "index.html"
       ],
       "keys": [
-        "index_html.125"
+        "index_html.126"
       ],
       "flags": []
     },
@@ -811,7 +845,7 @@
         "index.html"
       ],
       "keys": [
-        "index_html.129"
+        "index_html.130"
       ],
       "flags": []
     },
@@ -825,7 +859,7 @@
         "index.html"
       ],
       "keys": [
-        "index_html.232"
+        "index_html.234"
       ],
       "flags": []
     },
@@ -839,7 +873,7 @@
         "index.html"
       ],
       "keys": [
-        "index_html.052"
+        "index_html.053"
       ],
       "flags": []
     },
@@ -853,7 +887,7 @@
         "index.html"
       ],
       "keys": [
-        "index_html.050"
+        "index_html.051"
       ],
       "flags": []
     },
@@ -881,7 +915,7 @@
         "index.html"
       ],
       "keys": [
-        "index_html.205"
+        "index_html.207"
       ],
       "flags": [
         "число"
@@ -897,7 +931,7 @@
         "index.html"
       ],
       "keys": [
-        "index_html.105"
+        "index_html.106"
       ],
       "flags": []
     },
@@ -911,7 +945,7 @@
         "index.html"
       ],
       "keys": [
-        "index_html.096"
+        "index_html.097"
       ],
       "flags": []
     },
@@ -925,7 +959,7 @@
         "index.html"
       ],
       "keys": [
-        "index_html.111"
+        "index_html.112"
       ],
       "flags": []
     },
@@ -939,7 +973,7 @@
         "index.html"
       ],
       "keys": [
-        "index_html.117"
+        "index_html.118"
       ],
       "flags": []
     },
@@ -967,7 +1001,7 @@
         "index.html"
       ],
       "keys": [
-        "index_html.131"
+        "index_html.132"
       ],
       "flags": []
     },
@@ -981,7 +1015,7 @@
         "index.html"
       ],
       "keys": [
-        "index_html.135"
+        "index_html.136"
       ],
       "flags": [
         "день недели"
@@ -997,7 +1031,7 @@
         "index.html"
       ],
       "keys": [
-        "index_html.237"
+        "index_html.239"
       ],
       "flags": []
     },
@@ -1011,7 +1045,7 @@
         "index.html"
       ],
       "keys": [
-        "index_html.094"
+        "index_html.095"
       ],
       "flags": []
     },
@@ -1025,7 +1059,7 @@
         "index.html"
       ],
       "keys": [
-        "index_html.151"
+        "index_html.152"
       ],
       "flags": []
     },
@@ -1039,7 +1073,7 @@
         "index.html"
       ],
       "keys": [
-        "index_html.092"
+        "index_html.093"
       ],
       "flags": []
     },
@@ -1053,7 +1087,7 @@
         "index.html"
       ],
       "keys": [
-        "index_html.104"
+        "index_html.105"
       ],
       "flags": []
     },
@@ -1067,7 +1101,7 @@
         "index.html"
       ],
       "keys": [
-        "index_html.108"
+        "index_html.109"
       ],
       "flags": []
     },
@@ -1081,7 +1115,7 @@
         "index.html"
       ],
       "keys": [
-        "index_html.148"
+        "index_html.149"
       ],
       "flags": []
     },
@@ -1095,7 +1129,7 @@
         "index.html"
       ],
       "keys": [
-        "index_html.127"
+        "index_html.128"
       ],
       "flags": []
     },
@@ -1109,7 +1143,7 @@
         "index.html"
       ],
       "keys": [
-        "index_html.138"
+        "index_html.139"
       ],
       "flags": []
     },
@@ -1123,7 +1157,7 @@
         "index.html"
       ],
       "keys": [
-        "index_html.140"
+        "index_html.141"
       ],
       "flags": []
     },
@@ -1137,7 +1171,7 @@
         "index.html"
       ],
       "keys": [
-        "index_html.141"
+        "index_html.142"
       ],
       "flags": []
     },
@@ -1151,7 +1185,7 @@
         "index.html"
       ],
       "keys": [
-        "index_html.139"
+        "index_html.140"
       ],
       "flags": []
     },
@@ -1165,7 +1199,7 @@
         "index.html"
       ],
       "keys": [
-        "index_html.062"
+        "index_html.063"
       ],
       "flags": []
     },
@@ -1179,7 +1213,7 @@
         "index.html"
       ],
       "keys": [
-        "index_html.087"
+        "index_html.088"
       ],
       "flags": []
     },
@@ -1193,7 +1227,7 @@
         "index.html"
       ],
       "keys": [
-        "index_html.082"
+        "index_html.083"
       ],
       "flags": []
     },
@@ -1207,7 +1241,7 @@
         "index.html"
       ],
       "keys": [
-        "index_html.128"
+        "index_html.129"
       ],
       "flags": []
     },
@@ -1221,7 +1255,7 @@
         "index.html"
       ],
       "keys": [
-        "index_html.058"
+        "index_html.059"
       ],
       "flags": []
     },
@@ -1235,7 +1269,7 @@
         "index.html"
       ],
       "keys": [
-        "index_html.057"
+        "index_html.058"
       ],
       "flags": [
         "число"
@@ -1251,7 +1285,7 @@
         "index.html"
       ],
       "keys": [
-        "index_html.042"
+        "index_html.043"
       ],
       "flags": []
     },
@@ -1265,7 +1299,7 @@
         "index.html"
       ],
       "keys": [
-        "index_html.106"
+        "index_html.107"
       ],
       "flags": []
     },
@@ -1279,7 +1313,7 @@
         "index.html"
       ],
       "keys": [
-        "index_html.113"
+        "index_html.114"
       ],
       "flags": []
     },
@@ -1293,7 +1327,7 @@
         "index.html"
       ],
       "keys": [
-        "index_html.235"
+        "index_html.237"
       ],
       "flags": []
     },
@@ -1307,7 +1341,7 @@
         "index.html"
       ],
       "keys": [
-        "index_html.234"
+        "index_html.236"
       ],
       "flags": []
     },
@@ -1321,7 +1355,7 @@
         "index.html"
       ],
       "keys": [
-        "index_html.063"
+        "index_html.064"
       ],
       "flags": []
     },
@@ -1335,7 +1369,7 @@
         "index.html"
       ],
       "keys": [
-        "index_html.145"
+        "index_html.146"
       ],
       "flags": []
     },
@@ -1349,7 +1383,7 @@
         "index.html"
       ],
       "keys": [
-        "index_html.061"
+        "index_html.062"
       ],
       "flags": []
     },
@@ -1363,7 +1397,7 @@
         "index.html"
       ],
       "keys": [
-        "index_html.210"
+        "index_html.212"
       ],
       "flags": []
     },
@@ -1391,7 +1425,7 @@
         "index.html"
       ],
       "keys": [
-        "index_html.093"
+        "index_html.094"
       ],
       "flags": []
     },
@@ -1433,7 +1467,7 @@
         "index.html"
       ],
       "keys": [
-        "index_html.247"
+        "index_html.249"
       ],
       "flags": []
     },
@@ -1447,7 +1481,7 @@
         "index.html"
       ],
       "keys": [
-        "index_html.241"
+        "index_html.243"
       ],
       "flags": []
     },
@@ -1461,7 +1495,7 @@
         "index.html"
       ],
       "keys": [
-        "index_html.240"
+        "index_html.242"
       ],
       "flags": []
     },
@@ -1475,7 +1509,7 @@
         "index.html"
       ],
       "keys": [
-        "index_html.180"
+        "index_html.182"
       ],
       "flags": []
     },
@@ -1489,7 +1523,7 @@
         "index.html"
       ],
       "keys": [
-        "index_html.211"
+        "index_html.213"
       ],
       "flags": []
     },
@@ -1503,7 +1537,7 @@
         "index.html"
       ],
       "keys": [
-        "index_html.236"
+        "index_html.238"
       ],
       "flags": []
     },
@@ -1517,7 +1551,7 @@
         "index.html"
       ],
       "keys": [
-        "index_html.097"
+        "index_html.098"
       ],
       "flags": [
         "число"
@@ -1533,7 +1567,7 @@
         "index.html"
       ],
       "keys": [
-        "index_html.099"
+        "index_html.100"
       ],
       "flags": []
     },
@@ -1547,7 +1581,7 @@
         "index.html"
       ],
       "keys": [
-        "index_html.098"
+        "index_html.099"
       ],
       "flags": []
     },
@@ -1561,7 +1595,7 @@
         "index.html"
       ],
       "keys": [
-        "index_html.158"
+        "index_html.160"
       ],
       "flags": []
     },
@@ -1631,7 +1665,7 @@
         "index.html"
       ],
       "keys": [
-        "index_html.200"
+        "index_html.202"
       ],
       "flags": []
     },
@@ -1645,7 +1679,7 @@
         "index.html"
       ],
       "keys": [
-        "index_html.199"
+        "index_html.201"
       ],
       "flags": [
         "число"
@@ -1661,7 +1695,7 @@
         "index.html"
       ],
       "keys": [
-        "index_html.095"
+        "index_html.096"
       ],
       "flags": []
     },
@@ -1675,7 +1709,7 @@
         "index.html"
       ],
       "keys": [
-        "index_html.213"
+        "index_html.215"
       ],
       "flags": []
     },
@@ -1689,7 +1723,7 @@
         "index.html"
       ],
       "keys": [
-        "index_html.166"
+        "index_html.168"
       ],
       "flags": []
     },
@@ -1717,7 +1751,7 @@
         "index.html"
       ],
       "keys": [
-        "index_html.078"
+        "index_html.079"
       ],
       "flags": []
     },
@@ -1731,7 +1765,7 @@
         "index.html"
       ],
       "keys": [
-        "index_html.084"
+        "index_html.085"
       ],
       "flags": []
     },
@@ -1745,7 +1779,7 @@
         "index.html"
       ],
       "keys": [
-        "index_html.081"
+        "index_html.082"
       ],
       "flags": []
     },
@@ -1759,7 +1793,7 @@
         "index.html"
       ],
       "keys": [
-        "index_html.083"
+        "index_html.084"
       ],
       "flags": []
     },
@@ -1773,7 +1807,7 @@
         "index.html"
       ],
       "keys": [
-        "index_html.080"
+        "index_html.081"
       ],
       "flags": []
     },
@@ -1787,7 +1821,7 @@
         "index.html"
       ],
       "keys": [
-        "index_html.076"
+        "index_html.077"
       ],
       "flags": []
     },
@@ -1801,7 +1835,7 @@
         "index.html"
       ],
       "keys": [
-        "index_html.079"
+        "index_html.080"
       ],
       "flags": []
     },
@@ -1815,7 +1849,7 @@
         "index.html"
       ],
       "keys": [
-        "index_html.202"
+        "index_html.204"
       ],
       "flags": []
     },
@@ -1829,7 +1863,7 @@
         "index.html"
       ],
       "keys": [
-        "index_html.114"
+        "index_html.115"
       ],
       "flags": []
     },
@@ -1843,7 +1877,7 @@
         "index.html"
       ],
       "keys": [
-        "index_html.218"
+        "index_html.220"
       ],
       "flags": []
     },
@@ -1857,7 +1891,7 @@
         "index.html"
       ],
       "keys": [
-        "index_html.041"
+        "index_html.042"
       ],
       "flags": []
     },
@@ -1871,7 +1905,7 @@
         "index.html"
       ],
       "keys": [
-        "index_html.124"
+        "index_html.125"
       ],
       "flags": []
     },
@@ -1885,7 +1919,7 @@
         "index.html"
       ],
       "keys": [
-        "index_html.040"
+        "index_html.041"
       ],
       "flags": []
     },
@@ -1899,7 +1933,7 @@
         "index.html"
       ],
       "keys": [
-        "index_html.055"
+        "index_html.056"
       ],
       "flags": []
     },
@@ -1941,7 +1975,7 @@
         "index.html"
       ],
       "keys": [
-        "index_html.120"
+        "index_html.121"
       ],
       "flags": []
     },
@@ -1955,7 +1989,7 @@
         "index.html"
       ],
       "keys": [
-        "index_html.153"
+        "index_html.154"
       ],
       "flags": []
     },
@@ -1969,7 +2003,7 @@
         "index.html"
       ],
       "keys": [
-        "index_html.203"
+        "index_html.205"
       ],
       "flags": [
         "число"
@@ -1985,7 +2019,7 @@
         "index.html"
       ],
       "keys": [
-        "index_html.207"
+        "index_html.209"
       ],
       "flags": [
         "число"
@@ -2001,7 +2035,7 @@
         "index.html"
       ],
       "keys": [
-        "index_html.208"
+        "index_html.210"
       ],
       "flags": [
         "число"
@@ -2031,7 +2065,7 @@
         "index.html"
       ],
       "keys": [
-        "index_html.060"
+        "index_html.061"
       ],
       "flags": []
     },
@@ -2045,7 +2079,7 @@
         "index.html"
       ],
       "keys": [
-        "index_html.102"
+        "index_html.103"
       ],
       "flags": []
     },
@@ -2059,7 +2093,7 @@
         "index.html"
       ],
       "keys": [
-        "index_html.222"
+        "index_html.224"
       ],
       "flags": []
     },
@@ -2073,7 +2107,7 @@
         "index.html"
       ],
       "keys": [
-        "index_html.183"
+        "index_html.185"
       ],
       "flags": []
     },
@@ -2115,7 +2149,7 @@
         "index.html"
       ],
       "keys": [
-        "index_html.075"
+        "index_html.076"
       ],
       "flags": []
     },
@@ -2129,7 +2163,7 @@
         "index.html"
       ],
       "keys": [
-        "index_html.198"
+        "index_html.200"
       ],
       "flags": []
     },
@@ -2143,7 +2177,7 @@
         "index.html"
       ],
       "keys": [
-        "index_html.136"
+        "index_html.137"
       ],
       "flags": []
     },
@@ -2157,7 +2191,7 @@
         "index.html"
       ],
       "keys": [
-        "index_html.039"
+        "index_html.040"
       ],
       "flags": []
     },
@@ -2171,7 +2205,7 @@
         "index.html"
       ],
       "keys": [
-        "index_html.071"
+        "index_html.072"
       ],
       "flags": []
     },
@@ -2185,7 +2219,7 @@
         "index.html"
       ],
       "keys": [
-        "index_html.146"
+        "index_html.147"
       ],
       "flags": []
     },
@@ -2213,7 +2247,7 @@
         "index.html"
       ],
       "keys": [
-        "index_html.056"
+        "index_html.057"
       ],
       "flags": [
         "число"
@@ -2229,7 +2263,7 @@
         "index.html"
       ],
       "keys": [
-        "index_html.191"
+        "index_html.193"
       ],
       "flags": [
         "число"
@@ -2245,7 +2279,7 @@
         "index.html"
       ],
       "keys": [
-        "index_html.242"
+        "index_html.244"
       ],
       "flags": []
     },
@@ -2259,7 +2293,7 @@
         "index.html"
       ],
       "keys": [
-        "index_html.243"
+        "index_html.245"
       ],
       "flags": []
     },
@@ -2273,7 +2307,7 @@
         "index.html"
       ],
       "keys": [
-        "index_html.123"
+        "index_html.124"
       ],
       "flags": []
     },
@@ -2287,7 +2321,7 @@
         "index.html"
       ],
       "keys": [
-        "index_html.109"
+        "index_html.110"
       ],
       "flags": []
     },
@@ -2301,7 +2335,7 @@
         "index.html"
       ],
       "keys": [
-        "index_html.064"
+        "index_html.065"
       ],
       "flags": []
     },
@@ -2315,7 +2349,7 @@
         "index.html"
       ],
       "keys": [
-        "index_html.152"
+        "index_html.153"
       ],
       "flags": []
     },
@@ -2329,7 +2363,7 @@
         "index.html"
       ],
       "keys": [
-        "index_html.172"
+        "index_html.174"
       ],
       "flags": []
     },
@@ -2343,7 +2377,7 @@
         "index.html"
       ],
       "keys": [
-        "index_html.177"
+        "index_html.179"
       ],
       "flags": []
     },
@@ -2399,7 +2433,7 @@
         "index.html"
       ],
       "keys": [
-        "index_html.245"
+        "index_html.247"
       ],
       "flags": []
     },
@@ -2413,7 +2447,7 @@
         "index.html"
       ],
       "keys": [
-        "index_html.226"
+        "index_html.228"
       ],
       "flags": []
     },
@@ -2427,7 +2461,7 @@
         "index.html"
       ],
       "keys": [
-        "index_html.133"
+        "index_html.134"
       ],
       "flags": []
     },
@@ -2441,7 +2475,7 @@
         "index.html"
       ],
       "keys": [
-        "index_html.035"
+        "index_html.036"
       ],
       "flags": []
     },
@@ -2469,7 +2503,7 @@
         "index.html"
       ],
       "keys": [
-        "index_html.070"
+        "index_html.071"
       ],
       "flags": []
     },
@@ -2483,7 +2517,7 @@
         "index.html"
       ],
       "keys": [
-        "index_html.068"
+        "index_html.069"
       ],
       "flags": []
     },
@@ -2497,7 +2531,7 @@
         "index.html"
       ],
       "keys": [
-        "index_html.067"
+        "index_html.068"
       ],
       "flags": []
     },
@@ -2511,7 +2545,7 @@
         "index.html"
       ],
       "keys": [
-        "index_html.122"
+        "index_html.123"
       ],
       "flags": []
     },
@@ -2525,7 +2559,7 @@
         "index.html"
       ],
       "keys": [
-        "index_html.086"
+        "index_html.087"
       ],
       "flags": []
     },
@@ -2539,7 +2573,7 @@
         "index.html"
       ],
       "keys": [
-        "index_html.077"
+        "index_html.078"
       ],
       "flags": [
         "день недели"
@@ -2555,7 +2589,7 @@
         "index.html"
       ],
       "keys": [
-        "index_html.137"
+        "index_html.138"
       ],
       "flags": []
     },
@@ -2569,7 +2603,7 @@
         "index.html"
       ],
       "keys": [
-        "index_html.188"
+        "index_html.190"
       ],
       "flags": []
     },
@@ -2583,7 +2617,7 @@
         "index.html"
       ],
       "keys": [
-        "index_html.074"
+        "index_html.075"
       ],
       "flags": []
     },
@@ -2597,7 +2631,7 @@
         "index.html"
       ],
       "keys": [
-        "index_html.110"
+        "index_html.111"
       ],
       "flags": []
     },
@@ -2611,7 +2645,7 @@
         "index.html"
       ],
       "keys": [
-        "index_html.100"
+        "index_html.101"
       ],
       "flags": []
     },
@@ -2625,7 +2659,7 @@
         "index.html"
       ],
       "keys": [
-        "index_html.225"
+        "index_html.227"
       ],
       "flags": []
     },
@@ -2639,7 +2673,7 @@
         "index.html"
       ],
       "keys": [
-        "index_html.195"
+        "index_html.197"
       ],
       "flags": []
     },
@@ -2653,7 +2687,7 @@
         "index.html"
       ],
       "keys": [
-        "index_html.045"
+        "index_html.046"
       ],
       "flags": []
     },
@@ -2667,7 +2701,7 @@
         "index.html"
       ],
       "keys": [
-        "index_html.103"
+        "index_html.104"
       ],
       "flags": []
     },
@@ -2695,7 +2729,7 @@
         "index.html"
       ],
       "keys": [
-        "index_html.101"
+        "index_html.102"
       ],
       "flags": []
     },
@@ -2709,7 +2743,7 @@
         "index.html"
       ],
       "keys": [
-        "index_html.059"
+        "index_html.060"
       ],
       "flags": []
     },
@@ -2723,7 +2757,7 @@
         "index.html"
       ],
       "keys": [
-        "index_html.069"
+        "index_html.070"
       ],
       "flags": []
     },
@@ -2737,7 +2771,7 @@
         "index.html"
       ],
       "keys": [
-        "index_html.115"
+        "index_html.116"
       ],
       "flags": []
     },
@@ -2751,7 +2785,7 @@
         "index.html"
       ],
       "keys": [
-        "index_html.031"
+        "index_html.032"
       ],
       "flags": [
         "число"
@@ -2767,7 +2801,7 @@
         "index.html"
       ],
       "keys": [
-        "index_html.121"
+        "index_html.122"
       ],
       "flags": []
     },
@@ -2781,7 +2815,7 @@
         "index.html"
       ],
       "keys": [
-        "index_html.217"
+        "index_html.219"
       ],
       "flags": []
     },
@@ -2795,7 +2829,7 @@
         "index.html"
       ],
       "keys": [
-        "index_html.223"
+        "index_html.225"
       ],
       "flags": [
         "число"
@@ -2811,7 +2845,7 @@
         "index.html"
       ],
       "keys": [
-        "index_html.116"
+        "index_html.117"
       ],
       "flags": []
     },
@@ -2825,7 +2859,7 @@
         "index.html"
       ],
       "keys": [
-        "index_html.221"
+        "index_html.223"
       ],
       "flags": []
     },
@@ -2853,7 +2887,7 @@
         "index.html"
       ],
       "keys": [
-        "index_html.174"
+        "index_html.176"
       ],
       "flags": []
     },
@@ -2867,7 +2901,7 @@
         "index.html"
       ],
       "keys": [
-        "index_html.181"
+        "index_html.183"
       ],
       "flags": []
     },
@@ -2881,7 +2915,7 @@
         "index.html"
       ],
       "keys": [
-        "index_html.118"
+        "index_html.119"
       ],
       "flags": []
     },
@@ -2895,7 +2929,7 @@
         "index.html"
       ],
       "keys": [
-        "index_html.173"
+        "index_html.175"
       ],
       "flags": []
     },
@@ -2909,7 +2943,7 @@
         "index.html"
       ],
       "keys": [
-        "index_html.090"
+        "index_html.091"
       ],
       "flags": []
     },
@@ -2923,7 +2957,7 @@
         "index.html"
       ],
       "keys": [
-        "index_html.182"
+        "index_html.184"
       ],
       "flags": []
     },
@@ -2937,7 +2971,7 @@
         "index.html"
       ],
       "keys": [
-        "index_html.204"
+        "index_html.206"
       ],
       "flags": []
     },
@@ -2951,7 +2985,7 @@
         "index.html"
       ],
       "keys": [
-        "index_html.161"
+        "index_html.163"
       ],
       "flags": []
     },
@@ -2979,7 +3013,7 @@
         "index.html"
       ],
       "keys": [
-        "index_html.144"
+        "index_html.145"
       ],
       "flags": []
     },
@@ -2993,7 +3027,7 @@
         "index.html"
       ],
       "keys": [
-        "index_html.091"
+        "index_html.092"
       ],
       "flags": []
     },
@@ -3007,7 +3041,51 @@
         "index.html"
       ],
       "keys": [
-        "index_html.216"
+        "index_html.218"
+      ],
+      "flags": []
+    },
+    {
+      "ru": "Своих тем уже {0} — удали лишнюю, а эту держи файлом.",
+      "area": "ui",
+      "areas": [
+        "ui"
+      ],
+      "files": [
+        "app.js"
+      ],
+      "keys": [
+        "app_js.268"
+      ],
+      "flags": [
+        "число"
+      ]
+    },
+    {
+      "ru": "Своих тем — до шести: дальше храни файлы у себя, а лишние можно удалить.",
+      "area": "ui",
+      "areas": [
+        "ui"
+      ],
+      "files": [
+        "index.html"
+      ],
+      "keys": [
+        "index_html.158"
+      ],
+      "flags": []
+    },
+    {
+      "ru": "Своя тема удалена",
+      "area": "ui",
+      "areas": [
+        "ui"
+      ],
+      "files": [
+        "app.js"
+      ],
+      "keys": [
+        "app_js.269"
       ],
       "flags": []
     },
@@ -3021,7 +3099,7 @@
         "index.html"
       ],
       "keys": [
-        "index_html.185"
+        "index_html.187"
       ],
       "flags": []
     },
@@ -3035,7 +3113,7 @@
         "index.html"
       ],
       "keys": [
-        "index_html.190"
+        "index_html.192"
       ],
       "flags": []
     },
@@ -3049,7 +3127,7 @@
         "index.html"
       ],
       "keys": [
-        "index_html.197"
+        "index_html.199"
       ],
       "flags": []
     },
@@ -3063,7 +3141,7 @@
         "index.html"
       ],
       "keys": [
-        "index_html.168"
+        "index_html.170"
       ],
       "flags": []
     },
@@ -3077,7 +3155,7 @@
         "index.html"
       ],
       "keys": [
-        "index_html.170"
+        "index_html.172"
       ],
       "flags": []
     },
@@ -3091,7 +3169,7 @@
         "index.html"
       ],
       "keys": [
-        "index_html.238"
+        "index_html.240"
       ],
       "flags": []
     },
@@ -3105,7 +3183,7 @@
         "index.html"
       ],
       "keys": [
-        "index_html.186"
+        "index_html.188"
       ],
       "flags": []
     },
@@ -3119,7 +3197,7 @@
         "index.html"
       ],
       "keys": [
-        "index_html.215"
+        "index_html.217"
       ],
       "flags": []
     },
@@ -3133,7 +3211,7 @@
         "index.html"
       ],
       "keys": [
-        "index_html.033"
+        "index_html.034"
       ],
       "flags": []
     },
@@ -3147,7 +3225,7 @@
         "index.html"
       ],
       "keys": [
-        "index_html.034"
+        "index_html.035"
       ],
       "flags": []
     },
@@ -3175,7 +3253,7 @@
         "index.html"
       ],
       "keys": [
-        "index_html.220"
+        "index_html.222"
       ],
       "flags": []
     },
@@ -3189,7 +3267,7 @@
         "index.html"
       ],
       "keys": [
-        "index_html.244"
+        "index_html.246"
       ],
       "flags": []
     },
@@ -3203,7 +3281,7 @@
         "index.html"
       ],
       "keys": [
-        "index_html.162"
+        "index_html.164"
       ],
       "flags": []
     },
@@ -3217,7 +3295,7 @@
         "index.html"
       ],
       "keys": [
-        "index_html.189"
+        "index_html.191"
       ],
       "flags": []
     },
@@ -3231,7 +3309,7 @@
         "index.html"
       ],
       "keys": [
-        "index_html.088"
+        "index_html.089"
       ],
       "flags": []
     },
@@ -3245,7 +3323,7 @@
         "index.html"
       ],
       "keys": [
-        "index_html.231"
+        "index_html.233"
       ],
       "flags": []
     },
@@ -3259,7 +3337,7 @@
         "index.html"
       ],
       "keys": [
-        "index_html.246"
+        "index_html.248"
       ],
       "flags": []
     },
@@ -3273,14 +3351,14 @@
         "index.html"
       ],
       "keys": [
-        "index_html.209"
+        "index_html.211"
       ],
       "flags": [
         "число"
       ]
     },
     {
-      "ru": "Тема меняет палитру интерфейса, не затрагивая задачи. Загрузи файл темы ({0}) или верни встроенную.",
+      "ru": "Тема меняет палитру интерфейса, не затрагивая задачи. Выбери готовую или загрузи свою ({0}).",
       "area": "ui",
       "areas": [
         "ui"
@@ -3289,25 +3367,11 @@
         "index.html"
       ],
       "keys": [
-        "index_html.155"
+        "index_html.156"
       ],
       "flags": [
         "число"
       ]
-    },
-    {
-      "ru": "Тема оформления",
-      "area": "ui",
-      "areas": [
-        "ui"
-      ],
-      "files": [
-        "index.html"
-      ],
-      "keys": [
-        "index_html.154"
-      ],
-      "flags": []
     },
     {
       "ru": "Тип",
@@ -3319,7 +3383,7 @@
         "index.html"
       ],
       "keys": [
-        "index_html.107"
+        "index_html.108"
       ],
       "flags": []
     },
@@ -3333,7 +3397,7 @@
         "index.html"
       ],
       "keys": [
-        "index_html.239"
+        "index_html.241"
       ],
       "flags": []
     },
@@ -3347,7 +3411,7 @@
         "index.html"
       ],
       "keys": [
-        "index_html.229"
+        "index_html.231"
       ],
       "flags": []
     },
@@ -3361,7 +3425,7 @@
         "index.html"
       ],
       "keys": [
-        "index_html.227"
+        "index_html.229"
       ],
       "flags": []
     },
@@ -3375,7 +3439,7 @@
         "index.html"
       ],
       "keys": [
-        "index_html.184"
+        "index_html.186"
       ],
       "flags": []
     },
@@ -3389,7 +3453,7 @@
         "index.html"
       ],
       "keys": [
-        "index_html.175"
+        "index_html.177"
       ],
       "flags": []
     },
@@ -3403,7 +3467,7 @@
         "index.html"
       ],
       "keys": [
-        "index_html.179"
+        "index_html.181"
       ],
       "flags": []
     },
@@ -3417,7 +3481,7 @@
         "index.html"
       ],
       "keys": [
-        "index_html.150"
+        "index_html.151"
       ],
       "flags": []
     },
@@ -3445,7 +3509,7 @@
         "index.html"
       ],
       "keys": [
-        "index_html.089"
+        "index_html.090"
       ],
       "flags": []
     },
@@ -3473,7 +3537,7 @@
         "index.html"
       ],
       "keys": [
-        "index_html.164"
+        "index_html.166"
       ],
       "flags": []
     },
@@ -3487,7 +3551,7 @@
         "index.html"
       ],
       "keys": [
-        "index_html.142"
+        "index_html.143"
       ],
       "flags": []
     },
@@ -3501,7 +3565,7 @@
         "index.html"
       ],
       "keys": [
-        "index_html.085"
+        "index_html.086"
       ],
       "flags": []
     },
@@ -3515,7 +3579,7 @@
         "index.html"
       ],
       "keys": [
-        "index_html.032"
+        "index_html.033"
       ],
       "flags": [
         "число"
@@ -3531,7 +3595,7 @@
         "index.html"
       ],
       "keys": [
-        "index_html.051"
+        "index_html.052"
       ],
       "flags": []
     },
@@ -3545,7 +3609,7 @@
         "index.html"
       ],
       "keys": [
-        "index_html.201"
+        "index_html.203"
       ],
       "flags": [
         "число"
@@ -3561,7 +3625,7 @@
         "widget.html"
       ],
       "keys": [
-        "widget_html.255"
+        "widget_html.257"
       ],
       "flags": [
         "число"
@@ -3577,7 +3641,7 @@
         "widget.html"
       ],
       "keys": [
-        "widget_html.265"
+        "widget_html.267"
       ],
       "flags": []
     },
@@ -3591,7 +3655,7 @@
         "widget.html"
       ],
       "keys": [
-        "widget_html.252"
+        "widget_html.254"
       ],
       "flags": []
     },
@@ -3605,7 +3669,7 @@
         "widget.html"
       ],
       "keys": [
-        "widget_html.253"
+        "widget_html.255"
       ],
       "flags": []
     },
@@ -3619,7 +3683,7 @@
         "widget.html"
       ],
       "keys": [
-        "widget_html.251"
+        "widget_html.253"
       ],
       "flags": []
     },
@@ -3633,7 +3697,7 @@
         "widget.html"
       ],
       "keys": [
-        "widget_html.248"
+        "widget_html.250"
       ],
       "flags": []
     },
@@ -3647,7 +3711,7 @@
         "widget.html"
       ],
       "keys": [
-        "widget_html.263"
+        "widget_html.265"
       ],
       "flags": []
     },
@@ -3661,7 +3725,7 @@
         "widget.html"
       ],
       "keys": [
-        "widget_html.249"
+        "widget_html.251"
       ],
       "flags": []
     },
@@ -3675,7 +3739,7 @@
         "widget.html"
       ],
       "keys": [
-        "widget_html.262"
+        "widget_html.264"
       ],
       "flags": []
     },
@@ -3689,7 +3753,7 @@
         "widget.html"
       ],
       "keys": [
-        "widget_html.261"
+        "widget_html.263"
       ],
       "flags": [
         "число"
@@ -3705,7 +3769,7 @@
         "widget.html"
       ],
       "keys": [
-        "widget_html.250"
+        "widget_html.252"
       ],
       "flags": []
     },
@@ -3719,7 +3783,7 @@
         "widget.html"
       ],
       "keys": [
-        "widget_html.254"
+        "widget_html.256"
       ],
       "flags": []
     },
@@ -3733,7 +3797,7 @@
         "widget.html"
       ],
       "keys": [
-        "widget_html.264"
+        "widget_html.266"
       ],
       "flags": []
     },
@@ -3747,7 +3811,7 @@
         "widget.html"
       ],
       "keys": [
-        "widget_html.259"
+        "widget_html.261"
       ],
       "flags": []
     }

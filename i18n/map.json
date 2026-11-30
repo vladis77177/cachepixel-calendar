@@ -1,7 +1,7 @@
 {
   "note": "Карта: ключ i18n → область, русский текст, места в коде (ключи inventory.json), признаки сложного перевода. Нужна, чтобы правка текста находила своё место.",
   "counts": {
-    "ui": 498,
+    "ui": 502,
     "widget": 29,
     "android": 3,
     "manifest": 8,
@@ -10,7 +10,7 @@
     "domain": 16,
     "a11y": 1
   },
-  "emptyEnglish": 0,
+  "emptyEnglish": 4,
   "keys": {
     "ui.003": {
       "area": "ui",
@@ -19,7 +19,7 @@
         "число"
       ],
       "places": [
-        "index_html.233"
+        "index_html.235"
       ],
       "files": [
         "index.html"
@@ -34,9 +34,9 @@
         "повтор"
       ],
       "places": [
-        "index_html.066",
-        "widget_html.258",
-        "widget_html.260"
+        "index_html.067",
+        "widget_html.260",
+        "widget_html.262"
       ],
       "files": [
         "index.html",
@@ -95,7 +95,7 @@
       "ru": "Google Календарь",
       "flags": [],
       "places": [
-        "index_html.167"
+        "index_html.169"
       ],
       "files": [
         "index.html"
@@ -136,7 +136,7 @@
         "число"
       ],
       "places": [
-        "index_html.036"
+        "index_html.037"
       ],
       "files": [
         "index.html"
@@ -149,7 +149,7 @@
         "число"
       ],
       "places": [
-        "index_html.046"
+        "index_html.047"
       ],
       "files": [
         "index.html"
@@ -162,7 +162,7 @@
         "число"
       ],
       "places": [
-        "index_html.159"
+        "index_html.161"
       ],
       "files": [
         "index.html"
@@ -176,8 +176,8 @@
         "повтор"
       ],
       "places": [
-        "index_html.053",
-        "index_html.072"
+        "index_html.054",
+        "index_html.073"
       ],
       "files": [
         "index.html"
@@ -190,7 +190,7 @@
         "число"
       ],
       "places": [
-        "index_html.157"
+        "index_html.159"
       ],
       "files": [
         "index.html"
@@ -203,7 +203,7 @@
         "число"
       ],
       "places": [
-        "index_html.212"
+        "index_html.214"
       ],
       "files": [
         "index.html"
@@ -216,7 +216,7 @@
         "число"
       ],
       "places": [
-        "index_html.165"
+        "index_html.167"
       ],
       "files": [
         "index.html"
@@ -236,7 +236,7 @@
         "число"
       ],
       "places": [
-        "index_html.048"
+        "index_html.049"
       ],
       "files": [
         "index.html"
@@ -249,7 +249,7 @@
         "число"
       ],
       "places": [
-        "index_html.171"
+        "index_html.173"
       ],
       "files": [
         "index.html"
@@ -262,7 +262,7 @@
         "число"
       ],
       "places": [
-        "index_html.176"
+        "index_html.178"
       ],
       "files": [
         "index.html"
@@ -275,7 +275,7 @@
         "число"
       ],
       "places": [
-        "index_html.224"
+        "index_html.226"
       ],
       "files": [
         "index.html"
@@ -288,7 +288,7 @@
         "число"
       ],
       "places": [
-        "index_html.194"
+        "index_html.196"
       ],
       "files": [
         "index.html"
@@ -301,7 +301,7 @@
         "число"
       ],
       "places": [
-        "index_html.044"
+        "index_html.045"
       ],
       "files": [
         "index.html"
@@ -321,7 +321,7 @@
         "число"
       ],
       "places": [
-        "index_html.196"
+        "index_html.198"
       ],
       "files": [
         "index.html"
@@ -334,7 +334,7 @@
         "число"
       ],
       "places": [
-        "index_html.169"
+        "index_html.171"
       ],
       "files": [
         "index.html"
@@ -347,7 +347,7 @@
         "число"
       ],
       "places": [
-        "index_html.214"
+        "index_html.216"
       ],
       "files": [
         "index.html"
@@ -367,7 +367,7 @@
         "число"
       ],
       "places": [
-        "index_html.219"
+        "index_html.221"
       ],
       "files": [
         "index.html"
@@ -380,7 +380,7 @@
         "число"
       ],
       "places": [
-        "index_html.230"
+        "index_html.232"
       ],
       "files": [
         "index.html"
@@ -393,7 +393,7 @@
         "число"
       ],
       "places": [
-        "index_html.228"
+        "index_html.230"
       ],
       "files": [
         "index.html"
@@ -406,7 +406,7 @@
         "число"
       ],
       "places": [
-        "index_html.178"
+        "index_html.180"
       ],
       "files": [
         "index.html"
@@ -419,7 +419,7 @@
         "число"
       ],
       "places": [
-        "index_html.163"
+        "index_html.165"
       ],
       "files": [
         "index.html"
@@ -528,7 +528,7 @@
       "ru": "Авто",
       "flags": [],
       "places": [
-        "index_html.119"
+        "index_html.120"
       ],
       "files": [
         "index.html"
@@ -539,7 +539,7 @@
       "ru": "Авто (декабрь–январь)",
       "flags": [],
       "places": [
-        "index_html.147"
+        "index_html.148"
       ],
       "files": [
         "index.html"
@@ -550,7 +550,7 @@
       "ru": "Авто (на Android выкл.)",
       "flags": [],
       "places": [
-        "index_html.130"
+        "index_html.131"
       ],
       "files": [
         "index.html"
@@ -568,7 +568,7 @@
       "ru": "Адрес сервера",
       "flags": [],
       "places": [
-        "index_html.192"
+        "index_html.194"
       ],
       "files": [
         "index.html"
@@ -579,7 +579,7 @@
       "ru": "Актуальная дата",
       "flags": [],
       "places": [
-        "index_html.037"
+        "index_html.038"
       ],
       "files": [
         "index.html"
@@ -597,7 +597,7 @@
       "ru": "Анимации",
       "flags": [],
       "places": [
-        "index_html.125"
+        "index_html.126"
       ],
       "files": [
         "index.html"
@@ -615,7 +615,7 @@
       "ru": "Анимация окон",
       "flags": [],
       "places": [
-        "index_html.129"
+        "index_html.130"
       ],
       "files": [
         "index.html"
@@ -633,7 +633,7 @@
       "ru": "Безвозвратное стирание убирает и следы удаления, и копии в этом браузере, а при настроенной синхронизации — и серверную копию. Спрашивает подтверждение дважды.",
       "flags": [],
       "places": [
-        "index_html.232"
+        "index_html.234"
       ],
       "files": [
         "index.html"
@@ -651,7 +651,7 @@
       "ru": "Быстро добавить задачу на выбранный день",
       "flags": [],
       "places": [
-        "index_html.052"
+        "index_html.053"
       ],
       "files": [
         "index.html"
@@ -662,7 +662,7 @@
       "ru": "Быстро на сегодня",
       "flags": [],
       "places": [
-        "index_html.050"
+        "index_html.051"
       ],
       "files": [
         "index.html"
@@ -694,7 +694,7 @@
       ],
       "places": [
         "index_html.021",
-        "index_html.187"
+        "index_html.189"
       ],
       "files": [
         "index.html"
@@ -707,7 +707,7 @@
         "число"
       ],
       "places": [
-        "index_html.205"
+        "index_html.207"
       ],
       "files": [
         "index.html"
@@ -718,7 +718,7 @@
       "ru": "В планах",
       "flags": [],
       "places": [
-        "index_html.105"
+        "index_html.106"
       ],
       "files": [
         "index.html"
@@ -729,7 +729,7 @@
       "ru": "В срок",
       "flags": [],
       "places": [
-        "index_html.096"
+        "index_html.097"
       ],
       "files": [
         "index.html"
@@ -747,7 +747,7 @@
       "ru": "Введи запрос",
       "flags": [],
       "places": [
-        "index_html.111"
+        "index_html.112"
       ],
       "files": [
         "index.html"
@@ -779,7 +779,7 @@
       "ru": "Вид и производительность",
       "flags": [],
       "places": [
-        "index_html.117"
+        "index_html.118"
       ],
       "files": [
         "index.html"
@@ -801,7 +801,7 @@
       "ru": "Включена",
       "flags": [],
       "places": [
-        "index_html.131"
+        "index_html.132"
       ],
       "files": [
         "index.html"
@@ -821,7 +821,7 @@
         "день недели"
       ],
       "places": [
-        "index_html.135"
+        "index_html.136"
       ],
       "files": [
         "index.html"
@@ -832,7 +832,7 @@
       "ru": "Восстановить",
       "flags": [],
       "places": [
-        "index_html.237"
+        "index_html.239"
       ],
       "files": [
         "index.html"
@@ -843,7 +843,7 @@
       "ru": "Время",
       "flags": [],
       "places": [
-        "index_html.094"
+        "index_html.095"
       ],
       "files": [
         "index.html"
@@ -882,7 +882,7 @@
       "ru": "Время сводки",
       "flags": [],
       "places": [
-        "index_html.151"
+        "index_html.152"
       ],
       "files": [
         "index.html"
@@ -893,7 +893,7 @@
       "ru": "Вс",
       "flags": [],
       "places": [
-        "index_html.092"
+        "index_html.093"
       ],
       "files": [
         "index.html"
@@ -904,7 +904,7 @@
       "ru": "Все",
       "flags": [],
       "places": [
-        "index_html.104"
+        "index_html.105"
       ],
       "files": [
         "index.html"
@@ -915,7 +915,7 @@
       "ru": "Все дела",
       "flags": [],
       "places": [
-        "index_html.108"
+        "index_html.109"
       ],
       "files": [
         "index.html"
@@ -947,7 +947,7 @@
       "ru": "Всегда включена",
       "flags": [],
       "places": [
-        "index_html.148"
+        "index_html.149"
       ],
       "files": [
         "index.html"
@@ -958,7 +958,7 @@
       "ru": "Всегда включены",
       "flags": [],
       "places": [
-        "index_html.127"
+        "index_html.128"
       ],
       "files": [
         "index.html"
@@ -969,7 +969,7 @@
       "ru": "Всегда день",
       "flags": [],
       "places": [
-        "index_html.138"
+        "index_html.139"
       ],
       "files": [
         "index.html"
@@ -980,7 +980,7 @@
       "ru": "Всегда закат",
       "flags": [],
       "places": [
-        "index_html.140"
+        "index_html.141"
       ],
       "files": [
         "index.html"
@@ -991,7 +991,7 @@
       "ru": "Всегда ночь",
       "flags": [],
       "places": [
-        "index_html.141"
+        "index_html.142"
       ],
       "files": [
         "index.html"
@@ -1002,7 +1002,7 @@
       "ru": "Всегда рассвет",
       "flags": [],
       "places": [
-        "index_html.139"
+        "index_html.140"
       ],
       "files": [
         "index.html"
@@ -1015,8 +1015,8 @@
         "повтор"
       ],
       "places": [
-        "index_html.156",
-        "index_html.160"
+        "index_html.157",
+        "index_html.162"
       ],
       "files": [
         "index.html"
@@ -1034,7 +1034,7 @@
       "ru": "Всё сохраняется автоматически в этом браузере",
       "flags": [],
       "places": [
-        "index_html.062"
+        "index_html.063"
       ],
       "files": [
         "index.html"
@@ -1052,7 +1052,7 @@
       "ru": "Вт",
       "flags": [],
       "places": [
-        "index_html.087"
+        "index_html.088"
       ],
       "files": [
         "index.html"
@@ -1077,7 +1077,7 @@
       "ru": "Выбранные дни недели",
       "flags": [],
       "places": [
-        "index_html.082"
+        "index_html.083"
       ],
       "files": [
         "index.html"
@@ -1090,8 +1090,8 @@
         "повтор"
       ],
       "places": [
-        "index_html.132",
-        "index_html.149"
+        "index_html.133",
+        "index_html.150"
       ],
       "files": [
         "index.html"
@@ -1102,7 +1102,7 @@
       "ru": "Выключены",
       "flags": [],
       "places": [
-        "index_html.128"
+        "index_html.129"
       ],
       "files": [
         "index.html"
@@ -1120,7 +1120,7 @@
       "ru": "Выполнено",
       "flags": [],
       "places": [
-        "index_html.058"
+        "index_html.059"
       ],
       "files": [
         "index.html"
@@ -1133,7 +1133,7 @@
         "число"
       ],
       "places": [
-        "index_html.057"
+        "index_html.058"
       ],
       "files": [
         "index.html"
@@ -1151,7 +1151,7 @@
       "ru": "Год",
       "flags": [],
       "places": [
-        "index_html.042"
+        "index_html.043"
       ],
       "files": [
         "index.html"
@@ -1169,7 +1169,7 @@
       "ru": "Готово",
       "flags": [],
       "places": [
-        "index_html.106"
+        "index_html.107"
       ],
       "files": [
         "index.html"
@@ -1201,7 +1201,7 @@
       "ru": "Данные и приложение",
       "flags": [],
       "places": [
-        "index_html.113"
+        "index_html.114"
       ],
       "files": [
         "index.html"
@@ -1212,7 +1212,7 @@
       "ru": "Данные не прочитались",
       "flags": [],
       "places": [
-        "index_html.235"
+        "index_html.237"
       ],
       "files": [
         "index.html"
@@ -1223,7 +1223,7 @@
       "ru": "Данные не прочитались Есть копия предыдущего сохранения.",
       "flags": [],
       "places": [
-        "index_html.234"
+        "index_html.236"
       ],
       "files": [
         "index.html"
@@ -1262,7 +1262,7 @@
       "ru": "Данные, праздники и Google Календарь — в настройках",
       "flags": [],
       "places": [
-        "index_html.063"
+        "index_html.064"
       ],
       "files": [
         "index.html"
@@ -1294,7 +1294,7 @@
       "ru": "Декор: солнце, облака, острова",
       "flags": [],
       "places": [
-        "index_html.145"
+        "index_html.146"
       ],
       "files": [
         "index.html"
@@ -1305,7 +1305,7 @@
       "ru": "Дела можно перетаскивать между днями.",
       "flags": [],
       "places": [
-        "index_html.061"
+        "index_html.062"
       ],
       "files": [
         "index.html"
@@ -1358,7 +1358,7 @@
       "ru": "Диагностика",
       "flags": [],
       "places": [
-        "index_html.210"
+        "index_html.212"
       ],
       "files": [
         "index.html"
@@ -1380,7 +1380,7 @@
       "ru": "До",
       "flags": [],
       "places": [
-        "index_html.093"
+        "index_html.094"
       ],
       "files": [
         "index.html"
@@ -1434,7 +1434,7 @@
       "ru": "Добавь первое дело — и день сразу станет чуточку интереснее.",
       "flags": [],
       "places": [
-        "index_html.247"
+        "index_html.249"
       ],
       "files": [
         "index.html"
@@ -1452,7 +1452,7 @@
       "ru": "Доступна новая версия",
       "flags": [],
       "places": [
-        "index_html.241"
+        "index_html.243"
       ],
       "files": [
         "index.html"
@@ -1463,7 +1463,7 @@
       "ru": "Доступна новая версия Обновите приложение, чтобы получить свежие правки.",
       "flags": [],
       "places": [
-        "index_html.240"
+        "index_html.242"
       ],
       "files": [
         "index.html"
@@ -1474,7 +1474,7 @@
       "ru": "Если браузер поддерживает установку, кнопка появится автоматически.",
       "flags": [],
       "places": [
-        "index_html.180"
+        "index_html.182"
       ],
       "files": [
         "index.html"
@@ -1485,7 +1485,7 @@
       "ru": "Если интерфейс подлагивает, измерьте открытие окон. Приложение само снимет длительности кадров и покажет отчёт.",
       "flags": [],
       "places": [
-        "index_html.211"
+        "index_html.213"
       ],
       "files": [
         "index.html"
@@ -1503,7 +1503,7 @@
       "ru": "Есть копия предыдущего сохранения.",
       "flags": [],
       "places": [
-        "index_html.236"
+        "index_html.238"
       ],
       "files": [
         "index.html"
@@ -1516,7 +1516,7 @@
         "число"
       ],
       "places": [
-        "index_html.097"
+        "index_html.098"
       ],
       "files": [
         "index.html"
@@ -1527,7 +1527,7 @@
       "ru": "За день",
       "flags": [],
       "places": [
-        "index_html.099"
+        "index_html.100"
       ],
       "files": [
         "index.html"
@@ -1538,7 +1538,7 @@
       "ru": "За час",
       "flags": [],
       "places": [
-        "index_html.098"
+        "index_html.099"
       ],
       "files": [
         "index.html"
@@ -1549,7 +1549,7 @@
       "ru": "Загрузить тему",
       "flags": [],
       "places": [
-        "index_html.158"
+        "index_html.160"
       ],
       "files": [
         "index.html"
@@ -1646,7 +1646,7 @@
       "ru": "Занято в синхронизации:",
       "flags": [],
       "places": [
-        "index_html.200"
+        "index_html.202"
       ],
       "files": [
         "index.html"
@@ -1659,7 +1659,7 @@
         "число"
       ],
       "places": [
-        "index_html.199"
+        "index_html.201"
       ],
       "files": [
         "index.html"
@@ -1670,7 +1670,7 @@
       "ru": "Заранее",
       "flags": [],
       "places": [
-        "index_html.095"
+        "index_html.096"
       ],
       "files": [
         "index.html"
@@ -1695,7 +1695,7 @@
       "ru": "Измерить окна",
       "flags": [],
       "places": [
-        "index_html.213"
+        "index_html.215"
       ],
       "files": [
         "index.html"
@@ -1713,7 +1713,7 @@
       "ru": "Импорт JSON",
       "flags": [],
       "places": [
-        "index_html.166"
+        "index_html.168"
       ],
       "files": [
         "index.html"
@@ -1763,7 +1763,7 @@
       "ru": "Каждую неделю",
       "flags": [],
       "places": [
-        "index_html.078"
+        "index_html.079"
       ],
       "files": [
         "index.html"
@@ -1774,7 +1774,7 @@
       "ru": "Каждые",
       "flags": [],
       "places": [
-        "index_html.084"
+        "index_html.085"
       ],
       "files": [
         "index.html"
@@ -1785,7 +1785,7 @@
       "ru": "Каждые N дней",
       "flags": [],
       "places": [
-        "index_html.081"
+        "index_html.082"
       ],
       "files": [
         "index.html"
@@ -1796,7 +1796,7 @@
       "ru": "Каждые дней",
       "flags": [],
       "places": [
-        "index_html.083"
+        "index_html.084"
       ],
       "files": [
         "index.html"
@@ -1807,7 +1807,7 @@
       "ru": "Каждый год",
       "flags": [],
       "places": [
-        "index_html.080"
+        "index_html.081"
       ],
       "files": [
         "index.html"
@@ -1818,7 +1818,7 @@
       "ru": "Каждый день",
       "flags": [],
       "places": [
-        "index_html.076"
+        "index_html.077"
       ],
       "files": [
         "index.html"
@@ -1829,7 +1829,7 @@
       "ru": "Каждый месяц",
       "flags": [],
       "places": [
-        "index_html.079"
+        "index_html.080"
       ],
       "files": [
         "index.html"
@@ -1842,8 +1842,8 @@
         "повтор"
       ],
       "places": [
-        "index_html.126",
-        "index_html.143"
+        "index_html.127",
+        "index_html.144"
       ],
       "files": [
         "index.html"
@@ -1854,7 +1854,7 @@
       "ru": "Как подключить",
       "flags": [],
       "places": [
-        "index_html.202"
+        "index_html.204"
       ],
       "files": [
         "index.html"
@@ -1865,7 +1865,7 @@
       "ru": "Календарь",
       "flags": [],
       "places": [
-        "index_html.114"
+        "index_html.115"
       ],
       "files": [
         "index.html"
@@ -1876,7 +1876,7 @@
       "ru": "Календарь бесплатный: без рекламы, подписок и платных функций. Если что-то сломалось или появилась идея — напишите, приложение развивается по таким письмам.",
       "flags": [],
       "places": [
-        "index_html.218"
+        "index_html.220"
       ],
       "files": [
         "index.html"
@@ -1894,7 +1894,7 @@
       "ru": "Квартал",
       "flags": [],
       "places": [
-        "index_html.041"
+        "index_html.042"
       ],
       "files": [
         "index.html"
@@ -1914,8 +1914,8 @@
         "повтор"
       ],
       "places": [
-        "index_html.193",
-        "index_html.206"
+        "index_html.195",
+        "index_html.208"
       ],
       "files": [
         "index.html"
@@ -1926,7 +1926,7 @@
       "ru": "Компактная",
       "flags": [],
       "places": [
-        "index_html.124"
+        "index_html.125"
       ],
       "files": [
         "index.html"
@@ -1993,7 +1993,7 @@
       "ru": "Месяц",
       "flags": [],
       "places": [
-        "index_html.040"
+        "index_html.041"
       ],
       "files": [
         "index.html"
@@ -2004,7 +2004,7 @@
       "ru": "Месячный вид",
       "flags": [],
       "places": [
-        "index_html.055"
+        "index_html.056"
       ],
       "files": [
         "index.html"
@@ -2044,7 +2044,7 @@
       "ru": "Мобильный",
       "flags": [],
       "places": [
-        "index_html.120"
+        "index_html.121"
       ],
       "files": [
         "index.html"
@@ -2055,7 +2055,7 @@
       "ru": "Мобильный профиль отключает размытие подложки и тяжёлые тени, поэтому меню открываются плавнее. «Авто» выбирает его сам на Android.",
       "flags": [],
       "places": [
-        "index_html.153"
+        "index_html.154"
       ],
       "files": [
         "index.html"
@@ -2068,7 +2068,7 @@
         "число"
       ],
       "places": [
-        "index_html.203"
+        "index_html.205"
       ],
       "files": [
         "index.html"
@@ -2081,7 +2081,7 @@
         "число"
       ],
       "places": [
-        "index_html.207"
+        "index_html.209"
       ],
       "files": [
         "index.html"
@@ -2094,7 +2094,7 @@
         "число"
       ],
       "places": [
-        "index_html.208"
+        "index_html.210"
       ],
       "files": [
         "index.html"
@@ -2116,7 +2116,7 @@
       "ru": "Нажми на день, чтобы открыть сундук с задачами. Дела можно перетаскивать между днями.",
       "flags": [],
       "places": [
-        "index_html.060"
+        "index_html.061"
       ],
       "files": [
         "index.html"
@@ -2155,7 +2155,7 @@
       "ru": "Найти дело",
       "flags": [],
       "places": [
-        "index_html.102"
+        "index_html.103"
       ],
       "files": [
         "index.html"
@@ -2166,7 +2166,7 @@
       "ru": "Написать на почту",
       "flags": [],
       "places": [
-        "index_html.222"
+        "index_html.224"
       ],
       "files": [
         "index.html"
@@ -2198,7 +2198,7 @@
       "ru": "Напоминания",
       "flags": [],
       "places": [
-        "index_html.183"
+        "index_html.185"
       ],
       "files": [
         "index.html"
@@ -2229,8 +2229,8 @@
         "повтор"
       ],
       "places": [
-        "index_html.049",
-        "index_html.112"
+        "index_html.050",
+        "index_html.113"
       ],
       "files": [
         "index.html"
@@ -2252,7 +2252,7 @@
       "ru": "Не повторять",
       "flags": [],
       "places": [
-        "index_html.075"
+        "index_html.076"
       ],
       "files": [
         "index.html"
@@ -2263,7 +2263,7 @@
       "ru": "Не подключено",
       "flags": [],
       "places": [
-        "index_html.198"
+        "index_html.200"
       ],
       "files": [
         "index.html"
@@ -2309,7 +2309,7 @@
       "ru": "Небо",
       "flags": [],
       "places": [
-        "index_html.136"
+        "index_html.137"
       ],
       "files": [
         "index.html"
@@ -2327,7 +2327,7 @@
       "ru": "Неделя",
       "flags": [],
       "places": [
-        "index_html.039"
+        "index_html.040"
       ],
       "files": [
         "index.html"
@@ -2352,7 +2352,7 @@
       "ru": "Новая задача",
       "flags": [],
       "places": [
-        "index_html.071"
+        "index_html.072"
       ],
       "files": [
         "index.html"
@@ -2370,7 +2370,7 @@
       "ru": "Новогодняя тема",
       "flags": [],
       "places": [
-        "index_html.146"
+        "index_html.147"
       ],
       "files": [
         "index.html"
@@ -2415,7 +2415,7 @@
         "число"
       ],
       "places": [
-        "index_html.056"
+        "index_html.057"
       ],
       "files": [
         "index.html"
@@ -2428,7 +2428,7 @@
         "число"
       ],
       "places": [
-        "index_html.191"
+        "index_html.193"
       ],
       "files": [
         "index.html"
@@ -2439,7 +2439,7 @@
       "ru": "Обновите приложение, чтобы получить свежие правки.",
       "flags": [],
       "places": [
-        "index_html.242"
+        "index_html.244"
       ],
       "files": [
         "index.html"
@@ -2450,7 +2450,7 @@
       "ru": "Обновить",
       "flags": [],
       "places": [
-        "index_html.243"
+        "index_html.245"
       ],
       "files": [
         "index.html"
@@ -2468,7 +2468,7 @@
       "ru": "Обычная",
       "flags": [],
       "places": [
-        "index_html.123"
+        "index_html.124"
       ],
       "files": [
         "index.html"
@@ -2486,7 +2486,7 @@
       "ru": "Обычные",
       "flags": [],
       "places": [
-        "index_html.109"
+        "index_html.110"
       ],
       "files": [
         "index.html"
@@ -2497,7 +2497,7 @@
       "ru": "Один добрый поступок вдохновляет на новые",
       "flags": [],
       "places": [
-        "index_html.064"
+        "index_html.065"
       ],
       "files": [
         "index.html"
@@ -2508,7 +2508,7 @@
       "ru": "Одно уведомление со списком дел на день в выбранное время. Работает в APK; по умолчанию выключено.",
       "flags": [],
       "places": [
-        "index_html.152"
+        "index_html.153"
       ],
       "files": [
         "index.html"
@@ -2554,7 +2554,7 @@
       "ru": "Открыть Google",
       "flags": [],
       "places": [
-        "index_html.172"
+        "index_html.174"
       ],
       "files": [
         "index.html"
@@ -2565,7 +2565,7 @@
       "ru": "Открыть виджет",
       "flags": [],
       "places": [
-        "index_html.177"
+        "index_html.179"
       ],
       "files": [
         "index.html"
@@ -2616,7 +2616,7 @@
       "ru": "Отменить",
       "flags": [],
       "places": [
-        "index_html.245"
+        "index_html.247"
       ],
       "files": [
         "index.html"
@@ -2669,7 +2669,7 @@
       "ru": "Очистить данные",
       "flags": [],
       "places": [
-        "index_html.226"
+        "index_html.228"
       ],
       "files": [
         "index.html"
@@ -2687,7 +2687,7 @@
       "ru": "Первый день недели",
       "flags": [],
       "places": [
-        "index_html.133"
+        "index_html.134"
       ],
       "files": [
         "index.html"
@@ -2705,7 +2705,7 @@
       "ru": "Перейти к календарю",
       "flags": [],
       "places": [
-        "index_html.035"
+        "index_html.036"
       ],
       "files": [
         "index.html"
@@ -2727,7 +2727,7 @@
       "ru": "Перенести на завтра",
       "flags": [],
       "places": [
-        "index_html.070"
+        "index_html.071"
       ],
       "files": [
         "index.html"
@@ -2752,7 +2752,7 @@
       "ru": "План на день",
       "flags": [],
       "places": [
-        "index_html.068"
+        "index_html.069"
       ],
       "files": [
         "index.html"
@@ -2763,7 +2763,7 @@
       "ru": "План на день Пока пусто",
       "flags": [],
       "places": [
-        "index_html.067"
+        "index_html.068"
       ],
       "files": [
         "index.html"
@@ -2774,7 +2774,7 @@
       "ru": "Плотность календаря",
       "flags": [],
       "places": [
-        "index_html.122"
+        "index_html.123"
       ],
       "files": [
         "index.html"
@@ -2785,7 +2785,7 @@
       "ru": "Пн",
       "flags": [],
       "places": [
-        "index_html.086"
+        "index_html.087"
       ],
       "files": [
         "index.html"
@@ -2798,7 +2798,7 @@
         "день недели"
       ],
       "places": [
-        "index_html.077"
+        "index_html.078"
       ],
       "files": [
         "index.html"
@@ -2809,7 +2809,7 @@
       "ru": "По времени суток",
       "flags": [],
       "places": [
-        "index_html.137"
+        "index_html.138"
       ],
       "files": [
         "index.html"
@@ -2820,7 +2820,7 @@
       "ru": "По одному делу в строке. В окне дня такие дела добавляются одним нажатием — с текущими повтором и временем.",
       "flags": [],
       "places": [
-        "index_html.188"
+        "index_html.190"
       ],
       "files": [
         "index.html"
@@ -2831,7 +2831,7 @@
       "ru": "Повтор",
       "flags": [],
       "places": [
-        "index_html.074"
+        "index_html.075"
       ],
       "files": [
         "index.html"
@@ -2877,7 +2877,7 @@
       "ru": "Повторяющиеся",
       "flags": [],
       "places": [
-        "index_html.110"
+        "index_html.111"
       ],
       "files": [
         "index.html"
@@ -2888,7 +2888,7 @@
       "ru": "Повторяющиеся дела видны во всех подходящих днях.",
       "flags": [],
       "places": [
-        "index_html.100"
+        "index_html.101"
       ],
       "files": [
         "index.html"
@@ -2906,7 +2906,7 @@
       "ru": "Поддержать проект",
       "flags": [],
       "places": [
-        "index_html.225"
+        "index_html.227"
       ],
       "files": [
         "index.html"
@@ -2924,7 +2924,7 @@
       "ru": "Подключить",
       "flags": [],
       "places": [
-        "index_html.195"
+        "index_html.197"
       ],
       "files": [
         "index.html"
@@ -2942,7 +2942,7 @@
       "ru": "Поиск",
       "flags": [],
       "places": [
-        "index_html.045"
+        "index_html.046"
       ],
       "files": [
         "index.html"
@@ -2953,7 +2953,7 @@
       "ru": "Поиск задач по названию",
       "flags": [],
       "places": [
-        "index_html.103"
+        "index_html.104"
       ],
       "files": [
         "index.html"
@@ -2975,7 +2975,7 @@
       "ru": "Поиск по всем дням",
       "flags": [],
       "places": [
-        "index_html.101"
+        "index_html.102"
       ],
       "files": [
         "index.html"
@@ -2986,7 +2986,7 @@
       "ru": "Пока нет задач",
       "flags": [],
       "places": [
-        "index_html.059"
+        "index_html.060"
       ],
       "files": [
         "index.html"
@@ -2997,7 +2997,7 @@
       "ru": "Пока пусто",
       "flags": [],
       "places": [
-        "index_html.069"
+        "index_html.070"
       ],
       "files": [
         "index.html"
@@ -3008,7 +3008,7 @@
       "ru": "Показывать государственные праздники",
       "flags": [],
       "places": [
-        "index_html.115"
+        "index_html.116"
       ],
       "files": [
         "index.html"
@@ -3021,7 +3021,7 @@
         "число"
       ],
       "places": [
-        "index_html.031"
+        "index_html.032"
       ],
       "files": [
         "index.html"
@@ -3032,7 +3032,7 @@
       "ru": "Полный",
       "flags": [],
       "places": [
-        "index_html.121"
+        "index_html.122"
       ],
       "files": [
         "index.html"
@@ -3043,7 +3043,7 @@
       "ru": "Помощь и поддержка",
       "flags": [],
       "places": [
-        "index_html.217"
+        "index_html.219"
       ],
       "files": [
         "index.html"
@@ -3057,9 +3057,9 @@
         "повтор"
       ],
       "places": [
-        "index_html.065",
-        "index_html.134",
-        "widget_html.257"
+        "index_html.066",
+        "index_html.135",
+        "widget_html.259"
       ],
       "files": [
         "index.html",
@@ -3087,7 +3087,7 @@
         "число"
       ],
       "places": [
-        "index_html.223"
+        "index_html.225"
       ],
       "files": [
         "index.html"
@@ -3112,7 +3112,7 @@
       "ru": "Праздники отмечаются звёздочкой в календаре и подписью в окне дня.",
       "flags": [],
       "places": [
-        "index_html.116"
+        "index_html.117"
       ],
       "files": [
         "index.html"
@@ -3123,7 +3123,7 @@
       "ru": "Предложить идею",
       "flags": [],
       "places": [
-        "index_html.221"
+        "index_html.223"
       ],
       "files": [
         "index.html"
@@ -3152,7 +3152,7 @@
       "ru": "Приложение и виджет",
       "flags": [],
       "places": [
-        "index_html.174"
+        "index_html.176"
       ],
       "files": [
         "index.html"
@@ -3170,7 +3170,7 @@
       "ru": "Проверять обновления",
       "flags": [],
       "places": [
-        "index_html.181"
+        "index_html.183"
       ],
       "files": [
         "index.html"
@@ -3181,7 +3181,7 @@
       "ru": "Профиль интерфейса",
       "flags": [],
       "places": [
-        "index_html.118"
+        "index_html.119"
       ],
       "files": [
         "index.html"
@@ -3199,7 +3199,7 @@
       "ru": "Прямая двусторонняя синхронизация требует OAuth и сервера, поэтому офлайн-версия работает через импорт и экспорт.",
       "flags": [],
       "places": [
-        "index_html.173"
+        "index_html.175"
       ],
       "files": [
         "index.html"
@@ -3210,7 +3210,7 @@
       "ru": "Пт",
       "flags": [],
       "places": [
-        "index_html.090"
+        "index_html.091"
       ],
       "files": [
         "index.html"
@@ -3228,7 +3228,7 @@
       "ru": "Раз в полчаса приложение спрашивает у GitHub номер последней версии — уходит только запрос, без задач и настроек. Выключите, и сеть не используется вовсе.",
       "flags": [],
       "places": [
-        "index_html.182"
+        "index_html.184"
       ],
       "files": [
         "index.html"
@@ -3239,7 +3239,7 @@
       "ru": "Разрешите Node.js доступ к частной сети, если спросит брандмауэр Windows.",
       "flags": [],
       "places": [
-        "index_html.204"
+        "index_html.206"
       ],
       "files": [
         "index.html"
@@ -3257,7 +3257,7 @@
       "ru": "Резервная копия",
       "flags": [],
       "places": [
-        "index_html.161"
+        "index_html.163"
       ],
       "files": [
         "index.html"
@@ -3300,7 +3300,7 @@
       "ru": "Русский",
       "flags": [],
       "places": [
-        "index_html.144"
+        "index_html.145"
       ],
       "files": [
         "index.html"
@@ -3311,7 +3311,7 @@
       "ru": "Сб",
       "flags": [],
       "places": [
-        "index_html.091"
+        "index_html.092"
       ],
       "files": [
         "index.html"
@@ -3329,7 +3329,7 @@
       "ru": "Сборка: локальная",
       "flags": [],
       "places": [
-        "index_html.216"
+        "index_html.218"
       ],
       "files": [
         "index.html"
@@ -3341,6 +3341,41 @@
       "flags": [],
       "places": [],
       "files": []
+    },
+    "ui.494": {
+      "area": "ui",
+      "ru": "Своих тем уже {0} — удали лишнюю, а эту держи файлом.",
+      "flags": [
+        "число"
+      ],
+      "places": [
+        "app_js.268"
+      ],
+      "files": [
+        "app.js"
+      ]
+    },
+    "ui.495": {
+      "area": "ui",
+      "ru": "Своих тем — до шести: дальше храни файлы у себя, а лишние можно удалить.",
+      "flags": [],
+      "places": [
+        "index_html.158"
+      ],
+      "files": [
+        "index.html"
+      ]
+    },
+    "ui.496": {
+      "area": "ui",
+      "ru": "Своя тема удалена",
+      "flags": [],
+      "places": [
+        "app_js.269"
+      ],
+      "files": [
+        "app.js"
+      ]
     },
     "ui.211": {
       "area": "ui",
@@ -3368,7 +3403,7 @@
       "ru": "Серии: подряд и история",
       "flags": [],
       "places": [
-        "index_html.185"
+        "index_html.187"
       ],
       "files": [
         "index.html"
@@ -3421,7 +3456,7 @@
       "ru": "Синхронизация",
       "flags": [],
       "places": [
-        "index_html.190"
+        "index_html.192"
       ],
       "files": [
         "index.html"
@@ -3453,7 +3488,7 @@
       "ru": "Синхронизировать сейчас",
       "flags": [],
       "places": [
-        "index_html.197"
+        "index_html.199"
       ],
       "files": [
         "index.html"
@@ -3464,7 +3499,7 @@
       "ru": "Скачай файл .ics и импортируй его в Google Календарь: «Настройки → Импорт и экспорт». Повторяющиеся дела станут сериями событий. Отдельное дело можно отправить в Google кнопкой календаря в списке задач.",
       "flags": [],
       "places": [
-        "index_html.168"
+        "index_html.170"
       ],
       "files": [
         "index.html"
@@ -3489,7 +3524,7 @@
       "ru": "Скачать .ics",
       "flags": [],
       "places": [
-        "index_html.170"
+        "index_html.172"
       ],
       "files": [
         "index.html"
@@ -3500,7 +3535,7 @@
       "ru": "Скачать копию",
       "flags": [],
       "places": [
-        "index_html.238"
+        "index_html.240"
       ],
       "files": [
         "index.html"
@@ -3511,7 +3546,7 @@
       "ru": "Сколько раз подряд вы отмечали повторяющиеся дела. Клетка — день серии: залитая — сделано, светлая — пропущено, пустая — по расписанию дня не было.",
       "flags": [],
       "places": [
-        "index_html.186"
+        "index_html.188"
       ],
       "files": [
         "index.html"
@@ -3522,7 +3557,7 @@
       "ru": "Скопировать отчёт",
       "flags": [],
       "places": [
-        "index_html.215"
+        "index_html.217"
       ],
       "files": [
         "index.html"
@@ -3533,7 +3568,7 @@
       "ru": "Скрыть плашку, копии останутся",
       "flags": [],
       "places": [
-        "index_html.033"
+        "index_html.034"
       ],
       "files": [
         "index.html"
@@ -3544,7 +3579,7 @@
       "ru": "Скрыть сообщение об обновлении",
       "flags": [],
       "places": [
-        "index_html.034"
+        "index_html.035"
       ],
       "files": [
         "index.html"
@@ -3580,7 +3615,7 @@
       "ru": "Сообщить о проблеме",
       "flags": [],
       "places": [
-        "index_html.220"
+        "index_html.222"
       ],
       "files": [
         "index.html"
@@ -3591,7 +3626,7 @@
       "ru": "Сохранено",
       "flags": [],
       "places": [
-        "index_html.244"
+        "index_html.246"
       ],
       "files": [
         "index.html"
@@ -3602,7 +3637,7 @@
       "ru": "Сохрани дела в JSON, чтобы перенести их на другое устройство или восстановить после очистки браузера.",
       "flags": [],
       "places": [
-        "index_html.162"
+        "index_html.164"
       ],
       "files": [
         "index.html"
@@ -3627,7 +3662,7 @@
       "ru": "Список дел",
       "flags": [],
       "places": [
-        "index_html.189"
+        "index_html.191"
       ],
       "files": [
         "index.html"
@@ -3638,7 +3673,7 @@
       "ru": "Ср",
       "flags": [],
       "places": [
-        "index_html.088"
+        "index_html.089"
       ],
       "files": [
         "index.html"
@@ -3656,7 +3691,7 @@
       "ru": "Стереть безвозвратно",
       "flags": [],
       "places": [
-        "index_html.231"
+        "index_html.233"
       ],
       "files": [
         "index.html"
@@ -3688,7 +3723,7 @@
       "ru": "Сундук пока пуст",
       "flags": [],
       "places": [
-        "index_html.246"
+        "index_html.248"
       ],
       "files": [
         "index.html"
@@ -3722,7 +3757,7 @@
         "число"
       ],
       "places": [
-        "index_html.209"
+        "index_html.211"
       ],
       "files": [
         "index.html"
@@ -3737,12 +3772,12 @@
     },
     "ui.453": {
       "area": "ui",
-      "ru": "Тема меняет палитру интерфейса, не затрагивая задачи. Загрузи файл темы ({0}) или верни встроенную.",
+      "ru": "Тема меняет палитру интерфейса, не затрагивая задачи. Выбери готовую или загрузи свою ({0}).",
       "flags": [
         "число"
       ],
       "places": [
-        "index_html.155"
+        "index_html.156"
       ],
       "files": [
         "index.html"
@@ -3758,9 +3793,12 @@
     "ui.455": {
       "area": "ui",
       "ru": "Тема оформления",
-      "flags": [],
+      "flags": [
+        "повтор"
+      ],
       "places": [
-        "index_html.154"
+        "index_html.031",
+        "index_html.155"
       ],
       "files": [
         "index.html"
@@ -3771,7 +3809,7 @@
       "ru": "Тип",
       "flags": [],
       "places": [
-        "index_html.107"
+        "index_html.108"
       ],
       "files": [
         "index.html"
@@ -3789,7 +3827,7 @@
       "ru": "Убрать копии",
       "flags": [],
       "places": [
-        "index_html.239"
+        "index_html.241"
       ],
       "files": [
         "index.html"
@@ -3807,7 +3845,7 @@
       "ru": "Удалить все задачи",
       "flags": [],
       "places": [
-        "index_html.229"
+        "index_html.231"
       ],
       "files": [
         "index.html"
@@ -3827,6 +3865,20 @@
       "places": [],
       "files": []
     },
+    "ui.497": {
+      "area": "ui",
+      "ru": "Удалить свою тему? Это действие нельзя отменить.",
+      "flags": [
+        "повтор"
+      ],
+      "places": [
+        "app_js.270",
+        "app_js.271"
+      ],
+      "files": [
+        "app.js"
+      ]
+    },
     "ui.425": {
       "area": "ui",
       "ru": "Удалить: {0}",
@@ -3839,7 +3891,7 @@
       "ru": "Удаляет все дела и повторяющиеся серии из этого браузера. Отменить это действие нельзя.",
       "flags": [],
       "places": [
-        "index_html.227"
+        "index_html.229"
       ],
       "files": [
         "index.html"
@@ -3850,7 +3902,7 @@
       "ru": "Укажите время у задачи — в APK придёт системное уведомление в этот день. В браузере системных напоминаний нет: они работают только в установленном приложении. У повторяющихся дел время задаётся так же: напоминание придёт в каждый подходящий день.",
       "flags": [],
       "places": [
-        "index_html.184"
+        "index_html.186"
       ],
       "files": [
         "index.html"
@@ -3861,7 +3913,7 @@
       "ru": "Установи календарь как приложение (PWA) или открой компактный мини-виджет «Сегодня». Настоящий виджет на главном экране Android появится в APK-версии.",
       "flags": [],
       "places": [
-        "index_html.175"
+        "index_html.177"
       ],
       "files": [
         "index.html"
@@ -3872,7 +3924,7 @@
       "ru": "Установить приложение",
       "flags": [],
       "places": [
-        "index_html.179"
+        "index_html.181"
       ],
       "files": [
         "index.html"
@@ -3904,7 +3956,7 @@
       "ru": "Утренняя сводка",
       "flags": [],
       "places": [
-        "index_html.150"
+        "index_html.151"
       ],
       "files": [
         "index.html"
@@ -3947,7 +3999,7 @@
       "ru": "Чт",
       "flags": [],
       "places": [
-        "index_html.089"
+        "index_html.090"
       ],
       "files": [
         "index.html"
@@ -3990,7 +4042,7 @@
       "ru": "Экспорт JSON",
       "flags": [],
       "places": [
-        "index_html.164"
+        "index_html.166"
       ],
       "files": [
         "index.html"
@@ -4008,7 +4060,7 @@
       "ru": "Язык интерфейса",
       "flags": [],
       "places": [
-        "index_html.142"
+        "index_html.143"
       ],
       "files": [
         "index.html"
@@ -4117,7 +4169,7 @@
       "ru": "дней",
       "flags": [],
       "places": [
-        "index_html.085"
+        "index_html.086"
       ],
       "files": [
         "index.html"
@@ -4263,7 +4315,7 @@
         "число"
       ],
       "places": [
-        "index_html.032"
+        "index_html.033"
       ],
       "files": [
         "index.html"
@@ -4407,7 +4459,7 @@
       "ru": "сегодня",
       "flags": [],
       "places": [
-        "index_html.051"
+        "index_html.052"
       ],
       "files": [
         "index.html"
@@ -4532,7 +4584,7 @@
         "число"
       ],
       "places": [
-        "index_html.201"
+        "index_html.203"
       ],
       "files": [
         "index.html"
@@ -4559,7 +4611,7 @@
         "число"
       ],
       "places": [
-        "widget_html.255"
+        "widget_html.257"
       ],
       "files": [
         "widget.html"
@@ -4570,7 +4622,7 @@
       "ru": "Весь календарь →",
       "flags": [],
       "places": [
-        "widget_html.265"
+        "widget_html.267"
       ],
       "files": [
         "widget.html"
@@ -4595,7 +4647,7 @@
       "ru": "Добавить дело на сегодня...",
       "flags": [],
       "places": [
-        "widget_html.252"
+        "widget_html.254"
       ],
       "files": [
         "widget.html"
@@ -4606,7 +4658,7 @@
       "ru": "Добавить задачу на сегодня",
       "flags": [],
       "places": [
-        "widget_html.253"
+        "widget_html.255"
       ],
       "files": [
         "widget.html"
@@ -4638,7 +4690,7 @@
       "ru": "Задачи на сегодня",
       "flags": [],
       "places": [
-        "widget_html.251"
+        "widget_html.253"
       ],
       "files": [
         "widget.html"
@@ -4649,7 +4701,7 @@
       "ru": "Мини-виджет пиксельного календаря: план на сегодня и быстрые дела.",
       "flags": [],
       "places": [
-        "widget_html.248"
+        "widget_html.250"
       ],
       "files": [
         "widget.html"
@@ -4667,7 +4719,7 @@
       "ru": "Новая задача на сегодня",
       "flags": [],
       "places": [
-        "widget_html.263"
+        "widget_html.265"
       ],
       "files": [
         "widget.html"
@@ -4678,7 +4730,7 @@
       "ru": "Открыть полный календарь",
       "flags": [],
       "places": [
-        "widget_html.249"
+        "widget_html.251"
       ],
       "files": [
         "widget.html"
@@ -4689,7 +4741,7 @@
       "ru": "План на сегодня",
       "flags": [],
       "places": [
-        "widget_html.262"
+        "widget_html.264"
       ],
       "files": [
         "widget.html"
@@ -4702,7 +4754,7 @@
         "число"
       ],
       "places": [
-        "widget_html.261"
+        "widget_html.263"
       ],
       "files": [
         "widget.html"
@@ -4713,7 +4765,7 @@
       "ru": "Прогресс на сегодня",
       "flags": [],
       "places": [
-        "widget_html.250"
+        "widget_html.252"
       ],
       "files": [
         "widget.html"
@@ -4724,7 +4776,7 @@
       "ru": "Сегодня · CachePixel",
       "flags": [],
       "places": [
-        "widget_html.254"
+        "widget_html.256"
       ],
       "files": [
         "widget.html"
@@ -4756,7 +4808,7 @@
       "ru": "Сохраняется автоматически Весь календарь →",
       "flags": [],
       "places": [
-        "widget_html.264"
+        "widget_html.266"
       ],
       "files": [
         "widget.html"
@@ -4788,7 +4840,7 @@
       "ru": "ноября",
       "flags": [],
       "places": [
-        "widget_html.259"
+        "widget_html.261"
       ],
       "files": [
         "widget.html"
@@ -4834,7 +4886,7 @@
       "ru": "CachePixel — милый пиксельный календарь с задачами по дням, повторами, поиском и мини-виджетом.",
       "flags": [],
       "places": [
-        "manifest_webmanifest.267"
+        "manifest_webmanifest.273"
       ],
       "files": [
         "manifest.webmanifest"
@@ -4847,8 +4899,8 @@
         "повтор"
       ],
       "places": [
-        "index_html.047",
-        "manifest_webmanifest.271"
+        "index_html.048",
+        "manifest_webmanifest.277"
       ],
       "files": [
         "index.html",
@@ -4860,7 +4912,7 @@
       "ru": "Дело на завтра",
       "flags": [],
       "places": [
-        "manifest_webmanifest.274"
+        "manifest_webmanifest.280"
       ],
       "files": [
         "manifest.webmanifest"
@@ -4873,9 +4925,9 @@
         "повтор"
       ],
       "places": [
-        "index_html.054",
-        "index_html.073",
-        "manifest_webmanifest.273"
+        "index_html.055",
+        "index_html.074",
+        "manifest_webmanifest.279"
       ],
       "files": [
         "index.html",
@@ -4887,7 +4939,7 @@
       "ru": "Добавить дело",
       "flags": [],
       "places": [
-        "manifest_webmanifest.272"
+        "manifest_webmanifest.278"
       ],
       "files": [
         "manifest.webmanifest"
@@ -4898,7 +4950,7 @@
       "ru": "Мини-виджет",
       "flags": [],
       "places": [
-        "manifest_webmanifest.270"
+        "manifest_webmanifest.276"
       ],
       "files": [
         "manifest.webmanifest"
@@ -4909,7 +4961,7 @@
       "ru": "На завтра",
       "flags": [],
       "places": [
-        "manifest_webmanifest.275"
+        "manifest_webmanifest.281"
       ],
       "files": [
         "manifest.webmanifest"
@@ -4922,11 +4974,11 @@
         "повтор"
       ],
       "places": [
-        "index_html.038",
-        "index_html.043",
-        "widget_html.256",
-        "manifest_webmanifest.268",
-        "manifest_webmanifest.269"
+        "index_html.039",
+        "index_html.044",
+        "widget_html.258",
+        "manifest_webmanifest.274",
+        "manifest_webmanifest.275"
       ],
       "files": [
         "index.html",
@@ -5170,7 +5222,7 @@
       "ru": "CachePixel, день",
       "flags": [],
       "places": [
-        "sign_js.266"
+        "sign_js.272"
       ],
       "files": [
         "sign.js"

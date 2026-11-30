@@ -1,9 +1,9 @@
 {
   "note": "Инвентарь текста CachePixel. Ключ <файл>.<номер> возвращает строку к месту в коде; подстановки нормализованы в {0}, {1}, поэтому одинаковые сообщения с разными именами переменных сливаются. `markup` у html-text — вставленные элементы (например <code>www</code>), которые не переводятся.",
   "counts": {
-    "total": 276,
+    "total": 277,
     "bySource": {
-      "index.html": 248,
+      "index.html": 249,
       "widget.html": 18,
       "sign.js": 1,
       "manifest.webmanifest": 9
@@ -1036,6 +1036,12 @@
       "key": "index_html.158",
       "source": "index.html",
       "kind": "html-text",
+      "ru": "Своих тем — до шести: дальше храни файлы у себя, а лишние можно удалить."
+    },
+    {
+      "key": "index_html.159",
+      "source": "index.html",
+      "kind": "html-text",
       "ru": "{0} Загрузить тему",
       "markup": [
         "<svg class=\"icon\"><use href=\"#i-upload\"></use></svg>"
@@ -1043,13 +1049,13 @@
       "placeholders": 1
     },
     {
-      "key": "index_html.159",
+      "key": "index_html.160",
       "source": "index.html",
       "kind": "html-text",
       "ru": "Загрузить тему"
     },
     {
-      "key": "index_html.160",
+      "key": "index_html.161",
       "source": "index.html",
       "kind": "html-text",
       "ru": "{0} Встроенная тема",
@@ -1059,25 +1065,25 @@
       "placeholders": 1
     },
     {
-      "key": "index_html.161",
+      "key": "index_html.162",
       "source": "index.html",
       "kind": "html-text",
       "ru": "Встроенная тема"
     },
     {
-      "key": "index_html.162",
+      "key": "index_html.163",
       "source": "index.html",
       "kind": "html-text",
       "ru": "Резервная копия"
     },
     {
-      "key": "index_html.163",
+      "key": "index_html.164",
       "source": "index.html",
       "kind": "html-text",
       "ru": "Сохрани дела в JSON, чтобы перенести их на другое устройство или восстановить после очистки браузера."
     },
     {
-      "key": "index_html.164",
+      "key": "index_html.165",
       "source": "index.html",
       "kind": "html-text",
       "ru": "{0} Экспорт JSON",
@@ -1087,13 +1093,13 @@
       "placeholders": 1
     },
     {
-      "key": "index_html.165",
+      "key": "index_html.166",
       "source": "index.html",
       "kind": "html-text",
       "ru": "Экспорт JSON"
     },
     {
-      "key": "index_html.166",
+      "key": "index_html.167",
       "source": "index.html",
       "kind": "html-text",
       "ru": "{0} Импорт JSON",
@@ -1103,25 +1109,25 @@
       "placeholders": 1
     },
     {
-      "key": "index_html.167",
+      "key": "index_html.168",
       "source": "index.html",
       "kind": "html-text",
       "ru": "Импорт JSON"
     },
     {
-      "key": "index_html.168",
+      "key": "index_html.169",
       "source": "index.html",
       "kind": "html-text",
       "ru": "Google Календарь"
     },
     {
-      "key": "index_html.169",
+      "key": "index_html.170",
       "source": "index.html",
       "kind": "html-text",
       "ru": "Скачай файл .ics и импортируй его в Google Календарь: «Настройки → Импорт и экспорт». Повторяющиеся дела станут сериями событий. Отдельное дело можно отправить в Google кнопкой календаря в списке задач."
     },
     {
-      "key": "index_html.170",
+      "key": "index_html.171",
       "source": "index.html",
       "kind": "html-text",
       "ru": "{0} Скачать .ics",
@@ -1131,13 +1137,13 @@
       "placeholders": 1
     },
     {
-      "key": "index_html.171",
+      "key": "index_html.172",
       "source": "index.html",
       "kind": "html-text",
       "ru": "Скачать .ics"
     },
     {
-      "key": "index_html.172",
+      "key": "index_html.173",
       "source": "index.html",
       "kind": "html-text",
       "ru": "{0} Открыть Google",
@@ -1147,31 +1153,31 @@
       "placeholders": 1
     },
     {
-      "key": "index_html.173",
+      "key": "index_html.174",
       "source": "index.html",
       "kind": "html-text",
       "ru": "Открыть Google"
     },
     {
-      "key": "index_html.174",
+      "key": "index_html.175",
       "source": "index.html",
       "kind": "html-text",
       "ru": "Прямая двусторонняя синхронизация требует OAuth и сервера, поэтому офлайн-версия работает через импорт и экспорт."
     },
     {
-      "key": "index_html.175",
+      "key": "index_html.176",
       "source": "index.html",
       "kind": "html-text",
       "ru": "Приложение и виджет"
     },
     {
-      "key": "index_html.176",
+      "key": "index_html.177",
       "source": "index.html",
       "kind": "html-text",
       "ru": "Установи календарь как приложение (PWA) или открой компактный мини-виджет «Сегодня». Настоящий виджет на главном экране Android появится в APK-версии."
     },
     {
-      "key": "index_html.177",
+      "key": "index_html.178",
       "source": "index.html",
       "kind": "html-text",
       "ru": "{0} Открыть виджет",
@@ -1181,13 +1187,13 @@
       "placeholders": 1
     },
     {
-      "key": "index_html.178",
+      "key": "index_html.179",
       "source": "index.html",
       "kind": "html-text",
       "ru": "Открыть виджет"
     },
     {
-      "key": "index_html.179",
+      "key": "index_html.180",
       "source": "index.html",
       "kind": "html-text",
       "ru": "{0} Установить приложение",
@@ -1197,79 +1203,79 @@
       "placeholders": 1
     },
     {
-      "key": "index_html.180",
+      "key": "index_html.181",
       "source": "index.html",
       "kind": "html-text",
       "ru": "Установить приложение"
     },
     {
-      "key": "index_html.181",
+      "key": "index_html.182",
       "source": "index.html",
       "kind": "html-text",
       "ru": "Если браузер поддерживает установку, кнопка появится автоматически."
     },
     {
-      "key": "index_html.182",
+      "key": "index_html.183",
       "source": "index.html",
       "kind": "html-text",
       "ru": "Проверять обновления"
     },
     {
-      "key": "index_html.183",
+      "key": "index_html.184",
       "source": "index.html",
       "kind": "html-text",
       "ru": "Раз в полчаса приложение спрашивает у GitHub номер последней версии — уходит только запрос, без задач и настроек. Выключите, и сеть не используется вовсе."
     },
     {
-      "key": "index_html.184",
+      "key": "index_html.185",
       "source": "index.html",
       "kind": "html-text",
       "ru": "Напоминания"
     },
     {
-      "key": "index_html.185",
+      "key": "index_html.186",
       "source": "index.html",
       "kind": "html-text",
       "ru": "Укажите время у задачи — в APK придёт системное уведомление в этот день. В браузере системных напоминаний нет: они работают только в установленном приложении. У повторяющихся дел время задаётся так же: напоминание придёт в каждый подходящий день."
     },
     {
-      "key": "index_html.186",
+      "key": "index_html.187",
       "source": "index.html",
       "kind": "html-text",
       "ru": "Серии: подряд и история"
     },
     {
-      "key": "index_html.187",
+      "key": "index_html.188",
       "source": "index.html",
       "kind": "html-text",
       "ru": "Сколько раз подряд вы отмечали повторяющиеся дела. Клетка — день серии: залитая — сделано, светлая — пропущено, пустая — по расписанию дня не было."
     },
     {
-      "key": "index_html.188",
+      "key": "index_html.189",
       "source": "index.html",
       "kind": "html-text",
       "ru": "Быстрые дела"
     },
     {
-      "key": "index_html.189",
+      "key": "index_html.190",
       "source": "index.html",
       "kind": "html-text",
       "ru": "По одному делу в строке. В окне дня такие дела добавляются одним нажатием — с текущими повтором и временем."
     },
     {
-      "key": "index_html.190",
+      "key": "index_html.191",
       "source": "index.html",
       "kind": "html-text",
       "ru": "Список дел"
     },
     {
-      "key": "index_html.191",
+      "key": "index_html.192",
       "source": "index.html",
       "kind": "html-text",
       "ru": "Синхронизация"
     },
     {
-      "key": "index_html.192",
+      "key": "index_html.193",
       "source": "index.html",
       "kind": "html-text",
       "ru": "Обмен с компьютером по домашней сети. На ПК запустите {0} — сервер покажет адрес и код подключения.",
@@ -1279,19 +1285,19 @@
       "placeholders": 1
     },
     {
-      "key": "index_html.193",
+      "key": "index_html.194",
       "source": "index.html",
       "kind": "html-text",
       "ru": "Адрес сервера"
     },
     {
-      "key": "index_html.194",
+      "key": "index_html.195",
       "source": "index.html",
       "kind": "html-text",
       "ru": "Код подключения"
     },
     {
-      "key": "index_html.195",
+      "key": "index_html.196",
       "source": "index.html",
       "kind": "html-text",
       "ru": "{0} Подключить",
@@ -1301,13 +1307,13 @@
       "placeholders": 1
     },
     {
-      "key": "index_html.196",
+      "key": "index_html.197",
       "source": "index.html",
       "kind": "html-text",
       "ru": "Подключить"
     },
     {
-      "key": "index_html.197",
+      "key": "index_html.198",
       "source": "index.html",
       "kind": "html-text",
       "ru": "{0} Синхронизировать сейчас",
@@ -1317,43 +1323,43 @@
       "placeholders": 1
     },
     {
-      "key": "index_html.198",
+      "key": "index_html.199",
       "source": "index.html",
       "kind": "html-text",
       "ru": "Синхронизировать сейчас"
     },
     {
-      "key": "index_html.199",
+      "key": "index_html.200",
       "source": "index.html",
       "kind": "html-text",
       "ru": "Не подключено"
     },
     {
-      "key": "index_html.200",
+      "key": "index_html.201",
       "source": "index.html",
       "kind": "html-text",
       "ru": "Занято в синхронизации: ≈ 0 КБ"
     },
     {
-      "key": "index_html.201",
+      "key": "index_html.202",
       "source": "index.html",
       "kind": "html-text",
       "ru": "Занято в синхронизации:"
     },
     {
-      "key": "index_html.202",
+      "key": "index_html.203",
       "source": "index.html",
       "kind": "html-text",
       "ru": "≈ 0 КБ"
     },
     {
-      "key": "index_html.203",
+      "key": "index_html.204",
       "source": "index.html",
       "kind": "html-text",
       "ru": "Как подключить"
     },
     {
-      "key": "index_html.204",
+      "key": "index_html.205",
       "source": "index.html",
       "kind": "html-text",
       "ru": "На компьютере откройте терминал в папке проекта (там, где {0}) и выполните {1}. Он сам соберёт {2} и поднимет сервер на порту 8787; окно терминала держите открытым. Другие серверы вроде {3} не подходят — у них нет {4}.",
@@ -1367,13 +1373,13 @@
       "placeholders": 5
     },
     {
-      "key": "index_html.205",
+      "key": "index_html.206",
       "source": "index.html",
       "kind": "html-text",
       "ru": "Разрешите Node.js доступ к частной сети, если спросит брандмауэр Windows."
     },
     {
-      "key": "index_html.206",
+      "key": "index_html.207",
       "source": "index.html",
       "kind": "html-text",
       "ru": "В консоли появятся адреса и {0} (32 знака; он же в файле {1}).",
@@ -1384,13 +1390,13 @@
       "placeholders": 2
     },
     {
-      "key": "index_html.207",
+      "key": "index_html.208",
       "source": "index.html",
       "kind": "html-text",
       "ru": "Код подключения"
     },
     {
-      "key": "index_html.208",
+      "key": "index_html.209",
       "source": "index.html",
       "kind": "html-text",
       "ru": "На компьютере приложение открывайте по {0}: только по этому адресу работает установка приложения и service worker. Адрес из строки «В сети» — для телефона.",
@@ -1400,7 +1406,7 @@
       "placeholders": 1
     },
     {
-      "key": "index_html.209",
+      "key": "index_html.210",
       "source": "index.html",
       "kind": "html-text",
       "ru": "На телефоне введите адрес из строки «В сети» ({0}) и код, нажмите «Подключить».",
@@ -1410,7 +1416,7 @@
       "placeholders": 1
     },
     {
-      "key": "index_html.210",
+      "key": "index_html.211",
       "source": "index.html",
       "kind": "html-text",
       "ru": "Телефон и компьютер должны быть в одной Wi-Fi-сети, VPN выключен. Если порт 8787 занят, запустите с другим: {0} и укажите новый порт в адресах. HTTP и смешанный контент разрешены в APK обеих сборок; браузерная версия по HTTPS (демо на GitHub Pages) запрос к {1} заблокирует.",
@@ -1421,19 +1427,19 @@
       "placeholders": 2
     },
     {
-      "key": "index_html.211",
+      "key": "index_html.212",
       "source": "index.html",
       "kind": "html-text",
       "ru": "Диагностика"
     },
     {
-      "key": "index_html.212",
+      "key": "index_html.213",
       "source": "index.html",
       "kind": "html-text",
       "ru": "Если интерфейс подлагивает, измерьте открытие окон. Приложение само снимет длительности кадров и покажет отчёт."
     },
     {
-      "key": "index_html.213",
+      "key": "index_html.214",
       "source": "index.html",
       "kind": "html-text",
       "ru": "{0} Измерить окна",
@@ -1443,13 +1449,13 @@
       "placeholders": 1
     },
     {
-      "key": "index_html.214",
+      "key": "index_html.215",
       "source": "index.html",
       "kind": "html-text",
       "ru": "Измерить окна"
     },
     {
-      "key": "index_html.215",
+      "key": "index_html.216",
       "source": "index.html",
       "kind": "html-text",
       "ru": "{0} Скопировать отчёт",
@@ -1459,31 +1465,31 @@
       "placeholders": 1
     },
     {
-      "key": "index_html.216",
+      "key": "index_html.217",
       "source": "index.html",
       "kind": "html-text",
       "ru": "Скопировать отчёт"
     },
     {
-      "key": "index_html.217",
+      "key": "index_html.218",
       "source": "index.html",
       "kind": "html-text",
       "ru": "Сборка: локальная"
     },
     {
-      "key": "index_html.218",
+      "key": "index_html.219",
       "source": "index.html",
       "kind": "html-text",
       "ru": "Помощь и поддержка"
     },
     {
-      "key": "index_html.219",
+      "key": "index_html.220",
       "source": "index.html",
       "kind": "html-text",
       "ru": "Календарь бесплатный: без рекламы, подписок и платных функций. Если что-то сломалось или появилась идея — напишите, приложение развивается по таким письмам."
     },
     {
-      "key": "index_html.220",
+      "key": "index_html.221",
       "source": "index.html",
       "kind": "html-text",
       "ru": "{0} Сообщить о проблеме {1} Предложить идею {2} Написать на почту",
@@ -1495,25 +1501,25 @@
       "placeholders": 3
     },
     {
-      "key": "index_html.221",
+      "key": "index_html.222",
       "source": "index.html",
       "kind": "html-text",
       "ru": "Сообщить о проблеме"
     },
     {
-      "key": "index_html.222",
+      "key": "index_html.223",
       "source": "index.html",
       "kind": "html-text",
       "ru": "Предложить идею"
     },
     {
-      "key": "index_html.223",
+      "key": "index_html.224",
       "source": "index.html",
       "kind": "html-text",
       "ru": "Написать на почту"
     },
     {
-      "key": "index_html.224",
+      "key": "index_html.225",
       "source": "index.html",
       "kind": "html-text",
       "ru": "Почта для тех, у кого нет аккаунта GitHub: {0}. В письме будет версия приложения — так проще найти причину.",
@@ -1523,7 +1529,7 @@
       "placeholders": 1
     },
     {
-      "key": "index_html.225",
+      "key": "index_html.226",
       "source": "index.html",
       "kind": "html-text",
       "ru": "{0} Поддержать проект",
@@ -1533,25 +1539,25 @@
       "placeholders": 1
     },
     {
-      "key": "index_html.226",
+      "key": "index_html.227",
       "source": "index.html",
       "kind": "html-text",
       "ru": "Поддержать проект"
     },
     {
-      "key": "index_html.227",
+      "key": "index_html.228",
       "source": "index.html",
       "kind": "html-text",
       "ru": "Очистить данные"
     },
     {
-      "key": "index_html.228",
+      "key": "index_html.229",
       "source": "index.html",
       "kind": "html-text",
       "ru": "Удаляет все дела и повторяющиеся серии из этого браузера. Отменить это действие нельзя."
     },
     {
-      "key": "index_html.229",
+      "key": "index_html.230",
       "source": "index.html",
       "kind": "html-text",
       "ru": "{0} Удалить все задачи",
@@ -1561,13 +1567,13 @@
       "placeholders": 1
     },
     {
-      "key": "index_html.230",
+      "key": "index_html.231",
       "source": "index.html",
       "kind": "html-text",
       "ru": "Удалить все задачи"
     },
     {
-      "key": "index_html.231",
+      "key": "index_html.232",
       "source": "index.html",
       "kind": "html-text",
       "ru": "{0} Стереть безвозвратно",
@@ -1577,157 +1583,157 @@
       "placeholders": 1
     },
     {
-      "key": "index_html.232",
+      "key": "index_html.233",
       "source": "index.html",
       "kind": "html-text",
       "ru": "Стереть безвозвратно"
     },
     {
-      "key": "index_html.233",
+      "key": "index_html.234",
       "source": "index.html",
       "kind": "html-text",
       "ru": "Безвозвратное стирание убирает и следы удаления, и копии в этом браузере, а при настроенной синхронизации — и серверную копию. Спрашивает подтверждение дважды."
     },
     {
-      "key": "index_html.234",
+      "key": "index_html.235",
       "source": "index.html",
       "kind": "html-text",
       "ru": "0 задач · 0 серий"
     },
     {
-      "key": "index_html.235",
+      "key": "index_html.236",
       "source": "index.html",
       "kind": "html-text",
       "ru": "Данные не прочитались Есть копия предыдущего сохранения."
     },
     {
-      "key": "index_html.236",
+      "key": "index_html.237",
       "source": "index.html",
       "kind": "html-text",
       "ru": "Данные не прочитались"
     },
     {
-      "key": "index_html.237",
+      "key": "index_html.238",
       "source": "index.html",
       "kind": "html-text",
       "ru": "Есть копия предыдущего сохранения."
     },
     {
-      "key": "index_html.238",
+      "key": "index_html.239",
       "source": "index.html",
       "kind": "html-text",
       "ru": "Восстановить"
     },
     {
-      "key": "index_html.239",
+      "key": "index_html.240",
       "source": "index.html",
       "kind": "html-text",
       "ru": "Скачать копию"
     },
     {
-      "key": "index_html.240",
+      "key": "index_html.241",
       "source": "index.html",
       "kind": "html-text",
       "ru": "Убрать копии"
     },
     {
-      "key": "index_html.241",
+      "key": "index_html.242",
       "source": "index.html",
       "kind": "html-text",
       "ru": "Доступна новая версия Обновите приложение, чтобы получить свежие правки."
     },
     {
-      "key": "index_html.242",
+      "key": "index_html.243",
       "source": "index.html",
       "kind": "html-text",
       "ru": "Доступна новая версия"
     },
     {
-      "key": "index_html.243",
+      "key": "index_html.244",
       "source": "index.html",
       "kind": "html-text",
       "ru": "Обновите приложение, чтобы получить свежие правки."
     },
     {
-      "key": "index_html.244",
+      "key": "index_html.245",
       "source": "index.html",
       "kind": "html-text",
       "ru": "Обновить"
     },
     {
-      "key": "index_html.245",
+      "key": "index_html.246",
       "source": "index.html",
       "kind": "html-text",
       "ru": "Сохранено"
     },
     {
-      "key": "index_html.246",
+      "key": "index_html.247",
       "source": "index.html",
       "kind": "html-text",
       "ru": "Отменить"
     },
     {
-      "key": "index_html.247",
+      "key": "index_html.248",
       "source": "index.html",
       "kind": "html-text",
       "ru": "Сундук пока пуст"
     },
     {
-      "key": "index_html.248",
+      "key": "index_html.249",
       "source": "index.html",
       "kind": "html-text",
       "ru": "Добавь первое дело — и день сразу станет чуточку интереснее."
     },
     {
-      "key": "widget_html.249",
+      "key": "widget_html.250",
       "source": "widget.html",
       "kind": "html-attribute",
       "ru": "Мини-виджет пиксельного календаря: план на сегодня и быстрые дела.",
       "attr": "content"
     },
     {
-      "key": "widget_html.250",
+      "key": "widget_html.251",
       "source": "widget.html",
       "kind": "html-attribute",
       "ru": "Открыть полный календарь",
       "attr": "aria-label"
     },
     {
-      "key": "widget_html.251",
+      "key": "widget_html.252",
       "source": "widget.html",
       "kind": "html-attribute",
       "ru": "Прогресс на сегодня",
       "attr": "aria-label"
     },
     {
-      "key": "widget_html.252",
+      "key": "widget_html.253",
       "source": "widget.html",
       "kind": "html-attribute",
       "ru": "Задачи на сегодня",
       "attr": "aria-label"
     },
     {
-      "key": "widget_html.253",
+      "key": "widget_html.254",
       "source": "widget.html",
       "kind": "html-attribute",
       "ru": "Добавить дело на сегодня...",
       "attr": "placeholder"
     },
     {
-      "key": "widget_html.254",
+      "key": "widget_html.255",
       "source": "widget.html",
       "kind": "html-attribute",
       "ru": "Добавить задачу на сегодня",
       "attr": "aria-label"
     },
     {
-      "key": "widget_html.255",
+      "key": "widget_html.256",
       "source": "widget.html",
       "kind": "html-text",
       "ru": "Сегодня · CachePixel"
     },
     {
-      "key": "widget_html.256",
+      "key": "widget_html.257",
       "source": "widget.html",
       "kind": "html-text",
       "ru": "{0} CachePixel Сегодня",
@@ -1737,130 +1743,130 @@
       "placeholders": 1
     },
     {
-      "key": "widget_html.257",
+      "key": "widget_html.258",
       "source": "widget.html",
       "kind": "html-text",
       "ru": "Сегодня"
     },
     {
-      "key": "widget_html.258",
+      "key": "widget_html.259",
       "source": "widget.html",
       "kind": "html-text",
       "ru": "Понедельник"
     },
     {
-      "key": "widget_html.259",
-      "source": "widget.html",
-      "kind": "html-text",
-      "ru": "9 ноября 2026"
-    },
-    {
       "key": "widget_html.260",
       "source": "widget.html",
       "kind": "html-text",
-      "ru": "ноября"
+      "ru": "9 ноября 2026"
     },
     {
       "key": "widget_html.261",
       "source": "widget.html",
       "kind": "html-text",
-      "ru": "9 ноября 2026"
+      "ru": "ноября"
     },
     {
       "key": "widget_html.262",
       "source": "widget.html",
       "kind": "html-text",
-      "ru": "План на сегодня 0 / 0"
+      "ru": "9 ноября 2026"
     },
     {
       "key": "widget_html.263",
       "source": "widget.html",
       "kind": "html-text",
-      "ru": "План на сегодня"
+      "ru": "План на сегодня 0 / 0"
     },
     {
       "key": "widget_html.264",
       "source": "widget.html",
       "kind": "html-text",
-      "ru": "Новая задача на сегодня"
+      "ru": "План на сегодня"
     },
     {
       "key": "widget_html.265",
       "source": "widget.html",
       "kind": "html-text",
-      "ru": "Сохраняется автоматически Весь календарь →"
+      "ru": "Новая задача на сегодня"
     },
     {
       "key": "widget_html.266",
       "source": "widget.html",
       "kind": "html-text",
+      "ru": "Сохраняется автоматически Весь календарь →"
+    },
+    {
+      "key": "widget_html.267",
+      "source": "widget.html",
+      "kind": "html-text",
       "ru": "Весь календарь →"
     },
     {
-      "key": "sign_js.267",
+      "key": "sign_js.268",
       "source": "sign.js",
       "kind": "js-string",
       "ru": "CachePixel, день",
       "line": 93
     },
     {
-      "key": "manifest_webmanifest.268",
+      "key": "manifest_webmanifest.269",
       "source": "manifest.webmanifest",
       "kind": "manifest",
       "ru": "CachePixel — милый пиксельный календарь с задачами по дням, повторами, поиском и мини-виджетом.",
       "field": "description"
     },
     {
-      "key": "manifest_webmanifest.269",
+      "key": "manifest_webmanifest.270",
       "source": "manifest.webmanifest",
       "kind": "manifest-shortcut",
       "ru": "Сегодня",
       "field": "name"
     },
     {
-      "key": "manifest_webmanifest.270",
+      "key": "manifest_webmanifest.271",
       "source": "manifest.webmanifest",
       "kind": "manifest-shortcut",
       "ru": "Сегодня",
       "field": "short_name"
     },
     {
-      "key": "manifest_webmanifest.271",
+      "key": "manifest_webmanifest.272",
       "source": "manifest.webmanifest",
       "kind": "manifest-shortcut",
       "ru": "Мини-виджет",
       "field": "name"
     },
     {
-      "key": "manifest_webmanifest.272",
+      "key": "manifest_webmanifest.273",
       "source": "manifest.webmanifest",
       "kind": "manifest-shortcut",
       "ru": "Виджет",
       "field": "short_name"
     },
     {
-      "key": "manifest_webmanifest.273",
+      "key": "manifest_webmanifest.274",
       "source": "manifest.webmanifest",
       "kind": "manifest-shortcut",
       "ru": "Добавить дело",
       "field": "name"
     },
     {
-      "key": "manifest_webmanifest.274",
+      "key": "manifest_webmanifest.275",
       "source": "manifest.webmanifest",
       "kind": "manifest-shortcut",
       "ru": "Добавить",
       "field": "short_name"
     },
     {
-      "key": "manifest_webmanifest.275",
+      "key": "manifest_webmanifest.276",
       "source": "manifest.webmanifest",
       "kind": "manifest-shortcut",
       "ru": "Дело на завтра",
       "field": "name"
     },
     {
-      "key": "manifest_webmanifest.276",
+      "key": "manifest_webmanifest.277",
       "source": "manifest.webmanifest",
       "kind": "manifest-shortcut",
       "ru": "На завтра",

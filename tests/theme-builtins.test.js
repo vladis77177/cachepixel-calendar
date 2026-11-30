@@ -92,3 +92,13 @@ test("parseColor понимает hex, короткий hex и rgba; мусор 
   assert.equal(Theme.parseColor("rgba(0, 0, 0, 0.5)").a, 0.5);
   assert.equal(Theme.parseColor("red; url(x)"), null);
 });
+
+test("свои темы: дедупликация по id, битые выпадают, предел шесть", () => {
+  const pack = (id, extra) => Object.assign({ id, name: id, day: { "--paper": "#ffffff" }, night: {} }, extra || {});
+  assert.deepEqual(Theme.normalizeSaves(null), []);
+  assert.deepEqual(Theme.normalizeSaves([pack("a"), { id: "bad" }, pack("a", { version: "2" })])
+    .map((item) => item.id + ":" + item.version), ["a:2"]);
+  const many = Theme.normalizeSaves(["a", "b", "c", "d", "e", "f", "g", "h"].map((id) => pack(id)));
+  assert.equal(many.length, Theme.MAX_SAVES);
+  assert.deepEqual(many.map((item) => item.id), ["c", "d", "e", "f", "g", "h"], "остаются последние шесть");
+});
