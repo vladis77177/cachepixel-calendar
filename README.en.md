@@ -190,7 +190,7 @@ npm ci
 npm run check            # syntax of all JS files
 npm test                 # merging and server, reminders, series stats, repeat rules, natural input, the sign and localisation
 npm run build:web        # copies the site into www/
-npm run smoke            # 101 live-Chrome checks
+npm run smoke            # 102 live-Chrome checks
 npx cap add android      # creates the Capacitor 8 Android project
 node tools/patch-android.js
 ./gradlew assembleDebug  # builds the debug APK (and release, if keystore.properties exists)
@@ -312,7 +312,7 @@ The project is not affiliated with Mojang or Microsoft; "Minecraft" is a tradema
 - `notifications.js` — reminders via Capacitor Local Notifications.
 - `sync-server/server.js` — home sync server and static hosting.
 - `tests/` — tests for merging, the server, reminders, stats, the domain and natural input (`npm test`).
-- `tools/smoke.js` — a 101-check live-Chrome run (`npm run smoke`).
+- `tools/smoke.js` — a 102-check live-Chrome run (`npm run smoke`).
 - `.github/ISSUE_TEMPLATE/` — "Bug" and "Idea" issue forms (opened by the buttons in settings).
 - `PRIVACY.md` — the privacy policy as a separate document (for stores and reviews).
 - `manifest.webmanifest` — PWA parameters.

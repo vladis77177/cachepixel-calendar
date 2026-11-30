@@ -194,9 +194,9 @@ npm run sync
 ```text
 npm ci
 npm run check            # синтаксис всех JS-файлов
-npm test                 # 213 проверок: слияние и сервер, напоминания, статистика серий, правила повтора, естественный ввод, знак и локализация
+npm test                 # 214 проверок: слияние и сервер, напоминания, статистика серий, правила повтора, естественный ввод, знак и локализация
 npm run build:web        # копирует сайт в www/
-npm run smoke            # 101 проверка в живом Chrome
+npm run smoke            # 102 проверки в живом Chrome
 npx cap add android      # создаёт Android-проект Capacitor 8
 node tools/patch-android.js
 ./gradlew assembleDebug  # собирает debug APK (и release, если есть keystore.properties)
@@ -319,7 +319,7 @@ APK появится в `android/app/build/outputs/apk/debug/app-debug.apk`. Е�
 - `notifications.js` — напоминания через Capacitor Local Notifications.
 - `sync-server/server.js` — домашний сервер синхронизации и статика.
 - `tests/` — тесты слияния, сервера, напоминаний, статистики, домена и естественного ввода (`npm test`).
-- `tools/smoke.js` — прогон 101 проверки в живом Chrome (`npm run smoke`).
+- `tools/smoke.js` — прогон 102 проверок в живом Chrome (`npm run smoke`).
 - `.github/ISSUE_TEMPLATE/` — формы обращений «Проблема» и «Идея» (их открывают кнопки в настройках).
 - `PRIVACY.md` — политика конфиденциальности отдельным документом (для сторов и проверок).
 - `manifest.webmanifest` — параметры PWA.
