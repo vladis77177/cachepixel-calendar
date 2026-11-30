@@ -71,7 +71,9 @@
     // в настройках не нужны, а вернуть тему можно повторным импортом файла.
     if (!theme || typeof theme.validate !== "function") return null;
     const result = theme.validate(raw);
-    return result.ok && result.pack && result.pack.id === themeId ? result.pack : null;
+    if (!result.ok || !result.pack || result.pack.id !== themeId) return null;
+    if (typeof theme.audit === "function" && theme.audit(result.pack).length) return null;
+    return result.pack;
   }
 
   function Theme() {

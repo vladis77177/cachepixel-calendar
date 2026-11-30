@@ -506,6 +506,13 @@
   const ID_PATTERN = /^[a-z0-9-]{1,32}$/;
   const NAME_MAX = 40;
   const AUTHOR_MAX = 40;
+  const VERSION_MAX = 20;
+  // Языки подписей пака. Незнакомый код игнорируем, как незнакомый декор:
+  // пак, собранный для будущей локали, на старом приложении остаётся рабочим.
+  const LOCALES = ["ru", "en"];
+  // Официальные паки регистрирует themes/builtin.js (генерируется из
+  // themes/packs/*.json). Реестр живёт в памяти: тема не ходит в сеть.
+  const registered = [];
   // Встроенные наборы декора (рисунок: луна, дымка, светлячки, мшистая кромка).
   // Тема называет набор по id, само изображение живёт в приложении (decor.css) —
   // так рисунок остаётся графикой проекта, а сообществу доступны палитры.
@@ -514,6 +521,18 @@
   // управляющих символов, ни выхода за скобку.
   const COLOR_PATTERN = /^#[0-9a-f]{3}$|^#[0-9a-f]{6}$|^#[0-9a-f]{8}$|^rgba?\(\s*[0-9.,\s%]+\)$/i;
   const DEFAULT_ID = "default";
+
+  // Пары «текст на фоне», по которым проверяем чужой пак без рендера. Список
+  // намеренно короткий и ролевой: он ловит нечитаемую палитру (светлое на
+  // светлом), а полный разбор всех элементов делает theme-audit.js в Chrome.
+  const CONTRAST_PAIRS = [
+    { fg: "--fn-body-ink", bg: "--fn-card", what: "текст карточки" },
+    { fg: "--fn-body-ink", bg: "--paper", what: "текст на бумаге" },
+    { fg: "--ink", bg: "--paper", what: "основной текст" },
+    { fg: "--fn-muted-ink", bg: "--fn-card", what: "второстепенный текст" },
+    { fg: "--fn-btn-ink", bg: "--fn-btn-top", what: "текст кнопок" }
+  ];
+  const CONTRAST_MIN = 4.5;
 
   const WHITELIST_SET = new Set(WHITELIST);
 
@@ -560,7 +579,15 @@
     if (!ID_PATTERN.test(id)) errors.push("id: нужен /^[a-z0-9-]{1,32}$/");
     if (id === DEFAULT_ID) errors.push("id: «default» зарезервирован за встроенной темой");
     const name = typeof raw.name === "string" ? raw.name.trim().slice(0, NAME_MAX) : "";
-    if (!name) errors.push("name: пустое имя");
+    const version = typeof raw.version === "string" ? raw.version.trim().slice(0, VERSION_MAX) : "";
+    const names = {};
+    if (raw.names && typeof raw.names === "object" && !Array.isArray(raw.names)) {
+      LOCALES.forEach((code) => {
+        const value = typeof raw.names[code] === "string" ? raw.names[code].trim().slice(0, NAME_MAX) : "";
+        if (value) names[code] = value;
+      });
+    }
+    if (!name && !Object.keys(names).length) errors.push("name: пустое имя");
     const author = typeof raw.author === "string" ? raw.author.trim().slice(0, AUTHOR_MAX) : "";
     const day = sanitizePalette(raw.day, errors, "day");
     const night = sanitizePalette(raw.night, errors, "night");
@@ -571,7 +598,7 @@
     const json = JSON.stringify(raw);
     if (byteLength(json) > MAX_BYTES) errors.push(`размер ${byteLength(json)} Б больше ${MAX_BYTES} Б`);
     if (errors.length) return { ok: false, errors, pack: null };
-    const pack = { format: FORMAT, id, name, author, decor, day, night, veil: raw.veil === false ? false : undefined };
+    const pack = { format: FORMAT, id, name: name || names.ru || names.en, names, author, version: version || undefined, decor, day, night, veil: raw.veil === false ? false : undefined };
     return { ok: true, errors: [], pack };
   }
 
@@ -590,6 +617,93 @@
     if (!pack) return {};
     const source = night ? pack.night : pack.day;
     return source && Object.keys(source).length ? source : (pack.day || {});
+  }
+
+  // Разбор цвета темы для контраста. Поддерживаем ровно то, что пропускает
+  // COLOR_PATTERN: #rgb/#rgba/#rrggbb/#rrggbbaa и rgb()/rgba().
+  function parseColor(value) {
+    if (typeof value !== "string") return null;
+    const text = value.trim();
+    let match = /^#([0-9a-f]{3}|[0-9a-f]{4}|[0-9a-f]{6}|[0-9a-f]{8})$/i.exec(text);
+    if (match) {
+      let hex = match[1];
+      if (hex.length === 3 || hex.length === 4) {
+        hex = hex.split("").map((char) => char + char).join("");
+      }
+      return {
+        r: parseInt(hex.slice(0, 2), 16),
+        g: parseInt(hex.slice(2, 4), 16),
+        b: parseInt(hex.slice(4, 6), 16),
+        a: hex.length === 8 ? parseInt(hex.slice(6, 8), 16) / 255 : 1
+      };
+    }
+    match = /^rgba?\(([^)]+)\)$/i.exec(text);
+    if (!match) return null;
+    const parts = match[1].split(/[,\s/]+/).filter(Boolean);
+    if (parts.length < 3) return null;
+    const r = Number(parts[0]);
+    const g = Number(parts[1]);
+    const b = Number(parts[2]);
+    const a = parts[3] === undefined ? 1 : Number(parts[3].replace("%", "")) / (parts[3].endsWith("%") ? 100 : 1);
+    if (![r, g, b, a].every(Number.isFinite)) return null;
+    return { r, g, b, a: Math.max(0, Math.min(1, a)) };
+  }
+
+  function over(top, bottom) {
+    return {
+      r: top.r * top.a + bottom.r * (1 - top.a),
+      g: top.g * top.a + bottom.g * (1 - top.a),
+      b: top.b * top.a + bottom.b * (1 - top.a),
+      a: 1
+    };
+  }
+
+  function luminance(color) {
+    const channel = (value) => {
+      const c = value / 255;
+      return c <= 0.03928 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4);
+    };
+    return 0.2126 * channel(color.r) + 0.7152 * channel(color.g) + 0.0722 * channel(color.b);
+  }
+
+  function contrastRatio(first, second) {
+    const one = luminance(first);
+    const two = luminance(second);
+    const high = Math.max(one, two);
+    const low = Math.min(one, two);
+    return (high + 0.05) / (low + 0.05);
+  }
+
+  // Проверка пака без рендера: эффективная палитра (встроенные + пак) по
+  // ключевым парам ролей. Не заменяет theme-audit.js, но отсеивает пак,
+  // который заведомо нечитаем — до сохранения в настройки.
+  function audit(pack) {
+    if (!pack) return [];
+    const phases = [["day", false]];
+    if (pack.night && Object.keys(pack.night).length) phases.push(["night", true]);
+    const failures = [];
+    phases.forEach(([phase, night]) => {
+      const palette = Object.assign({}, BUILTIN, paletteFor(pack, night));
+      CONTRAST_PAIRS.forEach((pair) => {
+        const fg = parseColor(palette[pair.fg]);
+        let bg = parseColor(palette[pair.bg]);
+        if (!fg || !bg) return;
+        if (bg.a < 1) bg = over(bg, { r: 255, g: 255, b: 255, a: 1 });
+        const solid = fg.a < 1 ? over(fg, bg) : fg;
+        const ratio = contrastRatio(solid, bg);
+        if (ratio < CONTRAST_MIN) {
+          failures.push({
+            phase,
+            fg: pair.fg,
+            bg: pair.bg,
+            what: pair.what,
+            ratio: Math.round(ratio * 100) / 100,
+            need: CONTRAST_MIN
+          });
+        }
+      });
+    });
+    return failures;
   }
 
   // Применение к документу: свойства ставятся на <html> через CSSOM — это не
@@ -621,6 +735,35 @@
     return BUILTIN[name];
   }
 
+  // Регистрация официальных паков. Валидируем тем же правилом, что и импорт:
+  // сломанный пак в themes/packs/ не попадает в список, а не ломает старт.
+  // Повторная регистрация заменяет пак с тем же id (порядок — порядок файлов).
+  function register(list) {
+    if (!Array.isArray(list)) return [];
+    const accepted = [];
+    list.forEach((raw) => {
+      const result = validate(raw);
+      if (!result.ok) return;
+      const at = registered.findIndex((item) => item.id === result.pack.id);
+      if (at >= 0) registered[at] = result.pack;
+      else registered.push(result.pack);
+      accepted.push(result.pack);
+    });
+    return accepted;
+  }
+
+  function packs() {
+    return registered.slice();
+  }
+
+  // Подпись пака на языке интерфейса. Порядок: точный язык → ru → name,
+  // чтобы пак без names и старые сохранённые темы показывались как раньше.
+  function title(pack, lang) {
+    if (!pack) return "";
+    const names = pack.names || {};
+    return names[lang] || names.ru || names.en || pack.name || "";
+  }
+
   const PixelTheme = {
     FORMAT,
     MAX_BYTES,
@@ -629,13 +772,21 @@
     DECOR_SETS,
     WHITELIST,
     BUILTIN,
+    CONTRAST_PAIRS,
+    CONTRAST_MIN,
     isColor,
     byteLength,
     validate,
     fromJson,
     paletteFor,
+    parseColor,
+    contrastRatio,
+    audit,
     apply,
     builtin,
+    register,
+    packs,
+    title,
     has(name) { return WHITELIST_SET.has(name); }
   };
 

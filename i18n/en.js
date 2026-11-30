@@ -399,7 +399,7 @@
     "ui.422": "Raw line saved: {0}",
     "ui.423": "The phone and computer must be on the same Wi-Fi network, with VPN off. If port 8787 is busy, start with another one: {0} and set the new port in the addresses. HTTP and mixed content are allowed in the APK of both builds; the browser version over HTTPS (the GitHub Pages demo) will block a request to {1}.",
     "ui.452": "Theme “{0}” enabled",
-    "ui.453": "A theme changes the interface palette without affecting tasks. Load a theme file ({0}) or restore the built-in one.",
+    "ui.453": "A theme changes the interface palette without affecting tasks. Pick a built-in theme or load your own ({0}).",
     "ui.454": "The theme didn't fit:",
     "ui.455": "Color theme",
     "ui.424": "Type",

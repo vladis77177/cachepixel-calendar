@@ -31,6 +31,7 @@
   <script src="i18n/ru.js"></script>
   <script src="i18n/en.js"></script>
   <script src="theme.js"></script>
+  <script src="themes/builtin.js"></script>
   <script src="boot.js"></script>
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -582,10 +583,11 @@
 
         <section class="settings-section">
           <h4 class="settings-title" data-i18n="ui.455">Тема оформления</h4>
-          <p class="settings-note" data-i18n="ui.453">Тема меняет палитру интерфейса, не затрагивая задачи. Загрузи файл темы (<code>.json</code>) или верни встроенную.</p>
+          <p class="settings-note" data-i18n="ui.453">Тема меняет палитру интерфейса, не затрагивая задачи. Выбери готовую или загрузи свою (<code>.json</code>).</p>
           <div class="settings-field settings-field-stack">
             <span class="settings-current" id="themeCurrent">Встроенная тема</span>
           </div>
+          <div class="theme-list" id="themeList" role="group" aria-label="Тема оформления" data-i18n-attr="aria-label:ui.455"></div>
           <div class="settings-actions">
             <button class="pixel-btn settings-btn" id="themeImportBtn" type="button">
               <svg class="icon"><use href="#i-upload"></use></svg>

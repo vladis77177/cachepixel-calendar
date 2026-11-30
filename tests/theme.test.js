@@ -83,6 +83,18 @@ test("id проверяется по шаблону, «default» зарезер�
   assert.equal(Theme.validate({ id: "ok-id-1", name: "X", day: { "--ink": "#000" } }).ok, true);
 });
 
+test("подписи names: язык без name, незнакомый код игнорируется", () => {
+  const localized = Theme.validate({ id: "loc", names: { ru: "Локали", en: "Local" }, day: { "--ink": "#000" } });
+  assert.equal(localized.ok, true, localized.errors.join("; "));
+  assert.equal(localized.pack.name, "Локали");
+  assert.deepEqual(localized.pack.names, { ru: "Локали", en: "Local" });
+  const onlyEn = Theme.validate({ id: "loc-en", names: { en: "Only", de: "Nur" }, day: { "--ink": "#000" } });
+  assert.equal(onlyEn.ok, true, onlyEn.errors.join("; "));
+  assert.equal(onlyEn.pack.name, "Only");
+  assert.deepEqual(onlyEn.pack.names, { en: "Only" });
+  assert.equal(Theme.validate({ id: "no-name", day: { "--ink": "#000" } }).ok, false);
+});
+
 test("формат новее поддерживаемого отклоняется с понятным текстом", () => {
   const result = Theme.validate({ format: 2, id: "x", name: "X", day: { "--ink": "#000" } });
   assert.equal(result.ok, false);

@@ -234,6 +234,7 @@
     importJsonBtn: document.getElementById("importJsonBtn"),
     importFile: document.getElementById("importFile"),
     themeCurrent: document.getElementById("themeCurrent"),
+    themeList: document.getElementById("themeList"),
     themeImportBtn: document.getElementById("themeImportBtn"),
     themeResetBtn: document.getElementById("themeResetBtn"),
     themeFile: document.getElementById("themeFile"),
@@ -857,7 +858,20 @@ const TOAST_ACTION_MS = 6000;
     const theme = window.PixelTheme;
     if (!theme || typeof theme.validate !== "function") return null;
     const result = theme.validate(raw);
-    return result.ok && result.pack && result.pack.id === themeId ? result.pack : null;
+    if (!result.ok || !result.pack || result.pack.id !== themeId) return null;
+    if (typeof theme.audit === "function" && theme.audit(result.pack).length) return null;
+    return result.pack;
+  }
+
+  // Активный пак: сохранённая своя тема важнее id, но официальный пак
+  // подхватывается по id и обновляется вместе с приложением.
+  function activeThemePack() {
+    if (state.settings.themePack && state.settings.themePack.id) return state.settings.themePack;
+    const theme = window.PixelTheme;
+    if (theme && typeof theme.packs === "function") {
+      return theme.packs().find((pack) => pack.id === state.settings.themeId) || null;
+    }
+    return null;
   }
 
   // Палитра активной темы на <html>. Флаг множительного слоя ставит сам модуль.
@@ -865,7 +879,7 @@ const TOAST_ACTION_MS = 6000;
     const theme = window.PixelTheme;
     if (!theme) return;
     const night = document.documentElement.dataset.daytime === "night";
-    theme.apply(document, state.settings.themePack, { night });
+    theme.apply(document, activeThemePack(), { night });
   }
 
   function getEntries(iso) {
@@ -2535,14 +2549,71 @@ const TOAST_ACTION_MS = 6000;
   // Строка темы: имя активной темы и кнопка возврата к встроенной.
   function renderThemeRow() {
     if (!els.themeCurrent) return;
-    const pack = state.settings.themePack;
+    const pack = activeThemePack();
     if (pack && pack.id) {
-      els.themeCurrent.textContent = pack.author ? `${pack.name} · ${pack.author}` : pack.name;
+      const name = window.PixelTheme ? window.PixelTheme.title(pack, isEnglish() ? "en" : "ru") : pack.name;
+      const author = pack.author || "";
+      const version = pack.version ? `v${pack.version}` : "";
+      const meta = [author, version].filter(Boolean).join(" · ");
+      els.themeCurrent.textContent = meta ? `${name} · ${meta}` : name;
       if (els.themeResetBtn) els.themeResetBtn.hidden = false;
     } else {
       els.themeCurrent.textContent = t("ui.450");
       if (els.themeResetBtn) els.themeResetBtn.hidden = true;
     }
+    renderThemeList();
+  }
+
+  // Карточки встроенных тем. Отдельных строк не заводим: имя пака уже
+  // переведено полем names, а состояние читается по aria-pressed. Образец —
+  // три полосы палитры пака (бумага/акцент/чернила), снятые в день.
+  function renderThemeList() {
+    if (!els.themeList || !window.PixelTheme) return;
+    const theme = window.PixelTheme;
+    const active = activeThemePack();
+    const activeId = active && active.id ? active.id : "default";
+    const items = [{ id: "default", pack: null, label: t("ui.450") }].concat(
+      theme.packs().map((pack) => ({
+        id: pack.id,
+        pack,
+        label: theme.title(pack, isEnglish() ? "en" : "ru")
+      }))
+    );
+    els.themeList.textContent = "";
+    items.forEach((item) => {
+      const palette = item.pack ? theme.paletteFor(item.pack, false) : {};
+      const color = (token) => palette[token] || theme.builtin(token) || "transparent";
+      const card = document.createElement("button");
+      card.type = "button";
+      card.className = "theme-card";
+      card.dataset.themeId = item.id;
+      card.setAttribute("aria-pressed", item.id === activeId ? "true" : "false");
+      const swatch = document.createElement("span");
+      swatch.className = "theme-card-swatch";
+      swatch.setAttribute("aria-hidden", "true");
+      ["--paper", "--green", "--ink"].forEach((token, index) => {
+        swatch.style.setProperty(`--sw-${index + 1}`, color(token));
+      });
+      const label = document.createElement("span");
+      label.className = "theme-card-name";
+      label.textContent = item.label;
+      card.append(swatch, label);
+      els.themeList.append(card);
+    });
+  }
+
+  // Один путь включения пака: файл и карточка делают одно и то же. Официальный
+  // пак не копируем в настройки — его id достаточно (см. activeThemePack);
+  // импортированный файл хранится целиком, даже если совпал с официальным id.
+  function activateTheme(pack, options) {
+    if (!pack) return;
+    const theme = window.PixelTheme;
+    state.settings.themeId = pack.id;
+    state.settings.themePack = options && options.official ? null : pack;
+    saveStore();
+    applyTheme();
+    renderThemeRow();
+    showToast(t("ui.452", [theme.title(pack, isEnglish() ? "en" : "ru")]));
   }
 
   // Подпись под кнопкой установки: зависит от языка и состояния (файл, можно
@@ -2885,12 +2956,13 @@ const TOAST_ACTION_MS = 6000;
         showToast(t("ui.454") + result.errors[0]);
         return;
       }
-      state.settings.themeId = result.pack.id;
-      state.settings.themePack = result.pack;
-      saveStore();
-      applyTheme();
-      renderThemeRow();
-      showToast(t("ui.452", [result.pack.name]));
+      const failures = window.PixelTheme.audit(result.pack);
+      if (failures.length) {
+        const first = failures[0];
+        showToast(t("ui.454") + `contrast ${first.ratio}:1 < ${first.need}:1 ${first.phase} ${first.fg} / ${first.bg}`);
+        return;
+      }
+      activateTheme(result.pack);
     } catch (error) {
       showToast(t("ui.451"));
     }
@@ -3820,6 +3892,16 @@ const TOAST_ACTION_MS = 6000;
     if (els.themeImportBtn) els.themeImportBtn.addEventListener("click", () => els.themeFile.click());
     if (els.themeFile) els.themeFile.addEventListener("change", handleThemeFile);
     if (els.themeResetBtn) els.themeResetBtn.addEventListener("click", resetTheme);
+    if (els.themeList) {
+      els.themeList.addEventListener("click", (event) => {
+        const card = event.target.closest(".theme-card");
+        if (!card) return;
+        const id = card.dataset.themeId;
+        if (id === "default") { resetTheme(); return; }
+        const pack = window.PixelTheme && window.PixelTheme.packs().find((item) => item.id === id);
+        if (pack) activateTheme(pack, { official: true });
+      });
+    }
 
     els.digestToggle.addEventListener("change", () => {
       state.settings.morningDigest = els.digestToggle.checked;

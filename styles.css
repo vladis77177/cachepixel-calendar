@@ -4732,6 +4732,60 @@ html[data-profile="full"] .tool-dialog::backdrop {
   color: var(--ink);
 }
 
+/* Встроенные темы: компактные карточки с образцом палитры. Три полосы — бумага,
+   акцент и чернила пака; цвета приходят из JS через CSSOM, не из style-атрибута. */
+.theme-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(126px, 1fr));
+  gap: 7px;
+  margin: 0 0 9px;
+}
+
+.theme-card {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  padding: 6px 8px;
+  border: 2px solid var(--line);
+  border-radius: 4px;
+  background: var(--fn-card);
+  color: var(--fn-body-ink);
+  font: inherit;
+  font-family: var(--font-num);
+  font-size: 10px;
+  font-weight: 800;
+  line-height: 1.2;
+  text-align: left;
+  cursor: pointer;
+}
+
+.theme-card:hover {
+  background: var(--fn-card-alt);
+}
+
+.theme-card[aria-pressed="true"] {
+  border-color: var(--green-dark);
+}
+
+.theme-card:focus-visible {
+  outline: 2px solid var(--fn-focus-ring);
+  outline-offset: 2px;
+}
+
+.theme-card-swatch {
+  flex: none;
+  width: 26px;
+  height: 26px;
+  border: 2px solid var(--line);
+  background: linear-gradient(to bottom, var(--sw-1) 0 40%, var(--sw-2) 40% 66%, var(--sw-3) 66%);
+}
+
+.theme-card-name {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
 .settings-field {
   display: flex;
   align-items: center;

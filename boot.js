@@ -48,6 +48,8 @@
 
   // Тема — из тех же настроек, до первой отрисовки: иначе видно вспышку встроенной
   // палитры, а затем перекраску. Применяем палитру для уже известной фазы.
+  // Официальный пак хранится только id (он уже есть в themes/builtin.js), своя
+  // тема — целиком: так синхронизация не таскает 14 КБ статики в каждом пейлоаде.
   function storedTheme() {
     try {
       const raw = readSettingsRaw();
@@ -55,7 +57,12 @@
       const parsed = JSON.parse(raw);
       const settings = parsed && parsed.settings;
       if (!settings) return null;
-      return settings.themePack && settings.themePack.id ? settings.themePack : null;
+      if (settings.themePack && settings.themePack.id) return settings.themePack;
+      const theme = root.PixelTheme;
+      if (theme && typeof theme.packs === "function" && typeof settings.themeId === "string") {
+        return theme.packs().find((pack) => pack.id === settings.themeId) || null;
+      }
+      return null;
     } catch (error) {
       return null;
     }

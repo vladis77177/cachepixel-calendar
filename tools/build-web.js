@@ -17,6 +17,7 @@ const FILES = [
   "i18n/ru.js",
   "i18n/en.js",
   "theme.js",
+  "themes/builtin.js",
   "boot.js",
   "app.js",
   "update.js",

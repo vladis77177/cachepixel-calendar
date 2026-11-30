@@ -1107,6 +1107,45 @@ function isoToday() {
       langDynamic.ruSyncCyrillic === true, JSON.stringify(langDynamic.ru.sync));
     console.log(`Русский внутри #settingsDialog при English: ${JSON.stringify(langDynamic.russian)}`);
 
+    // 14. Встроенная тема: карточка включает официальный пак по id, без копии
+    // пака в настройках, и выбор переживает перезагрузку.
+    await cdp.eval(`document.querySelector("#settingsBtn").click(); true`);
+    await cdp.waitFor(`document.querySelector("#settingsDialog").open === true`, "настройки для темы");
+    await cdp.waitFor(
+      `Boolean(document.querySelector('.theme-card[data-theme-id="forest-night"]'))`,
+      "карточка «Лесной ночи» в списке тем"
+    );
+    await cdp.eval(`document.querySelector('.theme-card[data-theme-id="forest-night"]').click(); true`);
+    await cdp.waitFor(
+      `document.documentElement.dataset.theme === "forest-night"`,
+      "палитра «Лесной ночи» применилась"
+    );
+    check("тема: карточка ставит официальный пак по id, без копии в настройках", await cdp.eval(
+      `(() => { const s = (${readStore})?.settings || {}; return s.themeId === "forest-night" && s.themePack === null; })()`
+    ), await cdp.eval(`JSON.stringify((${readStore})?.settings?.themeId)`));
+    check("тема: карточка отмечена нажатой и подписана по-русски", await cdp.eval(
+      `(() => { const card = document.querySelector('.theme-card[data-theme-id="forest-night"]'); return Boolean(card) && card.getAttribute("aria-pressed") === "true" && card.textContent.includes("Лесная ночь"); })()`
+    ));
+    await cdp.eval(`location.reload(); true`);
+    await cdp.waitFor(`document.querySelectorAll(".day-cell").length >= 28`, "календарь после перезагрузки с темой");
+    await cdp.waitFor(
+      `document.documentElement.dataset.theme === "forest-night"`,
+      "тема восстановилась после перезагрузки"
+    );
+    check("тема: выбор переживает перезагрузку", await cdp.eval(
+      `document.documentElement.dataset.theme === "forest-night"`
+    ));
+    await cdp.eval(`document.querySelector("#settingsBtn").click(); true`);
+    await cdp.waitFor(`document.querySelector("#settingsDialog").open === true`, "настройки для сброса темы");
+    await cdp.eval(`document.querySelector('.theme-card[data-theme-id="default"]').click(); true`);
+    await cdp.waitFor(
+      `!document.documentElement.dataset.theme`,
+      "возврат к встроенной теме"
+    );
+    check("тема: карточка «Встроенная» снимает пак и чистит настройки", await cdp.eval(
+      `(() => { const s = (${readStore})?.settings || {}; return s.themeId === "default" && s.themePack === null; })()`
+    ));
+
     check("ошибок в консоли нет", consoleErrors.length === 0, consoleErrors.join(" | "));
     check("падений JS нет", exceptions.length === 0, exceptions.join(" | "));
   } catch (error) {
