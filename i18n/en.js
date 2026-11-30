@@ -384,6 +384,7 @@
     "ui.226": "Next period",
     "ui.227": "The word didn't match — data untouched",
     "ui.490": "Uncheck",
+    "ui.498": "Community",
     "ui.489": "Report a problem",
     "ui.419": "Saved",
     "ui.228": "Save tasks to JSON to move them to another device or restore them after clearing the browser.",

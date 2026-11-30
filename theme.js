@@ -528,14 +528,23 @@
   // Пары «текст на фоне», по которым проверяем чужой пак без рендера. Список
   // намеренно короткий и ролевой: он ловит нечитаемую палитру (светлое на
   // светлом), а полный разбор всех элементов делает theme-audit.js в Chrome.
+  // Порог у каждой пары свой: 4.5:1 для обычного текста, 3:1 для крупного
+  // (WCAG: ≥24px или ≥18.66px полужирным — заголовки периода и шапки, номера дней).
+  // Крупные пары — только день: ночью эти элементы красятся отдельными токенами
+  // из литералов styles.css, их в BUILTIN нет, и проверка давала бы ложный провал
+  // маленькому паку. Ночной крупный текст ловит полный theme-audit.js в Chrome.
   const CONTRAST_PAIRS = [
     { fg: "--fn-body-ink", bg: "--fn-card", what: "текст карточки" },
     { fg: "--fn-body-ink", bg: "--paper", what: "текст на бумаге" },
     { fg: "--ink", bg: "--paper", what: "основной текст" },
     { fg: "--fn-muted-ink", bg: "--fn-card", what: "второстепенный текст" },
-    { fg: "--fn-btn-ink", bg: "--fn-btn-top", what: "текст кнопок" }
+    { fg: "--fn-btn-ink", bg: "--fn-btn-top", what: "текст кнопок" },
+    { fg: "--fn-322213", bg: "--fn-panel", what: "крупный заголовок периода", min: 3, dayOnly: true },
+    { fg: "--fn-2f2013", bg: "--paper", what: "крупный заголовок шапки", min: 3, dayOnly: true },
+    { fg: "--fn-4b371f", bg: "--fn-cell", what: "крупный номер дня", min: 3, dayOnly: true }
   ];
   const CONTRAST_MIN = 4.5;
+  const CONTRAST_MIN_LARGE = 3;
 
   const WHITELIST_SET = new Set(WHITELIST);
 
@@ -688,20 +697,22 @@
     phases.forEach(([phase, night]) => {
       const palette = Object.assign({}, BUILTIN, paletteFor(pack, night));
       CONTRAST_PAIRS.forEach((pair) => {
+        if (pair.dayOnly && night) return;
         const fg = parseColor(palette[pair.fg]);
         let bg = parseColor(palette[pair.bg]);
         if (!fg || !bg) return;
         if (bg.a < 1) bg = over(bg, { r: 255, g: 255, b: 255, a: 1 });
         const solid = fg.a < 1 ? over(fg, bg) : fg;
         const ratio = contrastRatio(solid, bg);
-        if (ratio < CONTRAST_MIN) {
+        const need = pair.min || CONTRAST_MIN;
+        if (ratio < need) {
           failures.push({
             phase,
             fg: pair.fg,
             bg: pair.bg,
             what: pair.what,
             ratio: Math.round(ratio * 100) / 100,
-            need: CONTRAST_MIN
+            need
           });
         }
       });
@@ -794,6 +805,7 @@
     BUILTIN,
     CONTRAST_PAIRS,
     CONTRAST_MIN,
+    CONTRAST_MIN_LARGE,
     isColor,
     byteLength,
     validate,

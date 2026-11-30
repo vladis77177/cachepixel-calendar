@@ -123,6 +123,33 @@ test("paletteFor: ночь берёт night, при пустом — day", () =>
   assert.equal(Theme.paletteFor(dayOnly, true)["--ink"], "#111111");
 });
 
+test("аудит: крупный текст проходит по 3:1, обычный держит 4.5:1", () => {
+  // Крупный заголовок на 3:1 приемлем, но обычный текст на том же контрасте — нет.
+  const grayLarge = Theme.validate({
+    id: "large-ok",
+    name: "Large ok",
+    day: { "--fn-322213": "#767676", "--fn-panel": "#ffffff" }
+  }).pack;
+  const largeFailure = Theme.audit(grayLarge).find((item) => item.what.includes("крупный"));
+  assert.equal(largeFailure, undefined, JSON.stringify(Theme.audit(grayLarge)));
+  const grayBody = Theme.validate({
+    id: "body-bad",
+    name: "Body bad",
+    day: { "--fn-body-ink": "#7a7a7a", "--fn-card": "#ffffff" }
+  }).pack;
+  const bodyFailure = Theme.audit(grayBody).find((item) => item.what === "текст карточки");
+  assert.ok(bodyFailure, "обычный текст на 4.5:1 должен падать");
+  assert.equal(bodyFailure.need, Theme.CONTRAST_MIN);
+  // Ночью крупные пары не проверяются: их токены не входят в роли дня/ночи.
+  const nightOnly = Theme.validate({
+    id: "night-large",
+    name: "Night large",
+    day: { "--fn-body-ink": "#222222", "--fn-card": "#ffffff" },
+    night: { "--fn-322213": "#1a2430", "--fn-panel": "#1a2430" }
+  }).pack;
+  assert.deepEqual(Theme.audit(nightOnly), []);
+});
+
 test("apply ставит свойства темы и снимает их для default", () => {
   const props = new Map();
   const el = {

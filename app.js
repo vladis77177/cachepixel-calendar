@@ -2620,6 +2620,10 @@ const TOAST_ACTION_MS = 6000;
       label.textContent = item.label;
       card.append(swatch, label);
       if (!item.official) {
+        const badge = document.createElement("span");
+        badge.className = "theme-card-badge";
+        badge.textContent = t("ui.498");
+        card.append(badge);
         const remove = document.createElement("span");
         remove.className = "theme-card-remove";
         remove.dataset.themeRemove = item.id;

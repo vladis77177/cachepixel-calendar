@@ -6,9 +6,11 @@ A cute pixel calendar in plain HTML, CSS and JavaScript — no build step, no de
 
 **Live demo:** https://vladis77177.github.io/cachepixel-calendar/ — opens in a browser, installs as a PWA, data stays on your device.
 
-| Day | Night | Year | Day dialog |
+| Day | Night | "Forest Night" theme | Theme settings |
 |---|---|---|---|
-| ![Month, day](assets/screenshots/month-day.png) | ![Month, night](assets/screenshots/month-night.png) | ![Year](assets/screenshots/year-day.png) | ![Day dialog](assets/screenshots/day-dialog.png) |
+| ![Month, day](assets/screenshots/en/month-day.png) | ![Month, night](assets/screenshots/en/month-night.png) | ![Forest Night](assets/screenshots/en/theme-forest.png) | ![Settings](assets/screenshots/en/settings.png) |
+
+Overview: ![CachePixel overview](assets/demo.gif)
 
 ## Running it
 

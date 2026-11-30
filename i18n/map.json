@@ -1,7 +1,7 @@
 {
   "note": "Карта: ключ i18n → область, русский текст, места в коде (ключи inventory.json), признаки сложного перевода. Нужна, чтобы правка текста находила своё место.",
   "counts": {
-    "ui": 502,
+    "ui": 503,
     "widget": 29,
     "android": 3,
     "manifest": 8,
@@ -10,7 +10,7 @@
     "domain": 16,
     "a11y": 1
   },
-  "emptyEnglish": 4,
+  "emptyEnglish": 1,
   "keys": {
     "ui.003": {
       "area": "ui",
@@ -3345,15 +3345,9 @@
     "ui.494": {
       "area": "ui",
       "ru": "Своих тем уже {0} — удали лишнюю, а эту держи файлом.",
-      "flags": [
-        "число"
-      ],
-      "places": [
-        "app_js.268"
-      ],
-      "files": [
-        "app.js"
-      ]
+      "flags": [],
+      "places": [],
+      "files": []
     },
     "ui.495": {
       "area": "ui",
@@ -3370,12 +3364,8 @@
       "area": "ui",
       "ru": "Своя тема удалена",
       "flags": [],
-      "places": [
-        "app_js.269"
-      ],
-      "files": [
-        "app.js"
-      ]
+      "places": [],
+      "files": []
     },
     "ui.211": {
       "area": "ui",
@@ -3609,6 +3599,17 @@
       "flags": [],
       "places": [],
       "files": []
+    },
+    "ui.498": {
+      "area": "ui",
+      "ru": "Сообщество",
+      "flags": [],
+      "places": [
+        "app_js.268"
+      ],
+      "files": [
+        "app.js"
+      ]
     },
     "ui.489": {
       "area": "ui",
@@ -3868,16 +3869,9 @@
     "ui.497": {
       "area": "ui",
       "ru": "Удалить свою тему? Это действие нельзя отменить.",
-      "flags": [
-        "повтор"
-      ],
-      "places": [
-        "app_js.270",
-        "app_js.271"
-      ],
-      "files": [
-        "app.js"
-      ]
+      "flags": [],
+      "places": [],
+      "files": []
     },
     "ui.425": {
       "area": "ui",
@@ -4886,7 +4880,7 @@
       "ru": "CachePixel — милый пиксельный календарь с задачами по дням, повторами, поиском и мини-виджетом.",
       "flags": [],
       "places": [
-        "manifest_webmanifest.273"
+        "manifest_webmanifest.270"
       ],
       "files": [
         "manifest.webmanifest"
@@ -4900,7 +4894,7 @@
       ],
       "places": [
         "index_html.048",
-        "manifest_webmanifest.277"
+        "manifest_webmanifest.274"
       ],
       "files": [
         "index.html",
@@ -4912,7 +4906,7 @@
       "ru": "Дело на завтра",
       "flags": [],
       "places": [
-        "manifest_webmanifest.280"
+        "manifest_webmanifest.277"
       ],
       "files": [
         "manifest.webmanifest"
@@ -4927,7 +4921,7 @@
       "places": [
         "index_html.055",
         "index_html.074",
-        "manifest_webmanifest.279"
+        "manifest_webmanifest.276"
       ],
       "files": [
         "index.html",
@@ -4939,7 +4933,7 @@
       "ru": "Добавить дело",
       "flags": [],
       "places": [
-        "manifest_webmanifest.278"
+        "manifest_webmanifest.275"
       ],
       "files": [
         "manifest.webmanifest"
@@ -4950,7 +4944,7 @@
       "ru": "Мини-виджет",
       "flags": [],
       "places": [
-        "manifest_webmanifest.276"
+        "manifest_webmanifest.273"
       ],
       "files": [
         "manifest.webmanifest"
@@ -4961,7 +4955,7 @@
       "ru": "На завтра",
       "flags": [],
       "places": [
-        "manifest_webmanifest.281"
+        "manifest_webmanifest.278"
       ],
       "files": [
         "manifest.webmanifest"
@@ -4977,8 +4971,8 @@
         "index_html.039",
         "index_html.044",
         "widget_html.258",
-        "manifest_webmanifest.274",
-        "manifest_webmanifest.275"
+        "manifest_webmanifest.271",
+        "manifest_webmanifest.272"
       ],
       "files": [
         "index.html",
@@ -5222,7 +5216,7 @@
       "ru": "CachePixel, день",
       "flags": [],
       "places": [
-        "sign_js.272"
+        "sign_js.269"
       ],
       "files": [
         "sign.js"

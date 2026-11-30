@@ -1187,6 +1187,9 @@ function isoToday() {
     check("тема: вторая своя тема добавляется отдельно, карточки две", await cdp.eval(
       `(() => { const ids = [...document.querySelectorAll("#themeList .theme-card[data-theme-id^='smoke-']")].map((c) => c.dataset.themeId); return ids.length === 2 && ids.includes("smoke-alpha") && ids.includes("smoke-beta"); })()`
     ));
+    check("тема: у своих тем метка «Сообщество», у официальных её нет", await cdp.eval(
+      `(() => { const own = document.querySelector("#themeList .theme-card[data-theme-id='smoke-alpha'] .theme-card-badge"); const official = document.querySelector("#themeList .theme-card[data-theme-id='forest-night'] .theme-card-badge"); return Boolean(own) && own.textContent.trim() === "Сообщество" && !official; })()`
+    ));
     await cdp.send("Page.navigate", { url: `http://127.0.0.1:${serverPort}/index.html` });
     await cdp.waitFor(`document.querySelectorAll(".day-cell").length >= 28`, "календарь после перезагрузки со своими темами");
     await cdp.waitFor(`document.documentElement.dataset.theme === "smoke-beta"`, "активная своя тема восстановилась");

@@ -6,9 +6,13 @@
 
 **Живое демо:** https://vladis77177.github.io/cachepixel-calendar/ — открывается в браузере, ставится как PWA, данные остаются на устройстве.
 
-| День | Ночь | Год | Окно дня |
+| День | Ночь | Тема «Лесная ночь» | Настройки тем |
 |---|---|---|---|
-| ![Месяц, день](assets/screenshots/month-day.png) | ![Месяц, ночь](assets/screenshots/month-night.png) | ![Год](assets/screenshots/year-day.png) | ![Окно дня](assets/screenshots/day-dialog.png) |
+| ![Месяц, день](assets/screenshots/month-day.png) | ![Месяц, ночь](assets/screenshots/month-night.png) | ![Лесная ночь](assets/screenshots/theme-forest.png) | ![Настройки](assets/screenshots/settings.png) |
+
+Обзор: ![Обзор CachePixel](assets/demo.gif)
+
+Английский интерфейс: [настройки](assets/screenshots/en/settings.png), [месяц](assets/screenshots/en/month-day.png).
 
 ## Как открыть
 
