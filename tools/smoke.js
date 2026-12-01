@@ -405,6 +405,9 @@ function isoToday() {
       && daySet.freq === "custom-weekdays" && JSON.stringify(daySet.days) === JSON.stringify([1, 3, 5])), JSON.stringify(daySet));
 
     // 5. Удаление обычного дела — могилой, а не вырезанием.
+    const plannedBeforeDelete = await cdp.eval(
+      `Number(document.querySelector("#progressValue").textContent.trim().split("/")[1])`
+    );
     await cdp.eval(`(() => {
       const row = [...document.querySelectorAll("#taskList .task-item")].find((node) => node.textContent.includes("полить цветы"));
       const button = row.querySelector('[data-action="delete"]');
@@ -433,8 +436,11 @@ function isoToday() {
     check("перезагрузка: удалённое не всплыло", await cdp.eval(
       `![...document.querySelectorAll(".day-cell .task-pill")].some((node) => node.textContent.includes("полить цветы"))`
     ));
-    // Счётчик охватывает весь период: серия «каждый день» даёт столько
-    // вхождений, сколько дней месяца осталось. Ждём «1 / сколько-то».
+    // Счётчик считает все записи видимого периода: в смоук-данных три серии
+    // и одиночные дела, поэтому planned любой (на первом дне месяца — 61), и
+    // прежний потолок «31» врал. Проверяем честную разницу: могила вычла из
+    // счётчика ровно одно вхождение удалённого одиночного дела. Дата-независимо:
+    // «полить цветы» живёт на сегодня, а сегодня всегда внутри видимого месяца.
     check("перезагрузка: счётчик выполненных считает верно", await cdp.eval(
       `/^1 \\/ \\d+$/.test(document.querySelector("#progressValue").textContent.trim())`
     ), await cdp.eval(`document.querySelector("#progressValue").textContent.trim()`));
@@ -442,9 +448,9 @@ function isoToday() {
       `(() => {
         const shown = document.querySelector("#progressValue").textContent.trim();
         const planned = Number(shown.split("/")[1]);
-        return planned > 0 && planned <= 31;
+        return planned === ${plannedBeforeDelete} - 1;
       })()`
-    ), await cdp.eval(`document.querySelector("#progressValue").textContent.trim()`));
+    ), `до удаления ${plannedBeforeDelete}, после перезагрузки показано ${await cdp.eval(`document.querySelector("#progressValue").textContent.trim()`)}`);
 
     // 7. «Очистить данные» — тоже могилы.
     await cdp.eval(`document.querySelector("#settingsBtn").click(); true`);
