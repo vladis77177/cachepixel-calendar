@@ -53,8 +53,14 @@
   --sky-top: #82d4fb;
   --sky-mid: #bcecff;
   --sky-bottom: #e9ffd6;
+  --sky-glow: rgba(255, 255, 255, 0.9);
+  --sun-body: #ffe26a;
+  --sun-inner: #f3c842;
+  --sun-halo: rgba(255, 242, 158, 0.3);
+  --sun-glow: rgba(255, 238, 124, 0.35);
   --ink: #342416;
   --ink-soft: #70573b;
+  --ink-faint: #7b6442;
   --line: #3a291b;
   --paper: #fff8e7;
   --paper-deep: #f2e3bf;
@@ -63,6 +69,68 @@
   --green-light: #ccf6a9;
   --gold: #ffd45f;
   --red: #a73228;
+  --fn-2f2013: #2f2013;
+  --fn-2f532e38: rgba(47, 83, 46, 0.22);
+  --fn-3d5e2d: #3d5e2d;
+  --fn-3f6d34: #3f6d34;
+  --fn-4d7cae: #4d7cae;
+  --fn-4f8f39: #4f8f39;
+  --fn-533b20: #533b20;
+  --fn-62b845: #62b845;
+  --fn-6f5939: #6f5939;
+  --fn-8ad969: #8ad969;
+  --fn-8e7f6a: #8e7f6a;
+  --fn-a18b6a: #a18b6a;
+  --fn-bevel-bottom: #edddb9;
+  --fn-body-ink: #3f2e1d;
+  --fn-border-c3a16b: #c3a16b;
+  --fn-border-soft-d3c5aa: #d3c5aa;
+  --fn-btn-bottom: #4d9b35;
+  --fn-btn-hover: #7bd257;
+  --fn-btn-ink: #17310f;
+  --fn-btn-top: #b9f397;
+  --fn-btn-top-a8eb87: #a8eb87;
+  --fn-card: #fffdf7;
+  --fn-card-alt: #fffef9;
+  --fn-card-alt-f0e9da: #f0e9da;
+  --fn-cell: #fffbf1;
+  --fn-clock-ink: #17310f;
+  --fn-cloud: rgba(255, 255, 255, 0.78);
+  --fn-dash: #d2b886;
+  --fn-empty-border: #d4bd8d;
+  --fn-empty-wash: rgba(255, 251, 241, 0.45);
+  --fn-ffdf7c: #ffdf7c;
+  --fn-fff2a6: #fff2a6;
+  --fn-focus-inset: #e7f6d9;
+  --fn-focus-ring: #2f7fff;
+  --fn-focus-ring-green: #c7f0a9;
+  --fn-holiday-ink: #6b1f18;
+  --fn-inset: #f0e4c7;
+  --fn-inset-eee2c8: #eee2c8;
+  --fn-link-green: #2f5c21;
+  --fn-month-green: #224817;
+  --fn-moon: #ffe26a;
+  --fn-muted-ink: #6f5a3b;
+  --fn-night-edge: #c3a16b;
+  --fn-night-sky: #bcecff;
+  --fn-note-faint: #947f5e;
+  --fn-panel: #fbf0d5;
+  --fn-panel-dots: rgba(139, 101, 55, 0.09);
+  --fn-shadow-hard-logo: rgba(58, 41, 27, 0.85);
+  --fn-star: #fff6cf;
+  --fn-star-alt: #d9e6ff;
+  --fn-strong-ink: #3a2918;
+  --fn-tick-ink: #1f4614;
+  --fn-tile-border: #ddc89d;
+  --fn-track: #e5d2a9;
+  --fn-track-border: #8c734b;
+  --fn-track-stripe-dark: #62b744;
+  --fn-track-stripe-light: #6fc54e;
+  --fn-weekday-green: #2f5c21;
+  --fn-ffffff40: rgba(255, 255, 255, 0.25);
+  --fn-ffffff47: rgba(255, 255, 255, 0.28);
+  --fn-ffffff6b: rgba(255, 255, 255, 0.42);
+  --fn-year-edge: rgba(23, 49, 15, 0.35);
   --font-pixel: "Ark Pixel", "Pixelify Sans", monospace;
   --font-body: "Nunito", "Segoe UI", sans-serif;
   --font-display: var(--font-pixel);
@@ -91,7 +159,7 @@ body {
   overflow-x: hidden;
   /* Небо — из палитры темы (--sky-*), чтобы скин действовал и на виджет. */
   background:
-    radial-gradient(circle at 50% 4%, rgba(255, 255, 255, 0.9) 0 5%, transparent 40%),
+    radial-gradient(circle at 50% 4%, var(--sky-glow) 0 5%, transparent 40%),
     linear-gradient(180deg, var(--sky-top) 0%, var(--sky-mid) 48%, var(--sky-bottom) 100%);
   color: var(--ink);
   font-family: var(--font-body);
@@ -112,7 +180,7 @@ button {
 button:focus-visible,
 a:focus-visible,
 input:focus-visible {
-  outline: 3px solid #2f7fff;
+  outline: 3px solid var(--fn-focus-ring);
   outline-offset: 2px;
 }
 
@@ -146,18 +214,18 @@ input:focus-visible {
   right: 8%;
   width: 46px;
   height: 46px;
-  background: #ffe26a;
+  background: var(--sun-body);
   box-shadow:
-    0 0 0 8px rgba(255, 242, 158, 0.28),
-    0 0 38px 14px rgba(255, 238, 124, 0.32),
-    inset -7px -7px 0 #f3c842;
+    0 0 0 8px var(--sun-halo),
+    0 0 38px 14px var(--sun-glow),
+    inset -7px -7px 0 var(--sun-inner);
 }
 
 .widget-cloud {
   position: absolute;
   width: 64px;
   height: 18px;
-  background: rgba(255, 255, 255, 0.78);
+  background: var(--fn-cloud);
 }
 
 .widget-cloud::before,
@@ -165,7 +233,7 @@ input:focus-visible {
   content: "";
   position: absolute;
   bottom: 0;
-  background: rgba(255, 255, 255, 0.78);
+  background: var(--fn-cloud);
 }
 
 .widget-cloud::before {
@@ -198,16 +266,16 @@ input:focus-visible {
   z-index: 1;
   width: min(440px, 100%);
   padding: 13px;
-  background-color: #fbf0d5;
+  background-color: var(--fn-panel);
   background-image:
-    radial-gradient(rgba(139, 101, 55, 0.09) 1px, transparent 1.5px),
-    linear-gradient(135deg, rgba(255, 255, 255, 0.28), transparent 38%);
+    radial-gradient(var(--fn-panel-dots) 1px, transparent 1.5px),
+    linear-gradient(135deg, var(--fn-ffffff47), transparent 38%);
   background-size: 15px 15px, 100% 100%;
   border: 4px solid var(--line);
   box-shadow:
     0 8px 0 var(--line),
-    0 22px 48px rgba(47, 83, 46, 0.22),
-    inset 0 0 0 4px rgba(255, 255, 255, 0.42);
+    0 22px 48px var(--fn-2f532e38),
+    inset 0 0 0 4px var(--fn-ffffff6b);
 }
 
 .widget-top {
@@ -231,7 +299,7 @@ input:focus-visible {
   flex: 0 0 auto;
   padding: 2px;
   background: var(--line);
-  box-shadow: 3px 3px 0 rgba(58, 41, 27, 0.85);
+  box-shadow: 3px 3px 0 var(--fn-shadow-hard-logo);
   transform: rotate(-2deg);
 }
 
@@ -244,7 +312,7 @@ input:focus-visible {
 
 .widget-eyebrow {
   display: block;
-  color: #3f6d34;
+  color: var(--fn-3f6d34);
   font-family: var(--font-pixel);
   font-size: 10px;
   font-weight: 600;
@@ -256,7 +324,7 @@ input:focus-visible {
    та же гарнитура, что у цифр виджета: слово чёткое на любом DPR и на 20% короче. */
 .widget-title {
   display: block;
-  color: #2f2013;
+  color: var(--fn-2f2013);
   font-family: var(--font-body);
   font-size: 19px;
   font-weight: 800;
@@ -274,8 +342,8 @@ input:focus-visible {
   border: 3px solid var(--line);
   box-shadow:
     0 3px 0 var(--line),
-    inset 0 2px 0 #fff2a6;
-  color: #533b20;
+    inset 0 2px 0 var(--fn-fff2a6);
+  color: var(--fn-533b20);
   font-family: var(--font-pixel);
   font-size: 20px;
   font-weight: 700;
@@ -283,20 +351,20 @@ input:focus-visible {
 }
 
 .widget-home:hover {
-  background: #ffdf7c;
+  background: var(--fn-ffdf7c);
 }
 
 .widget-date-card {
   position: relative;
   padding: 10px 12px 11px;
   overflow: hidden;
-  background: linear-gradient(135deg, #8ad969, #62b845);
+  background: linear-gradient(135deg, var(--fn-8ad969), var(--fn-62b845));
   border: 3px solid var(--line);
   box-shadow:
-    inset 0 3px 0 #b9f397,
-    inset 0 -4px 0 #4d9b35,
+    inset 0 3px 0 var(--fn-btn-top),
+    inset 0 -4px 0 var(--fn-btn-bottom),
     0 3px 0 var(--line);
-  color: #17310f;
+  color: var(--fn-btn-ink);
 }
 
 .widget-date-card::after {
@@ -317,7 +385,7 @@ input:focus-visible {
   font-weight: 600;
   letter-spacing: 1px;
   text-transform: uppercase;
-  color: #2f5c21;
+  color: var(--fn-weekday-green);
 }
 
 .widget-date-line {
@@ -332,21 +400,21 @@ input:focus-visible {
   font-size: 40px;
   font-weight: 700;
   line-height: 0.9;
-  color: #17310f;
-  text-shadow: 2px 2px 0 rgba(255, 255, 255, 0.25);
+  color: var(--fn-btn-ink);
+  text-shadow: 2px 2px 0 var(--fn-ffffff40);
 }
 
 .widget-month {
   font-family: var(--font-display);
   font-size: 20px;
   font-weight: 600;
-  color: #224817;
+  color: var(--fn-month-green);
 }
 
 .widget-year {
   padding: 2px 5px;
-  background: rgba(255, 255, 255, 0.42);
-  border: 1px solid rgba(23, 49, 15, 0.35);
+  background: var(--fn-ffffff6b);
+  border: 1px solid var(--fn-year-edge);
   font-family: var(--font-num);
   font-size: 10px;
   font-weight: 800;
@@ -355,7 +423,7 @@ input:focus-visible {
 
 .widget-holiday {
   margin: 4px 0 0;
-  color: #6b1f18;
+  color: var(--fn-holiday-ink);
   font-size: 10.5px;
   font-weight: 800;
 }
@@ -364,7 +432,7 @@ input:focus-visible {
   position: absolute;
   top: 10px;
   right: 12px;
-  color: #17310f;
+  color: var(--fn-clock-ink);
   font-family: var(--font-num);
   font-size: 20px;
   font-weight: 800;
@@ -389,9 +457,9 @@ input:focus-visible {
 .widget-plan {
   margin-top: 9px;
   padding: 7px 9px;
-  background: #fff8e7;
-  border: 2px solid #c3a16b;
-  box-shadow: inset 0 2px 0 #fffdf7;
+  background: var(--paper);
+  border: 2px solid var(--fn-border-c3a16b);
+  box-shadow: inset 0 2px 0 var(--fn-card-alt);
 }
 
 .widget-plan-head {
@@ -404,11 +472,11 @@ input:focus-visible {
   font-weight: 600;
   letter-spacing: 1px;
   text-transform: uppercase;
-  color: #70573b;
+  color: var(--ink-soft);
 }
 
 .widget-plan-head strong {
-  color: #3d5e2d;
+  color: var(--fn-3d5e2d);
   font-family: var(--font-num);
   font-size: 10px;
   font-weight: 800;
@@ -419,15 +487,15 @@ input:focus-visible {
   height: 12px;
   margin-top: 4px;
   padding: 2px;
-  background: #e5d2a9;
-  border: 2px solid #8c734b;
+  background: var(--fn-track);
+  border: 2px solid var(--fn-track-border);
 }
 
 .widget-bar span {
   display: block;
   width: 0;
   height: 100%;
-  background: repeating-linear-gradient(90deg, #6fc54e 0 6px, #62b744 6px 12px);
+  background: repeating-linear-gradient(90deg, var(--fn-track-stripe-light) 0 6px, var(--fn-track-stripe-dark) 6px 12px);
   transition: width 0.34s cubic-bezier(0.22, 0.9, 0.3, 1);
 }
 
@@ -445,16 +513,16 @@ input:focus-visible {
   align-items: flex-start;
   gap: 8px;
   padding: 7px 8px;
-  background: #fffbf1;
-  border: 2px solid #ddc89d;
+  background: var(--fn-cell);
+  border: 2px solid var(--fn-tile-border);
   box-shadow:
-    inset 0 2px 0 #fffef9,
-    inset 0 -3px 0 #edddb9;
+    inset 0 2px 0 var(--fn-card-alt),
+    inset 0 -3px 0 var(--fn-bevel-bottom);
 }
 
 .widget-task.is-done {
-  background: #f0e9da;
-  border-color: #d3c5aa;
+  background: var(--fn-card-alt-f0e9da);
+  border-color: var(--fn-border-soft-d3c5aa);
 }
 
 .widget-check-wrap {
@@ -479,9 +547,9 @@ input:focus-visible {
   place-items: center;
   width: 22px;
   height: 22px;
-  background: #fffdf7;
+  background: var(--fn-card);
   border: 3px solid var(--line);
-  box-shadow: inset 0 3px 0 #f0e4c7;
+  box-shadow: inset 0 3px 0 var(--fn-inset);
 }
 
 .widget-checkmark::after {
@@ -489,15 +557,15 @@ input:focus-visible {
   width: 4px;
   height: 9px;
   margin-top: -2px;
-  border-right: 3px solid #1f4614;
-  border-bottom: 3px solid #1f4614;
+  border-right: 3px solid var(--fn-tick-ink);
+  border-bottom: 3px solid var(--fn-tick-ink);
   opacity: 0;
   transform: rotate(45deg) scale(0.6);
 }
 
 .widget-check:checked + .widget-checkmark {
   background: var(--green);
-  box-shadow: inset 0 3px 0 #a8eb87;
+  box-shadow: inset 0 3px 0 var(--fn-btn-top-a8eb87);
 }
 
 .widget-check:checked + .widget-checkmark::after {
@@ -506,7 +574,7 @@ input:focus-visible {
 }
 
 .widget-check:focus-visible + .widget-checkmark {
-  outline: 3px solid #2f7fff;
+  outline: 3px solid var(--fn-focus-ring);
   outline-offset: 2px;
 }
 
@@ -517,7 +585,7 @@ input:focus-visible {
 
 .widget-task-text {
   display: block;
-  color: #3f2e1d;
+  color: var(--fn-body-ink);
   font-size: 13px;
   font-weight: 800;
   line-height: 1.3;
@@ -525,14 +593,14 @@ input:focus-visible {
 }
 
 .widget-task.is-done .widget-task-text {
-  color: #8e7f6a;
+  color: var(--fn-8e7f6a);
   text-decoration: line-through;
 }
 
 .widget-task-meta {
   display: block;
   margin-top: 1px;
-  color: #7b6442;
+  color: var(--ink-faint);
   font-size: 9.5px;
   font-weight: 800;
 }
@@ -540,13 +608,13 @@ input:focus-visible {
 .widget-repeat {
   display: inline-block;
   margin-right: 4px;
-  color: #4d7cae;
+  color: var(--fn-4d7cae);
 }
 
 .widget-more {
   margin: 0;
   padding: 5px 8px;
-  color: #70573b;
+  color: var(--ink-soft);
   font-family: var(--font-num);
   font-size: 10px;
   font-weight: 800;
@@ -560,14 +628,14 @@ input:focus-visible {
   align-items: center;
   gap: 4px;
   padding: 15px 10px;
-  border: 2px dashed #d4bd8d;
-  background: rgba(255, 251, 241, 0.45);
+  border: 2px dashed var(--fn-empty-border);
+  background: var(--fn-empty-wash);
   text-align: center;
 }
 
 .widget-empty-title {
   margin: 0;
-  color: #6f5939;
+  color: var(--fn-6f5939);
   font-family: var(--font-pixel);
   font-size: 20px;
   font-weight: 700;
@@ -575,7 +643,7 @@ input:focus-visible {
 
 .widget-empty-note {
   margin: 0;
-  color: #947f5e;
+  color: var(--fn-note-faint);
   font-size: 11px;
   font-weight: 700;
 }
@@ -585,7 +653,7 @@ input:focus-visible {
   gap: 6px;
   margin-top: 10px;
   padding-top: 9px;
-  border-top: 2px dashed #d2b886;
+  border-top: 2px dashed var(--fn-dash);
 }
 
 .widget-add input {
@@ -593,24 +661,24 @@ input:focus-visible {
   min-width: 0;
   min-height: 40px;
   padding: 7px 9px;
-  background: #fffdf7;
+  background: var(--fn-card);
   border: 3px solid var(--line);
-  box-shadow: inset 0 3px 0 #eee2c8;
+  box-shadow: inset 0 3px 0 var(--fn-inset-eee2c8);
   color: var(--ink);
   font-size: 13px;
   font-weight: 700;
 }
 
 .widget-add input::placeholder {
-  color: #a18b6a;
+  color: var(--fn-a18b6a);
 }
 
 .widget-add input:focus {
   outline: none;
-  border-color: #4f8f39;
+  border-color: var(--fn-4f8f39);
   box-shadow:
-    inset 0 3px 0 #e7f6d9,
-    0 0 0 2px #c7f0a9;
+    inset 0 3px 0 var(--fn-focus-inset),
+    0 0 0 2px var(--fn-focus-ring-green);
 }
 
 .widget-add button {
@@ -625,9 +693,9 @@ input:focus-visible {
   border: 3px solid var(--line);
   box-shadow:
     0 4px 0 var(--line),
-    inset 0 2px 0 #b9f397,
-    inset 0 -3px 0 #4d9b35;
-  color: #17310f;
+    inset 0 2px 0 var(--fn-btn-top),
+    inset 0 -3px 0 var(--fn-btn-bottom);
+  color: var(--fn-btn-ink);
   font-family: var(--font-pixel);
   font-size: 20px;
   font-weight: 700;
@@ -636,14 +704,14 @@ input:focus-visible {
 }
 
 .widget-add button:hover {
-  background: #7bd257;
+  background: var(--fn-btn-hover);
 }
 
 .widget-add button:active {
   transform: translateY(2px);
   box-shadow:
     0 2px 0 var(--line),
-    inset 0 2px 0 #b9f397;
+    inset 0 2px 0 var(--fn-btn-top);
 }
 
 .widget-footer {
@@ -652,7 +720,7 @@ input:focus-visible {
   justify-content: space-between;
   gap: 8px;
   margin-top: 10px;
-  color: #6f5a3b;
+  color: var(--fn-muted-ink);
   font-size: 9.5px;
   font-weight: 800;
 }
@@ -668,11 +736,11 @@ input:focus-visible {
   height: 7px;
   background: var(--green);
   border: 1px solid var(--line);
-  box-shadow: inset 0 2px 0 #b9f397;
+  box-shadow: inset 0 2px 0 var(--fn-btn-top);
 }
 
 .widget-footer a {
-  color: #2f5c21;
+  color: var(--fn-link-green);
   font-weight: 900;
   text-decoration: none;
 }
@@ -692,7 +760,7 @@ input:focus-visible {
   background: var(--paper);
   border: 3px solid var(--line);
   box-shadow: 0 4px 0 var(--line);
-  color: #3a2918;
+  color: var(--fn-strong-ink);
   font-size: 12px;
   font-weight: 800;
   opacity: 0;

@@ -1081,10 +1081,25 @@ function isoToday() {
       if (details) details.open = true;
       select.value = "en";
       select.dispatchEvent(new Event("change", { bubbles: true }));
-      const en = { series: seriesText(), sync: syncText(), detailsOpen: Boolean(details && details.open) };
-      const russian = ((dialog || {}).innerText || "").split("\\n")
+      const en = {
+        series: seriesText(), sync: syncText(), detailsOpen: Boolean(details && details.open),
+        quickAdd: (document.querySelector(".quick-add-label") || {}).textContent || "",
+        tip: (document.querySelector(".calendar-tip") || {}).textContent || ""
+      };
+      // Утечка русского ищется по всей странице, а не только по диалогу настроек.
+      // Пользовательские дела — кириллица из localStorage, она легитимна:
+      // из проверки вычитаются строки контейнеров с данными
+      // пользователя (сетка календаря, диалог дня);
+      // остальная статическая разметка обязана быть английской.
+      const ignored = new Set(["#calendarView", "#dayDialog"]
+        .map((sel) => document.querySelector(sel))
+        .filter(Boolean)
+        .flatMap((node) => (node.innerText || "").split("\\n"))
         .map((line) => line.trim())
-        .filter((line) => line && hasCyrillic(line));
+        .filter(Boolean));
+      const russian = (document.body.innerText || "").split("\\n")
+        .map((line) => line.trim())
+        .filter((line) => line && hasCyrillic(line) && !ignored.has(line));
       select.value = "ru";
       select.dispatchEvent(new Event("change", { bubbles: true }));
       const ru = { series: seriesText(), sync: syncText() };
@@ -1105,7 +1120,10 @@ function isoToday() {
       JSON.stringify(langDynamic.en.sync));
     check("язык: возврат на русский даёт русский статус синхронизации",
       langDynamic.ruSyncCyrillic === true, JSON.stringify(langDynamic.ru.sync));
+    check("язык: при English на странице нет русского (вне данных пользователя)",
+      langDynamic.russian.length === 0, JSON.stringify(langDynamic.russian));
     console.log(`Русский внутри #settingsDialog при English: ${JSON.stringify(langDynamic.russian)}`);
+    console.log(`English фразы: quick-add = ${JSON.stringify(langDynamic.en.quickAdd)}, tip = ${JSON.stringify(langDynamic.en.tip)}`);
 
     // 14. Встроенная тема: карточка включает официальный пак по id, без копии
     // пака в настройках, и выбор переживает перезагрузку.
@@ -1135,6 +1153,66 @@ function isoToday() {
     check("тема: выбор переживает перезагрузку", await cdp.eval(
       `document.documentElement.dataset.theme === "forest-night"`
     ));
+
+    // 14b. Виджет наследует активную тему: тот же id из настроек применяется
+    // и на widget.html — сравниваем инлайн-переменные секций пака и вычисленный
+    // фон панелей (дефолты виджета в widget.css :root — значения другие).
+    const forestPack = JSON.parse(fs.readFileSync(path.join(ROOT, "themes", "packs", "forest-night.json"), "utf8"));
+    const rgbOf = (hex) => {
+      const value = parseInt(hex.slice(1), 16);
+      return `rgb(${(value >> 16) & 255}, ${(value >> 8) & 255}, ${value & 255})`;
+    };
+    const setSky = (phase) => cdp.eval(`(() => {
+      const raw = JSON.parse(localStorage.getItem(${JSON.stringify(STORE_KEY)}));
+      raw.settings.sky = ${JSON.stringify(phase)};
+      localStorage.setItem(${JSON.stringify(STORE_KEY)}, JSON.stringify(raw));
+      return true;
+    })()`);
+    const readWidgetTheme = `(() => {
+      const el = document.documentElement;
+      return JSON.stringify({
+        theme: el.dataset.theme || "",
+        paper: el.style.getPropertyValue("--paper"),
+        panel: el.style.getPropertyValue("--fn-panel"),
+        card: el.style.getPropertyValue("--fn-card"),
+        weekday: el.style.getPropertyValue("--fn-weekday-green"),
+        plan: getComputedStyle(document.querySelector(".widget-plan")).backgroundColor,
+        shell: getComputedStyle(document.querySelector(".widget-shell")).backgroundColor
+      });
+    })()`;
+    await setSky("day");
+    await cdp.send("Page.navigate", { url: `http://127.0.0.1:${serverPort}/widget.html` });
+    await cdp.waitFor(`!!document.getElementById("widgetTasks")`, "виджет с активной темой");
+    const widgetDay = JSON.parse(await cdp.eval(readWidgetTheme));
+    check("тема: виджет наследует пак — dataset.theme и инлайн-переменные дневной секции", (
+      widgetDay.theme === "forest-night" &&
+      widgetDay.paper === forestPack.day["--paper"] &&
+      widgetDay.panel === forestPack.day["--fn-panel"] &&
+      widgetDay.card === forestPack.day["--fn-card"] &&
+      widgetDay.weekday === forestPack.day["--fn-weekday-green"]
+    ), JSON.stringify(widgetDay));
+    check("тема: фон панелей виджета — из пака, а не из дефолтов widget.css", (
+      widgetDay.plan === rgbOf(forestPack.day["--paper"]) &&
+      widgetDay.shell === rgbOf(forestPack.day["--fn-panel"])
+    ), `plan=${widgetDay.plan} shell=${widgetDay.shell}`);
+    await setSky("night");
+    await cdp.send("Page.navigate", { url: `http://127.0.0.1:${serverPort}/widget.html` });
+    await cdp.waitFor(`!!document.getElementById("widgetTasks")`, "виджет с активной темой ночью");
+    const widgetNight = JSON.parse(await cdp.eval(readWidgetTheme));
+    check("тема: виджет ночью берёт ночную секцию пака", (
+      widgetNight.theme === "forest-night" &&
+      widgetNight.paper === forestPack.night["--paper"] &&
+      widgetNight.panel === forestPack.night["--fn-panel"] &&
+      widgetNight.card === forestPack.night["--fn-card"] &&
+      widgetNight.weekday === forestPack.night["--fn-weekday-green"]
+    ), JSON.stringify(widgetNight));
+    check("тема: ночной фон план-панели — ночная --fn-cell пака, не дефолт виджета", (
+      widgetNight.plan === rgbOf(forestPack.night["--fn-cell"]) &&
+      widgetNight.shell === rgbOf(forestPack.night["--paper"])
+    ), `plan=${widgetNight.plan} shell=${widgetNight.shell}`);
+    await setSky("day");
+    await cdp.send("Page.navigate", { url: `http://127.0.0.1:${serverPort}/index.html` });
+    await cdp.waitFor(`document.querySelectorAll(".day-cell").length >= 28`, "возврат в приложение после виджета");
     await cdp.eval(`document.querySelector("#settingsBtn").click(); true`);
     await cdp.waitFor(`document.querySelector("#settingsDialog").open === true`, "настройки для сброса темы");
     await cdp.eval(`document.querySelector('.theme-card[data-theme-id="default"]').click(); true`);

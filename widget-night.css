@@ -13,9 +13,51 @@ html[data-daytime="night"] {
   --red: #ff8a7a;
 }
 
+/* Ночные дефолты ролей виджета (волна 53.2): значения — прежние литералы
+   этого файла, вид не меняется; скин переопределяет их инлайном на <html>.
+   Дневные дефолты объявлены в :root widget.css. */
+html[data-daytime="night"] {
+  --ink-faint: #aebbd4;
+  --fn-2f2013: #f2e8d5;
+  --fn-2f532e38: #070b16;
+  --fn-3d5e2d: #b9e6a4;
+  --fn-3f6d34: #9fd28a;
+  --fn-4d7cae: #8fb8e8;
+  --fn-6f5939: #f2e8d5;
+  --fn-8e7f6a: #8e9ab5;
+  --fn-a18b6a: #8e9ab5;
+  --fn-body-ink: #f2e8d5;
+  --fn-border-c3a16b: #43506e;
+  --fn-border-soft-d3c5aa: #43506e;
+  --fn-card: #131c31;
+  --fn-card-alt-f0e9da: #263149;
+  --fn-cell: #263149;
+  --fn-clock-ink: #cfe3bd;
+  --fn-cloud: rgba(255, 255, 255, 0.78);
+  --fn-empty-border: #43506e;
+  --fn-empty-wash: rgba(11, 16, 32, 0.45);
+  --fn-holiday-ink: #ffb3a7;
+  --fn-link-green: #9fd28a;
+  --fn-month-green: #d6e8c8;
+  --fn-moon: #ffe9a8;
+  --fn-muted-ink: #8e9ab5;
+  --fn-night-edge: #43506e;
+  --fn-night-sky: #141d36;
+  --fn-note-faint: #c2cbe0;
+  --fn-star: #fff6cf;
+  --fn-star-alt: #d9e6ff;
+  --fn-track: #0f172a;
+  --fn-track-border: #43506e;
+  --fn-tile-border: #43506e;
+  --fn-weekday-green: #b9e6a4;
+  --fn-ffffff40: rgba(11, 16, 32, 0.6);
+  --fn-ffffff6b: #33445f;
+  --fn-year-edge: #6d7c99;
+}
+
 html[data-daytime="night"] body {
   background:
-    linear-gradient(180deg, #0b1020 0%, #141d36 55%, #202a44 100%);
+    linear-gradient(180deg, var(--line) 0%, var(--fn-night-sky) 55%, var(--paper) 100%);
 }
 
 html[data-daytime="night"] .widget-sun {
@@ -36,7 +78,7 @@ html[data-daytime="night"] .widget-moon {
   width: 34px;
   height: 34px;
   translate: -50% -50%;
-  background: #ffe9a8;
+  background: var(--fn-moon);
   clip-path: polygon(
     12px 2px, 8px 2px, 2px 8px, 0 16px, 2px 24px, 8px 30px, 16px 32px, 26px 30px, 32px 22px,
     27px 23px, 19px 21px, 13px 15px, 11px 7px
@@ -47,12 +89,12 @@ html[data-daytime="night"] .widget-sky::before {
   content: "";
   position: absolute;
   inset: 0;
-  background: #fff6cf;
+  background: var(--fn-star);
   box-shadow:
-    28px 38px 0 #fff6cf, 74px 18px 0 #d9e6ff, 128px 52px 0 #fff6cf,
-    176px 24px 0 #d9e6ff, 236px 64px 0 #fff6cf, 292px 44px 0 #fff6cf,
-    348px 26px 0 #d9e6ff, 46px 94px 0 #fff6cf, 152px 108px 0 #fff6cf,
-    214px 92px 0 #d9e6ff, 306px 112px 0 #fff6cf, 366px 88px 0 #d9e6ff;
+    28px 38px 0 var(--fn-star), 74px 18px 0 var(--fn-star-alt), 128px 52px 0 var(--fn-star),
+    176px 24px 0 var(--fn-star-alt), 236px 64px 0 var(--fn-star), 292px 44px 0 var(--fn-star),
+    348px 26px 0 var(--fn-star-alt), 46px 94px 0 var(--fn-star), 152px 108px 0 var(--fn-star),
+    214px 92px 0 var(--fn-star-alt), 306px 112px 0 var(--fn-star), 366px 88px 0 var(--fn-star-alt);
   width: 3px;
   height: 3px;
   opacity: 0.8;
@@ -61,149 +103,53 @@ html[data-daytime="night"] .widget-sky::before {
 html[data-daytime="night"] .widget-shell {
   background: var(--paper);
   border-color: var(--line);
-  box-shadow: 6px 6px 0 #070b16;
-}
-
-html[data-daytime="night"] .widget-top {
-  border-color: var(--line);
+  box-shadow: 6px 6px 0 var(--fn-2f532e38);
 }
 
 html[data-daytime="night"] .widget-date-card {
   background: var(--paper-deep);
-  border-color: #43506e;
-  box-shadow: 4px 4px 0 #0b1020;
+  border-color: var(--fn-night-edge);
+  box-shadow: 4px 4px 0 var(--line);
 }
 
-html[data-daytime="night"] .widget-plan,
-html[data-daytime="night"] .widget-bar,
-html[data-daytime="night"] .widget-task {
-  border-color: #43506e;
+html[data-daytime="night"] .widget-plan {
+  background: var(--fn-cell);
 }
 
-html[data-daytime="night"] .widget-bar {
-  background: #0f172a;
+/* Чекбокс ночью: красим видимую коробку (.widget-checkmark), а не скрытый
+   настоящий input (.widget-check) — прежний селектор ни во что не попадал. */
+html[data-daytime="night"] .widget-checkmark {
+  background: var(--paper);
+  border-color: var(--green);
 }
 
-html[data-daytime="night"] .widget-task {
-  background: #263149;
-}
-
-html[data-daytime="night"] .widget-check {
-  background: #202a44;
-  border-color: #8ad969;
-}
-
-html[data-daytime="night"] .widget-task.is-done .widget-task-text {
-  color: #8e9ab5;
-}
-
-html[data-daytime="night"] .widget-input {
-  background: #131c31;
-  border-color: #43506e;
-  color: var(--ink);
-}
-
-html[data-daytime="night"] .widget-input::placeholder {
-  color: #8e9ab5;
-}
-
-html[data-daytime="night"] .widget-footer {
-  border-color: #43506e;
-  color: #8e9ab5;
-}
-
-/* Ссылка в подвале виджета задана своим зелёным и на тёмной подложке давала
-   1.8:1 — ночью берём светлую зелень (7.7:1). */
-html[data-daytime="night"] .widget-footer a {
-  color: #9fd28a;
+/* Ночной инпут: прежний селектор .widget-input не существовал, и поле
+   оставалось дневным. Фон берёт ночной дефолт --fn-card, текст — --ink. */
+html[data-daytime="night"] .widget-add input {
+  border-color: var(--fn-night-edge);
 }
 
 /* Ночная плашка пустого дня: днём это светлое стекло на кремовой бумаге,
    ночью под ней тёмная бумага, и полупрозрачный крем давал серое пятно,
    а оба текста оставались тёмно-коричневыми и не читались. */
 html[data-daytime="night"] .widget-empty {
-  border-color: #43506e;
-  background: rgba(11, 16, 32, 0.45);
-  color: #c9bfa8;
-}
-
-/* Явные цвета: часть текста в widget.css задана hex-ами, а не переменными. */
-html[data-daytime="night"] .widget-empty-title {
-  color: #f2e8d5;
-}
-
-html[data-daytime="night"] .widget-empty-note {
-  color: #c2cbe0;
-}
-
-html[data-daytime="night"] .widget-eyebrow {
-  color: #9fd28a;
-}
-
-html[data-daytime="night"] .widget-title {
-  color: #f2e8d5;
-}
-
-html[data-daytime="night"] .widget-weekday {
-  color: #b9e6a4;
+  color: var(--ink-soft);
 }
 
 html[data-daytime="night"] .widget-day {
-  color: #f2e8d5;
-  text-shadow: 2px 2px 0 rgba(11, 16, 32, 0.6);
-}
-
-html[data-daytime="night"] .widget-month {
-  color: #d6e8c8;
+  color: var(--ink);
 }
 
 html[data-daytime="night"] .widget-year {
-  background: #33445f;
-  border-color: #6d7c99;
-  color: #f2e8d5;
-}
-
-html[data-daytime="night"] .widget-holiday {
-  color: #ffb3a7;
-}
-
-html[data-daytime="night"] .widget-clock {
-  color: #cfe3bd;
-}
-
-html[data-daytime="night"] .widget-plan {
-  background: #263149;
-}
-
-html[data-daytime="night"] .widget-plan-head {
-  color: #c9bfa8;
-}
-
-html[data-daytime="night"] .widget-plan-head strong {
-  color: #b9e6a4;
-}
-
-html[data-daytime="night"] .widget-task-text {
-  color: #f2e8d5;
-}
-
-html[data-daytime="night"] .widget-task.is-done .widget-task-text {
-  color: #8e9ab5;
-}
-
-html[data-daytime="night"] .widget-task-meta {
-  color: #aebbd4;
-}
-
-html[data-daytime="night"] .widget-repeat {
-  color: #8fb8e8;
+  color: var(--ink);
 }
 
 html[data-daytime="night"] .widget-more {
-  color: #aebbd4;
+  color: var(--ink-faint);
 }
 
-/* Угловой блик на зелёной карточке выглядел случайным белым пятном. */
-.widget-date-card::after {
+/* Угловой блик на зелёной карточке выглядел случайным белым пятном — ночью
+   убираем. Правило было без фазы и гасило блик и днём; теперь только ночью. */
+html[data-daytime="night"] .widget-date-card::after {
   display: none;
 }

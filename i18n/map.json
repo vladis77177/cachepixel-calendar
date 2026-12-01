@@ -1,7 +1,7 @@
 {
   "note": "Карта: ключ i18n → область, русский текст, места в коде (ключи inventory.json), признаки сложного перевода. Нужна, чтобы правка текста находила своё место.",
   "counts": {
-    "ui": 503,
+    "ui": 505,
     "widget": 29,
     "android": 3,
     "manifest": 8,
@@ -10,7 +10,7 @@
     "domain": 16,
     "a11y": 1
   },
-  "emptyEnglish": 1,
+  "emptyEnglish": 0,
   "keys": {
     "ui.003": {
       "area": "ui",
@@ -470,6 +470,13 @@
     "ui.338": {
       "area": "ui",
       "ru": "{0}.{1} Задач нет. Открыть список дел.",
+      "flags": [],
+      "places": [],
+      "files": []
+    },
+    "ui.500": {
+      "area": "ui",
+      "ru": "{0}Быстро на {1}",
       "flags": [],
       "places": [],
       "files": []
@@ -2111,6 +2118,13 @@
         "index.html"
       ]
     },
+    "ui.499": {
+      "area": "ui",
+      "ru": "Нажми на день, чтобы открыть сундук с задачами. {0}",
+      "flags": [],
+      "places": [],
+      "files": []
+    },
     "ui.386": {
       "area": "ui",
       "ru": "Нажми на день, чтобы открыть сундук с задачами. Дела можно перетаскивать между днями.",
@@ -3604,12 +3618,8 @@
       "area": "ui",
       "ru": "Сообщество",
       "flags": [],
-      "places": [
-        "app_js.268"
-      ],
-      "files": [
-        "app.js"
-      ]
+      "places": [],
+      "files": []
     },
     "ui.489": {
       "area": "ui",
@@ -4880,7 +4890,7 @@
       "ru": "CachePixel — милый пиксельный календарь с задачами по дням, повторами, поиском и мини-виджетом.",
       "flags": [],
       "places": [
-        "manifest_webmanifest.270"
+        "manifest_webmanifest.269"
       ],
       "files": [
         "manifest.webmanifest"
@@ -4894,7 +4904,7 @@
       ],
       "places": [
         "index_html.048",
-        "manifest_webmanifest.274"
+        "manifest_webmanifest.273"
       ],
       "files": [
         "index.html",
@@ -4906,7 +4916,7 @@
       "ru": "Дело на завтра",
       "flags": [],
       "places": [
-        "manifest_webmanifest.277"
+        "manifest_webmanifest.276"
       ],
       "files": [
         "manifest.webmanifest"
@@ -4921,7 +4931,7 @@
       "places": [
         "index_html.055",
         "index_html.074",
-        "manifest_webmanifest.276"
+        "manifest_webmanifest.275"
       ],
       "files": [
         "index.html",
@@ -4933,7 +4943,7 @@
       "ru": "Добавить дело",
       "flags": [],
       "places": [
-        "manifest_webmanifest.275"
+        "manifest_webmanifest.274"
       ],
       "files": [
         "manifest.webmanifest"
@@ -4944,7 +4954,7 @@
       "ru": "Мини-виджет",
       "flags": [],
       "places": [
-        "manifest_webmanifest.273"
+        "manifest_webmanifest.272"
       ],
       "files": [
         "manifest.webmanifest"
@@ -4955,7 +4965,7 @@
       "ru": "На завтра",
       "flags": [],
       "places": [
-        "manifest_webmanifest.278"
+        "manifest_webmanifest.277"
       ],
       "files": [
         "manifest.webmanifest"
@@ -4971,8 +4981,8 @@
         "index_html.039",
         "index_html.044",
         "widget_html.258",
-        "manifest_webmanifest.271",
-        "manifest_webmanifest.272"
+        "manifest_webmanifest.270",
+        "manifest_webmanifest.271"
       ],
       "files": [
         "index.html",
@@ -5216,7 +5226,7 @@
       "ru": "CachePixel, день",
       "flags": [],
       "places": [
-        "sign_js.269"
+        "sign_js.268"
       ],
       "files": [
         "sign.js"

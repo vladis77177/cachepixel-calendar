@@ -1,9 +1,9 @@
 {
   "note": "Уникальные строки CachePixel для перевода. `keys` — места в коде из inventory.json. `flags` отмечает то, что нельзя перевести заменой слова: числа, подстановки, даты словом, дни недели.",
-  "total": 259,
+  "total": 258,
   "byArea": {
     "смешанная": 5,
-    "ui": 234,
+    "ui": 233,
     "a11y": 1,
     "manifest": 5,
     "widget": 14
@@ -32,8 +32,8 @@
         "index_html.039",
         "index_html.044",
         "widget_html.258",
-        "manifest_webmanifest.271",
-        "manifest_webmanifest.272"
+        "manifest_webmanifest.270",
+        "manifest_webmanifest.271"
       ],
       "flags": [
         "повтор"
@@ -75,7 +75,7 @@
       "keys": [
         "index_html.055",
         "index_html.074",
-        "manifest_webmanifest.276"
+        "manifest_webmanifest.275"
       ],
       "flags": [
         "повтор"
@@ -252,7 +252,7 @@
       ],
       "keys": [
         "index_html.048",
-        "manifest_webmanifest.274"
+        "manifest_webmanifest.273"
       ],
       "flags": [
         "повтор"
@@ -268,7 +268,7 @@
         "sign.js"
       ],
       "keys": [
-        "sign_js.269"
+        "sign_js.268"
       ],
       "flags": []
     },
@@ -282,7 +282,7 @@
         "manifest.webmanifest"
       ],
       "keys": [
-        "manifest_webmanifest.270"
+        "manifest_webmanifest.269"
       ],
       "flags": []
     },
@@ -296,7 +296,7 @@
         "manifest.webmanifest"
       ],
       "keys": [
-        "manifest_webmanifest.277"
+        "manifest_webmanifest.276"
       ],
       "flags": []
     },
@@ -310,7 +310,7 @@
         "manifest.webmanifest"
       ],
       "keys": [
-        "manifest_webmanifest.275"
+        "manifest_webmanifest.274"
       ],
       "flags": []
     },
@@ -324,7 +324,7 @@
         "manifest.webmanifest"
       ],
       "keys": [
-        "manifest_webmanifest.273"
+        "manifest_webmanifest.272"
       ],
       "flags": []
     },
@@ -338,7 +338,7 @@
         "manifest.webmanifest"
       ],
       "keys": [
-        "manifest_webmanifest.278"
+        "manifest_webmanifest.277"
       ],
       "flags": []
     },
@@ -3193,20 +3193,6 @@
       ],
       "keys": [
         "index_html.008"
-      ],
-      "flags": []
-    },
-    {
-      "ru": "Сообщество",
-      "area": "ui",
-      "areas": [
-        "ui"
-      ],
-      "files": [
-        "app.js"
-      ],
-      "keys": [
-        "app_js.268"
       ],
       "flags": []
     },

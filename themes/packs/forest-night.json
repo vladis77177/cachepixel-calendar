@@ -245,7 +245,19 @@
   "--sun-body": "#f0d867",
   "--sun-glow": "rgba(255, 238, 124, 0.35)",
   "--sun-halo": "rgba(255, 242, 158, 0.3)",
-  "--sun-inner": "#d3ac3a"
+  "--sun-inner": "#d3ac3a",
+  "--fn-clock-ink": "#17310f",
+  "--fn-cloud": "rgba(255, 255, 255, 0.78)",
+  "--fn-holiday-ink": "#6b1f18",
+  "--fn-link-green": "#2f5c21",
+  "--fn-month-green": "#224817",
+  "--fn-moon": "#ffe26a",
+  "--fn-night-edge": "#c3a16b",
+  "--fn-night-sky": "#bcecff",
+  "--fn-star": "#fff6cf",
+  "--fn-star-alt": "#d9e6ff",
+  "--fn-weekday-green": "#2f5c21",
+  "--fn-year-edge": "rgba(23, 49, 15, 0.35)"
  },
  "night": {
   "--fn-card": "#182b1e",
@@ -486,7 +498,19 @@
   "--sun-body": "#eef3e0",
   "--sun-glow": "rgba(255, 238, 124, 0.35)",
   "--sun-halo": "rgba(255, 242, 158, 0.3)",
-  "--sun-inner": "#9aa88f"
+  "--sun-inner": "#9aa88f",
+  "--fn-clock-ink": "#cfe3bd",
+  "--fn-cloud": "rgba(255, 255, 255, 0.78)",
+  "--fn-holiday-ink": "#ffb3a7",
+  "--fn-link-green": "#9fd28a",
+  "--fn-month-green": "#d6e8c8",
+  "--fn-moon": "#ffe9a8",
+  "--fn-night-edge": "#43506e",
+  "--fn-night-sky": "#141d36",
+  "--fn-star": "#fff6cf",
+  "--fn-star-alt": "#d9e6ff",
+  "--fn-weekday-green": "#b9e6a4",
+  "--fn-year-edge": "#6d7c99"
  },
  "names": {
   "ru": "Лесная ночь",

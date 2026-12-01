@@ -288,6 +288,25 @@ async function main() {
       await cdp.eval(`document.querySelector('.theme-card[data-theme-id="forest-night"]').click(); true`);
       await sleep(350);
       await shot(`${dir}theme-forest.png`);
+
+      // Виджет с активной темой: та же пара кадров, что и эталон без пака,
+      // чтобы скин виджета был виден рядом с widget-day/night.png.
+      await cdp.send("Emulation.setDeviceMetricsOverride", { width: 390, height: 844, deviceScaleFactor: 1, mobile: true });
+      for (const phase of ["day", "night"]) {
+        await cdp.eval(`(() => { const raw = JSON.parse(localStorage.getItem(${JSON.stringify(STORE_KEY)})); raw.settings.sky = ${JSON.stringify(phase)}; localStorage.setItem(${JSON.stringify(STORE_KEY)}, JSON.stringify(raw)); return true; })()`);
+        await cdp.send("Page.navigate", { url: `${base}/widget.html` });
+        await cdp.waitFor(`!!document.getElementById("widgetTasks")`, "виджет с темой");
+        await sleep(300);
+        await shot(`${dir}widget-theme-${phase}.png`, { clip: await clipOf(".widget-shell") });
+      }
+      await cdp.send("Emulation.setDeviceMetricsOverride", { width: 1280, height: 900, deviceScaleFactor: 1, mobile: false });
+      await cdp.send("Page.navigate", { url: `${base}/index.html` });
+      await cdp.waitFor(`document.querySelectorAll(".day-cell").length >= 28`, "возврат в приложение");
+      await cdp.eval(`document.querySelector("#settingsBtn").click(); true`);
+      await cdp.waitFor(`document.querySelector("#settingsDialog").open === true`, "настройки после виджета");
+      await sleep(200);
+      await cdp.eval(`(() => { const list = document.querySelector("#themeList"); list.scrollIntoView({ block: "center" }); return true; })()`);
+      await sleep(250);
       await cdp.eval(`document.querySelector('.theme-card[data-theme-id="default"]').click(); true`);
       await sleep(200);
       await cdp.eval(`document.querySelector("#settingsDialog").close(); true`);
