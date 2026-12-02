@@ -18,13 +18,13 @@
     "sign:check": "node tools/build-sign.js --check && node tools/day-icon-manifest.js --check"
   },
   "dependencies": {
-    "@capacitor/android": "8.6.0",
+    "@capacitor/android": "8.6.3",
     "@capacitor/app": "8.1.2",
-    "@capacitor/core": "8.6.0",
+    "@capacitor/core": "8.6.3",
     "@capacitor/local-notifications": "8.3.1"
   },
   "devDependencies": {
-    "@capacitor/cli": "8.6.0"
+    "@capacitor/cli": "8.6.3"
   },
   "overrides": {
     "tar": "^8.0.5"
