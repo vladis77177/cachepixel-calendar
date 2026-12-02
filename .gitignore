@@ -18,3 +18,5 @@ preview/
 /tools/theme-lab/theme-shots/
 /tools/theme-lab/terrain-probe/
 /tools/theme-lab/en-shots/
+# Локальные черновики: тексты постов — не для публикации в репо
+docs/launch-post.md

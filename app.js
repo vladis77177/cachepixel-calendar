@@ -237,6 +237,7 @@
     themeCurrent: document.getElementById("themeCurrent"),
     themeList: document.getElementById("themeList"),
     themeImportBtn: document.getElementById("themeImportBtn"),
+    themeTemplateLink: document.getElementById("themeTemplateLink"),
     themePromptBtn: document.getElementById("themePromptBtn"),
     themeResetBtn: document.getElementById("themeResetBtn"),
     themeFile: document.getElementById("themeFile"),
@@ -537,6 +538,34 @@ Rules:
    roles, keeping readability — do not copy pixels.`
   };
   // i18n:skip-end
+
+  // Копирование в буфер: основной путь — navigator.clipboard, запасной для
+  // WebView без него — невидимая textarea + execCommand. Стили через CSSOM:
+  // inline style="" запрещён CSP.
+  async function copyToClipboard(text) {
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        await navigator.clipboard.writeText(text);
+        return true;
+      }
+    } catch (error) {
+      // Падаем в запасной путь ниже.
+    }
+    try {
+      const helper = document.createElement("textarea");
+      helper.value = text;
+      helper.setAttribute("readonly", "");
+      helper.style.position = "fixed";
+      helper.style.top = "-1000px";
+      document.body.appendChild(helper);
+      helper.select();
+      const copied = document.execCommand("copy");
+      helper.remove();
+      return copied;
+    } catch (error) {
+      return false;
+    }
+  }
 
   // «9 ноября» / «November 9» — день с месяцем без года.
   function formatDayMonth(date) {
@@ -4039,34 +4068,24 @@ Rules:
       // длиннее лимита сканера (400 знаков), поэтому живёт вне словаря под
       // маркерами пропуска, как грамматика парсера. Язык — текущий интерфейсный.
       const promptText = isEnglish() ? THEME_AI_PROMPT.en : THEME_AI_PROMPT.ru;
-      let copied = false;
-      try {
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          await navigator.clipboard.writeText(promptText);
-          copied = true;
-        }
-      } catch (error) {
-        copied = false;
-      }
-      if (!copied) {
-        // Запасной путь для WebView без navigator.clipboard: невидимая
-        // textarea + execCommand. Стили через CSSOM — inline style=""
-        // запрещён CSP.
-        try {
-          const helper = document.createElement("textarea");
-          helper.value = promptText;
-          helper.setAttribute("readonly", "");
-          helper.style.position = "fixed";
-          helper.style.top = "-1000px";
-          document.body.appendChild(helper);
-          helper.select();
-          copied = document.execCommand("copy");
-          helper.remove();
-        } catch (error) {
-          copied = false;
-        }
-      }
+      const copied = await copyToClipboard(promptText);
       showToast(copied ? t("ui.505") : t("ui.503"));
+    });
+    // В APK у WebView нет обработчика загрузок для локальных ассетов (ссылка с
+    // download тихо умирает: внешнему браузеру https://localhost недоступен),
+    // поэтому сохранение, как у JSON-экспорта, идёт нативным методом в общую
+    // папку «Загрузки»; в браузере — обычное скачивание файла.
+    if (els.themeTemplateLink) els.themeTemplateLink.addEventListener("click", (event) => {
+      event.preventDefault();
+      fetch("themes/template.json")
+        .then((response) => response.text())
+        .then((text) => saveFileOnDevice("cachepixel-theme-template.json", text, "application/json"))
+        .then((result) => {
+          showToast(result.ok
+            ? (result.path ? t("ui.511").replace("{0}", result.path) : t("ui.510"))
+            : t("ui.509"));
+        })
+        .catch(() => showToast(t("ui.509")));
     });
     if (els.themeList) {
       els.themeList.addEventListener("click", (event) => {
