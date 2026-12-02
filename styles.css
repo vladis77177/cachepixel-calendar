@@ -1560,6 +1560,7 @@ html[data-holiday="on"] .island-grass {
   font-weight: 600;
   line-height: 1;
   cursor: pointer;
+  text-decoration: none;
   transition:
     transform 0.08s steps(2, end),
     box-shadow 0.08s steps(2, end),
@@ -2683,6 +2684,7 @@ html[data-profile="full"] .day-dialog::backdrop {
     inset 0 2px 0 var(--fn-btn-top-soft);
   color: var(--fn-533b20);
   cursor: pointer;
+  text-decoration: none;
   transition:
     transform 0.08s steps(2, end),
     box-shadow 0.08s steps(2, end);

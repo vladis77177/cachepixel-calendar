@@ -237,6 +237,7 @@
     themeCurrent: document.getElementById("themeCurrent"),
     themeList: document.getElementById("themeList"),
     themeImportBtn: document.getElementById("themeImportBtn"),
+    themePromptBtn: document.getElementById("themePromptBtn"),
     themeResetBtn: document.getElementById("themeResetBtn"),
     themeFile: document.getElementById("themeFile"),
     exportIcsBtn: document.getElementById("exportIcsBtn"),
@@ -464,6 +465,78 @@ const TOAST_ACTION_MS = 6000;
     return Boolean(window.PixelI18n && typeof window.PixelI18n.language === "function"
       && window.PixelI18n.language() === "en");
   }
+
+  // i18n:skip-start
+  // Промпт для сбора темы через внешний ИИ (кнопка в настройках тем). Это
+  // контент, а не подпись интерфейса: строка длиннее лимита сканера (400
+  // знаков), поэтому живёт вне словаря. Держать в синхроне с docs/theme-prompt.md.
+  const THEME_AI_PROMPT = {
+    ru: `Ты собираешь тему для календаря CachePixel. Верни ТОЛЬКО JSON без пояснений.
+
+Форма: скопируй структуру themes/template.json:
+{
+  "format": 1,
+  "id": "lowercase-latin-with-dashes",
+  "name": "Название",
+  "names": { "ru": "Название", "en": "Name" },
+  "author": "автор",
+  "version": "1.0",
+  "veil": false,
+  "day": { "--токен": "#rrggbb", ... },
+  "night": { "--токен": "#rrggbb", ... }
+}
+
+Токенов в теме — не больше 40. Используй только токены из списка:
+--paper --paper-deep --ink --ink-soft --line --green --green-dark --green-light
+--gold --red --blue --sky-top --sky-mid --sky-bottom --fn-panel --fn-panel-2
+--fn-card --fn-card-alt --fn-cell --fn-inset --fn-track --fn-dash
+--fn-body-ink --fn-muted-ink --fn-strong-ink --fn-weekday-ink --fn-outside-ink
+--fn-btn-face --fn-btn-top --fn-btn-bottom --fn-btn-ink --fn-focus-ring
+--fn-pill --fn-pill-ink --fn-pill-done --fn-pill-done-ink
+
+Правила:
+1. День: светлая бумага, тёмный текст. Ночь: тёмная бумага, светлый текст.
+2. Контраст текста к подложке не ниже 4.5:1: проверяй пары
+   ink/paper, fn-body-ink/fn-card, fn-muted-ink/fn-card,
+   fn-btn-ink/fn-btn-top.
+3. Никакого CSS, url(), var(), шрифтов, анимаций и картинок.
+4. id — латиница в нижнем регистре и дефисы; поля name/names/author/version заполнены.
+5. Если дан образец-картинка, возьми из него 3-5 ключевых цветов и разложи их
+   по ролям, сохранив читаемость, а не копируй пиксели.`,
+    en: `You are building a theme for the CachePixel calendar. Return ONLY JSON, no explanations.
+
+Shape: copy the structure of themes/template.json:
+{
+  "format": 1,
+  "id": "lowercase-latin-with-dashes",
+  "name": "Name",
+  "names": { "ru": "Название", "en": "Name" },
+  "author": "author",
+  "version": "1.0",
+  "veil": false,
+  "day": { "--token": "#rrggbb", ... },
+  "night": { "--token": "#rrggbb", ... }
+}
+
+Use at most 40 tokens per palette. Only tokens from this list:
+--paper --paper-deep --ink --ink-soft --line --green --green-dark --green-light
+--gold --red --blue --sky-top --sky-mid --sky-bottom --fn-panel --fn-panel-2
+--fn-card --fn-card-alt --fn-cell --fn-inset --fn-track --fn-dash
+--fn-body-ink --fn-muted-ink --fn-strong-ink --fn-weekday-ink --fn-outside-ink
+--fn-btn-face --fn-btn-top --fn-btn-bottom --fn-btn-ink --fn-focus-ring
+--fn-pill --fn-pill-ink --fn-pill-done --fn-pill-done-ink
+
+Rules:
+1. Day: light paper, dark text. Night: dark paper, light text.
+2. Text-to-background contrast at least 4.5:1 — check the pairs
+   ink/paper, fn-body-ink/fn-card, fn-muted-ink/fn-card,
+   fn-btn-ink/fn-btn-top.
+3. No CSS, url(), var(), fonts, animations, or images.
+4. id is lowercase Latin with dashes; name/names/author/version are filled in.
+5. If a sample image is given, pick 3-5 key colors from it and map them to
+   roles, keeping readability — do not copy pixels.`
+  };
+  // i18n:skip-end
 
   // «9 ноября» / «November 9» — день с месяцем без года.
   function formatDayMonth(date) {
@@ -3961,6 +4034,40 @@ const TOAST_ACTION_MS = 6000;
     if (els.themeImportBtn) els.themeImportBtn.addEventListener("click", () => els.themeFile.click());
     if (els.themeFile) els.themeFile.addEventListener("change", handleThemeFile);
     if (els.themeResetBtn) els.themeResetBtn.addEventListener("click", resetTheme);
+    if (els.themePromptBtn) els.themePromptBtn.addEventListener("click", async () => {
+      // Промпт — это контент для внешнего ИИ, а не подпись интерфейса: строка
+      // длиннее лимита сканера (400 знаков), поэтому живёт вне словаря под
+      // маркерами пропуска, как грамматика парсера. Язык — текущий интерфейсный.
+      const promptText = isEnglish() ? THEME_AI_PROMPT.en : THEME_AI_PROMPT.ru;
+      let copied = false;
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(promptText);
+          copied = true;
+        }
+      } catch (error) {
+        copied = false;
+      }
+      if (!copied) {
+        // Запасной путь для WebView без navigator.clipboard: невидимая
+        // textarea + execCommand. Стили через CSSOM — inline style=""
+        // запрещён CSP.
+        try {
+          const helper = document.createElement("textarea");
+          helper.value = promptText;
+          helper.setAttribute("readonly", "");
+          helper.style.position = "fixed";
+          helper.style.top = "-1000px";
+          document.body.appendChild(helper);
+          helper.select();
+          copied = document.execCommand("copy");
+          helper.remove();
+        } catch (error) {
+          copied = false;
+        }
+      }
+      showToast(copied ? t("ui.505") : t("ui.503"));
+    });
     if (els.themeList) {
       els.themeList.addEventListener("click", (event) => {
         const remove = event.target.closest("[data-theme-remove]");
