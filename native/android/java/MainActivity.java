@@ -20,6 +20,7 @@ public class MainActivity extends BridgeActivity {
         DayIconSwitcher.apply(this);
         DayIconSwitcher.scheduleNext(this);
         registerPlugin(WidgetBridgePlugin.class);
+        registerPlugin(VibePlugin.class);
         super.onCreate(savedInstanceState);
         WebView webView = bridgeWebView();
         if (webView == null) return;

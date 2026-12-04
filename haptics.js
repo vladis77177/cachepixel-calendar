@@ -1,6 +1,7 @@
-// Тактильная отдача. В APK — @capacitor/haptics (на Android настоящая амплитуда:
-// Light 110/255, Medium 180/255, Error — двойной удар), в браузере — navigator.vibrate
-// с длительностью: веб-API амплитуду не умеет. Выключено — ни один путь не вызывается.
+// Тактильная отдача. В APK — свой нативный плагин Vibe (native/android/java/VibePlugin.java):
+// те же рисунки, что у пресетов Capacitor Haptics, но с амплитудой 80% — Light 88/255,
+// Medium 144/255, Error 96 → пауза → 200. В браузере — navigator.vibrate длительностью
+// (веб-API амплитуду не умеет). Выключено — ни один путь не вызывается.
 //
 // Сигналов три, по числу мест, где глаз смотрит не на экран:
 //   done   — отметка дела (самое частое, поэтому лёгкий удар);
@@ -10,14 +11,16 @@
   "use strict";
 
   const SIGNALS = {
-    done: { impact: "LIGHT", fallback: 10 },
-    remove: { impact: "MEDIUM", fallback: 20 },
-    error: { notification: "ERROR", fallback: [15, 50, 15] }
+    done: { fallback: 10 },
+    remove: { fallback: 20 },
+    error: { fallback: [15, 50, 15] }
   };
 
-  function plugin(scope) {
+  function bridge(scope) {
     const capacitor = scope.Capacitor;
-    return capacitor && capacitor.Plugins ? capacitor.Plugins.Haptics : null;
+    const plugins = capacitor && capacitor.Plugins;
+    if (!plugins || !plugins.Vibe || typeof plugins.Vibe.fire !== "function") return null;
+    return plugins.Vibe;
   }
 
   // Короткий отклик. Возвращает true, если сигнал куда-то ушёл: тестам и smoke
@@ -29,11 +32,9 @@
     const host = scope || global;
     // Вибрация — украшение: её отказ не должен ломать само действие.
     try {
-      const haptics = plugin(host);
-      if (haptics) {
-        const call = signal.notification
-          ? haptics.notification({ type: signal.notification })
-          : haptics.impact({ style: signal.impact });
+      const vibe = bridge(host);
+      if (vibe) {
+        const call = vibe.fire({ kind });
         if (call && typeof call.catch === "function") call.catch(() => {});
         return true;
       }

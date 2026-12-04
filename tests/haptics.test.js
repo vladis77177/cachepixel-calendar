@@ -6,20 +6,16 @@ const path = require("node:path");
 const Haptics = require(path.join(__dirname, "..", "haptics.js"));
 
 function fakeBridge(calls) {
-  const record = (kind) => (options) => {
-    calls.push([kind, kind === "impact" ? options.style : options.type]);
-    return Promise.resolve();
-  };
-  return { Capacitor: { Plugins: { Haptics: { impact: record("impact"), notification: record("notification") } } } };
+  return { Capacitor: { Plugins: { Vibe: { fire: (options) => { calls.push(options.kind); return Promise.resolve(); } } } } };
 }
 
-test("сигналы: отметка — Light, удаление — Medium, ошибка — Error", () => {
+test("сигналы уходят в нативный плагин по имени", () => {
   const calls = [];
   const scope = fakeBridge(calls);
   assert.equal(Haptics.fire("done", { haptics: true }, scope), true);
   assert.equal(Haptics.fire("remove", {}, scope), true);
   assert.equal(Haptics.fire("error", {}, scope), true);
-  assert.deepEqual(calls, [["impact", "LIGHT"], ["impact", "MEDIUM"], ["notification", "ERROR"]]);
+  assert.deepEqual(calls, ["done", "remove", "error"]);
 });
 
 test("выключено в настройках — мост даже не трогаем", () => {
@@ -39,7 +35,7 @@ test("без плагина — navigator.vibrate длительностью", (
 });
 
 test("отказ вибромотора не превращается в исключение", () => {
-  const broken = { Capacitor: { Plugins: { Haptics: { impact: () => { throw new Error("no vibrator"); } } } } };
+  const broken = { Capacitor: { Plugins: { Vibe: { fire: () => { throw new Error("no vibrator"); } } } } };
   assert.equal(Haptics.fire("done", {}, broken), false);
   const noNavigator = { navigator: { vibrate: () => { throw new Error("blocked"); } } };
   assert.equal(Haptics.fire("remove", {}, noNavigator), false);

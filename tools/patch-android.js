@@ -39,7 +39,7 @@ function readNative(file) {
 const packageDir = path.join(APP, "java", ...PACKAGE.split("."));
 fs.mkdirSync(packageDir, { recursive: true });
 
-for (const file of ["WidgetBridgePlugin.java", "CalendarWidgetProvider.java", "WidgetToggleReceiver.java", "DayIconSwitcher.java", "DayIconReceiver.java", "MainActivity.java"]) {
+for (const file of ["WidgetBridgePlugin.java", "VibePlugin.java", "CalendarWidgetProvider.java", "WidgetToggleReceiver.java", "DayIconSwitcher.java", "DayIconReceiver.java", "MainActivity.java"]) {
   fs.writeFileSync(path.join(packageDir, file), readNative(file));
 }
 

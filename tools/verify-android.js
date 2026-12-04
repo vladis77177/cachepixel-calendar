@@ -26,7 +26,7 @@ check(manifest.includes("POST_NOTIFICATIONS"), "Notification permission is missi
 check(manifest.includes("SCHEDULE_EXACT_ALARM"), "Exact alarm permission is missing");
 check(
   manifest.includes("android.permission.VIBRATE"),
-  "VIBRATE is missing: @capacitor/haptics needs it for the task/delete/error feedback"
+  "VIBRATE is missing: the native VibePlugin needs it for the task/delete/error feedback"
 );
 check(
   /<uses-permission android:name="android\.permission\.WRITE_EXTERNAL_STORAGE" android:maxSdkVersion="28" \/>/.test(manifest),
