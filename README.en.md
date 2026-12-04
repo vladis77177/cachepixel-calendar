@@ -45,6 +45,7 @@ If you don't need sync and only want to install the app, any static server will 
 - Repeats keep independent check marks and deletions per day; you can edit the whole series or delete a single day / the whole series.
 - Everything is saved automatically to the browser's `localStorage` (key `cachepixel-v1`, data schema `version: 4`; data from older builds under the key `pixel-calendar-2027-v1` migrates itself on first launch).
 - Deletion is never accidental: a toast with an "Undo" button appears for 6 seconds and restores the entry.
+- In the APK, completing a task, deleting one and a failed action give a short vibration; the "Vibration" switch lives in settings.
 - "Move unfinished to tomorrow" in the day dialog sends all unfinished plain tasks to the next day at once (timed tasks get their reminders recalculated).
 - The quick-add line understands plain text: "tomorrow 15:00 call mom", "friday at 9 am", "in 3 days at 12.12", "december 12 2027". (Russian and English phrasing are both supported; the parser follows the interface language.)
 
@@ -190,7 +191,7 @@ npm ci
 npm run check            # syntax of all JS files
 npm test                 # merging and server, reminders, series stats, repeat rules, natural input, the sign and localisation
 npm run build:web        # copies the site into www/
-npm run smoke            # 107 live-Chrome checks
+npm run smoke            # 108 live-Chrome checks
 npx cap add android      # creates the Capacitor 8 Android project
 node tools/patch-android.js
 ./gradlew assembleDebug  # builds the debug APK (and release, if keystore.properties exists)
@@ -312,7 +313,7 @@ The project is not affiliated with Mojang or Microsoft; "Minecraft" is a tradema
 - `notifications.js` — reminders via Capacitor Local Notifications.
 - `sync-server/server.js` — home sync server and static hosting.
 - `tests/` — tests for merging, the server, reminders, stats, the domain and natural input (`npm test`).
-- `tools/smoke.js` — a 107-check live-Chrome run (`npm run smoke`).
+- `tools/smoke.js` — a 108-check live-Chrome run (`npm run smoke`).
 - `.github/ISSUE_TEMPLATE/` — "Bug" and "Idea" issue forms (opened by the buttons in settings).
 - `PRIVACY.md` — the privacy policy as a separate document (for stores and reviews).
 - `manifest.webmanifest` — PWA parameters.

@@ -986,6 +986,25 @@ function isoToday() {
     })()`);
     check("обновления: в браузере выключателя нет (и запроса тоже)", updateRow.exists && updateRow.hidden === true, JSON.stringify(updateRow));
 
+    // Вибрация: тумблер есть и в браузере, выключение гасит отклик и переживает
+    // перезагрузку. Сам мотор в headless не проверить — проверяем решение модуля.
+    const haptic = await cdp.eval(`(() => {
+      const row = document.getElementById("hapticRow");
+      const toggle = document.getElementById("hapticToggle");
+      const api = window.PixelHaptics;
+      if (!row || !toggle || !api) return { ok: false, why: "нет разметки или модуля" };
+      const hidden = row.hidden;
+      toggle.checked = false;
+      toggle.dispatchEvent(new Event("change", { bubbles: true }));
+      const off = (${readStore})?.settings || {};
+      const blocked = api.fire("done", { haptics: false });
+      toggle.checked = true;
+      toggle.dispatchEvent(new Event("change", { bubbles: true }));
+      const on = (${readStore})?.settings || {};
+      return { ok: !hidden && off.haptics === false && blocked === false && on.haptics === true, hidden, off: off.haptics, blocked, on: on.haptics };
+    })()`);
+    check("вибрация: тумблер выключает отклик и сохраняет выбор в настройках", haptic.ok, JSON.stringify(haptic));
+
     // Знак в шапке — постоянный логотип бренда без числа, поэтому сверяем его
     // с разметкой того же генератора (build-sign.js), а не с «похоже выглядит».
     const brandSign = await cdp.eval(`(() => {
@@ -1273,6 +1292,28 @@ function isoToday() {
     ));
     check("тема: у своих тем метка «Сообщество», у официальных её нет", await cdp.eval(
       `(() => { const own = document.querySelector("#themeList .theme-card[data-theme-id='smoke-alpha'] .theme-card-badge"); const official = document.querySelector("#themeList .theme-card[data-theme-id='forest-night'] .theme-card-badge"); return Boolean(own) && own.textContent.trim() === "Сообщество" && !official; })()`
+    ));
+    // 15b. Тема с провалом контраста: тост перечисляет все пары и даёт
+    // скопировать отчёт для ИИ; в сохранённые такая тема не попадает.
+    const badFile = path.join(themeDir, "smoke-bad.json");
+    const badBase = JSON.parse(fs.readFileSync(path.join(ROOT, "themes", "template.json"), "utf8"));
+    badBase.id = "smoke-bad";
+    badBase.name = "Smoke Bad";
+    badBase.names = { ru: "Smoke Bad", en: "Smoke Bad" };
+    badBase.author = "test";
+    badBase.version = "1.0";
+    badBase.day["--paper"] = "#ffffff";
+    badBase.day["--ink"] = "#eeeeee";
+    badBase.day["--fn-card"] = "#ffffff";
+    badBase.day["--fn-muted-ink"] = "#dddddd";
+    fs.writeFileSync(badFile, JSON.stringify(badBase));
+    await importTheme(badFile);
+    await cdp.waitFor(
+      `(() => { const t = document.getElementById("toast"); return Boolean(t) && t.classList.contains("is-visible") && t.textContent.includes("--ink/--paper"); })()`,
+      "отказ по контрасту показан списком пар"
+    );
+    check("тема: отказ по контрасту перечисляет пары и даёт скопировать отчёт", await cdp.eval(
+      `(() => { const t = document.getElementById("toast"); const a = document.getElementById("toastAction"); const s = (${readStore})?.settings || {}; return t.textContent.includes("Тема не подошла") && t.textContent.includes("--fn-muted-ink/--fn-card") && t.textContent.includes("4.5") && !a.hidden && a.textContent.includes("Скопировать") && s.themeSaves.length === 2; })()`
     ));
     await cdp.send("Page.navigate", { url: `http://127.0.0.1:${serverPort}/index.html` });
     await cdp.waitFor(`document.querySelectorAll(".day-cell").length >= 28`, "календарь после перезагрузки со своими темами");

@@ -399,12 +399,16 @@ if (!manifest.includes("android.app.shortcuts")) {
   );
 }
 
-// Разрешения для напоминаний и виджета. Capacitor сам добавляет часть из них,
-// но проверка по имени не даёт дублировать записи при повторном патче.
+// Разрешения для напоминаний, виджета и тактильной отдачи. Capacitor сам добавляет
+// часть из них, но проверка по имени не даёт дублировать записи при повторном патче.
+// VIBRATE объявлен и в манифесте @capacitor/haptics, однако плагинные манифесты
+// сливаются только на сборке — в исходном манифесте приложения его нет, а verify
+// смотрит именно исходник.
 const PERMISSIONS = [
   "android.permission.RECEIVE_BOOT_COMPLETED",
   "android.permission.POST_NOTIFICATIONS",
-  "android.permission.SCHEDULE_EXACT_ALARM"
+  "android.permission.SCHEDULE_EXACT_ALARM",
+  "android.permission.VIBRATE"
 ];
 PERMISSIONS.forEach((name) => {
   if (manifest.includes(name)) return;

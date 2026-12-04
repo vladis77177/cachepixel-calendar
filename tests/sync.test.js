@@ -42,6 +42,7 @@ function state(tasks, series, settings) {
       morningDigest: false,
       digestTime: "08:00",
       updateCheck: true,
+      haptics: true,
       templates: [],
       themeId: "default",
       themePack: null,

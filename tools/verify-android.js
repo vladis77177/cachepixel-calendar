@@ -25,6 +25,10 @@ check(manifest.includes("RECEIVE_BOOT_COMPLETED"), "Boot permission is missing")
 check(manifest.includes("POST_NOTIFICATIONS"), "Notification permission is missing");
 check(manifest.includes("SCHEDULE_EXACT_ALARM"), "Exact alarm permission is missing");
 check(
+  manifest.includes("android.permission.VIBRATE"),
+  "VIBRATE is missing: @capacitor/haptics needs it for the task/delete/error feedback"
+);
+check(
   /<uses-permission android:name="android\.permission\.WRITE_EXTERNAL_STORAGE" android:maxSdkVersion="28" \/>/.test(manifest),
   "WRITE_EXTERNAL_STORAGE with maxSdkVersion=\"28\" is missing: Android 7–9 needs it to write the JSON backup into the public Downloads folder"
 );

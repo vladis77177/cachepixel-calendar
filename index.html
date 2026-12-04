@@ -662,6 +662,12 @@
             <span data-i18n="ui.409">Проверять обновления</span>
           </label>
           <p class="settings-note" id="updateCheckNote" hidden data-i18n="ui.201">Раз в полчаса приложение спрашивает у GitHub номер последней версии — уходит только запрос, без задач и настроек. Выключите, и сеть не используется вовсе.</p>
+          <label class="toggle-row" id="hapticRow">
+            <input type="checkbox" id="hapticToggle" checked>
+            <span class="toggle-mark" aria-hidden="true"></span>
+            <span data-i18n="ui.507">Вибрация</span>
+          </label>
+          <p class="settings-note" id="hapticNote" data-i18n="ui.508">Короткий отклик на отметку дела, удаление и ошибку. Работает в приложении; в браузере — если устройство умеет вибрировать.</p>
         </section>
 
         <section class="settings-section">
@@ -835,6 +841,7 @@
   <script src="sync.js" defer></script>
   <script src="series-stats.js" defer></script>
   <script src="notifications.js" defer></script>
+  <script src="haptics.js" defer></script>
   <script src="app.js" defer></script>
 </body>
 </html>

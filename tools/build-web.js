@@ -25,6 +25,7 @@ const FILES = [
   "sync.js",
   "series-stats.js",
   "notifications.js",
+  "haptics.js",
   "widget.html",
   "widget.css",
   "widget-night.css",

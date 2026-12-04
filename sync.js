@@ -33,6 +33,7 @@
     morningDigest: false,
     digestTime: "08:00",
     updateCheck: true,
+    haptics: true,
     templates: [],
     themeId: "default",
     themePack: null,
@@ -102,6 +103,8 @@
       // Мусор в поле не должен тихо включать сеть: только явный false выключает,
       // всё остальное — включено по умолчанию, как и раньше.
       updateCheck: source.updateCheck !== false,
+      // Тактильная отдача: по умолчанию включена, выключает только явный false.
+      haptics: source.haptics !== false,
       templates: normalizeTemplates(source.templates),
       themeId: normalizeThemeId(source.themeId),
       themePack: normalizeThemePack(source.themeId, source.themePack),

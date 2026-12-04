@@ -71,6 +71,7 @@
     morningDigest: false,
     digestTime: DIGEST_TIME_DEFAULT,
     updateCheck: true,
+    haptics: true,
     templates: [],
     themeId: "default",
     themePack: null,
@@ -225,6 +226,7 @@
     updateCheckRow: document.getElementById("updateCheckRow"),
     updateCheckToggle: document.getElementById("updateCheckToggle"),
     updateCheckNote: document.getElementById("updateCheckNote"),
+    hapticToggle: document.getElementById("hapticToggle"),
     snow: document.querySelector(".snow"),
     decorToggle: document.getElementById("decorToggle"),
     settingsBuild: document.getElementById("settingsBuild"),
@@ -494,12 +496,16 @@ const TOAST_ACTION_MS = 6000;
 --fn-body-ink --fn-muted-ink --fn-strong-ink --fn-weekday-ink --fn-outside-ink
 --fn-btn-face --fn-btn-top --fn-btn-bottom --fn-btn-ink --fn-focus-ring
 --fn-pill --fn-pill-ink --fn-pill-done --fn-pill-done-ink
+--fn-322213 --fn-2f2013 --fn-4b371f
 
 Правила:
 1. День: светлая бумага, тёмный текст. Ночь: тёмная бумага, светлый текст.
-2. Контраст текста к подложке не ниже 4.5:1: проверяй пары
-   ink/paper, fn-body-ink/fn-card, fn-muted-ink/fn-card,
-   fn-btn-ink/fn-btn-top.
+2. Контраст считай численно (WCAG) и держи не ниже порога, иначе пак отклонят.
+   Обычный текст, 4.5:1 — пары ink/paper, fn-body-ink/paper, fn-body-ink/fn-card,
+   fn-muted-ink/fn-card, fn-btn-ink/fn-btn-top.
+   Крупный заголовок днём, 3:1 — пары fn-322213/fn-panel, fn-2f2013/paper,
+   fn-4b371f/fn-cell.
+   «X/Y» читается «цвет X на фоне Y»; если пара не проходит, меняй цвет, пока не пройдёт.
 3. Никакого CSS, url(), var(), шрифтов, анимаций и картинок.
 4. id — латиница в нижнем регистре и дефисы; поля name/names/author/version заполнены.
 5. Если дан образец-картинка, возьми из него 3-5 ключевых цветов и разложи их
@@ -526,18 +532,36 @@ Use at most 40 tokens per palette. Only tokens from this list:
 --fn-body-ink --fn-muted-ink --fn-strong-ink --fn-weekday-ink --fn-outside-ink
 --fn-btn-face --fn-btn-top --fn-btn-bottom --fn-btn-ink --fn-focus-ring
 --fn-pill --fn-pill-ink --fn-pill-done --fn-pill-done-ink
+--fn-322213 --fn-2f2013 --fn-4b371f
 
 Rules:
 1. Day: light paper, dark text. Night: dark paper, light text.
-2. Text-to-background contrast at least 4.5:1 — check the pairs
-   ink/paper, fn-body-ink/fn-card, fn-muted-ink/fn-card,
-   fn-btn-ink/fn-btn-top.
+2. Compute contrast numerically (WCAG) and keep it above the threshold, or the pack is rejected.
+   Body text, 4.5:1 — pairs ink/paper, fn-body-ink/paper, fn-body-ink/fn-card,
+   fn-muted-ink/fn-card, fn-btn-ink/fn-btn-top.
+   Large heading in the day phase, 3:1 — pairs fn-322213/fn-panel, fn-2f2013/paper,
+   fn-4b371f/fn-cell.
+   "X/Y" means "color X on background Y"; if a pair fails, change the color until it passes.
 3. No CSS, url(), var(), fonts, animations, or images.
 4. id is lowercase Latin with dashes; name/names/author/version are filled in.
 5. If a sample image is given, pick 3-5 key colors from it and map them to
    roles, keeping readability — do not copy pixels.`
   };
   // i18n:skip-end
+
+  // Отчёт об отказе по контрасту — текст на английском для вставки в чат с ИИ.
+  // Пары и пороги берутся из theme.js:audit (role — устойчивый id пары), поэтому
+  // отчёт всегда совпадает с тем, что реально проверяет приложение.
+  function themeRejectReport(failures) {
+    const lines = failures.map((item) =>
+      `- ${item.phase}: ${item.fg} on ${item.bg} (${item.role}) = ${item.ratio}:1, need ${item.need}:1`);
+    return [
+      "The theme was rejected by the CachePixel contrast check.",
+      "Fix these pairs and return the full JSON pack again; WCAG ratio must reach the needed value:",
+      ...lines,
+      "Tokens are CSS variables in the day/night palettes: change their colors and keep the rest of the pack."
+    ].join("\n");
+  }
 
   // Копирование в буфер: основной путь — navigator.clipboard, запасной для
   // WebView без него — невидимая textarea + execCommand. Стили через CSSOM:
@@ -583,6 +607,13 @@ Rules:
 
   function capitalize(text) {
     return text.charAt(0).toUpperCase() + text.slice(1);
+  }
+
+  // Тактильная отдача: три сигнала из haptics.js, выключение — в настройках.
+  // Модуль может не загрузиться (старый кэш service worker) — тогда просто тишина.
+  function haptic(kind) {
+    if (!window.PixelHaptics) return false;
+    return window.PixelHaptics.fire(kind, state.settings);
   }
 
   function makeId() {
@@ -713,6 +744,7 @@ Rules:
         morningDigest: rawSettings.morningDigest === true,
         digestTime: normalizeDigestTimeValue(rawSettings.digestTime),
         updateCheck: rawSettings.updateCheck !== false,
+        haptics: rawSettings.haptics !== false,
         templates: normalizeTemplates(rawSettings.templates),
         themeId: normalizeThemeId(rawSettings.themeId),
         themePack: normalizeThemePack(normalizeThemeId(rawSettings.themeId), rawSettings.themePack),
@@ -2233,6 +2265,7 @@ Rules:
     renderTaskList();
     refreshDialogSummary();
     updateMainAfterTaskChange();
+    haptic("done");
     showToast(checked ? t("ui.062") : t("ui.089"));
   }
 
@@ -2344,6 +2377,7 @@ Rules:
     renderTaskList();
     refreshDialogSummary();
     updateMainAfterTaskChange();
+    haptic("remove");
     showToast(removed.done ? t("ui.058") : t("ui.090"), {
       label: t("ui.159"),
       run() {
@@ -2376,6 +2410,7 @@ Rules:
     saveStore();
     populateDialog();
     updateMainAfterTaskChange();
+    haptic("remove");
     showToast(t("ui.256"), {
       label: t("ui.159"),
       run() {
@@ -2404,6 +2439,7 @@ Rules:
     saveStore();
     populateDialog();
     updateMainAfterTaskChange();
+    haptic("remove");
     showToast(t("ui.175"), {
       label: t("ui.159"),
       run() {
@@ -2649,6 +2685,7 @@ Rules:
     els.holidaySelect.value = state.settings.holiday;
     els.digestToggle.checked = state.settings.morningDigest;
     if (els.updateCheckToggle) els.updateCheckToggle.checked = updateCheckEnabled();
+    if (els.hapticToggle) els.hapticToggle.checked = state.settings.haptics !== false;
     if (els.digestTime) {
       els.digestTime.value = state.settings.digestTime;
       els.digestTime.disabled = !state.settings.morningDigest;
@@ -3121,13 +3158,25 @@ Rules:
     try {
       const result = window.PixelTheme.fromJson(await file.text());
       if (!result.ok) {
+        haptic("error");
         showToast(t("ui.454") + result.errors[0]);
         return;
       }
       const failures = window.PixelTheme.audit(result.pack);
       if (failures.length) {
-        const first = failures[0];
-        showToast(t("ui.454") + `contrast ${first.ratio}:1 < ${first.need}:1 ${first.phase} ${first.fg} / ${first.bg}`);
+        // Все провалы, а не первый: ИИ нужно видеть весь список. Отчёт кладётся в
+        // буфер кнопкой тоста — иначе человек пересказывает отказ на глаз.
+        const brief = failures
+          .map((item) => `${item.phase} ${item.fg}/${item.bg} ${item.ratio}<${item.need}`)
+          .join("; ");
+        haptic("error");
+        showToast(`${t("ui.454")} ${brief}`, {
+          label: t("ui.478"),
+          run: async () => {
+            const copied = await copyToClipboard(themeRejectReport(failures));
+            showToast(copied ? t("ui.505") : t("ui.503"));
+          }
+        });
         return;
       }
       // Пак с id официального — это сам официальный пак: не двоим список, а
@@ -3155,6 +3204,7 @@ Rules:
     try {
       const parsed = JSON.parse(await file.text());
       if (!parsed || (!parsed.tasks && !parsed.series)) {
+        haptic("error");
         showToast(t("ui.026"));
         return;
       }
@@ -3173,6 +3223,7 @@ Rules:
       updateSettingsMeta();
       showToast(t("ui.204"));
     } catch (error) {
+      haptic("error");
       showToast(t("ui.133"));
     }
   }
@@ -3437,6 +3488,7 @@ Rules:
     if (result.ok) {
       showToast(mode === "connect" ? t("ui.180") : t("ui.218"));
     } else {
+      haptic("error");
       showToast(result.reason || t("ui.212"));
     }
   }
@@ -4121,6 +4173,15 @@ Rules:
         state.settings.updateCheck = els.updateCheckToggle.checked;
         saveStore();
         applyUpdateCheckSetting();
+      });
+    }
+
+    if (els.hapticToggle) {
+      els.hapticToggle.addEventListener("change", () => {
+        state.settings.haptics = els.hapticToggle.checked;
+        saveStore();
+        // Отклик сразу: включение слышно, выключение — нет (это и есть суть тумблера).
+        if (els.hapticToggle.checked) haptic("done");
       });
     }
 

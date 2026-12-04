@@ -150,6 +150,26 @@ test("аудит: крупный текст проходит по 3:1, обыч�
   assert.deepEqual(Theme.audit(nightOnly), []);
 });
 
+test("аудит: у каждого провала есть роль и фаза для отчёта ИИ", () => {
+  const pack = Theme.validate({
+    id: "roles",
+    name: "Roles",
+    day: { "--ink": "#eeeeee", "--paper": "#ffffff", "--fn-muted-ink": "#dddddd", "--fn-card": "#ffffff" },
+    night: { "--ink": "#111111", "--paper": "#000000" }
+  }).pack;
+  const failures = Theme.audit(pack);
+  const day = failures.filter((item) => item.phase === "day").map((item) => item.role);
+  const night = failures.filter((item) => item.phase === "night").map((item) => item.role);
+  assert.ok(day.includes("main-text"), JSON.stringify(failures));
+  assert.ok(day.includes("muted-text"), JSON.stringify(failures));
+  assert.ok(night.includes("main-text"), JSON.stringify(failures));
+  failures.forEach((item) => {
+    assert.match(item.role, /^[a-z-]+$/, `роль должна быть английским id: ${item.role}`);
+    assert.equal(typeof item.ratio, "number");
+    assert.equal(typeof item.need, "number");
+  });
+});
+
 test("apply ставит свойства темы и снимает их для default", () => {
   const props = new Map();
   const el = {

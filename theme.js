@@ -557,15 +557,17 @@
   // Крупные пары — только день: ночью эти элементы красятся отдельными токенами
   // из литералов styles.css, их в BUILTIN нет, и проверка давала бы ложный провал
   // маленькому паку. Ночной крупный текст ловит полный theme-audit.js в Chrome.
+  // role — устойчивый английский id пары: он уходит в отчёт для ИИ и в тост,
+  // поэтому не зависит от языка интерфейса (what остаётся для CLI и тестов).
   const CONTRAST_PAIRS = [
-    { fg: "--fn-body-ink", bg: "--fn-card", what: "текст карточки" },
-    { fg: "--fn-body-ink", bg: "--paper", what: "текст на бумаге" },
-    { fg: "--ink", bg: "--paper", what: "основной текст" },
-    { fg: "--fn-muted-ink", bg: "--fn-card", what: "второстепенный текст" },
-    { fg: "--fn-btn-ink", bg: "--fn-btn-top", what: "текст кнопок" },
-    { fg: "--fn-322213", bg: "--fn-panel", what: "крупный заголовок периода", min: 3, dayOnly: true },
-    { fg: "--fn-2f2013", bg: "--paper", what: "крупный заголовок шапки", min: 3, dayOnly: true },
-    { fg: "--fn-4b371f", bg: "--fn-cell", what: "крупный номер дня", min: 3, dayOnly: true }
+    { fg: "--fn-body-ink", bg: "--fn-card", role: "card-text", what: "текст карточки" },
+    { fg: "--fn-body-ink", bg: "--paper", role: "paper-text", what: "текст на бумаге" },
+    { fg: "--ink", bg: "--paper", role: "main-text", what: "основной текст" },
+    { fg: "--fn-muted-ink", bg: "--fn-card", role: "muted-text", what: "второстепенный текст" },
+    { fg: "--fn-btn-ink", bg: "--fn-btn-top", role: "button-text", what: "текст кнопок" },
+    { fg: "--fn-322213", bg: "--fn-panel", role: "period-title", what: "крупный заголовок периода", min: 3, dayOnly: true },
+    { fg: "--fn-2f2013", bg: "--paper", role: "header-title", what: "крупный заголовок шапки", min: 3, dayOnly: true },
+    { fg: "--fn-4b371f", bg: "--fn-cell", role: "day-number", what: "крупный номер дня", min: 3, dayOnly: true }
   ];
   const CONTRAST_MIN = 4.5;
   const CONTRAST_MIN_LARGE = 3;
@@ -734,6 +736,7 @@
             phase,
             fg: pair.fg,
             bg: pair.bg,
+            role: pair.role,
             what: pair.what,
             ratio: Math.round(ratio * 100) / 100,
             need
