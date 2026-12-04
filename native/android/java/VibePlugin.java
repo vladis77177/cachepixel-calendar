@@ -17,19 +17,20 @@ import com.getcapacitor.annotation.CapacitorPlugin;
 // на 20% тише. Поэтому здесь те же рисунки, что у пресетов, с амплитудой 80%:
 // отметка 88, удаление 144, отказ 96 → пауза → 200.
 // Рисунок: {задержка, вибрация, пауза, вибрация…}; 0 в амплитуде — тишина.
+// Длительности — long: так их ждёт VibrationEffect.createWaveform.
 @CapacitorPlugin(name = "Vibe")
 public class VibePlugin extends Plugin {
-    private static final int[] DONE_TIMINGS = {0, 50};
+    private static final long[] DONE_TIMINGS = {0L, 50L};
     private static final int[] DONE_AMPLITUDES = {0, 88};
-    private static final int[] REMOVE_TIMINGS = {0, 43};
+    private static final long[] REMOVE_TIMINGS = {0L, 43L};
     private static final int[] REMOVE_AMPLITUDES = {0, 144};
-    private static final int[] ERROR_TIMINGS = {0, 27, 45, 50};
+    private static final long[] ERROR_TIMINGS = {0L, 27L, 45L, 50L};
     private static final int[] ERROR_AMPLITUDES = {0, 96, 0, 200};
 
     @PluginMethod
     public void fire(PluginCall call) {
         String kind = call.getString("kind", "done");
-        int[] timings;
+        long[] timings;
         int[] amplitudes;
         if ("remove".equals(kind)) {
             timings = REMOVE_TIMINGS;
@@ -60,7 +61,7 @@ public class VibePlugin extends Plugin {
         return (Vibrator) getContext().getSystemService(Context.VIBRATOR_SERVICE);
     }
 
-    private void vibrate(int[] timings, int[] amplitudes) {
+    private void vibrate(long[] timings, int[] amplitudes) {
         Vibrator vibrator = vibrator();
         if (vibrator == null || !vibrator.hasVibrator()) return;
         try {
@@ -68,7 +69,7 @@ public class VibePlugin extends Plugin {
                 vibrator.vibrate(VibrationEffect.createWaveform(timings, amplitudes, -1));
             } else {
                 // До Android 8 амплитуды нет: отдаём ту же длительность без пауз.
-                int total = 0;
+                long total = 0;
                 for (int index = 1; index < timings.length; index += 2) total += timings[index];
                 vibrator.vibrate(total);
             }
