@@ -243,6 +243,16 @@
     themePromptBtn: document.getElementById("themePromptBtn"),
     themeResetBtn: document.getElementById("themeResetBtn"),
     themeFile: document.getElementById("themeFile"),
+    themeBuilder: document.getElementById("themeBuilder"),
+    themeBuilderOpen: document.getElementById("themeBuilderOpen"),
+    themeBuilderClose: document.getElementById("themeBuilderClose"),
+    themeBuilderName: document.getElementById("themeBuilderName"),
+    themeBuilderImageBtn: document.getElementById("themeBuilderImageBtn"),
+    themeBuilderImage: document.getElementById("themeBuilderImage"),
+    themeBuilderColors: document.getElementById("themeBuilderColors"),
+    themeBuilderStatus: document.getElementById("themeBuilderStatus"),
+    themeBuilderFix: document.getElementById("themeBuilderFix"),
+    themeBuilderSave: document.getElementById("themeBuilderSave"),
     exportIcsBtn: document.getElementById("exportIcsBtn"),
     clearDataBtn: document.getElementById("clearDataBtn"),
     wipeDataBtn: document.getElementById("wipeDataBtn"),
@@ -2794,6 +2804,11 @@ Rules:
   // своя тема живёт в themeSaves, а themePack остаётся для совместимости.
   function activateTheme(pack, options) {
     if (!pack) return;
+    if (themeDraft) {
+      // Выбрали другую тему — незаконченный черновик больше не главный.
+      themeDraft = null;
+      if (els.themeBuilder) els.themeBuilder.hidden = true;
+    }
     const theme = window.PixelTheme;
     const official = Boolean(options && options.official);
     if (!official && !saveThemePack(pack)) {
@@ -3191,10 +3206,166 @@ Rules:
   function resetTheme() {
     state.settings.themeId = "default";
     state.settings.themePack = null;
+    themeDraft = null;
+    if (els.themeBuilder) els.themeBuilder.hidden = true;
     saveStore();
     applyTheme();
     renderThemeRow();
     showToast(t("ui.449"));
+  }
+
+  // —— Конструктор темы ————————————————————————————————————————————————————————
+  // Панель внутри настроек, а не отдельное окно: живое превью красит настоящие
+  // карточки и кнопки диалога, и top layer не мешает. Роли — десять красок;
+  // остальные 240 токенов выводит theme.js (derivePack), включая ночь.
+  let themeDraft = null;
+  let themeDraftId = "my-theme";
+
+  function uniqueThemeId(base) {
+    const theme = window.PixelTheme;
+    const taken = new Set((state.settings.themeSaves || []).map((pack) => pack.id));
+    theme.packs().forEach((pack) => taken.add(pack.id));
+    taken.add("default");
+    if (!taken.has(base)) return base;
+    let index = 2;
+    while (taken.has(`${base}-${index}`)) index += 1;
+    return `${base}-${index}`;
+  }
+
+  function roleHex(value) {
+    const color = window.PixelTheme.parseColor(value);
+    if (!color) return "#000000";
+    const hex = [color.r, color.g, color.b].map((part) => part.toString(16).padStart(2, "0")).join("");
+    return "#" + hex;
+  }
+
+  function themeDraftMeta() {
+    const fallback = t("ui.526");
+    const name = ((els.themeBuilderName && els.themeBuilderName.value) || "").trim().slice(0, 40) || fallback;
+    return { id: themeDraftId, name, names: { ru: name }, author: "", seeds: themeDraft };
+  }
+
+  function syncThemeBuilderInputs() {
+    if (!els.themeBuilderColors || !themeDraft) return;
+    els.themeBuilderColors.querySelectorAll("[data-theme-role]").forEach((input) => {
+      const value = themeDraft[input.dataset.themeRole];
+      if (value) input.value = roleHex(value);
+    });
+  }
+
+  function updateThemeBuilderPreview() {
+    const theme = window.PixelTheme;
+    const pack = theme.derivePack(themeDraftMeta());
+    const checked = theme.validate(pack);
+    if (checked.ok) {
+      theme.apply(document, checked.pack, { night: document.documentElement.dataset.daytime === "night" });
+    }
+    const failures = checked.ok ? theme.audit(checked.pack) : [];
+    if (els.themeBuilderStatus) {
+      const bad = failures.length > 0;
+      els.themeBuilderStatus.classList.toggle("is-bad", bad);
+      els.themeBuilderStatus.textContent = bad
+        ? t("ui.528", [failures.length])
+        : t("ui.522");
+    }
+    return { pack, checked, failures };
+  }
+
+  function openThemeBuilder() {
+    const theme = window.PixelTheme;
+    if (!theme || !els.themeBuilder) return;
+    themeDraft = theme.defaultSeeds();
+    themeDraftId = uniqueThemeId("my-theme");
+    if (els.themeBuilderName) els.themeBuilderName.value = t("ui.526");
+    els.themeBuilder.hidden = false;
+    syncThemeBuilderInputs();
+    updateThemeBuilderPreview();
+    if (els.themeBuilderSave) els.themeBuilderSave.focus();
+  }
+
+  function closeThemeBuilder() {
+    if (!els.themeBuilder) return;
+    els.themeBuilder.hidden = true;
+    themeDraft = null;
+    applyTheme();
+  }
+
+  function fixThemeBuilder() {
+    if (!themeDraft) return;
+    const theme = window.PixelTheme;
+    const result = theme.repairSeeds(themeDraft, themeDraftMeta());
+    themeDraft = result.seeds;
+    syncThemeBuilderInputs();
+    updateThemeBuilderPreview();
+    showToast(result.failures.length ? t("ui.531") : t("ui.523"));
+  }
+
+  function saveThemeBuilder() {
+    const theme = window.PixelTheme;
+    const pack = theme.derivePack(themeDraftMeta());
+    const checked = theme.validate(pack);
+    if (!checked.ok) {
+      showToast(t("ui.454") + checked.errors[0]);
+      return;
+    }
+    if (theme.audit(checked.pack).length) {
+      showToast(t("ui.535"));
+      return;
+    }
+    activateTheme(checked.pack);
+    closeThemeBuilder();
+  }
+
+  // Картинку читаем без blob:-URL: CSP разрешает img-src только 'self' и data:,
+  // поэтому blob: молча падает в onerror. createImageBitmap не ходит через URL,
+  // а запасной путь — data:-URL из FileReader.
+  function loadThemeImage(file) {
+    if (typeof createImageBitmap === "function") {
+      return createImageBitmap(file).catch(() => readThemeImage(file));
+    }
+    return readThemeImage(file);
+  }
+
+  function readThemeImage(file) {
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onload = () => {
+        const image = new Image();
+        image.onload = () => resolve(image);
+        image.onerror = () => reject(new Error("image"));
+        image.src = reader.result;
+      };
+      reader.onerror = () => reject(new Error("read"));
+      reader.readAsDataURL(file);
+    });
+  }
+
+  async function handleThemeImage(event) {
+    const file = event.target.files && event.target.files[0];
+    event.target.value = "";
+    if (!file || !themeDraft) return;
+    try {
+      const image = await loadThemeImage(file);
+      // Сэмплы считаем по маленькой копии: для палитры хватает 48×48, а
+      // полноразмерный кадр в памяти телефона ни к чему.
+      const canvas = document.createElement("canvas");
+      canvas.width = 48;
+      canvas.height = 48;
+      const context = canvas.getContext("2d");
+      context.drawImage(image, 0, 0, 48, 48);
+      const data = context.getImageData(0, 0, 48, 48).data;
+      const samples = [];
+      for (let index = 0; index < data.length; index += 4) {
+        if (data[index + 3] < 128) continue;
+        samples.push([data[index], data[index + 1], data[index + 2]]);
+      }
+      themeDraft = window.PixelTheme.imageSeeds(samples);
+      syncThemeBuilderInputs();
+      updateThemeBuilderPreview();
+      showToast(t("ui.539"));
+    } catch (error) {
+      showToast(t("ui.529"));
+    }
   }
 
   async function handleImportFile(event) {
@@ -4115,6 +4286,30 @@ Rules:
     if (els.themeImportBtn) els.themeImportBtn.addEventListener("click", () => els.themeFile.click());
     if (els.themeFile) els.themeFile.addEventListener("change", handleThemeFile);
     if (els.themeResetBtn) els.themeResetBtn.addEventListener("click", resetTheme);
+    if (els.themeBuilderOpen) els.themeBuilderOpen.addEventListener("click", openThemeBuilder);
+    if (els.themeBuilderClose) els.themeBuilderClose.addEventListener("click", closeThemeBuilder);
+    if (els.themeBuilderImageBtn) els.themeBuilderImageBtn.addEventListener("click", () => els.themeBuilderImage.click());
+    if (els.themeBuilderImage) els.themeBuilderImage.addEventListener("change", handleThemeImage);
+    if (els.themeBuilderFix) els.themeBuilderFix.addEventListener("click", fixThemeBuilder);
+    if (els.themeBuilderSave) els.themeBuilderSave.addEventListener("click", saveThemeBuilder);
+    if (els.themeBuilderColors) {
+      els.themeBuilderColors.addEventListener("input", (event) => {
+        const input = event.target.closest("[data-theme-role]");
+        if (!input || !themeDraft) return;
+        themeDraft[input.dataset.themeRole] = input.value;
+        updateThemeBuilderPreview();
+      });
+    }
+    // Закрыли настройки с открытым конструктором — возвращаем настоящую тему,
+    // иначе черновик остался бы висеть на приложении.
+    if (els.settingsDialog) {
+      els.settingsDialog.addEventListener("close", () => {
+        if (!themeDraft) return;
+        themeDraft = null;
+        if (els.themeBuilder) els.themeBuilder.hidden = true;
+        applyTheme();
+      });
+    }
     if (els.themePromptBtn) els.themePromptBtn.addEventListener("click", async () => {
       // Промпт — это контент для внешнего ИИ, а не подпись интерфейса: строка
       // длиннее лимита сканера (400 знаков), поэтому живёт вне словаря под

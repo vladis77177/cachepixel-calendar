@@ -776,6 +776,14 @@
     return BUILTIN[name];
   }
 
+  // Относительная яркость цвета по WCAG: нужна конструктору, чтобы решать,
+  // куда двигать светлоту, и тестам — чтобы проверять ночь без DOM.
+  function luminanceOf(value) {
+    const color = typeof value === "string" ? parseColor(value) : value;
+    if (!color) return 0;
+    return luminance(color.a < 1 ? over(color, { r: 255, g: 255, b: 255, a: 1 }) : color);
+  }
+
   // Регистрация официальных паков. Валидируем тем же правилом, что и импорт:
   // сломанный пак в themes/packs/ не попадает в список, а не ломает старт.
   // Повторная регистрация заменяет пак с тем же id (порядок — порядок файлов).
@@ -821,8 +829,479 @@
     return names[lang] || names.ru || names.en || pack.name || "";
   }
 
+  // ---- конструктор темы: роли → палитра -----------------------------------
+  //
+  // Человеку не нужны 218 внутренних токенов. Он выбирает десяток ролей, а
+  // раскрытие переносит каждую встроенную краску относительно ближайшей роли:
+  // оттенок сдвигается на разницу ролей, насыщенность масштабируется, светлота
+  // переносится сдвигом. При ролях по умолчанию сдвиг нулевой, поэтому
+  // «нетронутая» тема в точности повторяет встроенную палитру.
+  //
+  // Ночь не описывается отдельно: тема без ветки night получает встроенный
+  // ночной слой (--night-veil) поверх своей палитры — так же, как живёт
+  // встроенная тема. Настоящую тёмную ночь автор может задать позже вручную.
+  const SEED_ROLES = [
+    { id: "paper", token: "--paper" },
+    { id: "card", token: "--fn-card" },
+    { id: "panel", token: "--fn-panel" },
+    { id: "ink", token: "--ink" },
+    { id: "line", token: "--line" },
+    { id: "green", token: "--green" },
+    { id: "gold", token: "--gold" },
+    { id: "sky", token: "--sky-top" },
+    { id: "red", token: "--red" },
+    { id: "blue", token: "--blue" }
+  ];
+
+  // Токены, которым роль назначается не по близости цвета, а по смыслу: цвет
+  // кнопки, плашки, праздника и фокуса должны следовать своей роли даже там,
+  // где встроенная краска близка к соседней.
+  const SEED_ANCHORS = {
+    "--fn-btn-top": "green",
+    "--fn-btn-bottom": "green",
+    "--fn-btn-hover": "green",
+    "--fn-btn-top-soft": "green",
+    "--fn-btn-face": "green",
+    "--fn-focus-ring": "blue",
+    "--fn-focus-ring-green": "green",
+    "--fn-link-green": "green",
+    "--fn-month-green": "green",
+    "--fn-weekday-green": "green",
+    "--fn-pill-srs": "blue",
+    "--fn-pill-srs-ink": "blue",
+    "--fn-series-blue": "blue",
+    "--fn-task-dot": "gold",
+    "--fn-task-dot-done": "green",
+    "--fn-holiday-ink": "red",
+    "--fn-holiday-red": "red",
+    "--fn-weekend-ink": "red",
+    "--fn-danger-ink": "red",
+    "--fn-danger-hover": "red",
+    "--fn-pill-danger": "red",
+    "--sky-mid": "sky",
+    "--sky-bottom": "sky",
+    "--sky-glow": "sky",
+    "--fn-night-sky": "sky",
+    "--fn-btn-ink": "ink",
+    "--fn-clock-ink": "ink",
+    "--fn-tick-ink": "ink",
+    "--fn-header-ink-1c3d12": "ink",
+    "--fn-btn-ink-172f10": "ink",
+    "--fn-green-ink": "green",
+    "--fn-gold-ink": "gold",
+    "--fn-holiday-star": "gold"
+  };
+
+  function clamp01(value) {
+    return value < 0 ? 0 : value > 1 ? 1 : value;
+  }
+
+  function toHsl(color) {
+    const r = color.r / 255;
+    const g = color.g / 255;
+    const b = color.b / 255;
+    const max = Math.max(r, g, b);
+    const min = Math.min(r, g, b);
+    const l = (max + min) / 2;
+    const d = max - min;
+    let h = 0;
+    let s = 0;
+    if (d > 1e-6) {
+      s = l > 0.5 ? d / (2 - max - min) : d / (max + min);
+      if (max === r) h = ((g - b) / d + (g < b ? 6 : 0)) / 6;
+      else if (max === g) h = ((b - r) / d + 2) / 6;
+      else h = ((r - g) / d + 4) / 6;
+    }
+    return { h, s, l, a: color.a };
+  }
+
+  function fromHsl(hsl) {
+    const h = ((hsl.h % 1) + 1) % 1;
+    const s = clamp01(hsl.s);
+    const l = clamp01(hsl.l);
+    const q = l < 0.5 ? l * (1 + s) : l + s - l * s;
+    const p = 2 * l - q;
+    const channel = (t) => {
+      t = ((t % 1) + 1) % 1;
+      if (t < 1 / 6) return p + (q - p) * 6 * t;
+      if (t < 0.5) return q;
+      if (t < 2 / 3) return p + (q - p) * (2 / 3 - t) * 6;
+      return p;
+    };
+    return {
+      r: Math.round(channel(h + 1 / 3) * 255),
+      g: Math.round(channel(h) * 255),
+      b: Math.round(channel(h - 1 / 3) * 255),
+      a: hsl.a
+    };
+  }
+
+  function hueDelta(from, to) {
+    let delta = to - from;
+    if (delta > 0.5) delta -= 1;
+    if (delta < -0.5) delta += 1;
+    return delta;
+  }
+
+  // Перенос одной краски из «роли по умолчанию» в «роль пользователя».
+  // directHue — для токенов, привязанных к роли по смыслу: их оттенок берётся
+  // у роли целиком, иначе зелёный текст кнопки сдвигался бы на 240° вместе с
+  // коричневой ролью чернил.
+  function shiftColor(color, from, to, directHue) {
+    // Роль не двигалась — краска не меняется. Это гарантирует, что тема с
+    // ролями по умолчанию в точности повторяет встроенную палитру.
+    if (sameColor(from, to)) return color;
+    const c = toHsl(color);
+    const f = toHsl(from);
+    const t = toHsl(to);
+    let hue = c.h;
+    if (directHue) hue = t.h;
+    else if (f.s > 0.05 || t.s > 0.05) hue = c.h + hueDelta(f.h, t.h);
+    let sat = c.s;
+    if (f.s > 0.05) sat = clamp01(c.s * (t.s / f.s));
+    else if (t.s > 0.05) sat = clamp01(c.s + t.s - f.s);
+    // Светлота переносится по остатку до края: почти белое небо не становится
+    // чисто белым, а тёмный текст не проваливается в чёрный.
+    const delta = t.l - f.l;
+    const light = delta > 0
+      ? c.l + delta * (1 - c.l) / Math.max(1e-6, 1 - f.l)
+      : c.l + delta * c.l / Math.max(1e-6, f.l);
+    return fromHsl({ h: hue, s: sat, l: clamp01(light), a: c.a });
+  }
+
+  function formatColor(color) {
+    if (color.a < 0.999) {
+      return `rgba(${color.r}, ${color.g}, ${color.b}, ${Math.round(color.a * 1000) / 1000})`;
+    }
+    const hex = [color.r, color.g, color.b].map((value) => value.toString(16).padStart(2, "0")).join("");
+    return "#" + hex;
+  }
+
+  function sameColor(first, second) {
+    return Math.abs(first.r - second.r) < 1 &&
+      Math.abs(first.g - second.g) < 1 &&
+      Math.abs(first.b - second.b) < 1 &&
+      Math.abs(first.a - second.a) < 0.005;
+  }
+
+  function roleDistance(a, b) {
+    let dh = Math.abs(a.h - b.h);
+    if (dh > 0.5) dh = 1 - dh;
+    // Почти серые краски различаем светлотой, а не оттенком: у бумаги и
+    // карточки оттенок одинаковый, а роли разные.
+    if (a.s < 0.12 && b.s < 0.12) return Math.abs(a.l - b.l) + dh * 0.15;
+    return dh + Math.abs(a.l - b.l) * 1.6 + Math.abs(a.s - b.s) * 0.5;
+  }
+
+  function nearestRole(color) {
+    const source = toHsl(color);
+    const paper = toHsl(parseColor(BUILTIN["--paper"]));
+    const ink = toHsl(parseColor(BUILTIN["--ink"]));
+    const chroma = (Math.max(color.r, color.g, color.b) - Math.min(color.r, color.g, color.b)) / 255;
+    const hueGap = (hsl) => {
+      let gap = Math.abs(source.h - hsl.h);
+      return gap > 0.5 ? 1 - gap : gap;
+    };
+    const nearestOf = (roles) => {
+      let best = roles[0];
+      let bestDistance = Infinity;
+      roles.forEach((id) => {
+        const role = SEED_ROLES.find((item) => item.id === id);
+        const builtin = parseColor(BUILTIN[role.token]);
+        if (!builtin) return;
+        const distance = roleDistance(source, toHsl(builtin));
+        if (distance < bestDistance) {
+          bestDistance = distance;
+          best = id;
+        }
+      });
+      return best;
+    };
+    const byHue = () => {
+      let best = "gold";
+      let bestDistance = Infinity;
+      ["green", "gold", "blue", "red"].forEach((id) => {
+        const role = SEED_ROLES.find((item) => item.id === id);
+        const target = toHsl(parseColor(BUILTIN[role.token])).h;
+        let distance = Math.abs(source.h - target);
+        if (distance > 0.5) distance = 1 - distance;
+        if (distance < bestDistance) {
+          bestDistance = distance;
+          best = id;
+        }
+      });
+      return best;
+    };
+    // Тёплый кремовый оттенок средней светлоты — это тень бумаги, а не золото,
+    // хотя по HSL он ближе к золоту: иначе на холодной палитре остаются
+    // коричневые пунктиры, рамки прогресса и подложка тени.
+    if (chroma < 0.5 && source.l > 0.35 && source.l < 0.9 && hueGap(paper) < 20 / 360) return "paper";
+    // Бледные и глубокие оттенки акцентов узнаются по цвету, а не по светлоте:
+    // розовато-зелёная плашка «сделано» должна остаться зелёной, а не серой.
+    if (source.l >= 0.85 && chroma >= 0.06 && hueGap(paper) > 25 / 360) return byHue();
+    if (source.l <= 0.32 && (chroma >= 0.4 || hueGap(ink) > 25 / 360)) return byHue();
+    if (source.l >= 0.85) return nearestOf(["paper", "card", "panel"]);
+    if (source.l <= 0.32) return nearestOf(["ink", "line"]);
+    return nearestOf(SEED_ROLES.map((role) => role.id));
+  }
+
+  // Роли по умолчанию: встроенные краски, с которых начинается конструктор.
+  function defaultSeeds() {
+    const seeds = {};
+    SEED_ROLES.forEach((role) => { seeds[role.id] = BUILTIN[role.token]; });
+    return seeds;
+  }
+
+  // Дополнить недостающие роли встроенными: тема, собранная старым конструктором
+  // или импортированная частичной палитрой, не должна ронять редактор.
+  function roleSeeds(seeds) {
+    const out = {};
+    SEED_ROLES.forEach((role) => {
+      out[role.id] = seeds && isColor(seeds[role.id]) ? seeds[role.id] : BUILTIN[role.token];
+    });
+    // У почти белых красок оттенок случайный (пикер легко отдаёт #fffbff с
+    // магентой). Бумагу, карточку и панель подтягиваем к оттенку бумаги, иначе
+    // вся светлая часть интерфейса уезжает в розовый.
+    const paper = parseColor(out.paper);
+    if (paper) {
+      const paperHue = toHsl(paper).h;
+      ["paper", "card", "panel"].forEach((id) => {
+        const color = parseColor(out[id]);
+        if (!color) return;
+        const hsl = toHsl(color);
+        const chroma = (Math.max(color.r, color.g, color.b) - Math.min(color.r, color.g, color.b)) / 255;
+        if (chroma < 0.02) out[id] = formatColor(fromHsl({ h: paperHue, s: hsl.s, l: hsl.l, a: 1 }));
+      });
+    }
+    return out;
+  }
+
+  // Раскрытие ролей в полный дневной белый список.
+  function derivePalette(seeds) {
+    const values = roleSeeds(seeds);
+    const pairs = {};
+    SEED_ROLES.forEach((role) => {
+      pairs[role.id] = { from: parseColor(BUILTIN[role.token]), to: parseColor(values[role.id]) };
+    });
+    const day = {};
+    // Роли всегда попадают в пак: иначе правка, совпавшая со встроенной
+    // краской, тихо терялась бы при сохранении.
+    SEED_ROLES.forEach((role) => { day[role.token] = values[role.id]; });
+    WHITELIST.forEach((name) => {
+      if (day[name]) return;
+      const source = BUILTIN[name];
+      const color = parseColor(source);
+      if (!color) return;
+      const pair = pairs[SEED_ANCHORS[name] || nearestRole(color)];
+      if (!pair) return;
+      const moved = shiftColor(color, pair.from, pair.to, Boolean(SEED_ANCHORS[name]));
+      if (!sameColor(moved, color)) day[name] = formatColor(moved);
+    });
+    return day;
+  }
+
+  // Пак из ролей: ровно то, что кладётся в сохранения и отдаётся файлом.
+  // Ночь выводится из дня зеркалом светлоты: фон и текст меняются местами,
+  // оттенки и насыщенность остаются. Тема не приносит картинок, поэтому
+  // вечер — это та же палитра, вывернутая наизнанку, а не «день с фильтром».
+  function derivePack(meta) {
+    const info = meta || {};
+    const day = derivePalette(info.seeds);
+    const pack = {
+      format: FORMAT,
+      id: info.id,
+      name: info.name,
+      names: info.names,
+      author: info.author,
+      version: info.version,
+      day
+    };
+    if (info.night === false) return pack;
+    pack.night = repairNight(nightPalette(day), day);
+    pack.veil = false;
+    return pack;
+  }
+
+  // Ночь — производная от дня, поэтому добиваем её пары прямо по значениям:
+  // зелёная кнопка, вывернутая зеркалом, теряет контраст, а двигать роли нельзя
+  // — они уже задают день.
+  function repairNight(night, day) {
+    const skip = new Set(WHITELIST.filter((name) => !parseColor(night[name])));
+    let guard = 0;
+    let failures = audit({ id: "night-check", day, night }).filter((item) => item.phase === "night");
+    while (failures.length && guard < 200) {
+      guard += 1;
+      const pair = failures[0];
+      if (skip.has(pair.fg)) break;
+      const fg = parseColor(night[pair.fg]);
+      const bg = parseColor(night[pair.bg]);
+      if (!fg || !bg) break;
+      const hsl = toHsl(fg);
+      hsl.l = clamp01(hsl.l + (luminance(bg) > luminance(fg) ? -0.01 : 0.01));
+      night[pair.fg] = formatColor(fromHsl(hsl));
+      failures = audit({ id: "night-check", day, night }).filter((item) => item.phase === "night");
+    }
+    return night;
+  }
+
+  // Зеркало светлоты с сжатием диапазона: подложки уходят в тёмное, текст — в
+  // светлое, тёмные заливки чуть сдержаннее по насыщенности, чтобы ночь не
+  // светилась кислотой.
+  function nightPalette(day) {
+    const out = {};
+    WHITELIST.forEach((name) => {
+      const source = (day && day[name]) || BUILTIN[name];
+      const color = parseColor(source);
+      if (!color) return;
+      const hsl = toHsl(color);
+      const light = clamp01(0.5 - (hsl.l - 0.5) * 0.85);
+      const sat = light < 0.25 ? Math.min(hsl.s, 0.35) : hsl.s;
+      out[name] = formatColor(fromHsl({ h: hsl.h, s: sat, l: light, a: color.a }));
+    });
+    return out;
+  }
+
+  // Роли из готового пака — чтобы можно было продолжить править сохранённую
+  // тему, а не начинать с нуля.
+  function seedsFromPack(pack) {
+    const seeds = defaultSeeds();
+    if (!pack) return seeds;
+    const palette = Object.assign({}, BUILTIN, pack.day || {});
+    SEED_ROLES.forEach((role) => {
+      const value = (pack.day || {})[role.token] || palette[role.token];
+      if (isColor(value)) seeds[role.id] = value;
+    });
+    return seeds;
+  }
+
+  // Подбор: сдвигать светлоту роли до тех пор, пока пара «текст на фоне» не
+  // пройдёт порог. Возвращает исправленные роли и список правок для показа.
+  function repairSeeds(seeds, meta) {
+    const values = roleSeeds(seeds);
+    const changes = [];
+    const packFor = (next) => derivePack(Object.assign({}, meta, { seeds: next }));
+    let failures = audit(packFor(values));
+    let guard = 0;
+    while (failures.length && guard < 80) {
+      guard += 1;
+      const pair = failures[0];
+      const palette = Object.assign({}, BUILTIN, packFor(values).day);
+      const fg = parseColor(palette[pair.fg]);
+      const bg = parseColor(palette[pair.bg]);
+      if (!fg || !bg) break;
+      const role = SEED_ANCHORS[pair.fg] || nearestRole(parseColor(BUILTIN[pair.fg]) || fg);
+      const before = parseColor(values[role]);
+      if (!before) break;
+      const darken = luminance(bg) > luminance(fg);
+      const hsl = toHsl(before);
+      hsl.l = clamp01(hsl.l + (darken ? -0.01 : 0.01));
+      const next = formatColor(fromHsl(hsl));
+      if (next === values[role]) break;
+      values[role] = next;
+      const known = changes.find((change) => change.role === role);
+      if (known) known.value = next;
+      else changes.push({ role, value: next });
+      const nextFailures = audit(packFor(values));
+      // Сдвиг на 1% не изменил ни одного отношения — дальше двигаться некуда.
+      const stuck = nextFailures.length === failures.length &&
+        nextFailures.every((item, index) => item.ratio === failures[index].ratio);
+      if (stuck) break;
+      failures = nextFailures;
+    }
+    return { seeds: values, changes, failures };
+  }
+
+  // Палитра из картинки: сэмплы (r,g,b) группируются в 32 цвета, затем роли
+  // получают самые тёмные/светлые/насыщенные кластеры. Функция чистая, чтобы
+  // её можно было проверить в node без canvas.
+  function imageSeeds(samples) {
+    const buckets = new Map();
+    (Array.isArray(samples) ? samples : []).forEach((sample) => {
+      const color = Array.isArray(sample) ? { r: sample[0], g: sample[1], b: sample[2] } : sample;
+      if (!color || !Number.isFinite(color.r) || !Number.isFinite(color.g) || !Number.isFinite(color.b)) return;
+      const key = `${Math.min(7, Math.max(0, Math.floor(color.r / 32)))}-${Math.min(7, Math.max(0, Math.floor(color.g / 32)))}-${Math.min(7, Math.max(0, Math.floor(color.b / 32)))}`;
+      const acc = buckets.get(key) || { r: 0, g: 0, b: 0, n: 0 };
+      acc.r += color.r;
+      acc.g += color.g;
+      acc.b += color.b;
+      acc.n += 1;
+      buckets.set(key, acc);
+    });
+    const clusters = [...buckets.values()]
+      .map((acc) => ({ r: Math.round(acc.r / acc.n), g: Math.round(acc.g / acc.n), b: Math.round(acc.b / acc.n), n: acc.n, a: 1 }))
+      .sort((first, second) => second.n - first.n)
+      .slice(0, 32);
+    const seeds = defaultSeeds();
+    if (!clusters.length) return seeds;
+    const solid = (color) => ({ r: color.r, g: color.g, b: color.b, a: 1 });
+    // Смешиваем в HSL, но бесцветную краску (белый/чёрный) не тянем к её
+    // фиктивному оттенку: иначе синее небо от примеси белого становится розовым.
+    const mix = (first, second, t) => {
+      const one = toHsl(first);
+      const two = toHsl(second);
+      const hue = two.s < 0.05 ? one.h : one.s < 0.05 ? two.h : one.h + hueDelta(one.h, two.h) * t;
+      return fromHsl({
+        h: hue,
+        s: one.s + (two.s - one.s) * t,
+        l: one.l + (two.l - one.l) * t,
+        a: 1
+      });
+    };
+    const light = (color) => toHsl(color).l;
+    const byLight = clusters.slice().sort((first, second) => light(first) - light(second));
+    const darkest = byLight[0];
+    const lightest = byLight[byLight.length - 1];
+    // Бумага обязана быть светлой, чернила — тёмными: картинка с тёмным фоном
+    // иначе дала бы нечитаемый календарь.
+    let paper = lightest;
+    if (light(paper) < 0.82) paper = mix(solid(paper), { r: 255, g: 255, b: 255, a: 1 }, 0.75);
+    let ink = darkest;
+    if (light(ink) > 0.32) ink = mix(solid(ink), { r: 0, g: 0, b: 0, a: 1 }, 0.6);
+    seeds.paper = formatColor(solid(paper));
+    // Карточку и панель не берём «вторым светлым» кластером: им часто
+    // оказывается золото или телесный тон. Их выводим от бумаги, сохраняя
+    // оттенок, а вставки — от бумаги к чернилам.
+    seeds.card = formatColor(mix(solid(paper), { r: 255, g: 255, b: 255, a: 1 }, 0.6));
+    seeds.panel = formatColor(mix(solid(paper), solid(ink), 0.07));
+    seeds.ink = formatColor(solid(ink));
+    seeds.line = formatColor(mix(solid(ink), { r: 0, g: 0, b: 0, a: 1 }, 0.1));
+    const bands = [
+      { id: "green", from: 0.2, to: 0.45 },
+      { id: "gold", from: 0.08, to: 0.2 },
+      { id: "blue", from: 0.5, to: 0.75 },
+      { id: "red", from: 0.92, to: 1.05 }
+    ];
+    bands.forEach((band) => {
+      let best = null;
+      let bestScore = 0;
+      clusters.forEach((cluster) => {
+        const hsl = toHsl(cluster);
+        const hue = hsl.h < 0.05 ? hsl.h + 1 : hsl.h;
+        if (hue < band.from || hue >= band.to) return;
+        if (hsl.s < 0.18) return;
+        const score = hsl.s * Math.log(1 + cluster.n);
+        if (score > bestScore) {
+          bestScore = score;
+          best = cluster;
+        }
+      });
+      if (best) {
+        const hsl = toHsl(best);
+        // Акцент должен быть достаточно насыщенным и не тонуть в фоне.
+        const accent = fromHsl({ h: hsl.h, s: clamp01(Math.max(0.45, hsl.s)), l: Math.min(0.55, Math.max(0.35, hsl.l)), a: 1 });
+        seeds[band.id] = formatColor(accent);
+      }
+    });
+    // Небо красим от синего акцента, если он есть в картинке; иначе от зелёного:
+    // от бумаги небо получилось бы бесцветным.
+    const skyFrom = seeds.blue || seeds.green;
+    seeds.sky = formatColor(mix(parseColor(skyFrom), { r: 255, g: 255, b: 255, a: 1 }, 0.55));
+    return seeds;
+  }
+
   const PixelTheme = {
     FORMAT,
+    SEED_ROLES,
     MAX_BYTES,
     MAX_SAVES,
     DEFAULT_ID,
@@ -840,9 +1319,22 @@
     paletteFor,
     parseColor,
     contrastRatio,
+    toHsl,
+    fromHsl,
+    shiftColor,
+    nearestRole,
+    defaultSeeds,
+    roleSeeds,
+    derivePalette,
+    derivePack,
+    nightPalette,
+    seedsFromPack,
+    repairSeeds,
+    imageSeeds,
     audit,
     apply,
     builtin,
+    luminanceOf,
     register,
     packs,
     normalizeSaves,

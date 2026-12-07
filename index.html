@@ -590,6 +590,10 @@
           <div class="theme-list" id="themeList" role="group" aria-label="Тема оформления" data-i18n-attr="aria-label:ui.455"></div>
           <p class="settings-note" data-i18n="ui.495">Своих тем — до шести: дальше храни файлы у себя, а лишние можно удалить.</p>
           <div class="settings-actions">
+            <button class="pixel-btn settings-btn" id="themeBuilderOpen" type="button">
+              <svg class="icon"><use href="#i-sparkle"></use></svg>
+              <span data-i18n="ui.537" data-i18n="ui.514">Создать тему</span>
+            </button>
             <button class="pixel-btn settings-btn" id="themeImportBtn" type="button">
               <svg class="icon"><use href="#i-upload"></use></svg>
               <span data-i18n="ui.387">Загрузить тему</span>
@@ -607,6 +611,47 @@
               <span data-i18n="ui.308">Встроенная тема</span>
             </button>
             <input type="file" id="themeFile" accept=".json,application/json" hidden>
+          </div>
+          <div class="theme-builder" id="themeBuilder" hidden>
+            <div class="theme-builder-head">
+              <h5 class="theme-builder-title" data-i18n="ui.533">Своя тема</h5>
+              <button class="theme-builder-close" id="themeBuilderClose" type="button" aria-label="Закрыть" data-i18n-attr="aria-label:ui.517">×</button>
+            </div>
+            <label class="theme-builder-field">
+              <span data-i18n="ui.527">Название темы</span>
+              <input type="text" id="themeBuilderName" maxlength="40" value="Моя тема" autocomplete="off" data-i18n-attr="value:ui.526">
+            </label>
+            <div class="theme-builder-image">
+              <button class="pixel-btn settings-btn" id="themeBuilderImageBtn" type="button">
+                <svg class="icon"><use href="#i-upload"></use></svg>
+                <span data-i18n="ui.536" data-i18n="ui.513">Собрать из картинки</span>
+              </button>
+              <input type="file" id="themeBuilderImage" accept="image/*" hidden>
+              <p class="settings-note" data-i18n="ui.532">Пять цветов картинки лягут на роли. Любой потом можно поправить.</p>
+            </div>
+            <div class="theme-builder-colors" id="themeBuilderColors">
+              <label class="theme-color-row"><span class="theme-color-name" data-i18n="ui.516">Бумага</span><input type="color" data-theme-role="paper" value="#fff8e7"></label>
+              <label class="theme-color-row"><span class="theme-color-name" data-i18n="ui.521">Карточка</span><input type="color" data-theme-role="card" value="#fffdf7"></label>
+              <label class="theme-color-row"><span class="theme-color-name" data-i18n="ui.530">Панель</span><input type="color" data-theme-role="panel" value="#fbf0d5"></label>
+              <label class="theme-color-row"><span class="theme-color-name" data-i18n="ui.540">Чернила</span><input type="color" data-theme-role="ink" value="#342416"></label>
+              <label class="theme-color-row"><span class="theme-color-name" data-i18n="ui.525">Линия</span><input type="color" data-theme-role="line" value="#3a291b"></label>
+              <label class="theme-color-row"><span class="theme-color-name" data-i18n="ui.518">Зелёный</span><input type="color" data-theme-role="green" value="#6ec44c"></label>
+              <label class="theme-color-row"><span class="theme-color-name" data-i18n="ui.519">Золото</span><input type="color" data-theme-role="gold" value="#ffd45f"></label>
+              <label class="theme-color-row"><span class="theme-color-name" data-i18n="ui.389">Небо</span><input type="color" data-theme-role="sky" value="#82d4fb"></label>
+              <label class="theme-color-row"><span class="theme-color-name" data-i18n="ui.524">Красный</span><input type="color" data-theme-role="red" value="#bb4b3d"></label>
+              <label class="theme-color-row"><span class="theme-color-name" data-i18n="ui.534">Синий</span><input type="color" data-theme-role="blue" value="#3d78b9"></label>
+            </div>
+            <p class="theme-builder-status" id="themeBuilderStatus" role="status"></p>
+            <div class="settings-actions">
+              <button class="pixel-btn settings-btn" id="themeBuilderFix" type="button">
+                <svg class="icon"><use href="#i-sparkle"></use></svg>
+                <span data-i18n="ui.520" data-i18n="ui.512">Исправить контраст</span>
+              </button>
+              <button class="pixel-btn settings-btn theme-builder-save" id="themeBuilderSave" type="button">
+                <svg class="icon"><use href="#i-check"></use></svg>
+                <span data-i18n="ui.538" data-i18n="ui.515">Сохранить тему</span>
+              </button>
+            </div>
           </div>
         </section>
 
