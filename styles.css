@@ -768,43 +768,39 @@ html[data-holiday="on"]:not([data-decor="off"])[data-daytime="night"] .calendar-
 /* Снежинка и подарок — слоями background-image самой ячейки, а не
    псевдоэлементами: у .day-cell есть свой фон, и слой z-index:-1 уходит под
    него. Фон всегда под текстом, поэтому читаемость не страдает. */
+/* Снежинка в углу ячейки — маска из 9×9 SVG, цвет из переменной. Полоски
+   и точки на таком размере читались как мусор, а маска даёт узнаваемую
+   снежинку и красится в цвет состояния (будни/выходной/ночь). */
 html[data-holiday="on"]:not([data-decor="off"]) .month-grid .day-cell {
   --flake: #8fc0da;
-  background-image:
-    linear-gradient(var(--flake), var(--flake)),
-    linear-gradient(var(--flake), var(--flake)),
-    linear-gradient(var(--flake), var(--flake)),
-    linear-gradient(var(--flake), var(--flake)),
-    linear-gradient(#eaf6fc, #eaf6fc);
-  background-size: 2px 2px, 2px 2px, 2px 2px, 2px 2px, 2px 2px;
-  background-position:
-    left 2px bottom 12px,
-    left 8px bottom 12px,
-    left 2px bottom 6px,
-    left 8px bottom 6px,
-    left 5px bottom 9px;
-  background-repeat: no-repeat;
+}
+
+html[data-holiday="on"]:not([data-decor="off"]) .month-grid .day-cell::before {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  left: 4px;
+  bottom: 6px;
+  width: 9px;
+  height: 9px;
+  pointer-events: none;
+  background: var(--flake);
+  -webkit-mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 9 9' shape-rendering='crispEdges'><rect x='4' y='0' width='1' height='2'/><rect x='4' y='7' width='1' height='2'/><rect x='1' y='2' width='1' height='1'/><rect x='4' y='2' width='1' height='1'/><rect x='7' y='2' width='1' height='1'/><rect x='2' y='3' width='1' height='1'/><rect x='4' y='3' width='1' height='1'/><rect x='6' y='3' width='1' height='1'/><rect x='0' y='4' width='9' height='1'/><rect x='2' y='5' width='1' height='1'/><rect x='4' y='5' width='1' height='1'/><rect x='6' y='5' width='1' height='1'/><rect x='1' y='6' width='1' height='1'/><rect x='4' y='6' width='1' height='1'/><rect x='7' y='6' width='1' height='1'/></svg>") left 0 top 0 / 9px 9px no-repeat;
+  mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 9 9' shape-rendering='crispEdges'><rect x='4' y='0' width='1' height='2'/><rect x='4' y='7' width='1' height='2'/><rect x='1' y='2' width='1' height='1'/><rect x='4' y='2' width='1' height='1'/><rect x='7' y='2' width='1' height='1'/><rect x='2' y='3' width='1' height='1'/><rect x='4' y='3' width='1' height='1'/><rect x='6' y='3' width='1' height='1'/><rect x='0' y='4' width='9' height='1'/><rect x='2' y='5' width='1' height='1'/><rect x='4' y='5' width='1' height='1'/><rect x='6' y='5' width='1' height='1'/><rect x='1' y='6' width='1' height='1'/><rect x='4' y='6' width='1' height='1'/><rect x='7' y='6' width='1' height='1'/></svg>") left 0 top 0 / 9px 9px no-repeat;
 }
 
 html[data-holiday="on"]:not([data-decor="off"]) .month-grid .day-cell.is-outside {
   --flake: #cfe2ee;
 }
 
-/* Выходной: голубая снежинка и морозная кромка внизу ячейки. */
+/* Выходной: снежинка голубее, как лёд. */
 html[data-holiday="on"]:not([data-decor="off"]) .month-grid .day-cell.is-weekend {
   --flake: #6fb0cf;
 }
 
-html[data-holiday="on"]:not([data-decor="off"]) .month-grid .day-cell.is-weekend::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: 4px;
-  pointer-events: none;
-  background: linear-gradient(#d9edf8 0 2px, #bcdcec 2px 4px);
-  opacity: 0.75;
+/* Сегодня: подарок с золотым бантом в правом нижнем углу вместо снежинки. */
+html[data-holiday="on"]:not([data-decor="off"]) .month-grid .day-cell.is-today::before {
+  content: none;
 }
 
 /* Сегодня: подарок с золотым бантом в правом нижнем углу (снежинку не
@@ -849,9 +845,8 @@ html[data-holiday="on"]:not([data-decor="off"])[data-daytime="night"] .month-gri
   --flake: #cdd9df;
 }
 
-html[data-holiday="on"]:not([data-decor="off"])[data-daytime="night"] .month-grid .day-cell.is-weekend::after {
-  background: linear-gradient(#cdd9df 0 2px, #a9bcc6 2px 4px);
-  opacity: 0.6;
+html[data-holiday="on"]:not([data-decor="off"])[data-daytime="night"] .month-grid .day-cell.is-outside {
+  --flake: #3a3428;
 }
 
 html[data-holiday="on"]:not([data-decor="off"])[data-daytime="night"] .month-grid .day-cell.is-today {
