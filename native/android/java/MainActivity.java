@@ -12,11 +12,15 @@ public class MainActivity extends BridgeActivity {
     private static final long FIRST_FRAME_TIMEOUT_MS = 2000L;
     // Ярлык долгого нажатия на иконку передаёт режим быстрого добавления.
     private static final String QUICK_ADD_EXTRA = "quick_add";
+    // Тап по дню в месячном виджете передаёт ISO-дату для открытия.
+    private static final String DATE_EXTRA = "date";
     private static String pendingQuickAdd = null;
+    private static String pendingDate = null;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         captureQuickAdd(getIntent());
+        captureDate(getIntent());
         DayIconSwitcher.apply(this);
         DayIconSwitcher.scheduleNext(this);
         registerPlugin(WidgetBridgePlugin.class);
@@ -33,6 +37,7 @@ public class MainActivity extends BridgeActivity {
         super.onNewIntent(intent);
         // BridgeActivity не вызывает setIntent, поэтому забираем ярлык здесь.
         captureQuickAdd(intent);
+        captureDate(intent);
     }
 
     static String consumeQuickAdd() {
@@ -47,6 +52,20 @@ public class MainActivity extends BridgeActivity {
         if (mode == null || mode.isEmpty()) return;
         intent.removeExtra(QUICK_ADD_EXTRA);
         pendingQuickAdd = mode;
+    }
+
+    static String consumeDate() {
+        String date = pendingDate;
+        pendingDate = null;
+        return date;
+    }
+
+    private static void captureDate(Intent intent) {
+        if (intent == null) return;
+        String date = intent.getStringExtra(DATE_EXTRA);
+        if (date == null || date.isEmpty()) return;
+        intent.removeExtra(DATE_EXTRA);
+        pendingDate = date;
     }
 
     private WebView bridgeWebView() {

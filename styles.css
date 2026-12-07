@@ -724,6 +724,168 @@ html[data-daytime="night"] .garland {
   filter: drop-shadow(0 0 5px rgba(255, 214, 120, 0.45));
 }
 
+/* ——— Новогодняя тема у самих дней, а не только в фоне ———
+   На телефоне сцена почти не видна, поэтому праздник спускается в карточку:
+   мишура с бантами по нижней кромке, звёзды-снежинки в углах ячеек, у
+   выходных — конфетная полоска, у «сегодня» — подарок с золотым бантом.
+   Всё под holiday и decor: выключили декор — исчезло вместе с ним. */
+
+html[data-holiday="on"]:not([data-decor="off"]) .calendar-card {
+  position: relative;
+}
+
+html[data-holiday="on"]:not([data-decor="off"]) .calendar-card::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 10px;
+  pointer-events: none;
+  background:
+    linear-gradient(#b03a2c, #b03a2c) 1px 7px / 3px 3px no-repeat,
+    linear-gradient(#b03a2c, #b03a2c) 8px 7px / 3px 3px no-repeat,
+    linear-gradient(var(--red, #bb4b3d), var(--red, #bb4b3d)) 0 1px / 6px 6px no-repeat,
+    linear-gradient(var(--red, #bb4b3d), var(--red, #bb4b3d)) 10px 1px / 6px 6px no-repeat,
+    linear-gradient(#e8897c, #e8897c) 1px 2px / 2px 2px no-repeat,
+    linear-gradient(#e8897c, #e8897c) 11px 2px / 2px 2px no-repeat,
+    linear-gradient(var(--gold, #ffd45f), var(--gold, #ffd45f)) 6px 2px / 4px 5px no-repeat,
+    linear-gradient(#b03a2c, #b03a2c) calc(100% - 10px) 7px / 3px 3px no-repeat,
+    linear-gradient(#b03a2c, #b03a2c) calc(100% - 3px) 7px / 3px 3px no-repeat,
+    linear-gradient(var(--red, #bb4b3d), var(--red, #bb4b3d)) calc(100% - 16px) 1px / 6px 6px no-repeat,
+    linear-gradient(var(--red, #bb4b3d), var(--red, #bb4b3d)) calc(100% - 6px) 1px / 6px 6px no-repeat,
+    linear-gradient(#e8897c, #e8897c) calc(100% - 15px) 2px / 2px 2px no-repeat,
+    linear-gradient(#e8897c, #e8897c) calc(100% - 5px) 2px / 2px 2px no-repeat,
+    linear-gradient(var(--gold, #ffd45f), var(--gold, #ffd45f)) calc(100% - 10px) 2px / 4px 5px no-repeat,
+    repeating-linear-gradient(135deg, var(--green, #6ec44c) 0 4px, var(--green-dark, #397326) 4px 8px) 0 1px / 100% 6px no-repeat,
+    repeating-linear-gradient(90deg, var(--green-dark, #397326) 0 3px, transparent 3px 7px) 0 7px / 100% 3px no-repeat;
+}
+
+html[data-holiday="on"]:not([data-decor="off"])[data-daytime="night"] .calendar-card::after {
+  filter: drop-shadow(0 0 2px rgba(255, 214, 120, 0.35));
+}
+
+/* Снежинка и подарок — слоями background-image самой ячейки, а не
+   псевдоэлементами: у .day-cell есть свой фон, и слой z-index:-1 уходит под
+   него. Фон всегда под текстом, поэтому читаемость не страдает. */
+html[data-holiday="on"]:not([data-decor="off"]) .month-grid .day-cell {
+  --flake: #8fc0da;
+  background-image:
+    linear-gradient(var(--flake), var(--flake)),
+    linear-gradient(var(--flake), var(--flake)),
+    linear-gradient(var(--flake), var(--flake)),
+    linear-gradient(var(--flake), var(--flake)),
+    linear-gradient(#eaf6fc, #eaf6fc);
+  background-size: 2px 2px, 2px 2px, 2px 2px, 2px 2px, 2px 2px;
+  background-position:
+    left 2px bottom 12px,
+    left 8px bottom 12px,
+    left 2px bottom 6px,
+    left 8px bottom 6px,
+    left 5px bottom 9px;
+  background-repeat: no-repeat;
+}
+
+html[data-holiday="on"]:not([data-decor="off"]) .month-grid .day-cell.is-outside {
+  --flake: #cfe2ee;
+}
+
+/* Выходной: голубая снежинка и морозная кромка внизу ячейки. */
+html[data-holiday="on"]:not([data-decor="off"]) .month-grid .day-cell.is-weekend {
+  --flake: #6fb0cf;
+}
+
+html[data-holiday="on"]:not([data-decor="off"]) .month-grid .day-cell.is-weekend::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 4px;
+  pointer-events: none;
+  background: linear-gradient(#d9edf8 0 2px, #bcdcec 2px 4px);
+  opacity: 0.75;
+}
+
+/* Сегодня: подарок с золотым бантом в правом нижнем углу (снежинку не
+   рисуем — подарок её заменяет). Плашки дел уступают ему полосу справа,
+   иначе подарок прятался бы под текстом. */
+html[data-holiday="on"]:not([data-decor="off"]) .month-grid .day-cell.is-today .day-tasks,
+html[data-holiday="on"]:not([data-decor="off"]) .month-grid .day-cell.is-today .day-dots {
+  padding-right: 18px;
+}
+
+html[data-holiday="on"]:not([data-decor="off"]) .month-grid .day-cell.is-today {
+  --gift-lid: #e05565;
+  --gift-body: var(--red, #bb4b3d);
+  --gift-ribbon: var(--gold, #ffd45f);
+  --gift-knot: var(--gold-deep, #c18b26);
+  --gift-light: #d98c80;
+  background-image:
+    linear-gradient(var(--gift-ribbon), var(--gift-ribbon)),
+    linear-gradient(var(--gift-ribbon), var(--gift-ribbon)),
+    linear-gradient(var(--gift-knot), var(--gift-knot)),
+    linear-gradient(var(--gift-lid), var(--gift-lid)),
+    linear-gradient(var(--gift-body), var(--gift-body)),
+    linear-gradient(var(--gift-ribbon), var(--gift-ribbon)),
+    linear-gradient(var(--gift-light), var(--gift-light));
+  background-size: 4px 3px, 4px 3px, 2px 4px, 14px 3px, 12px 9px, 2px 12px, 2px 2px;
+  background-position:
+    right 12px bottom 16px,
+    right 2px bottom 16px,
+    right 8px bottom 15px,
+    right 2px bottom 12px,
+    right 3px bottom 5px,
+    right 8px bottom 5px,
+    right 10px bottom 7px;
+  background-repeat: no-repeat;
+}
+
+html[data-holiday="on"]:not([data-decor="off"])[data-daytime="night"] .month-grid .day-cell {
+  --flake: #ded3bd;
+}
+
+html[data-holiday="on"]:not([data-decor="off"])[data-daytime="night"] .month-grid .day-cell.is-weekend {
+  --flake: #cdd9df;
+}
+
+html[data-holiday="on"]:not([data-decor="off"])[data-daytime="night"] .month-grid .day-cell.is-weekend::after {
+  background: linear-gradient(#cdd9df 0 2px, #a9bcc6 2px 4px);
+  opacity: 0.6;
+}
+
+html[data-holiday="on"]:not([data-decor="off"])[data-daytime="night"] .month-grid .day-cell.is-today {
+  filter: drop-shadow(0 0 2px rgba(255, 224, 130, 0.45));
+}
+
+/* Ёлочка рядом с названием месяца и года: полоски 2px читаются лучше,
+   чем мелкие иголки внутри ячеек. */
+html[data-holiday="on"]:not([data-decor="off"]) #periodTitle::after {
+  content: "";
+  display: inline-block;
+  width: 14px;
+  height: 17px;
+  margin-left: 10px;
+  vertical-align: -3px;
+  pointer-events: none;
+  background:
+    linear-gradient(#ffd45f, #ffd45f) 6px 0 / 2px 2px no-repeat,
+    linear-gradient(#2f6b22, #2f6b22) 5px 2px / 4px 2px no-repeat,
+    linear-gradient(#3f8329, #3f8329) 4px 4px / 6px 2px no-repeat,
+    linear-gradient(#2f6b22, #2f6b22) 3px 6px / 8px 2px no-repeat,
+    linear-gradient(#3f8329, #3f8329) 2px 8px / 10px 2px no-repeat,
+    linear-gradient(#2f6b22, #2f6b22) 1px 10px / 12px 2px no-repeat,
+    linear-gradient(#3f8329, #3f8329) 0 12px / 14px 2px no-repeat,
+    linear-gradient(#f6fbff, #f6fbff) 0 12px / 3px 1px no-repeat,
+    linear-gradient(#f6fbff, #f6fbff) 8px 6px / 2px 1px no-repeat,
+    linear-gradient(#f6fbff, #f6fbff) 4px 8px / 2px 1px no-repeat,
+    linear-gradient(#6b4a15, #6b4a15) 5px 14px / 4px 3px no-repeat;
+}
+
+html[data-holiday="on"]:not([data-decor="off"])[data-daytime="night"] #periodTitle::after {
+  filter: drop-shadow(0 0 3px rgba(255, 214, 120, 0.45));
+}
+
 /* ——— Ночью бумага темнее, чтобы не слепило ———
    Множительная подложка поверх панелей гасит яркость крема, не трогая
    пиксельные тени и градиенты: текст и фон темнеют вместе, контраст держится. */

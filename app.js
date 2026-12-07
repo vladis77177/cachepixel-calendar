@@ -883,6 +883,44 @@ Rules:
     }
   }
 
+  // Месячная сетка для виджета-календаря: ровно то, что нужно RemoteViews, без
+  // разметки. Считаем недели от первого числа месяца, как в renderMonthView,
+  // чтобы сетка виджета совпадала с сеткой приложения.
+  function buildMonthWidget(monthDate) {
+    const year = monthDate.getFullYear();
+    const month = monthDate.getMonth();
+    const first = new Date(year, month, 1);
+    const offset = weekOffset(first);
+    const daysInMonth = new Date(year, month + 1, 0).getDate();
+    const totalCells = Math.ceil((offset + daysInMonth) / 7) * 7;
+    const gridStart = addDays(first, -offset);
+    const weeks = [];
+    for (let index = 0; index < totalCells; index += 7) {
+      const row = [];
+      for (let day = 0; day < 7; day += 1) {
+        const date = addDays(gridStart, index + day);
+        const iso = toISO(date);
+        // Сначала незакрытые, потом отмеченные: в ячейке видны первые два.
+        const chips = getEntries(iso)
+          .slice()
+          .sort((left, right) => Number(left.done) - Number(right.done))
+          .slice(0, 2)
+          .map((entry) => ({ t: entry.text.slice(0, 24), k: entry.isSeries ? "series" : "task" }));
+        row.push({
+          d: date.getDate(),
+          iso,
+          in: date.getMonth() === month,
+          today: isSameDay(date, new Date()),
+          we: isWeekend(date),
+          hol: Boolean(holidayForISO(iso)),
+          chips
+        });
+      }
+      weeks.push(row);
+    }
+    return { key: `${year}-${String(month + 1).padStart(2, "0")}`, label: MONTHS_NOMINATIVE[month], weeks };
+  }
+
   function buildWidgetPayload() {
     const iso = toISO(startOfDay(new Date()));
     const date = fromISO(iso);
@@ -902,7 +940,12 @@ Rules:
         text: entry.text.slice(0, 80),
         done: entry.done,
         series: entry.isSeries
-      }))
+      })),
+      // Месячный виджет: соседний, текущий и следующий месяц, чтобы стрелки
+      // работали без запуска приложения. Дальше — только через приложение.
+      weekStart: weekStartDay(),
+      weekdays: weekdayShortLabels(),
+      months: [-1, 0, 1].map((delta) => buildMonthWidget(new Date(date.getFullYear(), date.getMonth() + delta, 1)))
     };
   }
 
@@ -1838,6 +1881,15 @@ Rules:
 
   function closeDayDialog() {
     hideDialog(els.dialog);
+  }
+
+  // Переход по дате из виджета: курсор, полный пересбор и окно дня. Один путь
+  // с кликом по клетке — состояние не расходится.
+  function openDateFromWidget(iso) {
+    if (!isValidISO(iso)) return;
+    state.cursor = fromISO(iso);
+    renderAll(true);
+    openDay(iso);
   }
 
   // Свайп по окну дня листает дни тем же openDay, что и клик по клетке: второго
@@ -5105,7 +5157,11 @@ Rules:
     if (!plugin || typeof plugin.consumeLaunch !== "function") return;
     const readLaunch = () => {
       Promise.resolve(plugin.consumeLaunch())
-        .then((result) => handleQuickAddRequest(result && result.mode))
+        .then((result) => {
+          // Тап по дню в месячном виджете: открываем сразу этот день.
+          if (result && result.date) openDateFromWidget(result.date);
+          handleQuickAddRequest(result && result.mode);
+        })
         .catch(() => {});
     };
     readLaunch();

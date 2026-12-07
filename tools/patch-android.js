@@ -39,7 +39,7 @@ function readNative(file) {
 const packageDir = path.join(APP, "java", ...PACKAGE.split("."));
 fs.mkdirSync(packageDir, { recursive: true });
 
-for (const file of ["WidgetBridgePlugin.java", "VibePlugin.java", "CalendarWidgetProvider.java", "WidgetToggleReceiver.java", "DayIconSwitcher.java", "DayIconReceiver.java", "MainActivity.java"]) {
+for (const file of ["WidgetBridgePlugin.java", "VibePlugin.java", "CalendarWidgetProvider.java", "MonthWidgetProvider.java", "WidgetToggleReceiver.java", "DayIconSwitcher.java", "DayIconReceiver.java", "MainActivity.java"]) {
   fs.writeFileSync(path.join(packageDir, file), readNative(file));
 }
 
@@ -324,6 +324,28 @@ if (!manifest.includes("CalendarWidgetProvider")) {
   manifest = manifest.replace("</application>", `${receiver}    </application>`);
 }
 
+// Месячный виджет: второй receiver со своей разметкой и метаданными.
+if (!manifest.includes("MonthWidgetProvider")) {
+  const monthReceiver = `
+        <receiver
+            android:name=".MonthWidgetProvider"
+            android:exported="false"
+            android:label="@string/widget_month_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+                <action android:name="android.intent.action.DATE_CHANGED" />
+                <action android:name="android.intent.action.TIME_SET" />
+                <action android:name="android.intent.action.TIMEZONE_CHANGED" />
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/month_widget_info" />
+        </receiver>
+`;
+  manifest = manifest.replace("</application>", `${monthReceiver}    </application>`);
+}
+
 // Тап по строке обычной задачи отмечает её без запуска приложения.
 if (!manifest.includes(".WidgetToggleReceiver")) {
   const toggleReceiver = `
@@ -498,6 +520,7 @@ const SHORTCUT_LABELS = {
 };
 const WIDGET_STRINGS = {
   widget_label: ["Календарь на сегодня", "Calendar for today"],
+  widget_month_label: ["Календарь", "Calendar"],
   widget_description: ["План на сегодня из CachePixel", "Today's plan from CachePixel"],
   widget_empty: ["День свободен. Добавь первое дело в приложении.",
     "The day is free. Add your first task in the app."],

@@ -1,0 +1,2152 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/month_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="@drawable/month_widget_bg_night"
+    android:padding="8dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:baselineAligned="false"
+        android:gravity="center_vertical">
+
+        <TextView
+            android:id="@+id/month_prev"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:background="@drawable/month_cell_night"
+            android:fontFamily="@font/tiny5"
+            android:paddingStart="6dp"
+            android:paddingTop="2dp"
+            android:paddingEnd="6dp"
+            android:paddingBottom="2dp"
+            android:text="‹"
+            android:textColor="#F3E8CE"
+            android:textSize="16sp" />
+
+        <TextView
+            android:id="@+id/month_label"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:layout_marginStart="6dp"
+            android:layout_marginEnd="6dp"
+            android:fontFamily="@font/nunito_date"
+            android:gravity="center"
+            android:maxLines="1"
+            android:ellipsize="end"
+            android:text="@string/widget_month_label"
+            android:textColor="#F3E8CE"
+            android:textSize="16sp" />
+
+        <TextView
+            android:id="@+id/month_next"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:background="@drawable/month_cell_night"
+            android:fontFamily="@font/tiny5"
+            android:paddingStart="6dp"
+            android:paddingTop="2dp"
+            android:paddingEnd="6dp"
+            android:paddingBottom="2dp"
+            android:text="›"
+            android:textColor="#F3E8CE"
+            android:textSize="16sp" />
+
+        <TextView
+            android:id="@+id/month_add"
+            android:layout_width="28dp"
+            android:layout_height="28dp"
+            android:layout_marginStart="6dp"
+            android:background="@drawable/month_add_bg_night"
+            android:fontFamily="@font/tiny5"
+            android:gravity="center"
+            android:text="+"
+            android:textColor="#17310F"
+            android:textSize="16sp" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:layout_marginBottom="2dp"
+        android:orientation="horizontal"
+        android:baselineAligned="false">
+
+        <TextView
+            android:id="@+id/month_weekday_0"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:fontFamily="@font/tiny5"
+            android:gravity="center"
+            android:text="Пн"
+            android:textColor="#6D7C99"
+            android:textSize="8sp" />
+
+        <TextView
+            android:id="@+id/month_weekday_1"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:fontFamily="@font/tiny5"
+            android:gravity="center"
+            android:text="Вт"
+            android:textColor="#6D7C99"
+            android:textSize="8sp" />
+
+        <TextView
+            android:id="@+id/month_weekday_2"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:fontFamily="@font/tiny5"
+            android:gravity="center"
+            android:text="Ср"
+            android:textColor="#6D7C99"
+            android:textSize="8sp" />
+
+        <TextView
+            android:id="@+id/month_weekday_3"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:fontFamily="@font/tiny5"
+            android:gravity="center"
+            android:text="Чт"
+            android:textColor="#6D7C99"
+            android:textSize="8sp" />
+
+        <TextView
+            android:id="@+id/month_weekday_4"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:fontFamily="@font/tiny5"
+            android:gravity="center"
+            android:text="Пт"
+            android:textColor="#6D7C99"
+            android:textSize="8sp" />
+
+        <TextView
+            android:id="@+id/month_weekday_5"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:fontFamily="@font/tiny5"
+            android:gravity="center"
+            android:text="Сб"
+            android:textColor="#FFB0A4"
+            android:textSize="8sp" />
+
+        <TextView
+            android:id="@+id/month_weekday_6"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:fontFamily="@font/tiny5"
+            android:gravity="center"
+            android:text="Вс"
+            android:textColor="#FFB0A4"
+            android:textSize="8sp" />
+
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/month_row_0"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:orientation="horizontal"
+        android:baselineAligned="false">
+
+        <LinearLayout
+            android:id="@+id/cell_00"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:layout_margin="1dp"
+            android:orientation="vertical"
+            android:background="@drawable/month_cell_night"
+            android:padding="2dp">
+
+            <TextView
+                android:id="@+id/day_00"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/tiny5"
+                android:textColor="#F3E8CE"
+                android:textSize="9sp" />
+
+            <TextView
+                android:id="@+id/chip_a_00"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="1dp"
+                android:fontFamily="@font/tiny5"
+                android:maxLines="1"
+                android:ellipsize="end"
+                android:paddingStart="2dp"
+                android:paddingEnd="2dp"
+                android:textColor="#6D7C99"
+                android:textSize="7sp"
+                android:visibility="gone" />
+
+            <TextView
+                android:id="@+id/chip_b_00"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="1dp"
+                android:fontFamily="@font/tiny5"
+                android:maxLines="1"
+                android:ellipsize="end"
+                android:paddingStart="2dp"
+                android:paddingEnd="2dp"
+                android:textColor="#6D7C99"
+                android:textSize="7sp"
+                android:visibility="gone" />
+        </LinearLayout>
+        <LinearLayout
+            android:id="@+id/cell_01"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:layout_margin="1dp"
+            android:orientation="vertical"
+            android:background="@drawable/month_cell_night"
+            android:padding="2dp">
+
+            <TextView
+                android:id="@+id/day_01"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/tiny5"
+                android:textColor="#F3E8CE"
+                android:textSize="9sp" />
+
+            <TextView
+                android:id="@+id/chip_a_01"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="1dp"
+                android:fontFamily="@font/tiny5"
+                android:maxLines="1"
+                android:ellipsize="end"
+                android:paddingStart="2dp"
+                android:paddingEnd="2dp"
+                android:textColor="#6D7C99"
+                android:textSize="7sp"
+                android:visibility="gone" />
+
+            <TextView
+                android:id="@+id/chip_b_01"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="1dp"
+                android:fontFamily="@font/tiny5"
+                android:maxLines="1"
+                android:ellipsize="end"
+                android:paddingStart="2dp"
+                android:paddingEnd="2dp"
+                android:textColor="#6D7C99"
+                android:textSize="7sp"
+                android:visibility="gone" />
+        </LinearLayout>
+        <LinearLayout
+            android:id="@+id/cell_02"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:layout_margin="1dp"
+            android:orientation="vertical"
+            android:background="@drawable/month_cell_night"
+            android:padding="2dp">
+
+            <TextView
+                android:id="@+id/day_02"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/tiny5"
+                android:textColor="#F3E8CE"
+                android:textSize="9sp" />
+
+            <TextView
+                android:id="@+id/chip_a_02"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="1dp"
+                android:fontFamily="@font/tiny5"
+                android:maxLines="1"
+                android:ellipsize="end"
+                android:paddingStart="2dp"
+                android:paddingEnd="2dp"
+                android:textColor="#6D7C99"
+                android:textSize="7sp"
+                android:visibility="gone" />
+
+            <TextView
+                android:id="@+id/chip_b_02"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="1dp"
+                android:fontFamily="@font/tiny5"
+                android:maxLines="1"
+                android:ellipsize="end"
+                android:paddingStart="2dp"
+                android:paddingEnd="2dp"
+                android:textColor="#6D7C99"
+                android:textSize="7sp"
+                android:visibility="gone" />
+        </LinearLayout>
+        <LinearLayout
+            android:id="@+id/cell_03"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:layout_margin="1dp"
+            android:orientation="vertical"
+            android:background="@drawable/month_cell_night"
+            android:padding="2dp">
+
+            <TextView
+                android:id="@+id/day_03"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/tiny5"
+                android:textColor="#F3E8CE"
+                android:textSize="9sp" />
+
+            <TextView
+                android:id="@+id/chip_a_03"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="1dp"
+                android:fontFamily="@font/tiny5"
+                android:maxLines="1"
+                android:ellipsize="end"
+                android:paddingStart="2dp"
+                android:paddingEnd="2dp"
+                android:textColor="#6D7C99"
+                android:textSize="7sp"
+                android:visibility="gone" />
+
+            <TextView
+                android:id="@+id/chip_b_03"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="1dp"
+                android:fontFamily="@font/tiny5"
+                android:maxLines="1"
+                android:ellipsize="end"
+                android:paddingStart="2dp"
+                android:paddingEnd="2dp"
+                android:textColor="#6D7C99"
+                android:textSize="7sp"
+                android:visibility="gone" />
+        </LinearLayout>
+        <LinearLayout
+            android:id="@+id/cell_04"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:layout_margin="1dp"
+            android:orientation="vertical"
+            android:background="@drawable/month_cell_night"
+            android:padding="2dp">
+
+            <TextView
+                android:id="@+id/day_04"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/tiny5"
+                android:textColor="#F3E8CE"
+                android:textSize="9sp" />
+
+            <TextView
+                android:id="@+id/chip_a_04"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="1dp"
+                android:fontFamily="@font/tiny5"
+                android:maxLines="1"
+                android:ellipsize="end"
+                android:paddingStart="2dp"
+                android:paddingEnd="2dp"
+                android:textColor="#6D7C99"
+                android:textSize="7sp"
+                android:visibility="gone" />
+
+            <TextView
+                android:id="@+id/chip_b_04"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="1dp"
+                android:fontFamily="@font/tiny5"
+                android:maxLines="1"
+                android:ellipsize="end"
+                android:paddingStart="2dp"
+                android:paddingEnd="2dp"
+                android:textColor="#6D7C99"
+                android:textSize="7sp"
+                android:visibility="gone" />
+        </LinearLayout>
+        <LinearLayout
+            android:id="@+id/cell_05"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:layout_margin="1dp"
+            android:orientation="vertical"
+            android:background="@drawable/month_cell_night"
+            android:padding="2dp">
+
+            <TextView
+                android:id="@+id/day_05"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/tiny5"
+                android:textColor="#F3E8CE"
+                android:textSize="9sp" />
+
+            <TextView
+                android:id="@+id/chip_a_05"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="1dp"
+                android:fontFamily="@font/tiny5"
+                android:maxLines="1"
+                android:ellipsize="end"
+                android:paddingStart="2dp"
+                android:paddingEnd="2dp"
+                android:textColor="#6D7C99"
+                android:textSize="7sp"
+                android:visibility="gone" />
+
+            <TextView
+                android:id="@+id/chip_b_05"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="1dp"
+                android:fontFamily="@font/tiny5"
+                android:maxLines="1"
+                android:ellipsize="end"
+                android:paddingStart="2dp"
+                android:paddingEnd="2dp"
+                android:textColor="#6D7C99"
+                android:textSize="7sp"
+                android:visibility="gone" />
+        </LinearLayout>
+        <LinearLayout
+            android:id="@+id/cell_06"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:layout_margin="1dp"
+            android:orientation="vertical"
+            android:background="@drawable/month_cell_night"
+            android:padding="2dp">
+
+            <TextView
+                android:id="@+id/day_06"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/tiny5"
+                android:textColor="#F3E8CE"
+                android:textSize="9sp" />
+
+            <TextView
+                android:id="@+id/chip_a_06"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="1dp"
+                android:fontFamily="@font/tiny5"
+                android:maxLines="1"
+                android:ellipsize="end"
+                android:paddingStart="2dp"
+                android:paddingEnd="2dp"
+                android:textColor="#6D7C99"
+                android:textSize="7sp"
+                android:visibility="gone" />
+
+            <TextView
+                android:id="@+id/chip_b_06"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="1dp"
+                android:fontFamily="@font/tiny5"
+                android:maxLines="1"
+                android:ellipsize="end"
+                android:paddingStart="2dp"
+                android:paddingEnd="2dp"
+                android:textColor="#6D7C99"
+                android:textSize="7sp"
+                android:visibility="gone" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/month_row_1"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:orientation="horizontal"
+        android:baselineAligned="false">
+
+        <LinearLayout
+            android:id="@+id/cell_10"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:layout_margin="1dp"
+            android:orientation="vertical"
+            android:background="@drawable/month_cell_night"
+            android:padding="2dp">
+
+            <TextView
+                android:id="@+id/day_10"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/tiny5"
+                android:textColor="#F3E8CE"
+                android:textSize="9sp" />
+
+            <TextView
+                android:id="@+id/chip_a_10"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="1dp"
+                android:fontFamily="@font/tiny5"
+                android:maxLines="1"
+                android:ellipsize="end"
+                android:paddingStart="2dp"
+                android:paddingEnd="2dp"
+                android:textColor="#6D7C99"
+                android:textSize="7sp"
+                android:visibility="gone" />
+
+            <TextView
+                android:id="@+id/chip_b_10"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="1dp"
+                android:fontFamily="@font/tiny5"
+                android:maxLines="1"
+                android:ellipsize="end"
+                android:paddingStart="2dp"
+                android:paddingEnd="2dp"
+                android:textColor="#6D7C99"
+                android:textSize="7sp"
+                android:visibility="gone" />
+        </LinearLayout>
+        <LinearLayout
+            android:id="@+id/cell_11"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:layout_margin="1dp"
+            android:orientation="vertical"
+            android:background="@drawable/month_cell_night"
+            android:padding="2dp">
+
+            <TextView
+                android:id="@+id/day_11"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/tiny5"
+                android:textColor="#F3E8CE"
+                android:textSize="9sp" />
+
+            <TextView
+                android:id="@+id/chip_a_11"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="1dp"
+                android:fontFamily="@font/tiny5"
+                android:maxLines="1"
+                android:ellipsize="end"
+                android:paddingStart="2dp"
+                android:paddingEnd="2dp"
+                android:textColor="#6D7C99"
+                android:textSize="7sp"
+                android:visibility="gone" />
+
+            <TextView
+                android:id="@+id/chip_b_11"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="1dp"
+                android:fontFamily="@font/tiny5"
+                android:maxLines="1"
+                android:ellipsize="end"
+                android:paddingStart="2dp"
+                android:paddingEnd="2dp"
+                android:textColor="#6D7C99"
+                android:textSize="7sp"
+                android:visibility="gone" />
+        </LinearLayout>
+        <LinearLayout
+            android:id="@+id/cell_12"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:layout_margin="1dp"
+            android:orientation="vertical"
+            android:background="@drawable/month_cell_night"
+            android:padding="2dp">
+
+            <TextView
+                android:id="@+id/day_12"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/tiny5"
+                android:textColor="#F3E8CE"
+                android:textSize="9sp" />
+
+            <TextView
+                android:id="@+id/chip_a_12"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="1dp"
+                android:fontFamily="@font/tiny5"
+                android:maxLines="1"
+                android:ellipsize="end"
+                android:paddingStart="2dp"
+                android:paddingEnd="2dp"
+                android:textColor="#6D7C99"
+                android:textSize="7sp"
+                android:visibility="gone" />
+
+            <TextView
+                android:id="@+id/chip_b_12"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="1dp"
+                android:fontFamily="@font/tiny5"
+                android:maxLines="1"
+                android:ellipsize="end"
+                android:paddingStart="2dp"
+                android:paddingEnd="2dp"
+                android:textColor="#6D7C99"
+                android:textSize="7sp"
+                android:visibility="gone" />
+        </LinearLayout>
+        <LinearLayout
+            android:id="@+id/cell_13"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:layout_margin="1dp"
+            android:orientation="vertical"
+            android:background="@drawable/month_cell_night"
+            android:padding="2dp">
+
+            <TextView
+                android:id="@+id/day_13"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/tiny5"
+                android:textColor="#F3E8CE"
+                android:textSize="9sp" />
+
+            <TextView
+                android:id="@+id/chip_a_13"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="1dp"
+                android:fontFamily="@font/tiny5"
+                android:maxLines="1"
+                android:ellipsize="end"
+                android:paddingStart="2dp"
+                android:paddingEnd="2dp"
+                android:textColor="#6D7C99"
+                android:textSize="7sp"
+                android:visibility="gone" />
+
+            <TextView
+                android:id="@+id/chip_b_13"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="1dp"
+                android:fontFamily="@font/tiny5"
+                android:maxLines="1"
+                android:ellipsize="end"
+                android:paddingStart="2dp"
+                android:paddingEnd="2dp"
+                android:textColor="#6D7C99"
+                android:textSize="7sp"
+                android:visibility="gone" />
+        </LinearLayout>
+        <LinearLayout
+            android:id="@+id/cell_14"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:layout_margin="1dp"
+            android:orientation="vertical"
+            android:background="@drawable/month_cell_night"
+            android:padding="2dp">
+
+            <TextView
+                android:id="@+id/day_14"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/tiny5"
+                android:textColor="#F3E8CE"
+                android:textSize="9sp" />
+
+            <TextView
+                android:id="@+id/chip_a_14"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="1dp"
+                android:fontFamily="@font/tiny5"
+                android:maxLines="1"
+                android:ellipsize="end"
+                android:paddingStart="2dp"
+                android:paddingEnd="2dp"
+                android:textColor="#6D7C99"
+                android:textSize="7sp"
+                android:visibility="gone" />
+
+            <TextView
+                android:id="@+id/chip_b_14"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="1dp"
+                android:fontFamily="@font/tiny5"
+                android:maxLines="1"
+                android:ellipsize="end"
+                android:paddingStart="2dp"
+                android:paddingEnd="2dp"
+                android:textColor="#6D7C99"
+                android:textSize="7sp"
+                android:visibility="gone" />
+        </LinearLayout>
+        <LinearLayout
+            android:id="@+id/cell_15"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:layout_margin="1dp"
+            android:orientation="vertical"
+            android:background="@drawable/month_cell_night"
+            android:padding="2dp">
+
+            <TextView
+                android:id="@+id/day_15"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/tiny5"
+                android:textColor="#F3E8CE"
+                android:textSize="9sp" />
+
+            <TextView
+                android:id="@+id/chip_a_15"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="1dp"
+                android:fontFamily="@font/tiny5"
+                android:maxLines="1"
+                android:ellipsize="end"
+                android:paddingStart="2dp"
+                android:paddingEnd="2dp"
+                android:textColor="#6D7C99"
+                android:textSize="7sp"
+                android:visibility="gone" />
+
+            <TextView
+                android:id="@+id/chip_b_15"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="1dp"
+                android:fontFamily="@font/tiny5"
+                android:maxLines="1"
+                android:ellipsize="end"
+                android:paddingStart="2dp"
+                android:paddingEnd="2dp"
+                android:textColor="#6D7C99"
+                android:textSize="7sp"
+                android:visibility="gone" />
+        </LinearLayout>
+        <LinearLayout
+            android:id="@+id/cell_16"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:layout_margin="1dp"
+            android:orientation="vertical"
+            android:background="@drawable/month_cell_night"
+            android:padding="2dp">
+
+            <TextView
+                android:id="@+id/day_16"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/tiny5"
+                android:textColor="#F3E8CE"
+                android:textSize="9sp" />
+
+            <TextView
+                android:id="@+id/chip_a_16"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="1dp"
+                android:fontFamily="@font/tiny5"
+                android:maxLines="1"
+                android:ellipsize="end"
+                android:paddingStart="2dp"
+                android:paddingEnd="2dp"
+                android:textColor="#6D7C99"
+                android:textSize="7sp"
+                android:visibility="gone" />
+
+            <TextView
+                android:id="@+id/chip_b_16"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="1dp"
+                android:fontFamily="@font/tiny5"
+                android:maxLines="1"
+                android:ellipsize="end"
+                android:paddingStart="2dp"
+                android:paddingEnd="2dp"
+                android:textColor="#6D7C99"
+                android:textSize="7sp"
+                android:visibility="gone" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/month_row_2"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:orientation="horizontal"
+        android:baselineAligned="false">
+
+        <LinearLayout
+            android:id="@+id/cell_20"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:layout_margin="1dp"
+            android:orientation="vertical"
+            android:background="@drawable/month_cell_night"
+            android:padding="2dp">
+
+            <TextView
+                android:id="@+id/day_20"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/tiny5"
+                android:textColor="#F3E8CE"
+                android:textSize="9sp" />
+
+            <TextView
+                android:id="@+id/chip_a_20"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="1dp"
+                android:fontFamily="@font/tiny5"
+                android:maxLines="1"
+                android:ellipsize="end"
+                android:paddingStart="2dp"
+                android:paddingEnd="2dp"
+                android:textColor="#6D7C99"
+                android:textSize="7sp"
+                android:visibility="gone" />
+
+            <TextView
+                android:id="@+id/chip_b_20"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="1dp"
+                android:fontFamily="@font/tiny5"
+                android:maxLines="1"
+                android:ellipsize="end"
+                android:paddingStart="2dp"
+                android:paddingEnd="2dp"
+                android:textColor="#6D7C99"
+                android:textSize="7sp"
+                android:visibility="gone" />
+        </LinearLayout>
+        <LinearLayout
+            android:id="@+id/cell_21"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:layout_margin="1dp"
+            android:orientation="vertical"
+            android:background="@drawable/month_cell_night"
+            android:padding="2dp">
+
+            <TextView
+                android:id="@+id/day_21"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/tiny5"
+                android:textColor="#F3E8CE"
+                android:textSize="9sp" />
+
+            <TextView
+                android:id="@+id/chip_a_21"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="1dp"
+                android:fontFamily="@font/tiny5"
+                android:maxLines="1"
+                android:ellipsize="end"
+                android:paddingStart="2dp"
+                android:paddingEnd="2dp"
+                android:textColor="#6D7C99"
+                android:textSize="7sp"
+                android:visibility="gone" />
+
+            <TextView
+                android:id="@+id/chip_b_21"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="1dp"
+                android:fontFamily="@font/tiny5"
+                android:maxLines="1"
+                android:ellipsize="end"
+                android:paddingStart="2dp"
+                android:paddingEnd="2dp"
+                android:textColor="#6D7C99"
+                android:textSize="7sp"
+                android:visibility="gone" />
+        </LinearLayout>
+        <LinearLayout
+            android:id="@+id/cell_22"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:layout_margin="1dp"
+            android:orientation="vertical"
+            android:background="@drawable/month_cell_night"
+            android:padding="2dp">
+
+            <TextView
+                android:id="@+id/day_22"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/tiny5"
+                android:textColor="#F3E8CE"
+                android:textSize="9sp" />
+
+            <TextView
+                android:id="@+id/chip_a_22"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="1dp"
+                android:fontFamily="@font/tiny5"
+                android:maxLines="1"
+                android:ellipsize="end"
+                android:paddingStart="2dp"
+                android:paddingEnd="2dp"
+                android:textColor="#6D7C99"
+                android:textSize="7sp"
+                android:visibility="gone" />
+
+            <TextView
+                android:id="@+id/chip_b_22"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="1dp"
+                android:fontFamily="@font/tiny5"
+                android:maxLines="1"
+                android:ellipsize="end"
+                android:paddingStart="2dp"
+                android:paddingEnd="2dp"
+                android:textColor="#6D7C99"
+                android:textSize="7sp"
+                android:visibility="gone" />
+        </LinearLayout>
+        <LinearLayout
+            android:id="@+id/cell_23"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:layout_margin="1dp"
+            android:orientation="vertical"
+            android:background="@drawable/month_cell_night"
+            android:padding="2dp">
+
+            <TextView
+                android:id="@+id/day_23"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/tiny5"
+                android:textColor="#F3E8CE"
+                android:textSize="9sp" />
+
+            <TextView
+                android:id="@+id/chip_a_23"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="1dp"
+                android:fontFamily="@font/tiny5"
+                android:maxLines="1"
+                android:ellipsize="end"
+                android:paddingStart="2dp"
+                android:paddingEnd="2dp"
+                android:textColor="#6D7C99"
+                android:textSize="7sp"
+                android:visibility="gone" />
+
+            <TextView
+                android:id="@+id/chip_b_23"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="1dp"
+                android:fontFamily="@font/tiny5"
+                android:maxLines="1"
+                android:ellipsize="end"
+                android:paddingStart="2dp"
+                android:paddingEnd="2dp"
+                android:textColor="#6D7C99"
+                android:textSize="7sp"
+                android:visibility="gone" />
+        </LinearLayout>
+        <LinearLayout
+            android:id="@+id/cell_24"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:layout_margin="1dp"
+            android:orientation="vertical"
+            android:background="@drawable/month_cell_night"
+            android:padding="2dp">
+
+            <TextView
+                android:id="@+id/day_24"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/tiny5"
+                android:textColor="#F3E8CE"
+                android:textSize="9sp" />
+
+            <TextView
+                android:id="@+id/chip_a_24"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="1dp"
+                android:fontFamily="@font/tiny5"
+                android:maxLines="1"
+                android:ellipsize="end"
+                android:paddingStart="2dp"
+                android:paddingEnd="2dp"
+                android:textColor="#6D7C99"
+                android:textSize="7sp"
+                android:visibility="gone" />
+
+            <TextView
+                android:id="@+id/chip_b_24"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="1dp"
+                android:fontFamily="@font/tiny5"
+                android:maxLines="1"
+                android:ellipsize="end"
+                android:paddingStart="2dp"
+                android:paddingEnd="2dp"
+                android:textColor="#6D7C99"
+                android:textSize="7sp"
+                android:visibility="gone" />
+        </LinearLayout>
+        <LinearLayout
+            android:id="@+id/cell_25"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:layout_margin="1dp"
+            android:orientation="vertical"
+            android:background="@drawable/month_cell_night"
+            android:padding="2dp">
+
+            <TextView
+                android:id="@+id/day_25"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/tiny5"
+                android:textColor="#F3E8CE"
+                android:textSize="9sp" />
+
+            <TextView
+                android:id="@+id/chip_a_25"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="1dp"
+                android:fontFamily="@font/tiny5"
+                android:maxLines="1"
+                android:ellipsize="end"
+                android:paddingStart="2dp"
+                android:paddingEnd="2dp"
+                android:textColor="#6D7C99"
+                android:textSize="7sp"
+                android:visibility="gone" />
+
+            <TextView
+                android:id="@+id/chip_b_25"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="1dp"
+                android:fontFamily="@font/tiny5"
+                android:maxLines="1"
+                android:ellipsize="end"
+                android:paddingStart="2dp"
+                android:paddingEnd="2dp"
+                android:textColor="#6D7C99"
+                android:textSize="7sp"
+                android:visibility="gone" />
+        </LinearLayout>
+        <LinearLayout
+            android:id="@+id/cell_26"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:layout_margin="1dp"
+            android:orientation="vertical"
+            android:background="@drawable/month_cell_night"
+            android:padding="2dp">
+
+            <TextView
+                android:id="@+id/day_26"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/tiny5"
+                android:textColor="#F3E8CE"
+                android:textSize="9sp" />
+
+            <TextView
+                android:id="@+id/chip_a_26"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="1dp"
+                android:fontFamily="@font/tiny5"
+                android:maxLines="1"
+                android:ellipsize="end"
+                android:paddingStart="2dp"
+                android:paddingEnd="2dp"
+                android:textColor="#6D7C99"
+                android:textSize="7sp"
+                android:visibility="gone" />
+
+            <TextView
+                android:id="@+id/chip_b_26"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="1dp"
+                android:fontFamily="@font/tiny5"
+                android:maxLines="1"
+                android:ellipsize="end"
+                android:paddingStart="2dp"
+                android:paddingEnd="2dp"
+                android:textColor="#6D7C99"
+                android:textSize="7sp"
+                android:visibility="gone" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/month_row_3"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:orientation="horizontal"
+        android:baselineAligned="false">
+
+        <LinearLayout
+            android:id="@+id/cell_30"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:layout_margin="1dp"
+            android:orientation="vertical"
+            android:background="@drawable/month_cell_night"
+            android:padding="2dp">
+
+            <TextView
+                android:id="@+id/day_30"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/tiny5"
+                android:textColor="#F3E8CE"
+                android:textSize="9sp" />
+
+            <TextView
+                android:id="@+id/chip_a_30"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="1dp"
+                android:fontFamily="@font/tiny5"
+                android:maxLines="1"
+                android:ellipsize="end"
+                android:paddingStart="2dp"
+                android:paddingEnd="2dp"
+                android:textColor="#6D7C99"
+                android:textSize="7sp"
+                android:visibility="gone" />
+
+            <TextView
+                android:id="@+id/chip_b_30"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="1dp"
+                android:fontFamily="@font/tiny5"
+                android:maxLines="1"
+                android:ellipsize="end"
+                android:paddingStart="2dp"
+                android:paddingEnd="2dp"
+                android:textColor="#6D7C99"
+                android:textSize="7sp"
+                android:visibility="gone" />
+        </LinearLayout>
+        <LinearLayout
+            android:id="@+id/cell_31"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:layout_margin="1dp"
+            android:orientation="vertical"
+            android:background="@drawable/month_cell_night"
+            android:padding="2dp">
+
+            <TextView
+                android:id="@+id/day_31"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/tiny5"
+                android:textColor="#F3E8CE"
+                android:textSize="9sp" />
+
+            <TextView
+                android:id="@+id/chip_a_31"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="1dp"
+                android:fontFamily="@font/tiny5"
+                android:maxLines="1"
+                android:ellipsize="end"
+                android:paddingStart="2dp"
+                android:paddingEnd="2dp"
+                android:textColor="#6D7C99"
+                android:textSize="7sp"
+                android:visibility="gone" />
+
+            <TextView
+                android:id="@+id/chip_b_31"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="1dp"
+                android:fontFamily="@font/tiny5"
+                android:maxLines="1"
+                android:ellipsize="end"
+                android:paddingStart="2dp"
+                android:paddingEnd="2dp"
+                android:textColor="#6D7C99"
+                android:textSize="7sp"
+                android:visibility="gone" />
+        </LinearLayout>
+        <LinearLayout
+            android:id="@+id/cell_32"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:layout_margin="1dp"
+            android:orientation="vertical"
+            android:background="@drawable/month_cell_night"
+            android:padding="2dp">
+
+            <TextView
+                android:id="@+id/day_32"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/tiny5"
+                android:textColor="#F3E8CE"
+                android:textSize="9sp" />
+
+            <TextView
+                android:id="@+id/chip_a_32"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="1dp"
+                android:fontFamily="@font/tiny5"
+                android:maxLines="1"
+                android:ellipsize="end"
+                android:paddingStart="2dp"
+                android:paddingEnd="2dp"
+                android:textColor="#6D7C99"
+                android:textSize="7sp"
+                android:visibility="gone" />
+
+            <TextView
+                android:id="@+id/chip_b_32"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="1dp"
+                android:fontFamily="@font/tiny5"
+                android:maxLines="1"
+                android:ellipsize="end"
+                android:paddingStart="2dp"
+                android:paddingEnd="2dp"
+                android:textColor="#6D7C99"
+                android:textSize="7sp"
+                android:visibility="gone" />
+        </LinearLayout>
+        <LinearLayout
+            android:id="@+id/cell_33"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:layout_margin="1dp"
+            android:orientation="vertical"
+            android:background="@drawable/month_cell_night"
+            android:padding="2dp">
+
+            <TextView
+                android:id="@+id/day_33"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/tiny5"
+                android:textColor="#F3E8CE"
+                android:textSize="9sp" />
+
+            <TextView
+                android:id="@+id/chip_a_33"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="1dp"
+                android:fontFamily="@font/tiny5"
+                android:maxLines="1"
+                android:ellipsize="end"
+                android:paddingStart="2dp"
+                android:paddingEnd="2dp"
+                android:textColor="#6D7C99"
+                android:textSize="7sp"
+                android:visibility="gone" />
+
+            <TextView
+                android:id="@+id/chip_b_33"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="1dp"
+                android:fontFamily="@font/tiny5"
+                android:maxLines="1"
+                android:ellipsize="end"
+                android:paddingStart="2dp"
+                android:paddingEnd="2dp"
+                android:textColor="#6D7C99"
+                android:textSize="7sp"
+                android:visibility="gone" />
+        </LinearLayout>
+        <LinearLayout
+            android:id="@+id/cell_34"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:layout_margin="1dp"
+            android:orientation="vertical"
+            android:background="@drawable/month_cell_night"
+            android:padding="2dp">
+
+            <TextView
+                android:id="@+id/day_34"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/tiny5"
+                android:textColor="#F3E8CE"
+                android:textSize="9sp" />
+
+            <TextView
+                android:id="@+id/chip_a_34"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="1dp"
+                android:fontFamily="@font/tiny5"
+                android:maxLines="1"
+                android:ellipsize="end"
+                android:paddingStart="2dp"
+                android:paddingEnd="2dp"
+                android:textColor="#6D7C99"
+                android:textSize="7sp"
+                android:visibility="gone" />
+
+            <TextView
+                android:id="@+id/chip_b_34"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="1dp"
+                android:fontFamily="@font/tiny5"
+                android:maxLines="1"
+                android:ellipsize="end"
+                android:paddingStart="2dp"
+                android:paddingEnd="2dp"
+                android:textColor="#6D7C99"
+                android:textSize="7sp"
+                android:visibility="gone" />
+        </LinearLayout>
+        <LinearLayout
+            android:id="@+id/cell_35"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:layout_margin="1dp"
+            android:orientation="vertical"
+            android:background="@drawable/month_cell_night"
+            android:padding="2dp">
+
+            <TextView
+                android:id="@+id/day_35"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/tiny5"
+                android:textColor="#F3E8CE"
+                android:textSize="9sp" />
+
+            <TextView
+                android:id="@+id/chip_a_35"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="1dp"
+                android:fontFamily="@font/tiny5"
+                android:maxLines="1"
+                android:ellipsize="end"
+                android:paddingStart="2dp"
+                android:paddingEnd="2dp"
+                android:textColor="#6D7C99"
+                android:textSize="7sp"
+                android:visibility="gone" />
+
+            <TextView
+                android:id="@+id/chip_b_35"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="1dp"
+                android:fontFamily="@font/tiny5"
+                android:maxLines="1"
+                android:ellipsize="end"
+                android:paddingStart="2dp"
+                android:paddingEnd="2dp"
+                android:textColor="#6D7C99"
+                android:textSize="7sp"
+                android:visibility="gone" />
+        </LinearLayout>
+        <LinearLayout
+            android:id="@+id/cell_36"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:layout_margin="1dp"
+            android:orientation="vertical"
+            android:background="@drawable/month_cell_night"
+            android:padding="2dp">
+
+            <TextView
+                android:id="@+id/day_36"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/tiny5"
+                android:textColor="#F3E8CE"
+                android:textSize="9sp" />
+
+            <TextView
+                android:id="@+id/chip_a_36"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="1dp"
+                android:fontFamily="@font/tiny5"
+                android:maxLines="1"
+                android:ellipsize="end"
+                android:paddingStart="2dp"
+                android:paddingEnd="2dp"
+                android:textColor="#6D7C99"
+                android:textSize="7sp"
+                android:visibility="gone" />
+
+            <TextView
+                android:id="@+id/chip_b_36"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="1dp"
+                android:fontFamily="@font/tiny5"
+                android:maxLines="1"
+                android:ellipsize="end"
+                android:paddingStart="2dp"
+                android:paddingEnd="2dp"
+                android:textColor="#6D7C99"
+                android:textSize="7sp"
+                android:visibility="gone" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/month_row_4"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:orientation="horizontal"
+        android:baselineAligned="false">
+
+        <LinearLayout
+            android:id="@+id/cell_40"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:layout_margin="1dp"
+            android:orientation="vertical"
+            android:background="@drawable/month_cell_night"
+            android:padding="2dp">
+
+            <TextView
+                android:id="@+id/day_40"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/tiny5"
+                android:textColor="#F3E8CE"
+                android:textSize="9sp" />
+
+            <TextView
+                android:id="@+id/chip_a_40"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="1dp"
+                android:fontFamily="@font/tiny5"
+                android:maxLines="1"
+                android:ellipsize="end"
+                android:paddingStart="2dp"
+                android:paddingEnd="2dp"
+                android:textColor="#6D7C99"
+                android:textSize="7sp"
+                android:visibility="gone" />
+
+            <TextView
+                android:id="@+id/chip_b_40"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="1dp"
+                android:fontFamily="@font/tiny5"
+                android:maxLines="1"
+                android:ellipsize="end"
+                android:paddingStart="2dp"
+                android:paddingEnd="2dp"
+                android:textColor="#6D7C99"
+                android:textSize="7sp"
+                android:visibility="gone" />
+        </LinearLayout>
+        <LinearLayout
+            android:id="@+id/cell_41"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:layout_margin="1dp"
+            android:orientation="vertical"
+            android:background="@drawable/month_cell_night"
+            android:padding="2dp">
+
+            <TextView
+                android:id="@+id/day_41"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/tiny5"
+                android:textColor="#F3E8CE"
+                android:textSize="9sp" />
+
+            <TextView
+                android:id="@+id/chip_a_41"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="1dp"
+                android:fontFamily="@font/tiny5"
+                android:maxLines="1"
+                android:ellipsize="end"
+                android:paddingStart="2dp"
+                android:paddingEnd="2dp"
+                android:textColor="#6D7C99"
+                android:textSize="7sp"
+                android:visibility="gone" />
+
+            <TextView
+                android:id="@+id/chip_b_41"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="1dp"
+                android:fontFamily="@font/tiny5"
+                android:maxLines="1"
+                android:ellipsize="end"
+                android:paddingStart="2dp"
+                android:paddingEnd="2dp"
+                android:textColor="#6D7C99"
+                android:textSize="7sp"
+                android:visibility="gone" />
+        </LinearLayout>
+        <LinearLayout
+            android:id="@+id/cell_42"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:layout_margin="1dp"
+            android:orientation="vertical"
+            android:background="@drawable/month_cell_night"
+            android:padding="2dp">
+
+            <TextView
+                android:id="@+id/day_42"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/tiny5"
+                android:textColor="#F3E8CE"
+                android:textSize="9sp" />
+
+            <TextView
+                android:id="@+id/chip_a_42"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="1dp"
+                android:fontFamily="@font/tiny5"
+                android:maxLines="1"
+                android:ellipsize="end"
+                android:paddingStart="2dp"
+                android:paddingEnd="2dp"
+                android:textColor="#6D7C99"
+                android:textSize="7sp"
+                android:visibility="gone" />
+
+            <TextView
+                android:id="@+id/chip_b_42"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="1dp"
+                android:fontFamily="@font/tiny5"
+                android:maxLines="1"
+                android:ellipsize="end"
+                android:paddingStart="2dp"
+                android:paddingEnd="2dp"
+                android:textColor="#6D7C99"
+                android:textSize="7sp"
+                android:visibility="gone" />
+        </LinearLayout>
+        <LinearLayout
+            android:id="@+id/cell_43"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:layout_margin="1dp"
+            android:orientation="vertical"
+            android:background="@drawable/month_cell_night"
+            android:padding="2dp">
+
+            <TextView
+                android:id="@+id/day_43"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/tiny5"
+                android:textColor="#F3E8CE"
+                android:textSize="9sp" />
+
+            <TextView
+                android:id="@+id/chip_a_43"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="1dp"
+                android:fontFamily="@font/tiny5"
+                android:maxLines="1"
+                android:ellipsize="end"
+                android:paddingStart="2dp"
+                android:paddingEnd="2dp"
+                android:textColor="#6D7C99"
+                android:textSize="7sp"
+                android:visibility="gone" />
+
+            <TextView
+                android:id="@+id/chip_b_43"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="1dp"
+                android:fontFamily="@font/tiny5"
+                android:maxLines="1"
+                android:ellipsize="end"
+                android:paddingStart="2dp"
+                android:paddingEnd="2dp"
+                android:textColor="#6D7C99"
+                android:textSize="7sp"
+                android:visibility="gone" />
+        </LinearLayout>
+        <LinearLayout
+            android:id="@+id/cell_44"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:layout_margin="1dp"
+            android:orientation="vertical"
+            android:background="@drawable/month_cell_night"
+            android:padding="2dp">
+
+            <TextView
+                android:id="@+id/day_44"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/tiny5"
+                android:textColor="#F3E8CE"
+                android:textSize="9sp" />
+
+            <TextView
+                android:id="@+id/chip_a_44"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="1dp"
+                android:fontFamily="@font/tiny5"
+                android:maxLines="1"
+                android:ellipsize="end"
+                android:paddingStart="2dp"
+                android:paddingEnd="2dp"
+                android:textColor="#6D7C99"
+                android:textSize="7sp"
+                android:visibility="gone" />
+
+            <TextView
+                android:id="@+id/chip_b_44"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="1dp"
+                android:fontFamily="@font/tiny5"
+                android:maxLines="1"
+                android:ellipsize="end"
+                android:paddingStart="2dp"
+                android:paddingEnd="2dp"
+                android:textColor="#6D7C99"
+                android:textSize="7sp"
+                android:visibility="gone" />
+        </LinearLayout>
+        <LinearLayout
+            android:id="@+id/cell_45"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:layout_margin="1dp"
+            android:orientation="vertical"
+            android:background="@drawable/month_cell_night"
+            android:padding="2dp">
+
+            <TextView
+                android:id="@+id/day_45"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/tiny5"
+                android:textColor="#F3E8CE"
+                android:textSize="9sp" />
+
+            <TextView
+                android:id="@+id/chip_a_45"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="1dp"
+                android:fontFamily="@font/tiny5"
+                android:maxLines="1"
+                android:ellipsize="end"
+                android:paddingStart="2dp"
+                android:paddingEnd="2dp"
+                android:textColor="#6D7C99"
+                android:textSize="7sp"
+                android:visibility="gone" />
+
+            <TextView
+                android:id="@+id/chip_b_45"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="1dp"
+                android:fontFamily="@font/tiny5"
+                android:maxLines="1"
+                android:ellipsize="end"
+                android:paddingStart="2dp"
+                android:paddingEnd="2dp"
+                android:textColor="#6D7C99"
+                android:textSize="7sp"
+                android:visibility="gone" />
+        </LinearLayout>
+        <LinearLayout
+            android:id="@+id/cell_46"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:layout_margin="1dp"
+            android:orientation="vertical"
+            android:background="@drawable/month_cell_night"
+            android:padding="2dp">
+
+            <TextView
+                android:id="@+id/day_46"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/tiny5"
+                android:textColor="#F3E8CE"
+                android:textSize="9sp" />
+
+            <TextView
+                android:id="@+id/chip_a_46"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="1dp"
+                android:fontFamily="@font/tiny5"
+                android:maxLines="1"
+                android:ellipsize="end"
+                android:paddingStart="2dp"
+                android:paddingEnd="2dp"
+                android:textColor="#6D7C99"
+                android:textSize="7sp"
+                android:visibility="gone" />
+
+            <TextView
+                android:id="@+id/chip_b_46"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="1dp"
+                android:fontFamily="@font/tiny5"
+                android:maxLines="1"
+                android:ellipsize="end"
+                android:paddingStart="2dp"
+                android:paddingEnd="2dp"
+                android:textColor="#6D7C99"
+                android:textSize="7sp"
+                android:visibility="gone" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/month_row_5"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:orientation="horizontal"
+        android:baselineAligned="false">
+
+        <LinearLayout
+            android:id="@+id/cell_50"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:layout_margin="1dp"
+            android:orientation="vertical"
+            android:background="@drawable/month_cell_night"
+            android:padding="2dp">
+
+            <TextView
+                android:id="@+id/day_50"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/tiny5"
+                android:textColor="#F3E8CE"
+                android:textSize="9sp" />
+
+            <TextView
+                android:id="@+id/chip_a_50"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="1dp"
+                android:fontFamily="@font/tiny5"
+                android:maxLines="1"
+                android:ellipsize="end"
+                android:paddingStart="2dp"
+                android:paddingEnd="2dp"
+                android:textColor="#6D7C99"
+                android:textSize="7sp"
+                android:visibility="gone" />
+
+            <TextView
+                android:id="@+id/chip_b_50"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="1dp"
+                android:fontFamily="@font/tiny5"
+                android:maxLines="1"
+                android:ellipsize="end"
+                android:paddingStart="2dp"
+                android:paddingEnd="2dp"
+                android:textColor="#6D7C99"
+                android:textSize="7sp"
+                android:visibility="gone" />
+        </LinearLayout>
+        <LinearLayout
+            android:id="@+id/cell_51"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:layout_margin="1dp"
+            android:orientation="vertical"
+            android:background="@drawable/month_cell_night"
+            android:padding="2dp">
+
+            <TextView
+                android:id="@+id/day_51"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/tiny5"
+                android:textColor="#F3E8CE"
+                android:textSize="9sp" />
+
+            <TextView
+                android:id="@+id/chip_a_51"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="1dp"
+                android:fontFamily="@font/tiny5"
+                android:maxLines="1"
+                android:ellipsize="end"
+                android:paddingStart="2dp"
+                android:paddingEnd="2dp"
+                android:textColor="#6D7C99"
+                android:textSize="7sp"
+                android:visibility="gone" />
+
+            <TextView
+                android:id="@+id/chip_b_51"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="1dp"
+                android:fontFamily="@font/tiny5"
+                android:maxLines="1"
+                android:ellipsize="end"
+                android:paddingStart="2dp"
+                android:paddingEnd="2dp"
+                android:textColor="#6D7C99"
+                android:textSize="7sp"
+                android:visibility="gone" />
+        </LinearLayout>
+        <LinearLayout
+            android:id="@+id/cell_52"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:layout_margin="1dp"
+            android:orientation="vertical"
+            android:background="@drawable/month_cell_night"
+            android:padding="2dp">
+
+            <TextView
+                android:id="@+id/day_52"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/tiny5"
+                android:textColor="#F3E8CE"
+                android:textSize="9sp" />
+
+            <TextView
+                android:id="@+id/chip_a_52"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="1dp"
+                android:fontFamily="@font/tiny5"
+                android:maxLines="1"
+                android:ellipsize="end"
+                android:paddingStart="2dp"
+                android:paddingEnd="2dp"
+                android:textColor="#6D7C99"
+                android:textSize="7sp"
+                android:visibility="gone" />
+
+            <TextView
+                android:id="@+id/chip_b_52"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="1dp"
+                android:fontFamily="@font/tiny5"
+                android:maxLines="1"
+                android:ellipsize="end"
+                android:paddingStart="2dp"
+                android:paddingEnd="2dp"
+                android:textColor="#6D7C99"
+                android:textSize="7sp"
+                android:visibility="gone" />
+        </LinearLayout>
+        <LinearLayout
+            android:id="@+id/cell_53"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:layout_margin="1dp"
+            android:orientation="vertical"
+            android:background="@drawable/month_cell_night"
+            android:padding="2dp">
+
+            <TextView
+                android:id="@+id/day_53"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/tiny5"
+                android:textColor="#F3E8CE"
+                android:textSize="9sp" />
+
+            <TextView
+                android:id="@+id/chip_a_53"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="1dp"
+                android:fontFamily="@font/tiny5"
+                android:maxLines="1"
+                android:ellipsize="end"
+                android:paddingStart="2dp"
+                android:paddingEnd="2dp"
+                android:textColor="#6D7C99"
+                android:textSize="7sp"
+                android:visibility="gone" />
+
+            <TextView
+                android:id="@+id/chip_b_53"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="1dp"
+                android:fontFamily="@font/tiny5"
+                android:maxLines="1"
+                android:ellipsize="end"
+                android:paddingStart="2dp"
+                android:paddingEnd="2dp"
+                android:textColor="#6D7C99"
+                android:textSize="7sp"
+                android:visibility="gone" />
+        </LinearLayout>
+        <LinearLayout
+            android:id="@+id/cell_54"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:layout_margin="1dp"
+            android:orientation="vertical"
+            android:background="@drawable/month_cell_night"
+            android:padding="2dp">
+
+            <TextView
+                android:id="@+id/day_54"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/tiny5"
+                android:textColor="#F3E8CE"
+                android:textSize="9sp" />
+
+            <TextView
+                android:id="@+id/chip_a_54"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="1dp"
+                android:fontFamily="@font/tiny5"
+                android:maxLines="1"
+                android:ellipsize="end"
+                android:paddingStart="2dp"
+                android:paddingEnd="2dp"
+                android:textColor="#6D7C99"
+                android:textSize="7sp"
+                android:visibility="gone" />
+
+            <TextView
+                android:id="@+id/chip_b_54"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="1dp"
+                android:fontFamily="@font/tiny5"
+                android:maxLines="1"
+                android:ellipsize="end"
+                android:paddingStart="2dp"
+                android:paddingEnd="2dp"
+                android:textColor="#6D7C99"
+                android:textSize="7sp"
+                android:visibility="gone" />
+        </LinearLayout>
+        <LinearLayout
+            android:id="@+id/cell_55"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:layout_margin="1dp"
+            android:orientation="vertical"
+            android:background="@drawable/month_cell_night"
+            android:padding="2dp">
+
+            <TextView
+                android:id="@+id/day_55"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/tiny5"
+                android:textColor="#F3E8CE"
+                android:textSize="9sp" />
+
+            <TextView
+                android:id="@+id/chip_a_55"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="1dp"
+                android:fontFamily="@font/tiny5"
+                android:maxLines="1"
+                android:ellipsize="end"
+                android:paddingStart="2dp"
+                android:paddingEnd="2dp"
+                android:textColor="#6D7C99"
+                android:textSize="7sp"
+                android:visibility="gone" />
+
+            <TextView
+                android:id="@+id/chip_b_55"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="1dp"
+                android:fontFamily="@font/tiny5"
+                android:maxLines="1"
+                android:ellipsize="end"
+                android:paddingStart="2dp"
+                android:paddingEnd="2dp"
+                android:textColor="#6D7C99"
+                android:textSize="7sp"
+                android:visibility="gone" />
+        </LinearLayout>
+        <LinearLayout
+            android:id="@+id/cell_56"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:layout_margin="1dp"
+            android:orientation="vertical"
+            android:background="@drawable/month_cell_night"
+            android:padding="2dp">
+
+            <TextView
+                android:id="@+id/day_56"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/tiny5"
+                android:textColor="#F3E8CE"
+                android:textSize="9sp" />
+
+            <TextView
+                android:id="@+id/chip_a_56"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="1dp"
+                android:fontFamily="@font/tiny5"
+                android:maxLines="1"
+                android:ellipsize="end"
+                android:paddingStart="2dp"
+                android:paddingEnd="2dp"
+                android:textColor="#6D7C99"
+                android:textSize="7sp"
+                android:visibility="gone" />
+
+            <TextView
+                android:id="@+id/chip_b_56"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="1dp"
+                android:fontFamily="@font/tiny5"
+                android:maxLines="1"
+                android:ellipsize="end"
+                android:paddingStart="2dp"
+                android:paddingEnd="2dp"
+                android:textColor="#6D7C99"
+                android:textSize="7sp"
+                android:visibility="gone" />
+        </LinearLayout>
+    </LinearLayout>
+
+</LinearLayout>

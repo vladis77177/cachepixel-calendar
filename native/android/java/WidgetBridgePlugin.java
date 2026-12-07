@@ -36,6 +36,7 @@ public class WidgetBridgePlugin extends Plugin {
         prefs.edit().putString(CalendarWidgetProvider.KEY_PAYLOAD, payload).apply();
 
         CalendarWidgetProvider.updateAll(context);
+        MonthWidgetProvider.updateAll(context);
 
         JSObject result = new JSObject();
         result.put("ok", true);
@@ -45,8 +46,10 @@ public class WidgetBridgePlugin extends Plugin {
     @PluginMethod
     public void consumeLaunch(PluginCall call) {
         String mode = MainActivity.consumeQuickAdd();
+        String date = MainActivity.consumeDate();
         JSObject result = new JSObject();
         result.put("mode", mode == null ? "" : mode);
+        result.put("date", date == null ? "" : date);
         call.resolve(result);
     }
 
