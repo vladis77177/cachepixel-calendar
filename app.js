@@ -2773,6 +2773,15 @@ Rules:
         badge.className = "theme-card-badge";
         badge.textContent = t("ui.498");
         card.append(badge);
+        const edit = document.createElement("span");
+        edit.className = "theme-card-edit";
+        edit.dataset.themeEdit = item.id;
+        edit.setAttribute("role", "button");
+        edit.setAttribute("tabindex", "0");
+        edit.setAttribute("aria-label", t("ui.412", [item.label]));
+        edit.title = t("ui.412", [item.label]);
+        edit.textContent = "✎";
+        card.append(edit);
         const remove = document.createElement("span");
         remove.className = "theme-card-remove";
         remove.dataset.themeRemove = item.id;
@@ -3220,6 +3229,7 @@ Rules:
   // остальные 240 токенов выводит theme.js (derivePack), включая ночь.
   let themeDraft = null;
   let themeDraftId = "my-theme";
+  let themeEditId = null;
 
   function uniqueThemeId(base) {
     const theme = window.PixelTheme;
@@ -3242,7 +3252,19 @@ Rules:
   function themeDraftMeta() {
     const fallback = t("ui.526");
     const name = ((els.themeBuilderName && els.themeBuilderName.value) || "").trim().slice(0, 40) || fallback;
-    return { id: themeDraftId, name, names: { ru: name }, author: "", seeds: themeDraft };
+    const existing = themeEditId
+      ? (state.settings.themeSaves || []).find((pack) => pack.id === themeEditId)
+      : null;
+    const names = { ru: name };
+    if (existing && existing.names && existing.names.en) names.en = existing.names.en;
+    return {
+      id: themeDraftId,
+      name,
+      names,
+      author: existing ? existing.author : "",
+      version: existing ? existing.version : undefined,
+      seeds: themeDraft
+    };
   }
 
   function syncThemeBuilderInputs() {
@@ -3271,12 +3293,23 @@ Rules:
     return { pack, checked, failures };
   }
 
-  function openThemeBuilder() {
+  function openThemeBuilder(pack) {
     const theme = window.PixelTheme;
     if (!theme || !els.themeBuilder) return;
-    themeDraft = theme.defaultSeeds();
-    themeDraftId = uniqueThemeId("my-theme");
-    if (els.themeBuilderName) els.themeBuilderName.value = t("ui.526");
+    const editing = pack && pack.id && (state.settings.themeSaves || []).some((item) => item.id === pack.id);
+    if (editing) {
+      // Правка своей темы: роли читаются обратно из пака, id остаётся прежним,
+      // поэтому сохранение обновляет карточку, а не плодит новую.
+      themeEditId = pack.id;
+      themeDraft = theme.seedsFromPack(pack);
+      themeDraftId = pack.id;
+      if (els.themeBuilderName) els.themeBuilderName.value = pack.name || theme.title(pack, isEnglish() ? "en" : "ru");
+    } else {
+      themeEditId = null;
+      themeDraft = theme.defaultSeeds();
+      themeDraftId = uniqueThemeId("my-theme");
+      if (els.themeBuilderName) els.themeBuilderName.value = t("ui.526");
+    }
     els.themeBuilder.hidden = false;
     syncThemeBuilderInputs();
     updateThemeBuilderPreview();
@@ -3287,6 +3320,7 @@ Rules:
     if (!els.themeBuilder) return;
     els.themeBuilder.hidden = true;
     themeDraft = null;
+    themeEditId = null;
     applyTheme();
   }
 
@@ -4336,6 +4370,16 @@ Rules:
     });
     if (els.themeList) {
       els.themeList.addEventListener("click", (event) => {
+        const edit = event.target.closest("[data-theme-edit]");
+        if (edit) {
+          event.stopPropagation();
+          const pack = (state.settings.themeSaves || []).find((item) => item.id === edit.dataset.themeEdit);
+          if (pack) {
+            openThemeBuilder(pack);
+            if (els.themeBuilder) els.themeBuilder.scrollIntoView({ block: "nearest" });
+          }
+          return;
+        }
         const remove = event.target.closest("[data-theme-remove]");
         if (remove) {
           event.stopPropagation();
@@ -4350,6 +4394,16 @@ Rules:
         if (item) activateTheme(item.pack, { official: item.official });
       });
       els.themeList.addEventListener("keydown", (event) => {
+        const edit = event.target.closest("[data-theme-edit]");
+        if (edit && (event.key === "Enter" || event.key === " ")) {
+          event.preventDefault();
+          const pack = (state.settings.themeSaves || []).find((item) => item.id === edit.dataset.themeEdit);
+          if (pack) {
+            openThemeBuilder(pack);
+            if (els.themeBuilder) els.themeBuilder.scrollIntoView({ block: "nearest" });
+          }
+          return;
+        }
         const remove = event.target.closest("[data-theme-remove]");
         if (!remove || (event.key !== "Enter" && event.key !== " ")) return;
         event.preventDefault();

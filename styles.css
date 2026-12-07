@@ -4838,6 +4838,37 @@ html[data-profile="full"] .tool-dialog::backdrop {
   outline-offset: 2px;
 }
 
+/* Правка своей темы: та же кнопка-иконка, что и удаление, но с карандашом.
+   margin-left:auto у первой из пары, чтобы обе прижимались вправо. */
+.theme-card-edit {
+  flex: none;
+  margin-left: auto;
+  width: 18px;
+  height: 18px;
+  display: grid;
+  place-items: center;
+  border: 2px solid var(--line);
+  border-radius: 3px;
+  background: var(--fn-btn-face);
+  color: var(--fn-btn-ink);
+  font-size: 11px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.theme-card-edit + .theme-card-remove {
+  margin-left: 0;
+}
+
+.theme-card-edit:hover {
+  background: var(--gold);
+}
+
+.theme-card-edit:focus-visible {
+  outline: 2px solid var(--fn-focus-ring);
+  outline-offset: 2px;
+}
+
 /* Конструктор темы: панель внутри настроек, а не отдельное окно — живое превью
    красит настоящие карточки и кнопки диалога, и top layer ничего не перекрывает. */
 .theme-builder {
