@@ -1,16 +1,16 @@
 {
   "note": "Уникальные строки CachePixel для перевода. `keys` — места в коде из inventory.json. `flags` отмечает то, что нельзя перевести заменой слова: числа, подстановки, даты словом, дни недели.",
-  "total": 301,
+  "total": 286,
   "byArea": {
     "смешанная": 5,
-    "ui": 276,
+    "ui": 261,
     "a11y": 1,
     "manifest": 5,
     "widget": 14
   },
   "flags": {
-    "повтор": 15,
-    "число": 49,
+    "повтор": 14,
+    "число": 46,
     "дата словом": 1,
     "день недели": 3
   },
@@ -32,8 +32,8 @@
         "index_html.041",
         "index_html.046",
         "widget_html.287",
-        "manifest_webmanifest.315",
-        "manifest_webmanifest.316"
+        "manifest_webmanifest.299",
+        "manifest_webmanifest.300"
       ],
       "flags": [
         "повтор"
@@ -75,7 +75,7 @@
       "keys": [
         "index_html.057",
         "index_html.076",
-        "manifest_webmanifest.320"
+        "manifest_webmanifest.304"
       ],
       "flags": [
         "повтор"
@@ -257,24 +257,6 @@
       ]
     },
     {
-      "ru": "дней",
-      "area": "ui",
-      "areas": [
-        "ui"
-      ],
-      "files": [
-        "index.html",
-        "app.js"
-      ],
-      "keys": [
-        "index_html.088",
-        "app_js.305"
-      ],
-      "flags": [
-        "повтор"
-      ]
-    },
-    {
       "ru": "Виджет",
       "area": "смешанная",
       "areas": [
@@ -287,7 +269,7 @@
       ],
       "keys": [
         "index_html.050",
-        "manifest_webmanifest.318"
+        "manifest_webmanifest.302"
       ],
       "flags": [
         "повтор"
@@ -303,7 +285,7 @@
         "sign.js"
       ],
       "keys": [
-        "sign_js.313"
+        "sign_js.297"
       ],
       "flags": []
     },
@@ -317,7 +299,7 @@
         "manifest.webmanifest"
       ],
       "keys": [
-        "manifest_webmanifest.314"
+        "manifest_webmanifest.298"
       ],
       "flags": []
     },
@@ -331,7 +313,7 @@
         "manifest.webmanifest"
       ],
       "keys": [
-        "manifest_webmanifest.321"
+        "manifest_webmanifest.305"
       ],
       "flags": []
     },
@@ -345,7 +327,7 @@
         "manifest.webmanifest"
       ],
       "keys": [
-        "manifest_webmanifest.319"
+        "manifest_webmanifest.303"
       ],
       "flags": []
     },
@@ -359,7 +341,7 @@
         "manifest.webmanifest"
       ],
       "keys": [
-        "manifest_webmanifest.317"
+        "manifest_webmanifest.301"
       ],
       "flags": []
     },
@@ -373,7 +355,7 @@
         "manifest.webmanifest"
       ],
       "keys": [
-        "manifest_webmanifest.322"
+        "manifest_webmanifest.306"
       ],
       "flags": []
     },
@@ -448,22 +430,6 @@
         "index_html.196"
       ],
       "flags": []
-    },
-    {
-      "ru": "{0} {1} назад",
-      "area": "ui",
-      "areas": [
-        "ui"
-      ],
-      "files": [
-        "app.js"
-      ],
-      "keys": [
-        "app_js.309"
-      ],
-      "flags": [
-        "число"
-      ]
     },
     {
       "ru": "{0} Актуальная дата Сегодня",
@@ -1358,20 +1324,6 @@
       ],
       "keys": [
         "index_html.065"
-      ],
-      "flags": []
-    },
-    {
-      "ru": "Всё уже было синхронно",
-      "area": "ui",
-      "areas": [
-        "ui"
-      ],
-      "files": [
-        "app.js"
-      ],
-      "keys": [
-        "app_js.312"
       ],
       "flags": []
     },
@@ -3456,38 +3408,6 @@
       "flags": []
     },
     {
-      "ru": "Синхронизация: {0}",
-      "area": "ui",
-      "areas": [
-        "ui"
-      ],
-      "files": [
-        "app.js"
-      ],
-      "keys": [
-        "app_js.310"
-      ],
-      "flags": [
-        "число"
-      ]
-    },
-    {
-      "ru": "Синхронизировано: вверх {0}, вниз {1}",
-      "area": "ui",
-      "areas": [
-        "ui"
-      ],
-      "files": [
-        "app.js"
-      ],
-      "keys": [
-        "app_js.311"
-      ],
-      "flags": [
-        "число"
-      ]
-    },
-    {
       "ru": "Синхронизировать сейчас",
       "area": "ui",
       "areas": [
@@ -3996,72 +3916,16 @@
       "flags": []
     },
     {
-      "ru": "день",
+      "ru": "дней",
       "area": "ui",
       "areas": [
         "ui"
       ],
       "files": [
-        "app.js"
+        "index.html"
       ],
       "keys": [
-        "app_js.303"
-      ],
-      "flags": []
-    },
-    {
-      "ru": "дня",
-      "area": "ui",
-      "areas": [
-        "ui"
-      ],
-      "files": [
-        "app.js"
-      ],
-      "keys": [
-        "app_js.304"
-      ],
-      "flags": []
-    },
-    {
-      "ru": "минут",
-      "area": "ui",
-      "areas": [
-        "ui"
-      ],
-      "files": [
-        "app.js"
-      ],
-      "keys": [
-        "app_js.308"
-      ],
-      "flags": []
-    },
-    {
-      "ru": "минуту",
-      "area": "ui",
-      "areas": [
-        "ui"
-      ],
-      "files": [
-        "app.js"
-      ],
-      "keys": [
-        "app_js.306"
-      ],
-      "flags": []
-    },
-    {
-      "ru": "минуты",
-      "area": "ui",
-      "areas": [
-        "ui"
-      ],
-      "files": [
-        "app.js"
-      ],
-      "keys": [
-        "app_js.307"
+        "index_html.088"
       ],
       "flags": []
     },
@@ -4082,34 +3946,6 @@
       ]
     },
     {
-      "ru": "не синхронизировано",
-      "area": "ui",
-      "areas": [
-        "ui"
-      ],
-      "files": [
-        "app.js"
-      ],
-      "keys": [
-        "app_js.298"
-      ],
-      "flags": []
-    },
-    {
-      "ru": "не удалось",
-      "area": "ui",
-      "areas": [
-        "ui"
-      ],
-      "files": [
-        "app.js"
-      ],
-      "keys": [
-        "app_js.297"
-      ],
-      "flags": []
-    },
-    {
       "ru": "сегодня",
       "area": "ui",
       "areas": [
@@ -4120,62 +3956,6 @@
       ],
       "keys": [
         "index_html.054"
-      ],
-      "flags": []
-    },
-    {
-      "ru": "только что",
-      "area": "ui",
-      "areas": [
-        "ui"
-      ],
-      "files": [
-        "app.js"
-      ],
-      "keys": [
-        "app_js.299"
-      ],
-      "flags": []
-    },
-    {
-      "ru": "час",
-      "area": "ui",
-      "areas": [
-        "ui"
-      ],
-      "files": [
-        "app.js"
-      ],
-      "keys": [
-        "app_js.300"
-      ],
-      "flags": []
-    },
-    {
-      "ru": "часа",
-      "area": "ui",
-      "areas": [
-        "ui"
-      ],
-      "files": [
-        "app.js"
-      ],
-      "keys": [
-        "app_js.301"
-      ],
-      "flags": []
-    },
-    {
-      "ru": "часов",
-      "area": "ui",
-      "areas": [
-        "ui"
-      ],
-      "files": [
-        "app.js"
-      ],
-      "keys": [
-        "app_js.302"
       ],
       "flags": []
     },

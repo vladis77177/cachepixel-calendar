@@ -1,16 +1,16 @@
 {
   "note": "Карта: ключ i18n → область, русский текст, места в коде (ключи inventory.json), признаки сложного перевода. Нужна, чтобы правка текста находила своё место.",
   "counts": {
-    "ui": 559,
+    "ui": 558,
     "widget": 29,
     "android": 3,
     "manifest": 8,
     "sync": 9,
     "notify": 8,
-    "domain": 15,
+    "domain": 16,
     "a11y": 1
   },
-  "emptyEnglish": 22,
+  "emptyEnglish": 4,
   "keys": {
     "ui.003": {
       "area": "ui",
@@ -111,15 +111,9 @@
     "ui.541": {
       "area": "ui",
       "ru": "{0} {1} назад",
-      "flags": [
-        "число"
-      ],
-      "places": [
-        "app_js.309"
-      ],
-      "files": [
-        "app.js"
-      ]
+      "flags": [],
+      "places": [],
+      "files": []
     },
     "ui.310": {
       "area": "ui",
@@ -1171,12 +1165,8 @@
       "area": "ui",
       "ru": "Всё уже было синхронно",
       "flags": [],
-      "places": [
-        "app_js.312"
-      ],
-      "files": [
-        "app.js"
-      ]
+      "places": [],
+      "files": []
     },
     "ui.053": {
       "area": "ui",
@@ -3810,15 +3800,9 @@
     "ui.543": {
       "area": "ui",
       "ru": "Синхронизация: {0}",
-      "flags": [
-        "число"
-      ],
-      "places": [
-        "app_js.310"
-      ],
-      "files": [
-        "app.js"
-      ]
+      "flags": [],
+      "places": [],
+      "files": []
     },
     "ui.217": {
       "area": "ui",
@@ -3844,15 +3828,9 @@
     "ui.544": {
       "area": "ui",
       "ru": "Синхронизировано: вверх {0}, вниз {1}",
-      "flags": [
-        "число"
-      ],
-      "places": [
-        "app_js.311"
-      ],
-      "files": [
-        "app.js"
-      ]
+      "flags": [],
+      "places": [],
+      "files": []
     },
     "ui.476": {
       "area": "ui",
@@ -4615,12 +4593,8 @@
       "area": "ui",
       "ru": "день",
       "flags": [],
-      "places": [
-        "app_js.303"
-      ],
-      "files": [
-        "app.js"
-      ]
+      "places": [],
+      "files": []
     },
     "ui.266": {
       "area": "ui",
@@ -4632,27 +4606,12 @@
     "ui.458": {
       "area": "ui",
       "ru": "дней",
-      "flags": [
-        "повтор"
-      ],
-      "places": [
-        "index_html.088",
-        "app_js.305"
-      ],
-      "files": [
-        "index.html",
-        "app.js"
-      ]
-    },
-    "domain.007": {
-      "area": "ui",
-      "ru": "дня",
       "flags": [],
       "places": [
-        "app_js.304"
+        "index_html.088"
       ],
       "files": [
-        "app.js"
+        "index.html"
       ]
     },
     "ui.267": {
@@ -4792,34 +4751,22 @@
       "area": "ui",
       "ru": "минут",
       "flags": [],
-      "places": [
-        "app_js.308"
-      ],
-      "files": [
-        "app.js"
-      ]
+      "places": [],
+      "files": []
     },
     "ui.546": {
       "area": "ui",
       "ru": "минуту",
       "flags": [],
-      "places": [
-        "app_js.306"
-      ],
-      "files": [
-        "app.js"
-      ]
+      "places": [],
+      "files": []
     },
     "ui.547": {
       "area": "ui",
       "ru": "минуты",
       "flags": [],
-      "places": [
-        "app_js.307"
-      ],
-      "files": [
-        "app.js"
-      ]
+      "places": [],
+      "files": []
     },
     "ui.278": {
       "area": "ui",
@@ -4838,23 +4785,15 @@
       "area": "ui",
       "ru": "не синхронизировано",
       "flags": [],
-      "places": [
-        "app_js.298"
-      ],
-      "files": [
-        "app.js"
-      ]
+      "places": [],
+      "files": []
     },
     "ui.549": {
       "area": "ui",
       "ru": "не удалось",
       "flags": [],
-      "places": [
-        "app_js.297"
-      ],
-      "files": [
-        "app.js"
-      ]
+      "places": [],
+      "files": []
     },
     "ui.459": {
       "area": "ui",
@@ -5074,12 +5013,8 @@
       "area": "ui",
       "ru": "только что",
       "flags": [],
-      "places": [
-        "app_js.299"
-      ],
-      "files": [
-        "app.js"
-      ]
+      "places": [],
+      "files": []
     },
     "ui.302": {
       "area": "ui",
@@ -5099,34 +5034,22 @@
       "area": "ui",
       "ru": "час",
       "flags": [],
-      "places": [
-        "app_js.300"
-      ],
-      "files": [
-        "app.js"
-      ]
+      "places": [],
+      "files": []
     },
     "ui.552": {
       "area": "ui",
       "ru": "часа",
       "flags": [],
-      "places": [
-        "app_js.301"
-      ],
-      "files": [
-        "app.js"
-      ]
+      "places": [],
+      "files": []
     },
     "ui.553": {
       "area": "ui",
       "ru": "часов",
       "flags": [],
-      "places": [
-        "app_js.302"
-      ],
-      "files": [
-        "app.js"
-      ]
+      "places": [],
+      "files": []
     },
     "ui.303": {
       "area": "ui",
@@ -5465,7 +5388,7 @@
       "ru": "CachePixel — милый пиксельный календарь с задачами по дням, повторами, поиском и мини-виджетом.",
       "flags": [],
       "places": [
-        "manifest_webmanifest.314"
+        "manifest_webmanifest.298"
       ],
       "files": [
         "manifest.webmanifest"
@@ -5479,7 +5402,7 @@
       ],
       "places": [
         "index_html.050",
-        "manifest_webmanifest.318"
+        "manifest_webmanifest.302"
       ],
       "files": [
         "index.html",
@@ -5491,7 +5414,7 @@
       "ru": "Дело на завтра",
       "flags": [],
       "places": [
-        "manifest_webmanifest.321"
+        "manifest_webmanifest.305"
       ],
       "files": [
         "manifest.webmanifest"
@@ -5506,7 +5429,7 @@
       "places": [
         "index_html.057",
         "index_html.076",
-        "manifest_webmanifest.320"
+        "manifest_webmanifest.304"
       ],
       "files": [
         "index.html",
@@ -5518,7 +5441,7 @@
       "ru": "Добавить дело",
       "flags": [],
       "places": [
-        "manifest_webmanifest.319"
+        "manifest_webmanifest.303"
       ],
       "files": [
         "manifest.webmanifest"
@@ -5529,7 +5452,7 @@
       "ru": "Мини-виджет",
       "flags": [],
       "places": [
-        "manifest_webmanifest.317"
+        "manifest_webmanifest.301"
       ],
       "files": [
         "manifest.webmanifest"
@@ -5540,7 +5463,7 @@
       "ru": "На завтра",
       "flags": [],
       "places": [
-        "manifest_webmanifest.322"
+        "manifest_webmanifest.306"
       ],
       "files": [
         "manifest.webmanifest"
@@ -5556,8 +5479,8 @@
         "index_html.041",
         "index_html.046",
         "widget_html.287",
-        "manifest_webmanifest.315",
-        "manifest_webmanifest.316"
+        "manifest_webmanifest.299",
+        "manifest_webmanifest.300"
       ],
       "files": [
         "index.html",
@@ -5719,6 +5642,13 @@
       "places": [],
       "files": []
     },
+    "domain.007": {
+      "area": "domain",
+      "ru": "дня",
+      "flags": [],
+      "places": [],
+      "files": []
+    },
     "domain.008": {
       "area": "domain",
       "ru": "июля",
@@ -5794,7 +5724,7 @@
       "ru": "CachePixel, день",
       "flags": [],
       "places": [
-        "sign_js.313"
+        "sign_js.297"
       ],
       "files": [
         "sign.js"
