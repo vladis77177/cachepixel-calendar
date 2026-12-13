@@ -155,6 +155,8 @@ test("сервер синхронизации", async (t) => {
     assert.ok(data.serverTime > 0);
     assert.deepEqual(data.tasks, {});
     assert.deepEqual(data.series, []);
+    // Строгая проверка: GET отдаёт состояние без дельты обмена.
+    assert.equal(data.changes, undefined);
   });
 
   await t.test("POST сохраняет и отдаёт слитое состояние", async () => {
@@ -168,6 +170,9 @@ test("сервер синхронизации", async (t) => {
     const data = await response.json();
     assert.equal(data.tasks["2026-11-10"][0].text, "Полить цветы");
     assert.ok(fs.existsSync(path.join(dataDir, "state.json")));
+    // Дельта для ручного синка: «вверх 1» — дело ушло на сервер, «вниз 0» — ничего не пришло.
+    assert.equal(data.changes.up.tasks, 1);
+    assert.equal(data.changes.down.tasks, 0);
   });
 
   await t.test("старое состояние не затирает новые данные", async () => {
@@ -179,6 +184,9 @@ test("сервер синхронизации", async (t) => {
     });
     const data = await response.json();
     assert.equal(data.tasks["2026-11-10"][0].text, "Полить цветы");
+    // Устаревшая копия ничего не перезаписала, зато сервер вернул своё: «вниз 1».
+    assert.equal(data.changes.up.tasks, 0);
+    assert.equal(data.changes.down.tasks, 1);
   });
 
   await t.test("могила удаляет задачу и сохраняется", async () => {

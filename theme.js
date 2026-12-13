@@ -253,6 +253,14 @@
     "--ink",
     "--ink-faint",
     "--ink-soft",
+    "--land-dirt",
+    "--land-dirt-dark",
+    "--land-dirt-light",
+    "--land-grass",
+    "--land-grass-dark",
+    "--land-grass-edge",
+    "--land-grass-light",
+    "--land-grass-top",
     "--line",
     "--night-veil",
     "--paper",
@@ -506,6 +514,14 @@
     "--ink": "#342416",
     "--ink-faint": "#7b6442",
     "--ink-soft": "#70573b",
+    "--land-dirt": "#815330",
+    "--land-dirt-dark": "#734928",
+    "--land-dirt-light": "#8b5c33",
+    "--land-grass": "#6ac74f",
+    "--land-grass-dark": "#5eb642",
+    "--land-grass-edge": "#4c9638",
+    "--land-grass-light": "#7bd35c",
+    "--land-grass-top": "#a2e880",
     "--line": "#3a291b",
     "--night-veil": "#a3947c",
     "--paper": "#fff8e7",
@@ -889,7 +905,21 @@
     "--fn-btn-ink-172f10": "ink",
     "--fn-green-ink": "green",
     "--fn-gold-ink": "gold",
-    "--fn-holiday-star": "gold"
+    "--fn-holiday-star": "gold",
+    // Ландшафт: трава обязана следовать зелёной роли, а не ближайшему по
+    // цвету «gold» (полосы #6ac74f/#7bd35c по тону ближе к золоту), и не
+    // «paper» (низкосветлотный #4c9638 ушёл бы в чернила). Земля — к роли
+    // бумаги: на холодной палитре грунт обязан стать холодной же низкой
+    // светлотой бумаги, а не красным/золотым (nearestRole тянет #8b5c33
+    // именно к red, и пейзаж на любой другой палитре остаётся коричневым).
+    "--land-grass": "green",
+    "--land-grass-light": "green",
+    "--land-grass-dark": "green",
+    "--land-grass-top": "green",
+    "--land-grass-edge": "green",
+    "--land-dirt": "paper",
+    "--land-dirt-dark": "paper",
+    "--land-dirt-light": "paper"
   };
 
   function clamp01(value) {
@@ -947,7 +977,12 @@
   // directHue — для токенов, привязанных к роли по смыслу: их оттенок берётся
   // у роли целиком, иначе зелёный текст кнопки сдвигался бы на 240° вместе с
   // коричневой ролью чернил.
-  function shiftColor(color, from, to, directHue) {
+  // flatLight — для пейзажа (--land-*): тёмная земля идёт за светлой бумагой.
+  // Перенос «по остатку до края» умножает дельту на (1−c.l)/(1−f.l) ≈ 13,
+  // и бумага светлее на 2,5% поднимала бы грунт до светлоты 0,70 — земля
+  // светилась бы поверх травы. Перенос дельтой оставляет пейзаж при его
+  // светлоте, уезжает только тон.
+  function shiftColor(color, from, to, directHue, flatLight) {
     // Роль не двигалась — краска не меняется. Это гарантирует, что тема с
     // ролями по умолчанию в точности повторяет встроенную палитру.
     if (sameColor(from, to)) return color;
@@ -963,9 +998,11 @@
     // Светлота переносится по остатку до края: почти белое небо не становится
     // чисто белым, а тёмный текст не проваливается в чёрный.
     const delta = t.l - f.l;
-    const light = delta > 0
-      ? c.l + delta * (1 - c.l) / Math.max(1e-6, 1 - f.l)
-      : c.l + delta * c.l / Math.max(1e-6, f.l);
+    const light = flatLight
+      ? c.l + delta
+      : delta > 0
+        ? c.l + delta * (1 - c.l) / Math.max(1e-6, 1 - f.l)
+        : c.l + delta * c.l / Math.max(1e-6, f.l);
     return fromHsl({ h: hue, s: sat, l: clamp01(light), a: c.a });
   }
 
@@ -1094,7 +1131,8 @@
       if (!color) return;
       const pair = pairs[SEED_ANCHORS[name] || nearestRole(color)];
       if (!pair) return;
-      const moved = shiftColor(color, pair.from, pair.to, Boolean(SEED_ANCHORS[name]));
+      // Пейзаж (--land-*) светлоту переносит дельтой, остальное — по остатку.
+      const moved = shiftColor(color, pair.from, pair.to, Boolean(SEED_ANCHORS[name]), name.startsWith("--land-"));
       if (!sameColor(moved, color)) day[name] = formatColor(moved);
     });
     return day;
@@ -1153,6 +1191,13 @@
       const source = (day && day[name]) || BUILTIN[name];
       const color = parseColor(source);
       if (!color) return;
+      // Пейзаж не выворачиваем: сумерки и ночь уже красят его CSS-фильтром
+      // (.terrain/.float-island при data-daytime), а зеркало светлоты
+      // поднимало бы грунт выше травы — земля начинала светиться.
+      if (name.startsWith("--land-")) {
+        out[name] = source;
+        return;
+      }
       const hsl = toHsl(color);
       const light = clamp01(0.5 - (hsl.l - 0.5) * 0.85);
       const sat = light < 0.25 ? Math.min(hsl.s, 0.35) : hsl.s;

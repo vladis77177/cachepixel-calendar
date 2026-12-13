@@ -235,3 +235,25 @@ test("phraseForDay: фраза постоянна в течение дня и м
   assert.equal(core.phraseForDay(""), phrases[0]);
   assert.equal(core.phraseForDay(null), phrases[0]);
 });
+
+test("syncAge: подпись синка стареет минутами, часами и днями", () => {
+  const now = 1000000000;
+  assert.deepEqual(core.syncAge(null, now), { count: 0, unit: "minute", fresh: false, stale: false, known: false });
+  assert.equal(core.syncAge(now - 5000, now).fresh, true);
+  const minutes = core.syncAge(now - 5 * 60 * 1000, now);
+  assert.equal(minutes.count, 5);
+  assert.equal(minutes.unit, "minute");
+  assert.equal(minutes.fresh, false);
+  // Полчаса без обмена — уже «могло разойтись»: плашка обязана это показать.
+  assert.equal(core.syncAge(now - 29 * 60 * 1000, now).stale, false);
+  assert.equal(core.syncAge(now - 31 * 60 * 1000, now).stale, true);
+  const hours = core.syncAge(now - 3 * 60 * 60 * 1000, now);
+  assert.equal(hours.count, 3);
+  assert.equal(hours.unit, "hour");
+  assert.equal(hours.stale, true);
+  const days = core.syncAge(now - 50 * 60 * 60 * 1000, now);
+  assert.equal(days.count, 2);
+  assert.equal(days.unit, "day");
+  // Сбитые часы вперёд: отрицательный возраст не должен давать «-1 минуту».
+  assert.equal(core.syncAge(now + 60000, now).fresh, true);
+});

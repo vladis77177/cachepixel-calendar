@@ -168,12 +168,20 @@
         </span>
       </a>
 
-      <div class="today-chip" id="todayChip">
-        <span class="today-icon" aria-hidden="true"><svg class="icon"><use href="#i-sun"></use></svg></span>
-        <span class="today-copy">
-          <span class="today-label" data-i18n="ui.484">Актуальная дата</span>
-          <strong id="todayLabel" data-i18n="manifest.008">Сегодня</strong>
-        </span>
+      <div class="topbar-side">
+        <button class="sync-chip" id="syncChip" type="button" hidden data-state="idle">
+          <span class="sync-chip-dot" aria-hidden="true"></span>
+          <svg class="icon" aria-hidden="true"><use href="#i-repeat"></use></svg>
+          <span class="sync-chip-text" id="syncChipText"></span>
+        </button>
+
+        <div class="today-chip" id="todayChip">
+          <span class="today-icon" aria-hidden="true"><svg class="icon"><use href="#i-sun"></use></svg></span>
+          <span class="today-copy">
+            <span class="today-label" data-i18n="ui.484">Актуальная дата</span>
+            <strong id="todayLabel" data-i18n="manifest.008">Сегодня</strong>
+          </span>
+        </div>
       </div>
     </header>
 
@@ -735,7 +743,7 @@
           </div>
         </section>
 
-        <section class="settings-section">
+        <section class="settings-section" id="syncSection">
           <h4 class="settings-title" data-i18n="ui.216">Синхронизация</h4>
           <p class="settings-note" data-i18n="ui.393">Обмен с компьютером по домашней сети. На ПК запустите <code>npm run sync</code> — сервер покажет адрес и код подключения.</p>
           <div class="settings-field settings-field-stack">

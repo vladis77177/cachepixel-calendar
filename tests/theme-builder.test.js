@@ -99,3 +99,70 @@ test("без сэмплов картинка не ломает роли", () => 
   assert.deepEqual(theme.imageSeeds([]), theme.defaultSeeds());
   assert.deepEqual(theme.imageSeeds(null), theme.defaultSeeds());
 });
+
+// ——— Токены ландшафта (волна 0.17) ———
+const LAND_GRASS = ["--land-grass", "--land-grass-light", "--land-grass-dark", "--land-grass-top", "--land-grass-edge"];
+const LAND_DIRT = ["--land-dirt", "--land-dirt-dark", "--land-dirt-light"];
+const lightness = (value) => theme.toHsl(theme.parseColor(value)).l;
+
+test("пейзаж в белом списке и встроенные значения совпадают с :root", () => {
+  // Значения BUILTIN генерируются из styles.css — если правка сдвинула литерал,
+  // тест поймает рассинхрон острова/полосы со «старым видом».
+  LAND_GRASS.concat(LAND_DIRT).forEach((token) => {
+    assert.ok(theme.WHITELIST.includes(token), token + " нет в белом списке");
+    assert.ok(theme.isColor(theme.BUILTIN[token]), token + " не цвет");
+  });
+  assert.equal(theme.BUILTIN["--land-grass"], "#6ac74f");
+  assert.equal(theme.BUILTIN["--land-dirt"], "#815330");
+});
+
+test("дефолтные роли возвращают встроенный пейзаж", () => {
+  const pack = packOf(theme.defaultSeeds());
+  // Немотанная роль не попадает в день (значения берутся из :root), а ночь
+  // обязана нести ровно встроенные краски пейзажа.
+  LAND_GRASS.concat(LAND_DIRT).forEach((token) => {
+    assert.equal(pack.day[token], undefined, token + " не должен меняться");
+    assert.equal(pack.night[token], theme.BUILTIN[token], token + " в ночи сдвинулся");
+  });
+});
+
+test("роль green двигает всю траву, роль paper двигает всю землю", () => {
+  const grassPack = packOf(Object.assign(theme.defaultSeeds(), { green: "#3f7f6a" }));
+  LAND_GRASS.forEach((token) => {
+    assert.notEqual(grassPack.day[token], undefined, token + " не сдвинулся");
+    const color = theme.parseColor(grassPack.day[token]);
+    assert.ok(color.b >= color.r, token + " не ушёл в холодный зелёный");
+  });
+  LAND_DIRT.forEach((token) => {
+    assert.equal(grassPack.day[token], undefined, token + " не должен зависеть от green");
+  });
+
+  const dirtPack = packOf(Object.assign(theme.defaultSeeds(), { paper: "#f4f6ff" }));
+  LAND_DIRT.forEach((token) => {
+    assert.notEqual(dirtPack.day[token], undefined, token + " не сдвинулся");
+    const color = theme.parseColor(dirtPack.day[token]);
+    assert.ok(color.b > color.r, token + " не ушёл из коричневого в тон бумаги");
+    // «Остаток до края» на почти белой роли разгоняет светлоту в разы:
+    // пейзаж идёт дельтой, земля обязана остаться темнее травы.
+    assert.ok(lightness(dirtPack.day[token]) < lightness(dirtPack.day["--paper"]),
+      token + " светлее бумаги");
+    assert.ok(theme.luminanceOf(dirtPack.day[token]) < theme.luminanceOf(theme.BUILTIN["--land-grass"]),
+      token + " светится на фоне встроенной травы");
+  });
+  LAND_GRASS.forEach((token) => {
+    assert.equal(dirtPack.day[token], undefined, token + " не должен зависеть от paper");
+  });
+});
+
+test("ночь не выворачивает пейзаж: земля не светится поверх травы", () => {
+  [VIOLET, Object.assign(theme.defaultSeeds(), { paper: "#f4f6ff", green: "#3f7f6a" })].forEach((seeds) => {
+    const pack = packOf(seeds);
+    LAND_GRASS.concat(LAND_DIRT).forEach((token) => {
+      const day = pack.day[token] || theme.BUILTIN[token];
+      assert.equal(pack.night[token], day, token + " в ночи инвертирован");
+    });
+    const grass = pack.day["--land-grass"] || theme.BUILTIN["--land-grass"];
+    const dirt = pack.day["--land-dirt"] || theme.BUILTIN["--land-dirt"];
+    assert.ok(theme.luminanceOf(dirt) < theme.luminanceOf(grass), "ночной грунт светлее травы");
+  });
+});

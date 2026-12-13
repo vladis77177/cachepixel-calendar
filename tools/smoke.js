@@ -1352,6 +1352,77 @@ function isoToday() {
     await cdp.eval(`location.reload(); true`);
     await cdp.waitFor(`document.querySelectorAll(".day-cell").length >= 28`, "календарь после сброса своих тем");
 
+    // 19. Синхронизация: плашка на главном экране и отчёт ручного синка.
+    // Сервер поднят этим же прогоном, поэтому обмен настоящий: подключение,
+    // дельта «вверх/вниз» и устаревание плашки проверяются на живом протоколе.
+    await cdp.eval(`document.querySelector("#settingsBtn").click(); true`);
+    await cdp.waitFor(`document.querySelector("#settingsDialog").open === true`, "настройки для синхронизации");
+    await cdp.eval(`(() => {
+      const url = document.querySelector("#syncUrl");
+      const token = document.querySelector("#syncToken");
+      url.value = "http://127.0.0.1:${serverPort}";
+      url.dispatchEvent(new Event("input", { bubbles: true }));
+      token.value = "smoke-token";
+      token.dispatchEvent(new Event("input", { bubbles: true }));
+      document.querySelector("#syncConnectBtn").click();
+      return true;
+    })()`);
+    await cdp.waitFor(
+      `(() => { const t = document.getElementById("toast"); return Boolean(t) && t.classList.contains("is-visible") && t.textContent.includes("Синхронизировано"); })()`,
+      "первый обмен отчитался дельтой"
+    );
+    check("синк: подключение говорит, сколько ушло и сколько пришло", await cdp.eval(
+      `(() => { const match = /вверх (\\d+), вниз (\\d+)/.exec(document.getElementById("toast").textContent); return Boolean(match) && Number(match[1]) > 0; })()`
+    ));
+    await cdp.eval(`document.querySelector("#settingsDialog").close(); true`);
+    check("синк: плашка видна на главном экране и свежая", await cdp.eval(
+      `(() => { const chip = document.getElementById("syncChip"); return Boolean(chip) && !chip.hidden && chip.dataset.state === "ok" && chip.textContent.trim().length > 0; })()`
+    ));
+    // Плашка — не только индикатор: нажатие ведёт туда, где вводят адрес и код.
+    await cdp.eval(`document.getElementById("syncChip").click(); true`);
+    await cdp.waitFor(`document.querySelector("#settingsDialog").open === true`, "плашка открывает настройки");
+    check("синк: плашка открывает настройки на разделе синхронизации", await cdp.eval(
+      `(() => { const section = document.getElementById("syncSection"); return Boolean(section) && document.getElementById("settingsDialog").open; })()`
+    ));
+    await cdp.eval(`document.querySelector("#settingsDialog").close(); true`);
+
+    // Новое дело перед ручным обменом: плашка должна назвать конкретную цифру.
+    await cdp.eval(`(() => {
+      const input = document.querySelector("#quickAddInput");
+      input.value = "Смоук: синхронизировать меня";
+      input.dispatchEvent(new Event("input", { bubbles: true }));
+      document.querySelector("#quickAddForm").requestSubmit();
+      return true;
+    })()`);
+    await cdp.eval(`document.querySelector("#settingsBtn").click(); true`);
+    await cdp.waitFor(`document.querySelector("#settingsDialog").open === true`, "настройки для ручного синка");
+    await cdp.eval(`document.querySelector("#syncNowBtn").click(); true`);
+    await cdp.waitFor(
+      `(() => { const t = document.getElementById("toast"); return Boolean(t) && t.classList.contains("is-visible") && t.textContent.includes("вверх 1"); })()`,
+      "ручной синк отчитался отправкой"
+    );
+    check("синк: ручной обмен говорит «вверх 1, вниз 0»", await cdp.eval(
+      `(() => { const text = document.getElementById("toast").textContent; return text.includes("вверх 1") && text.includes("вниз 0"); })()`
+    ));
+
+    // Устаревание: плашка не смеет вечно говорить «только что».
+    await cdp.eval(`(() => {
+      const key = "cachepixel-sync";
+      const config = JSON.parse(localStorage.getItem(key) || "{}");
+      config.lastOkAt = Date.now() - 31 * 60 * 1000;
+      localStorage.setItem(key, JSON.stringify(config));
+      return true;
+    })()`);
+    await cdp.eval(`location.reload(); true`);
+    await cdp.waitFor(`document.querySelectorAll(".day-cell").length >= 28`, "календарь после подмены времени синка");
+    await cdp.waitFor(
+      `(() => { const chip = document.getElementById("syncChip"); return Boolean(chip) && !chip.hidden && chip.dataset.state === "stale"; })()`,
+      "плашка постарела"
+    );
+    check("синк: полчаса без обмена — плашка желтеет и называет возраст", await cdp.eval(
+      `(() => { const chip = document.getElementById("syncChip"); return chip.dataset.state === "stale" && /31 минуту назад/.test(chip.textContent); })()`
+    ));
+
     check("ошибок в консоли нет", consoleErrors.length === 0, consoleErrors.join(" | "));
     check("падений JS нет", exceptions.length === 0, exceptions.join(" | "));
   } catch (error) {

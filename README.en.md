@@ -114,6 +114,8 @@ A home server without clouds or accounts: computer and phone exchange data over 
 2. Open the installed app: "Settings" → "Sync" → the "On the network" address (like `http://192.168.1.5:8787`) and the code → "Connect". The status turns to "Synced".
 3. After that everything is saved by itself: an edit goes to the server in a couple of seconds, and data is pulled in when you return to the tab.
 
+Next to the date on the main screen there is a sync chip: "just now", "7 minutes ago", "2 hours ago". Its dot is green while the last exchange was under half an hour ago and yellow when the data has not been touched for longer — otherwise a Wi-Fi split goes unnoticed for days. Clicking the chip opens the sync settings. The "Sync now" button reports what happened: "2 up, 1 down" — that many edits went to the computer and came back from it.
+
 If the phone opens the calendar at the computer's address, it can be added to the home screen as an ordinary PWA — sync is already configured.
 
 **If it won't connect**

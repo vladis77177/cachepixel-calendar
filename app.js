@@ -269,6 +269,8 @@
     syncNowBtn: document.getElementById("syncNowBtn"),
     syncStatus: document.getElementById("syncStatus"),
     syncSize: document.getElementById("syncSize"),
+    syncChip: document.getElementById("syncChip"),
+    syncChipText: document.getElementById("syncChipText"),
     toast: document.getElementById("toast"),
     toastText: document.getElementById("toastText"),
     toastAction: document.getElementById("toastAction"),
@@ -3661,8 +3663,13 @@ Rules:
 
   function syncTimeLabel(ms) {
     if (!ms) return "";
+    // Часы показываем в языке интерфейса: русский формат 18:45 и английский 6:45 PM
+    // не взаимозаменяемы, а прежняя жёсткая "ru-RU" врала в английском.
+    const lang = window.PixelI18n && typeof window.PixelI18n.language === "function"
+      ? window.PixelI18n.language()
+      : "ru";
     try {
-      return new Date(ms).toLocaleTimeString("ru-RU", { hour: "2-digit", minute: "2-digit" });
+      return new Date(ms).toLocaleTimeString(lang === "en" ? "en-GB" : "ru-RU", { hour: "2-digit", minute: "2-digit" });
     } catch (error) {
       return "";
     }
@@ -3688,6 +3695,61 @@ Rules:
     els.syncSize.textContent = t("ui.436", [kb]);
   }
 
+  // Подпись на главном экране: состояние синка должно быть видно, не заходя в настройки.
+  // Текст короткий («5 минут назад»), потому что рядом дата; полная фраза — в aria-label.
+  function syncChipLabel(config, info, now) {
+    if (info.state === "syncing") return t("ui.217");
+    if (info.state === "error" || config.lastError) return t("ui.549");
+    const age = window.PixelCore ? window.PixelCore.syncAge(config.lastOkAt, now) : null;
+    if (!age || !age.known) return t("ui.548");
+    if (age.fresh) return t("ui.550");
+    const forms = age.unit === "hour"
+      ? [t("ui.551"), t("ui.552"), t("ui.553")]
+      : age.unit === "day"
+        ? [t("ui.457"), t("domain.007"), t("ui.458")]
+        : [t("ui.546"), t("ui.547"), t("ui.545")];
+    return t("ui.541", [age.count, plural(age.count, forms)]);
+  }
+
+  let syncChipTimer = 0;
+  function ensureSyncChipTicker() {
+    if (syncChipTimer || typeof window.setInterval !== "function") return;
+    syncChipTimer = window.setInterval(() => {
+      if (!window.PixelSync) return;
+      const config = window.PixelSync.getSyncConfig();
+      if (config.url && config.token) renderSyncChip(window.PixelSync.getSyncStatus(), config);
+    }, 30000);
+  }
+
+  function syncChangeCount(delta) {
+    if (!delta) return 0;
+    return (Number(delta.tasks) || 0) + (Number(delta.series) || 0) + (Number(delta.settings) || 0);
+  }
+
+  function renderSyncChip(status, config) {
+    if (!els.syncChip || !els.syncChipText) return;
+    const settings = config || (window.PixelSync ? window.PixelSync.getSyncConfig() : {});
+    const configured = Boolean(settings.url && settings.token);
+    els.syncChip.hidden = !configured;
+    if (!configured) return;
+    const info = status || {};
+    const now = Date.now();
+    const age = window.PixelCore ? window.PixelCore.syncAge(settings.lastOkAt, now) : null;
+    let state = "ok";
+    if (info.state === "syncing") state = "syncing";
+    else if (info.state === "error" || settings.lastError) state = "error";
+    else if (!age || !age.known) state = "idle";
+    else if (age.stale) state = "stale";
+    const label = syncChipLabel(settings, info, now);
+    els.syncChipText.textContent = label;
+    els.syncChip.dataset.state = state;
+    els.syncChip.setAttribute("aria-label", t("ui.543", [label]));
+    els.syncChip.title = label;
+    ensureSyncChipTicker();
+  }
+
+  // «N минут назад» стареет само, без перезагрузки: тикаем раз в полминуты,
+  // и только когда синк настроен — иначе таймер крутится вхолостую.
   function renderSyncStatus(status) {
     if (!els.syncStatus || !window.PixelSync) return;
     const info = status || {};
@@ -3710,6 +3772,7 @@ Rules:
     const busy = info.state === "syncing";
     els.syncConnectBtn.disabled = busy;
     els.syncNowBtn.disabled = busy;
+    renderSyncChip(info, config);
   }
 
   function refreshSyncFields() {
@@ -3743,7 +3806,15 @@ Rules:
     });
     const result = await window.PixelSync.syncNow();
     if (result.ok) {
-      showToast(mode === "connect" ? t("ui.180") : t("ui.218"));
+      // Отчёт об обмене: «вверх 2, вниз 1» говорит, что реально произошло.
+      // Молчаливое «готово» и было причиной жалобы — провал/пустой обмен невидимы.
+      const up = result.changes ? syncChangeCount(result.changes.up) : 0;
+      const down = result.changes ? syncChangeCount(result.changes.down) : 0;
+      if (up + down > 0) {
+        showToast(t("ui.544", [up, down]));
+      } else {
+        showToast(mode === "connect" ? t("ui.180") : t("ui.542"));
+      }
     } else {
       haptic("error");
       showToast(result.reason || t("ui.212"));
@@ -3779,6 +3850,20 @@ Rules:
       }
     });
     window.PixelSync.setStatusListener(renderSyncStatus);
+    if (els.syncChip) {
+      // Плашка ведёт туда, где синк настраивается: видно на главном, правится в настройках.
+      els.syncChip.addEventListener("click", () => {
+        openSettings();
+        window.requestAnimationFrame(() => {
+          const section = document.getElementById("syncSection");
+          if (section && typeof section.scrollIntoView === "function") {
+            section.scrollIntoView({ block: "center" });
+          } else {
+            els.syncUrl.focus();
+          }
+        });
+      });
+    }
     const config = window.PixelSync.getSyncConfig();
     const native = document.documentElement.dataset.platform === "android";
     const localOrigin = !native && /^https?:$/.test(window.location.protocol)

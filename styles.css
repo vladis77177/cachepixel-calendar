@@ -888,14 +888,16 @@ html[data-holiday="on"]:not([data-decor="off"])[data-daytime="night"] #periodTit
 html[data-daytime="night"]:not([data-veil="off"]) .game-panel,
 html[data-daytime="night"]:not([data-veil="off"]) .dialog-card,
 html[data-daytime="night"]:not([data-veil="off"]) .brand-copy,
-html[data-daytime="night"]:not([data-veil="off"]) .today-chip {
+html[data-daytime="night"]:not([data-veil="off"]) .today-chip,
+html[data-daytime="night"]:not([data-veil="off"]) .sync-chip {
   position: relative;
 }
 
 html[data-daytime="night"]:not([data-veil="off"]) .game-panel::after,
 html[data-daytime="night"]:not([data-veil="off"]) .dialog-card::after,
 html[data-daytime="night"]:not([data-veil="off"]) .brand-copy::after,
-html[data-daytime="night"]:not([data-veil="off"]) .today-chip::after {
+html[data-daytime="night"]:not([data-veil="off"]) .today-chip::after,
+html[data-daytime="night"]:not([data-veil="off"]) .sync-chip::after {
   content: "";
   position: absolute;
   inset: 0;
@@ -1326,6 +1328,25 @@ html[data-holiday="on"] .island-grass {
   opacity: 0.65;
 }
 
+/* ——— Токены ландшафта (волна 0.17) ———
+   Остров и полоса земли рисуются одним набором, чтобы своя палитра
+   уводила пейзаж вместе с интерфейсом. Встроенные значения — прежние
+   литералы с точностью до пары единиц: полупрозрачные крапинки земли
+   (rgba поверх грунта) и снег праздника остаются литералами — это
+   фиксированный декор, а не краска пейзажа. Белый список генерируется
+   из :root (tools/theme-lab/build-theme-whitelist.js), поэтому токены
+   сами попадут в theme.js. */
+:root {
+  --land-grass: #6ac74f;
+  --land-grass-light: #7bd35c;
+  --land-grass-dark: #5eb642;
+  --land-grass-top: #a2e880;
+  --land-grass-edge: #4c9638;
+  --land-dirt: #815330;
+  --land-dirt-dark: #734928;
+  --land-dirt-light: #8b5c33;
+}
+
 .float-island {
   position: absolute;
   width: 94px;
@@ -1350,10 +1371,12 @@ html[data-holiday="on"] .island-grass {
   position: absolute;
   inset: 0 0 auto;
   height: 19px;
+  /* Прежние #69c44c/#7ad25b/#5eb742 и подсветка #a0e77f — теперь один
+     набор с полосой земли; сдвиг каждой краски ≤3 единиц RGB. */
   background:
-    linear-gradient(90deg, transparent 0 7px, #69c44c 7px 33px, #7ad25b 33px 58px, #5eb742 58px 76px, transparent 76px),
-    #69c44c;
-  box-shadow: inset 0 5px 0 #a0e77f;
+    linear-gradient(90deg, transparent 0 7px, var(--land-grass) 7px 33px, var(--land-grass-light) 33px 58px, var(--land-grass-dark) 58px 76px, transparent 76px),
+    var(--land-grass);
+  box-shadow: inset 0 5px 0 var(--land-grass-top);
 }
 
 .island-dirt {
@@ -1363,8 +1386,8 @@ html[data-holiday="on"] .island-grass {
   top: 19px;
   height: 31px;
   background:
-    linear-gradient(45deg, transparent 0 9px, #734928 9px 15px, transparent 15px) 0 0 / 22px 22px,
-    #8b5c33;
+    linear-gradient(45deg, transparent 0 9px, var(--land-dirt-dark) 9px 15px, transparent 15px) 0 0 / 22px 22px,
+    var(--land-dirt-light);
   clip-path: polygon(0 0, 100% 0, 86% 72%, 64% 100%, 34% 90%, 11% 64%);
 }
 
@@ -1379,20 +1402,24 @@ html[data-holiday="on"] .island-grass {
 
 .terrain-grass {
   height: 20px;
+  /* Прежние полосы #71cd54/#64c149/#7cd55e/#5eb642: два средних тона
+     (разные на 13 единиц, граница почти не читалась) сведены в
+     --land-grass, светлая и тёмная полосы — свои токены; кромка
+     #a5e982 и нижняя тень #4c9638 — топ и грань того же набора. */
   background:
-    repeating-linear-gradient(90deg, #71cd54 0 16px, #64c149 16px 32px, #7cd55e 32px 48px, #5eb642 48px 64px);
-  border-top: 5px solid #a5e982;
-  box-shadow: inset 0 -5px 0 #4c9638;
+    repeating-linear-gradient(90deg, var(--land-grass) 0 32px, var(--land-grass-light) 32px 48px, var(--land-grass-dark) 48px 64px);
+  border-top: 5px solid var(--land-grass-top);
+  box-shadow: inset 0 -5px 0 var(--land-grass-edge);
 }
 
 .terrain-dirt {
   height: 72px;
-  background-color: #815330;
+  background-color: var(--land-dirt);
   background-image:
     linear-gradient(90deg, transparent 0 20px, rgba(52, 31, 18, 0.22) 20px 23px, transparent 23px 48px) 0 0 / 48px 100%,
     linear-gradient(rgba(255, 214, 162, 0.13) 0 3px, transparent 3px 24px) 0 0 / 100% 24px,
     linear-gradient(90deg, rgba(255, 222, 169, 0.1) 0 7px, transparent 7px 25px) 0 8px / 31px 31px;
-  border-top: 3px solid #4c9538;
+  border-top: 3px solid var(--land-grass-edge);
 }
 
 .pixel-flower {
@@ -1539,6 +1566,89 @@ html[data-holiday="on"] .island-grass {
   text-shadow:
     2px 2px 0 var(--paper),
     4px 4px 0 var(--fn-dim);
+}
+
+/* Статус синхронизации рядом с датой. Провал обмена по Wi-Fi легко не заметить:
+   «5 минут назад» на виду и честно стареет, а плашка-кнопка ведёт в настройки. */
+.topbar-side {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-left: auto;
+}
+
+.sync-chip {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 0 0 auto;
+  padding: 7px 12px 7px 10px;
+  font-family: var(--font-pixel);
+  font-size: 10px;
+  letter-spacing: 1px;
+  color: var(--fn-2f2013);
+  background: var(--paper);
+  border: 3px solid var(--line);
+  box-shadow: 3px 3px 0 var(--fn-3a291bd1);
+  cursor: pointer;
+}
+
+.sync-chip[hidden] {
+  display: none;
+}
+
+.sync-chip:hover {
+  background: var(--fn-card-alt-fffdf4);
+}
+
+.sync-chip:active {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 var(--fn-3a291bd1);
+}
+
+.sync-chip:focus-visible {
+  outline: 3px solid var(--fn-focus-ring);
+  outline-offset: 2px;
+}
+
+.sync-chip-dot {
+  width: 10px;
+  height: 10px;
+  flex: 0 0 auto;
+  background: var(--ink-faint);
+  border: 2px solid var(--line);
+}
+
+.sync-chip[data-state="ok"] .sync-chip-dot {
+  background: var(--green);
+}
+
+.sync-chip[data-state="stale"] .sync-chip-dot {
+  background: var(--gold);
+}
+
+.sync-chip[data-state="error"] .sync-chip-dot {
+  background: var(--red);
+}
+
+.sync-chip[data-state="syncing"] .sync-chip-dot {
+  background: var(--blue);
+  animation: sync-chip-pulse 1s steps(2, end) infinite;
+}
+
+@keyframes sync-chip-pulse {
+  50% {
+    opacity: 0.35;
+  }
+}
+
+.sync-chip .icon {
+  width: 14px;
+  height: 14px;
+}
+
+html[data-motion="off"] .sync-chip[data-state="syncing"] .sync-chip-dot {
+  animation: none;
 }
 
 .today-chip {
@@ -5688,6 +5798,20 @@ html[data-profile="full"] .tool-dialog::backdrop {
     flex-wrap: wrap;
     gap: 10px;
     padding-bottom: 14px;
+  }
+
+  .topbar-side {
+    gap: 8px;
+  }
+
+  .sync-chip {
+    padding: 4px 7px;
+    border-width: 2px;
+    box-shadow: 0 2px 0 var(--fn-3a291bd1);
+  }
+
+  .sync-chip .icon {
+    display: none;
   }
 
   .brand {

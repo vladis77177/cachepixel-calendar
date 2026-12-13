@@ -236,13 +236,16 @@ function persist(next) {
   serverState = next;
 }
 
-function publicState() {
-  return {
+// extra — то, что относится только к текущему обмену (сколько пришло и ушло).
+// В обычной выдаче его нет: GET и DELETE отдают состояние без дельты.
+function publicState(extra) {
+  const state = {
     serverTime: Date.now(),
     tasks: serverState.tasks,
     series: serverState.series,
     settings: serverState.settings
   };
+  return extra ? { ...state, ...extra } : state;
 }
 
 function applyCors(req, res) {
@@ -387,7 +390,10 @@ function handleApi(req, res) {
       console.warn(`Синхронизация: подрезано ${clamped.cut} отметок времени из будущего`);
     }
     const merged = mergeStates(serverState, clamped.state);
+    // Две дельты вместо одной: человеку нужно видеть не только «что сервер принял»,
+    // но и «что он отдал» — иначе ручной синк молчит о том, что подтянулось с ПК.
     const changes = countChanges(serverState, merged);
+    const downloaded = countChanges(clamped.state, merged);
     if (changes.tasks || changes.series || changes.settings) {
       const deleted = changes.deleted ? `, из них удалений ${changes.deleted}` : "";
       console.log(
@@ -404,7 +410,7 @@ function handleApi(req, res) {
       sendJson(res, 500, { error: "Не удалось сохранить состояние" });
       return;
     }
-    sendJson(res, 200, publicState());
+    sendJson(res, 200, publicState({ changes: { up: changes, down: downloaded } }));
   });
 }
 

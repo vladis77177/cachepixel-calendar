@@ -533,6 +533,9 @@
         );
         syncProvider.applyState(merged);
         const skew = Math.abs(remote.serverTime - Date.now());
+        // Сервер считает, сколько ушло на ПК и сколько пришло с него; ручной синк
+        // показывает это человеку, иначе «готово» ничего не говорит о результате.
+        const changes = remote.changes && typeof remote.changes === "object" ? remote.changes : null;
         const next = {
           ...readSyncConfig(),
           lastSyncAt: remote.serverTime,
@@ -540,8 +543,8 @@
           lastError: null
         };
         writeSyncConfig(next);
-        emitStatus({ state: "ok", at: next.lastOkAt, skew });
-        return { ok: true };
+        emitStatus({ state: "ok", at: next.lastOkAt, skew, changes });
+        return { ok: true, changes };
       })
       .catch((error) => {
         const message = error && error.name === "AbortError"

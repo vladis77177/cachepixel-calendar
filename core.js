@@ -444,6 +444,28 @@
     return phrases[index];
   }
 
+  // Возраст последней удачной синхронизации: подпись на главном экране должна
+  // честно стареть, иначе «синхронизировано» висит вечно. До минуты — «только что»,
+  // дальше целые минуты, часы, дни. stale — обмен не проходил полчаса: данные
+  // могли разойтись, и это надо показать, а не прятать в настройки.
+  const SYNC_STALE_MS = 30 * 60 * 1000;
+  function syncAge(lastOkAt, now) {
+    const stamp = Number(lastOkAt) || 0;
+    const at = typeof now === "number" ? now : Date.now();
+    if (!stamp) return { count: 0, unit: "minute", fresh: false, stale: false, known: false };
+    const ageMs = Math.max(0, at - stamp);
+    if (ageMs < 60 * 1000) {
+      return { count: 0, unit: "minute", fresh: true, stale: false, known: true };
+    }
+    if (ageMs < 60 * 60 * 1000) {
+      return { count: Math.floor(ageMs / 60000), unit: "minute", fresh: false, stale: ageMs >= SYNC_STALE_MS, known: true };
+    }
+    if (ageMs < 24 * 60 * 60 * 1000) {
+      return { count: Math.floor(ageMs / 3600000), unit: "hour", fresh: false, stale: true, known: true };
+    }
+    return { count: Math.floor(ageMs / 86400000), unit: "day", fresh: false, stale: true, known: true };
+  }
+
   root.PixelCore = {
     toISO,
     fromISO,
@@ -460,7 +482,9 @@
     phraseForDay,
     footerPhrases,
     FOOTER_PHRASE_KEYS,
-    SKY_PHASES
+    SKY_PHASES,
+    syncAge,
+    SYNC_STALE_MS
   };
   if (typeof module !== "undefined" && module.exports) module.exports = root.PixelCore;
 })(typeof window !== "undefined" ? window : globalThis);
